@@ -51,6 +51,7 @@ pub fn routes() -> Router<AppState> {
         .route("/calendar/{kind}/{id}/dates/{date_id}", delete(date_remove))
         .route("/calendar/{kind}/{id}/enrollments", get(calendar_enrollments))
         .route("/calendar-options/{kind}", get(calendar_options))
+        .route("/enrollment-balance/{kind}", get(enrollment_balance))
         .route("/students/{id}/enrollments/{kind}/new", get(enroll_new_for_student))
         .route("/students/{id}/enrollments/{kind}", post(enroll_create_for_student))
         .route("/enrollments/{kind}", get(enrollments_list).post(enroll_create_from_calendar))
@@ -1079,6 +1080,16 @@ pub struct FechaPick {
     pub error: Option<String>,
     pub price: PriceCard,
     pub oob: bool,
+    /// The dialog's Balance, sent out of band with the card when the pick changes (`/calendar-options`).
+    pub balance: Option<BalanceValue>,
+}
+
+/// The Balance line of UI-20 (`#mat-bal`): price minus the typed payment, computed on the server (BR-ENR-02).
+#[derive(Template)]
+#[template(path = "school/offerings_enrollments/balance.html")]
+pub struct BalanceValue {
+    pub value: String,
+    pub oob: bool,
 }
 
 impl PriceCard {
@@ -1207,6 +1218,7 @@ fn new_pick(
         error,
         price,
         oob: false,
+        balance: None,
     })
 }
 
@@ -1412,6 +1424,14 @@ impl EnrDialog {
     pub fn picker_url(&self) -> String {
         format!("/calendar-options/{}", self.kind.slug())
     }
+    /// Where the Pago field asks for the Balance (#8): an existing enrollment keeps its stored cost.
+    pub fn balance_url(&self) -> String {
+        if self.is_new {
+            format!("/enrollment-balance/{}", self.kind.slug())
+        } else {
+            format!("/enrollment-balance/{}?enrollment={}", self.kind.slug(), self.uuid)
+        }
+    }
     pub fn errors_len(&self) -> usize {
         self.errors.len()
     }
@@ -1459,7 +1479,15 @@ fn letter_of(v: &EnrValues) -> Option<i64> {
 
 /// The balance a new enrollment would start with: the shown price minus the typed payment (BR-ENR-02).
 fn new_balance(pick: &FechaPick, pago: &str) -> String {
-    let Ok(price) = autosave::cents(&pick.price.v) else { return "—".into() };
+    match autosave::cents(&pick.price.v) {
+        Ok(price) => balance_of(Some(price), pago),
+        Err(_) => "—".into(),
+    }
+}
+
+/// Price minus the typed payment, as shown on the Balance line; "—" without a price or with an unreadable payment.
+fn balance_of(price: Option<i64>, pago: &str) -> String {
+    let Some(price) = price else { return "—".into() };
     let paid = if pago.trim().is_empty() { Ok(0) } else { autosave::cents(pago) };
     match paid {
         Ok(p) => usd(price - p),
@@ -1665,6 +1693,7 @@ fn edit_dialog(
             oob: false,
         },
         oob: false,
+        balance: None,
     };
     let balance = price.unwrap_or(0) - paid;
     let (grades, grades2) = grade_inputs(&v, &errs);
@@ -1720,9 +1749,31 @@ struct OptionsQuery {
     offering: Option<String>,
     student: Option<String>,
     calendar: Option<String>,
+    pago: Option<String>,
+    /// `/enrollment-balance` only: an existing enrollment, whose stored cost is the price.
+    enrollment: Option<String>,
 }
 
-/// `GET /calendar-options/{kind}?offering=&student=` (T-05-11): the Fecha field and, out of band, the price card.
+/// The Fecha pick of a new enrollment for the typed form values (the same pick the dialog shows).
+fn options_pick(conn: &Connection, kind: Kind, q: &OptionsQuery) -> Result<FechaPick, AppError> {
+    let student = match q.student.as_deref().filter(|s| !s.is_empty()) {
+        Some(s) => Some(student_info(conn, s)?),
+        None => None,
+    };
+    let offering = q.offering.clone().unwrap_or_default();
+    if !offering.is_empty() {
+        offering_info(conn, kind, &offering)?;
+    }
+    let mut pick = new_pick(conn, kind, &offering, student.as_ref(), q.calendar.as_deref().unwrap_or_default(), None)?;
+    if pick.selected.is_empty() && pick.options.len() == 1 && student.is_some() {
+        let only = pick.options[0].0.clone();
+        pick = new_pick(conn, kind, &offering, student.as_ref(), &only, None)?;
+    }
+    Ok(pick)
+}
+
+/// `GET /calendar-options/{kind}?offering=&student=&calendar=&pago=` (T-05-11): the Fecha field and, out of band,
+/// the price card and the Balance for that price (#8).
 async fn calendar_options(
     State(state): State<AppState>,
     _staff: RequireStaff,
@@ -1731,21 +1782,28 @@ async fn calendar_options(
 ) -> Result<Response, AppError> {
     let kind = kind_of(&kind)?;
     let conn = state.db();
-    let student = match q.student.as_deref().filter(|s| !s.is_empty()) {
-        Some(s) => Some(student_info(&conn, s)?),
-        None => None,
-    };
-    let offering = q.offering.unwrap_or_default();
-    if !offering.is_empty() {
-        offering_info(&conn, kind, &offering)?;
-    }
-    let mut pick = new_pick(&conn, kind, &offering, student.as_ref(), q.calendar.as_deref().unwrap_or_default(), None)?;
-    if pick.selected.is_empty() && pick.options.len() == 1 && student.is_some() {
-        let only = pick.options[0].0.clone();
-        pick = new_pick(&conn, kind, &offering, student.as_ref(), &only, None)?;
-    }
+    let mut pick = options_pick(&conn, kind, &q)?;
     pick.oob = true;
+    pick.balance = Some(BalanceValue { value: new_balance(&pick, q.pago.as_deref().unwrap_or_default()), oob: true });
     Ok(Html(pick.render()?).into_response())
+}
+
+/// `GET /enrollment-balance/{kind}?pago=…` (#8): the UI-20 Balance line while a payment is typed. The price comes
+/// from the server: the stored cost of `enrollment`, else the price of the new enrollment's pick.
+async fn enrollment_balance(
+    State(state): State<AppState>,
+    _staff: RequireStaff,
+    Path(kind): Path<String>,
+    Query(q): Query<OptionsQuery>,
+) -> Result<Response, AppError> {
+    let kind = kind_of(&kind)?;
+    let conn = state.db();
+    let pago = q.pago.clone().unwrap_or_default();
+    let value = match q.enrollment.as_deref().filter(|e| !e.is_empty()) {
+        Some(id) => balance_of(stored_values(&conn, kind, id)?.4, &pago),
+        None => new_balance(&options_pick(&conn, kind, &q)?, &pago),
+    };
+    Ok(Html(BalanceValue { value, oob: false }.render()?).into_response())
 }
 
 /// The parent page of a new enrollment opened from UI-15: the student's header and enrollments of this kind.

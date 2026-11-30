@@ -1,0 +1,2 @@
+{#- UI-20 Balance line (#8): costo − pago from the server; out of band when the pick changes. -#}
+<div class="value money sch-bal" id="mat-bal"{% if oob %} hx-swap-oob="true"{% endif %} aria-live="polite">{{ value }}</div>

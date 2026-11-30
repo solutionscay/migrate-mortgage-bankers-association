@@ -1,4 +1,4 @@
-{#- UI-20 Fecha field (BR-CRS-01: active rows only) and, out of band when `oob`, the price card (BR-ENR-01). -#}
+{#- UI-20 Fecha field (BR-CRS-01: active rows only) and, out of band when `oob`, the price card (BR-ENR-01) and the Balance (#8). -#}
 <div class="field-wrap" id="mat-fecha">
 {%- if empty -%}
 <select class="field" id="mt-calendar" name="calendar" disabled><option value="">Sin fechas activas</option></select><div class="field-hint">Este ofrecimiento no tiene fechas Pendiente ni Confirmado. Abra una fecha en Ofrecimientos.</div>
@@ -13,4 +13,7 @@
 </div>
 {%- if oob %}
 {{ price.oob_html()|safe }}
+{%- if let Some(b) = balance %}
+{{ b.render().unwrap_or_default()|safe }}
+{%- endif %}
 {%- endif %}

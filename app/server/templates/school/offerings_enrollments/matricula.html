@@ -26,14 +26,14 @@
       <div class="grid cols-2" style="margin-top:16px;gap:16px 24px">
         <div class="form">
           <label for="mt-costeado_por">Costeado por</label><div class="field-wrap"><select class="field" id="mt-costeado_por" name="costeado_por"><option{% if v_payer == "COMPAÑIA" %} selected{% endif %}>COMPAÑIA</option><option{% if v_payer == "INDIVIDUAL" %} selected{% endif %}>INDIVIDUAL</option></select></div>
-          <label for="mt-pago">Pago</label><div class="field-wrap"><span class="adorn"><span class="pre">$</span><input class="field money" id="mt-pago" name="pago" value="{{ v_pago }}" inputmode="decimal"{% if self.err("pago").is_some() %} aria-invalid="true" aria-describedby="mt-pago-e"{% endif %}></span>{% if let Some(e) = self.err("pago") %}<div class="field-error" id="mt-pago-e"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ e }}</div>{% endif %}</div>
+          <label for="mt-pago">Pago</label><div class="field-wrap"><span class="adorn"><span class="pre">$</span><input class="field money" id="mt-pago" name="pago" value="{{ v_pago }}" inputmode="decimal" hx-get="{{ self.balance_url() }}" hx-include="closest form" hx-trigger="input changed delay:250ms" hx-target="#mat-bal" hx-swap="outerHTML"{% if self.err("pago").is_some() %} aria-invalid="true" aria-describedby="mt-pago-e"{% endif %}></span>{% if let Some(e) = self.err("pago") %}<div class="field-error" id="mt-pago-e"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ e }}</div>{% endif %}</div>
           <label for="mt-fecha_de_pago">Fecha de pago</label><div class="field-wrap"><input class="field" id="mt-fecha_de_pago" name="fecha_de_pago" value="{{ v_fecha }}" placeholder="m/d/aaaa"{% if self.err("fecha_de_pago").is_some() %} aria-invalid="true" aria-describedby="mt-fp-e"{% endif %}>{% if let Some(e) = self.err("fecha_de_pago") %}<div class="field-error" id="mt-fp-e"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ e }}</div>{% endif %}</div>
           {%- if self.is_course() %}
           <span class="label">Factura</span><div class="field-wrap"><div class="value">{{ invoice }}</div></div>
           {%- else %}
           <label for="mt-check_number">Ck # / Factura</label><div class="field-wrap inline-fields" style="grid-template-columns:1fr 1fr"><input class="field" id="mt-check_number" name="check_number" value="{{ v_check }}" aria-label="Número de cheque"><div class="value">{{ invoice }}</div></div>
           {%- endif %}
-          <span class="label">Balance</span><div class="field-wrap"><div class="value money sch-bal">{{ balance }}</div><div class="field-hint">Costo − pago</div></div>
+          <span class="label">Balance</span><div class="field-wrap"><div class="value money sch-bal" id="mat-bal" aria-live="polite">{{ balance }}</div><div class="field-hint">Costo − pago</div></div>
         </div>
         <div class="form">
           <label for="mt-expectations">Expectativas del curso</label><div class="field-wrap"><textarea class="field" id="mt-expectations" name="expectations" rows="3">{{ v_expect }}</textarea></div>
