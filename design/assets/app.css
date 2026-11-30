@@ -486,6 +486,8 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
 
 /* ---------- Feedback ---------- */
 .banner { display: flex; gap: var(--s-2); align-items: flex-start; padding: var(--s-2) var(--s-3); border: 1px solid var(--neu-line); border-left: 3px solid var(--neu-ink); background: var(--white); font-size: var(--fs-base); }
+/* Gap to the next block: the same --s-3 that .stack puts between blocks (margins collapse, so no double gap). */
+.banner:not(:last-child) { margin-bottom: var(--s-3); }
 .banner .i { margin-top: 1px; }
 .banner b { font-weight: 600; }
 .banner .row { margin-left: auto; flex-wrap: nowrap; }
