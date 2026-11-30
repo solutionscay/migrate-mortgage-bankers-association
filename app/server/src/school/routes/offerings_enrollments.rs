@@ -1980,8 +1980,12 @@ async fn enroll_create_for_student(
     student_info(&state.db(), &student)?;
     match create_and_settle(&state, &who, kind, &student, &v)? {
         Ok(_) => {
-            let next =
-                if v.next.is_empty() { format!("/students/{student}") } else { safe_next(Some(&v.next)).to_owned() };
+            // Same landing and flash as an existing-enrollment save (`enrollment_save`).
+            let next = if v.next.is_empty() {
+                format!("/calendar/{}/{}/enrollments?hecho=guardado", kind.slug(), v.calendar)
+            } else {
+                safe_next(Some(&v.next)).to_owned()
+            };
             Ok(go(&headers, &next))
         }
         Err(errs) => {
