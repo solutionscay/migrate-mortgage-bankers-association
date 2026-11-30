@@ -132,7 +132,7 @@
           </form>
           {%- else %}
           <div class="dlg-head danger"><h2 id="dlg-borrar-stu-t">No se puede borrar el estudiante</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
-          <div class="dlg-body"><div class="banner err" style="margin-bottom:12px"><svg class="i"><use href="#i-alert"/></svg><div><b>No se puede borrar.</b> {{ nombre }} tiene {{ enrollments }} matrícula{% if enrollments != 1 %}s{% endif %} ({{ courses.len() }} curso{% if courses.len() != 1 %}s{% endif %}, {{ seminars.len() }} seminario{% if seminars.len() != 1 %}s{% endif %}, {{ shorts.len() }} curso{% if shorts.len() != 1 %}s{% endif %} corto{% if shorts.len() != 1 %}s{% endif %}).</div></div><p>Un estudiante con matrículas no se borra. Dé de baja las matrículas o deje el estudiante INACTIVO.</p></div>
+          <div class="dlg-body"><div class="banner err"><svg class="i"><use href="#i-alert"/></svg><div><b>No se puede borrar.</b> {{ nombre }} tiene {{ enrollments }} matrícula{% if enrollments != 1 %}s{% endif %} ({{ courses.len() }} curso{% if courses.len() != 1 %}s{% endif %}, {{ seminars.len() }} seminario{% if seminars.len() != 1 %}s{% endif %}, {{ shorts.len() }} curso{% if shorts.len() != 1 %}s{% endif %} corto{% if shorts.len() != 1 %}s{% endif %}).</div></div><p>Un estudiante con matrículas no se borra. Dé de baja las matrículas o deje el estudiante INACTIVO.</p></div>
           <div class="dlg-foot"><span class="left">Solo los administradores ven «Borrar»</span><button class="btn" type="button" data-close autofocus>Entendido</button></div>
           {%- endif %}
         </dialog>

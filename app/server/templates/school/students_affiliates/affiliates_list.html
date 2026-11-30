@@ -13,7 +13,7 @@
 {% endblock %}
 {% block content %}
       <div class="content-inner">
-        {% if let Some(n) = notice %}<div class="banner ok" role="status" style="margin-bottom:12px"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
+        {% if let Some(n) = notice %}<div class="banner ok" role="status"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
         <form class="toolbar" method="get" action="/affiliates" hx-get="/affiliates" hx-trigger="input changed delay:300ms from:find input[type=search], change from:find select" hx-target="#afi-list" hx-select="#afi-list" hx-swap="outerHTML" hx-push-url="true">
           <label class="search"><span class="sr-only">Buscar afiliados</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Afiliado, cuenta o pueblo" autocomplete="off"></label>
           <select class="field" name="tipo" aria-label="Tipo"><option value="">Todos los tipos</option>{% for t in self.types() %}<option{% if tipo == *t %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>

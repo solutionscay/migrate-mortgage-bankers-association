@@ -19,8 +19,8 @@
         .t tbody.line + tbody.line tr:first-child td { border-top: 0; }
       </style>
       <div class="content-inner">
-        {% if let Some(n) = x.notice %}<div class="banner ok" role="status" style="margin-bottom:12px"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
-        {% if let Some(e) = x.error %}<div class="banner err" role="alert" style="margin-bottom:12px"><svg class="i"><use href="#i-alert"/></svg><div><b>No se hizo.</b> {{ e }}</div></div>{% endif %}
+        {% if let Some(n) = x.notice %}<div class="banner ok" role="status"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
+        {% if let Some(e) = x.error %}<div class="banner err" role="alert"><svg class="i"><use href="#i-alert"/></svg><div><b>No se hizo.</b> {{ e }}</div></div>{% endif %}
 
         <div class="grid reg-top">
           <div>

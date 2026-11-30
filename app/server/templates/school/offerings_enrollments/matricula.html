@@ -8,7 +8,7 @@
       <div class="error-summary" role="alert" style="margin-bottom:12px"><b>Revise {{ self.errors_len() }} campo{% if self.errors_len() != 1 %}s{% endif %} antes de guardar.</b><ul>{% for (n, l, m) in errors %}<li><a href="#mt-{{ n }}">{{ l }}</a>: {{ m }}</li>{% endfor %}</ul></div>
       {%- endif %}
       {%- if cancelled %}
-      <div class="banner" role="status" style="margin-bottom:12px"><svg class="i"><use href="#i-ban"/></svg><div>Matrícula dada de baja: sigue en el archivo con su pago.</div></div>
+      <div class="banner" role="status"><svg class="i"><use href="#i-ban"/></svg><div>Matrícula dada de baja: sigue en el archivo con su pago.</div></div>
       {%- endif %}
       <div class="sch-mat-top">
         <div class="form">

@@ -11,7 +11,7 @@
 {% endblock %}
 {% block content %}
       <div class="content-inner" id="reg-list">
-        {% if let Some(n) = notice %}<div class="banner ok" role="status" style="margin-bottom:12px"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
+        {% if let Some(n) = notice %}<div class="banner ok" role="status"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
         <form class="toolbar" method="get" action="/registrations" hx-get="/registrations" hx-target="#reg-list" hx-select="#reg-list" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change, input changed delay:300ms from:find input[type=search], submit">
           <label class="search"><span class="sr-only">Buscar</span><svg class="i"><use href="#i-search"/></svg><input type="search" id="reg-q" name="q" value="{{ q }}" placeholder="Nombre, compañía o #" autocomplete="off"></label>
           <select class="field" name="event" aria-label="Evento">{% for (v, l, on) in events %}<option value="{{ v }}"{% if *on %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>

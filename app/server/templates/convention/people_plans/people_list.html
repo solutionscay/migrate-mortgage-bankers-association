@@ -12,7 +12,7 @@
 {% endblock %}
 {% block content %}
       <div class="content-inner">
-        {% if let Some(n) = notice %}<div class="banner ok" role="status" style="margin-bottom:12px"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
+        {% if let Some(n) = notice %}<div class="banner ok" role="status"><svg class="i"><use href="#i-check"/></svg><div><b>{{ n }}</b></div></div>{% endif %}
         <form class="toolbar" method="get" action="/people">
           <label class="search"><span class="sr-only">Buscar</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ results.q }}" placeholder="Nombre, compañía o e-mail" autocomplete="off" hx-get="/people" hx-trigger="input changed delay:300ms, search" hx-target="#people-results" hx-swap="outerHTML" hx-include="closest form" hx-push-url="true" hx-indicator="#people-busy"></label>
           <select class="field" name="company" aria-label="Compañía" hx-get="/people" hx-trigger="change" hx-target="#people-results" hx-swap="outerHTML" hx-include="closest form" hx-push-url="true" hx-indicator="#people-busy"><option value="">Todas las compañías</option>{% for c in companies %}<option{% if *c == results.company %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
