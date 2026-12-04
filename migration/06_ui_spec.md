@@ -402,6 +402,7 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Route: `GET /mail/batches`. Source: `objects/MBS_SendMail.fmp12/layouts/7-Batches.txt`.
 - Columns: title, created, sender, e-mails, sent, errors, summary text ("n enviado(s)" plus " m error(es)" when errors > 0, "Nuevo" when nothing is sent; BR-MAIL-05).
+- As built (I4): search by title or number, sender and status filters, 25 per page; row menu "Abrir envío" and, while nothing is sent, "Borrar envío…" with a confirm.
 
 ### UI-26 Envío de correos (batch and e-mails) — meaty
 
@@ -412,6 +413,13 @@ No SSN field exists (D-06).
 - Hierarchy: mock banner when no `RESEND_API_KEY` ("Modo de prueba: ningún correo sale del servidor; vea la bandeja de salida"); batch header (title, sender profile, subject, message editor, attachment chip); counts; e-mail table (name, to, status badge, sent on, error first line, actions Enviar / Ver / Borrar). "Enviar todos" opens a confirm with the count of unsent e-mails, then shows a progress bar that polls every second.
 - States: draft, sending (buttons disabled, progress), done, partial errors (error rows red with the message), forbidden (none: both roles, AP-03).
 - Save: per-field autosave (design system "Save model"); no Edit, Cancel or Guardar button on the page. Batch fields patch only while no e-mail of the batch is sent.
+- As built (I4), changed from the M1 page:
+  - The banner text is "Modo demostración: los correos se guardan en la bandeja de salida y no se envían." (no variable or product name on screen).
+  - "Título" is labelled "Asunto" (it is the subject line the student sees). "Asunto de plantilla" is replaced by a "Plantilla" select (D-20: the user picks a template; picking copies its subject and HTML into the batch).
+  - "Mensaje" is the rich-text editor of UI-30 with "Insertar campo" and the "Mail" merge fields (Nombre del destinatario, Número de estudiante, Correo, Compañía, organization fields), stored as `{{token}}` in `body_entry` and merged per student at send time.
+  - The aside lists the merge fields by their Spanish labels instead of the `<SCI_*>` tokens.
+  - After the first send the header shows the saved values as text with a note; the row menu offers "Reenviar…" (a new copy) and "Ver en la bandeja".
+  - "Enviar" and "Enviar todos" are plain form posts; the page reloads with the result in a banner. While JOB-01 runs, the progress block polls every second and every send button is off.
 
 #### Fields and controls
 
@@ -442,11 +450,13 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Routes: `GET /mail/emails/{id}/preview`, `GET /admin/mail/templates/{id}/preview`. Source: `objects/MBS_SendMail.fmp12/layouts/10-Email_Preview.txt`, `objects/MBS_SendMail.fmp12/layouts/9-Template_Preview.txt`.
 - Rendered HTML in a sandboxed `iframe srcdoc` (no scripts, no same-origin).
+- As built (I4): "Correo" / "Plantilla" switch (the template shows "[Nombre del estudiante]" and the other placeholders), "Anterior" / "Siguiente" through the recipients of the batch, and "Enviar este correo" / "Reenviar este correo". The template preview uses the first student by name and the default sender.
 
 ### UI-28 Bandeja de salida (outbox)
 
 - Readiness: behavior-ready. Routes: `GET /mail/outbox`, `GET /mail/outbox/{id}`. New screen (D-05, OP-MAIL-08).
 - List: time, provider (mock / resend), to, subject, status, error. Detail: headers, HTML preview, attachment link. The API key never appears (AP-13).
+- As built (I4): the provider column is "Servicio" with "Demostración" (mock) or "Resend"; status "Guardado" (mock), "Aceptado" (Resend) or "Rechazado"; 50 per page; a row opens its message below the list (`/mail/outbox/{id}#mensaje`); the newest message shows when none is picked.
 
 ### UI-29 Usuarios (users) — admin
 
@@ -466,6 +476,7 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Routes: `GET /admin/mail/templates`, `GET /admin/mail/profiles`. Source: `objects/MBS_SendMail.fmp12/layouts/8-Templates.txt`, `objects/MBS_SendMail.fmp12/layouts/12-profiles.txt`.
 - Template editor (name, subject, HTML with the four tokens listed beside it, BR-MAIL-03) with preview (UI-27). Profiles: e-mail (unique, BR-MAIL-09), name, title, default.
+- As built (I4): the HTML field is labelled "Diseño"; a sample preview of the template sits under the editor and refreshes after each HTML save; "Usar para envíos nuevos" sets the default template; the default profile is a "Predeterminado" tag, the others have "Usar este"; "Quitar remitente" only for a profile that is not the default and that no batch uses.
 
 ### UI-32 Certificaciones y profesores — admin
 

@@ -205,7 +205,7 @@ No FileMaker data is migrated (D-02). A seed tool, like karbonfm `tools/synth`, 
 | Calendar rows | 6 | 3 years of rows, every status |
 | Enrollments | 30 | about 2,000, with grades on past course rows |
 | Certifications | 2 | 4, with requirements; some students graduated |
-| Mail batches | 1 | 3 (one draft, one sent, one with errors) and their outbox rows |
+| Mail batches | 1 | 5 made from real calendar rows (two new, one partly sent, two sent) and their outbox rows; no failed send and no error row (operator, I4 build; Episode 5) |
 
 The seed writes through the domain layer where a rule creates rows (BR-STU-01 certification rows, BR-EVT-06 plan items, BR-REG-02 registration items), so seeded data obeys the same invariants as data entered in the app.
 

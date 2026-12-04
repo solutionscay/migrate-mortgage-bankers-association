@@ -77,10 +77,12 @@ Kind: `page` (full page, or fragment with `HX-Request`), `partial` (HTMX fragmen
 | POST | `/admin/mail/templates` | action | OP-MAIL-06 | UI-31 | AP-08 | |
 | GET | `/admin/mail/templates/{id}` | page | query `mail_template_get` | UI-31 | AP-08 | |
 | PATCH | `/admin/mail/templates/{id}` | action | OP-MAIL-06 | UI-31 | AP-08 | Per-field autosave: one field per request, returns the field fragment (supersedes the whole-record `POST`). |
-| GET | `/admin/mail/templates/{id}/preview` | page | OP-MAIL-06 | UI-27 | AP-08 | Was layout `Template Preview`. |
+| GET | `/admin/mail/templates/{id}/preview` | page | OP-MAIL-06 | UI-27 | AP-08 | Was layout `Template Preview`. Sample: the first student by name and the default sender (I4 build). |
+| POST | `/admin/mail/templates/{id}/default` | action | OP-MAIL-06 | UI-31 | AP-08 | I4 build: sets `mail.default_template_uuid` (D-20) from the template page ("Usar para envíos nuevos"). |
 | GET | `/admin/mail/profiles` | page | query `mail_profile_list` | UI-31 | AP-08 | |
 | POST | `/admin/mail/profiles` | action | OP-MAIL-07 | UI-31 | AP-08 | Duplicate e-mail refused (BR-MAIL-09). |
-| PATCH | `/admin/mail/profiles/{email}` | action | OP-MAIL-07 | UI-31 | AP-08 | Name, title, default flag (one default). Per-field autosave: one field per request, returns the field fragment (supersedes the whole-record `POST`). |
+| PATCH | `/admin/mail/profiles/{email}` | action | OP-MAIL-07 | UI-31 | AP-08 | Name, title, default flag (one default). Per-field autosave: one field per request, returns the field fragment (supersedes the whole-record `POST`). I4 build: `is_default=1` comes from a plain form button and answers with a redirect; `is_default=0` on the default is refused (422). |
+| DELETE | `/admin/mail/profiles/{email}` | action | OP-MAIL-07 | UI-31 | AP-08 | I4 build: refused (409) for the default profile and for a profile that a batch uses. |
 ### PPL and REG (convention)
 
 | Method | Path | Kind | Operation | Screen | Policy | Notes |
@@ -439,13 +441,20 @@ Route checks, record predicates, field projection and UI visibility are separate
 - No inbound webhook. Resend delivery webhooks are out of scope (demo).
 - Retired: the 360Works Email plug-in and direct SMTP (MBS_SendMail scripts 8 to 12, 19; D-05). MBS script 127 also opens a client e-mail with the grades file; the target does not rebuild that step (BR-ENR-07). The `sci_admin` file call (MBS script 30) is retired (D-04).
 
-Mock behavior (EXT-01, no key): the adapter renders the message exactly as it would send it, inserts the `mail_outbox` row with `provider = 'mock'` and `status = 'mocked'`, and returns success. The e-mail row then shows Sent, and UI-28 shows the message. A banner on UI-26 and UI-28 says "Mock mode: no e-mail leaves the server".
+Mock behavior (EXT-01, no key): the adapter renders the message exactly as it would send it, inserts the `mail_outbox` row with `provider = 'mock'` and `status = 'mocked'`, and returns success. The e-mail row then shows Sent, and UI-28 shows the message. A banner on UI-25, UI-26, UI-27, UI-28 and UI-31 says, in plain Spanish for a business viewer, "Modo demostración: los correos se guardan en la bandeja de salida y no se envían." (I4 build; no product or variable name on screen).
+
+Resend contract as built (I4, checked against resend.com/docs send-email, errors, introduction and idempotency-keys on 2026-12-04; R-04 in `02`):
+- `POST https://api.resend.com/emails`; headers `Authorization: Bearer <RESEND_API_KEY>`, `Content-Type: application/json`, `User-Agent` (Resend answers 403 without one), `Idempotency-Key` (1 to 256 characters, kept 24 hours).
+- Body: `from` ("Name <email>"), `to` (array, max 50), `cc` and `bcc` (arrays, left out when empty), `subject`, `html`, `attachments` as `[{filename, content}]` with base64 content (Resend derives the content type from the file name; 40 MB per e-mail after base64).
+- Success: `{"id": "..."}` -> `mail_outbox.provider_message_id`. Failure: an HTTP status with `{statusCode, name, message}` (the shape of the Resend Node SDK `ErrorResponse`; the docs page lists the codes but shows no body). The row text is "`message` (status)", else "El servicio de correo rechazó el mensaje (status)."; a transport error is "No se pudo conectar con el servicio de correo."
+- Idempotency key: the e-mail uuid while no send of that e-mail was accepted; after an accepted send, `<uuid>-<n>` (n = accepted sends so far). A retry after a failure reuses the key; a deliberate "Reenviar" is a new message.
+- Default rate limit 10 requests per second per team: JOB-01 waits 250 ms between two e-mails.
 
 ## Background jobs
 
 | Job id | Source (script, schedule, robot queue) | Trigger and frequency | Operation (OP- id) | Idempotency/retry | Run-as principal (08) | Evidence |
 |---|---|---|---|---|---|---|
-| JOB-01 | Send-all loop of MBS_SendMail script 18 (foreground loop in the source) | On demand: `POST /mail/batches/{id}/send-all` after confirm. One tokio task per batch; one e-mail at a time. | OP-MAIL-04 (calls OP-MAIL-03 per e-mail) | Skips e-mails with `sent = 1` (BR-MAIL-06, changed); one running job per batch (in-memory lock + 409); a server restart stops the job, and a new send-all continues with the unsent rows. | the user who confirmed (ROLE-ADMIN or ROLE-STAFF); audit actor = that user | `objects/MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt` |
+| JOB-01 | Send-all loop of MBS_SendMail script 18 (foreground loop in the source) | On demand: `POST /mail/batches/{id}/send-all` after confirm. One tokio task per batch; one e-mail at a time, 250 ms apart (I4 build: keeps under the Resend rate limit and lets the page show the progress bar). The progress partial answers `HX-Redirect` to the batch page when the job ends. | OP-MAIL-04 (calls OP-MAIL-03 per e-mail) | Skips e-mails with `sent = 1` (BR-MAIL-06, changed); one running job per batch (in-memory lock + 409); a server restart stops the job, and a new send-all continues with the unsent rows. | the user who confirmed (ROLE-ADMIN or ROLE-STAFF); audit actor = that user | `objects/MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt` |
 | JOB-02 | none (product decision, D-50) | Every 15 minutes, in process | none (housekeeping: delete `sessions` rows past `expires_at` or idle timeout; delete grade-import preview tokens older than 30 minutes) | Safe to rerun | system | product decision |
 
 No job comes from a FileMaker schedule. The SASE scripts (`sase.storeCalcs`, MBS scripts 18, 21, 167) were schedule candidates; they are retired because live views replace the stored snapshots (D-04).
