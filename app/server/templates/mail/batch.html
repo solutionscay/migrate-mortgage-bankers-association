@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Envío #{{ serial }}{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 {% block pagebar %}
     <div class="pagebar">
-      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches">Envíos</a><span class="sep">/</span><span>Envío #{{ serial }}</span></div>
-      <h1 class="title"><b id="batch-title">{{ title }}</b> <span class="sub">· envío #{{ serial }}</span></h1>
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches">Envíos</a><span class="sep">/</span><span>Envío</span></div>
+      <h1 class="title"><b id="batch-title">{{ title }}</b></h1>
       <div class="actions">
         <span class="status-slot"><span class="tag lg {{ self.status_tag() }}">{{ self.status_text() }}</span></span>
         {%- if let Some(e) = first_email %}
@@ -103,19 +103,19 @@
           <div class="block" id="correos-lista">
             <div class="block-head"><h3>Correos</h3><span class="count">{% if shown == c.count as usize %}{{ c.count }} por nombre{% else %}{{ shown }} de {{ c.count }}{% endif %}</span>
               <form class="row" method="get" action="/mail/batches/{{ uuid }}#correos-lista"><label class="search ma-mini-search"><span class="sr-only">Buscar correo</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Nombre o correo"></label>
-              <select class="field ma-mini-select" aria-label="Estatus" name="estatus"><option value="">Todos</option><option value="borrador"{% if filter == "borrador" %} selected{% endif %}>Borrador</option><option value="enviado"{% if filter == "enviado" %} selected{% endif %}>Enviado</option><option value="error"{% if filter == "error" %} selected{% endif %}>Error</option></select><button class="btn btn-sm" type="submit">Filtrar</button></form>
+              <select class="field ma-mini-select" aria-label="Estatus" name="estatus"><option value="">Todos</option><option value="por-enviar"{% if filter == "por-enviar" %} selected{% endif %}>Por enviar</option><option value="enviado"{% if filter == "enviado" %} selected{% endif %}>Enviado</option><option value="error"{% if filter == "error" %} selected{% endif %}>Error</option></select><button class="btn btn-sm" type="submit">Filtrar</button></form>
             </div>
             <table class="t ma-mails">
-              <colgroup><col style="width:220px"><col style="width:240px"><col style="width:150px"><col style="width:110px"><col style="width:160px"><col><col style="width:170px"><col style="width:36px"></colgroup>
-              <thead><tr><th>Nombre</th><th>Para</th><th>CC</th><th>Estatus</th><th class="num">Enviado</th><th>Error</th><th><span class="sr-only">Enviar y ver</span></th><th class="col-act"><span class="sr-only">Más</span></th></tr></thead>
+              <colgroup><col style="width:240px"><col>{% if cc_col %}<col style="width:200px">{% endif %}<col style="width:110px"><col style="width:170px">{% if err_col %}<col style="width:260px">{% endif %}<col style="width:170px"><col style="width:36px"></colgroup>
+              <thead><tr><th>Nombre</th><th>Para</th>{% if cc_col %}<th>CC</th>{% endif %}<th>Estatus</th><th class="num">Enviado</th>{% if err_col %}<th>Error</th>{% endif %}<th><span class="sr-only">Enviar y ver</span></th><th class="col-act"><span class="sr-only">Más</span></th></tr></thead>
               <tbody>
               {%- for e in emails %}
-              <tr{% if e.error %} class="ma-err"{% endif %}><td>{{ e.name }}</td><td>{% if e.to.is_empty() %}<span class="muted">sin correo</span>{% else %}{{ e.to }}{% endif %}</td><td>{% if e.cc.is_empty() %}<span class="muted">—</span>{% else %}{{ e.cc }}{% endif %}</td><td><span class="tag {{ e.tag }}">{{ e.status }}</span></td><td class="num">{{ e.sent_on }}</td><td class="ma-errtext" title="{{ e.error_line }}">{{ e.error_line }}</td>
-                <td class="ma-mail-acts">{% if e.sent || running.is_some() %}<button class="btn btn-sm" type="button" disabled><svg class="i i-sm"><use href="#i-send"/></svg>Enviar</button>{% else %}<form method="post" action="/mail/emails/{{ e.uuid }}/send"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button class="btn btn-sm" type="submit"><svg class="i i-sm"><use href="#i-send"/></svg>{% if e.error %}Reenviar{% else %}Enviar{% endif %}</button></form>{% endif %}<a class="btn btn-sm btn-quiet" href="/mail/emails/{{ e.uuid }}/preview">Ver</a></td>
+              <tr{% if e.error %} class="ma-err"{% endif %}><td>{{ e.name }}</td><td>{% if e.to.is_empty() %}<span class="muted">sin correo</span>{% else %}{{ e.to }}{% endif %}</td>{% if cc_col %}<td>{% if e.cc.is_empty() %}<span class="muted">—</span>{% else %}{{ e.cc }}{% endif %}</td>{% endif %}<td><span class="tag {{ e.tag }}">{{ e.status }}</span></td><td class="num">{{ e.sent_on }}</td>{% if err_col %}<td class="ma-errtext" title="{{ e.error_line }}">{{ e.error_line }}</td>{% endif %}
+                <td class="ma-mail-acts">{% if running.is_some() && !e.sent %}<button class="btn btn-sm" type="button" disabled><svg class="i i-sm"><use href="#i-send"/></svg>Enviar</button>{% else if e.sent %}<span class="ma-act-gap"></span>{% else %}<form method="post" action="/mail/emails/{{ e.uuid }}/send"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button class="btn btn-sm" type="submit"><svg class="i i-sm"><use href="#i-send"/></svg>{% if e.error %}Reenviar{% else %}Enviar{% endif %}</button></form>{% endif %}<a class="btn btn-sm btn-quiet" href="/mail/emails/{{ e.uuid }}/preview">Ver</a></td>
                 <td class="col-act"><button class="row-act" type="button" data-menu="menu-mail-{{ loop.index }}" aria-label="Acciones de la fila" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
               {%- endfor %}
               {%- if emails.is_empty() %}
-              <tr><td colspan="8"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Sin correos</h4><p>{% if c.count == 0 %}Este envío no tiene destinatarios.{% else %}Ningún correo cumple el filtro.{% endif %}</p></div></td></tr>
+              <tr><td colspan="9"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Sin correos</h4><p>{% if c.count == 0 %}Este envío no tiene destinatarios.{% else %}Ningún correo cumple el filtro.{% endif %}</p></div></td></tr>
               {%- endif %}
               </tbody>
             </table>

@@ -37,19 +37,42 @@
             <div class="block">
               <div class="block-head"><h3 id="tpl-title">{{ r.name }}</h3>{% if r.is_default %}<span class="tag info">Predeterminada</span>{% endif %}<span class="count">{% if r.used == 0 %}ningún envío la usa{% else %}la usa{% if r.used != 1 %}n{% endif %} {{ r.used }} envío{% if r.used != 1 %}s{% endif %}{% endif %}</span>
                 <div class="row">{% if !r.is_default %}<form method="post" action="/admin/mail/templates/{{ r.uuid }}/default"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button class="btn btn-sm" type="submit">Usar para envíos nuevos</button></form>{% endif %}</div></div>
-              <div class="block-body"><div class="grid ma-tpl-edit">
-                <div class="form">
+              <div class="block-body">
+                <div class="form ma-form-wide">
                   <label for="tp-nombre" class="req">Nombre</label>{{ r.name_f.html()|safe }}
                   <label for="tp-asunto" class="req">Asunto</label>{{ r.subject_f.html()|safe }}
-                  <label for="tp-html" class="req">Diseño</label>{{ r.html_f.html()|safe }}
                 </div>
-                <div class="stack">
-                  <div><div class="section-title">Campos del diseño</div><ul class="tokens"><li><code>&lt;SCI_NAME&gt;</code><span>nombre del estudiante</span></li><li><code>&lt;SCI_BODY&gt;</code><span>mensaje del envío</span></li><li><code>&lt;SCI_USER&gt;</code><span>nombre del remitente</span></li><li><code>&lt;SCI_TITLE&gt;</code><span>cargo del remitente</span></li></ul>
-                  <p class="field-hint" style="margin-top:8px">Copie el campo tal cual en el diseño. Cada correo lo cambia por el dato real.</p></div>
+                <div class="grid cols-2 ma-tpl-letter">
+                  <div>
+                    <div class="section-title" id="tp-html-l">Carta</div>
+                    <div class="rte" data-rte data-preview="/admin/mail/templates/{{ r.uuid }}/sample">
+                      <div class="rte-bar" role="toolbar" aria-label="Formato de la carta" aria-controls="tp-html-ed">
+                        <button type="button" class="rte-btn" data-cmd="heading" aria-pressed="false" title="Título"><b>T</b><span class="sr-only">Título</span></button>
+                        <button type="button" class="rte-btn" data-cmd="bold" aria-pressed="false" title="Negrita (Ctrl+B)"><b>B</b><span class="sr-only">Negrita</span></button>
+                        <button type="button" class="rte-btn" data-cmd="italic" aria-pressed="false" title="Cursiva (Ctrl+I)"><i>I</i><span class="sr-only">Cursiva</span></button>
+                        <button type="button" class="rte-btn" data-cmd="list" aria-pressed="false" title="Lista con viñetas"><svg class="i"><use href="#i-list"/></svg>Lista</button>
+                        <span class="rte-sep" aria-hidden="true"></span>
+                        <button type="button" class="rte-btn" id="rte-insert" data-menu="rte-fields" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-plus"/></svg>Insertar campo<svg class="i i-sm"><use href="#i-chevron-down"/></svg></button>
+                        <div class="menu rte-menu" id="rte-fields" popover role="menu" aria-label="Campos">
+                          {%- for g in menu %}
+                          {%- if !loop.first %}<hr>{% endif %}
+                          <div class="menu-note">{{ g.label }}</div>
+                          {%- for (token, label) in g.fields %}
+                          <button type="button" role="menuitem" data-token="{{ token }}" data-label="{{ label }}">{{ label }}</button>
+                          {%- endfor %}
+                          {%- endfor %}
+                        </div>
+                      </div>
+                      <div class="rte-area ma-letter" id="tp-html-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="tp-html-l" spellcheck="true"></div>
+                      {{ r.html_f.html()|safe }}
+                    </div>
+                    <p class="field-hint tpl-hint">Se guarda al salir del editor. «Mensaje del envío» es el lugar del texto que escribe el personal en cada envío.</p>
+                  </div>
+                  <div>
+                    <div class="section-title">Así se ve{% if !sample_name.is_empty() %} con {{ sample_name }}{% endif %}</div>
+                    <div id="doc-preview">{{ r.sample|safe }}</div>
+                  </div>
                 </div>
-              </div>
-              <div class="section-title" style="margin-top:16px">Así se ve{% if !sample_name.is_empty() %} con {{ sample_name }}{% endif %}</div>
-              <div id="tpl-pv"><iframe class="preview-frame ma-preview-frame" title="Vista previa de la plantilla" sandbox srcdoc="{{ r.sample }}"></iframe></div>
               </div>
             </div>
             {%- else %}
@@ -93,7 +116,7 @@
         <div class="dlg-head"><h2 id="dlg-nueva-plantilla-t">Nueva plantilla</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
         <div class="dlg-body"><div class="form">
           <label for="nt-n" class="req">Nombre</label><div class="field-wrap"><input class="field" id="nt-n" name="name" required{% if let Some(m) = new_template_error %} aria-invalid="true" aria-describedby="nt-n-err"><div class="field-error" id="nt-n-err"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ m }}</div>{% else %}><div class="field-hint">Por ejemplo «Aviso de examen».</div>{% endif %}</div>
-        </div><p class="field-hint">Empieza con un diseño sencillo: saludo, mensaje y firma.</p></div>
+        </div><p class="field-hint">Empieza con una carta sencilla: saludo, mensaje y firma.</p></div>
         <div class="dlg-foot"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Crear</button></div>
         </form>
       </dialog>

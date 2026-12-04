@@ -803,9 +803,47 @@ body[data-role="staff"] .ma-tiles { grid-template-columns: repeat(3, minmax(0, 1
 body[data-state="enviando"] .ma-mail form .field,
 body[data-state="enviando"] .ma-mail form .btn { pointer-events: none; background: var(--stone-50); border-style: dashed; color: var(--muted); }
 
-/* Preview (UI-27) and outbox detail (UI-28) */
+/* Batch page: the batch block takes its own height, not the aside's */
+.ma-mail > .cols-main-aside { align-items: start; }
+
+/* Preview (UI-27): facts on the left, the letter at its natural height on the right */
 .ma-preview { grid-template-columns: 420px minmax(0, 1fr); align-items: start; }
 .ma-preview-frame { height: 440px; }
+/* data-fit frames: app.js sets the height to the letter's; this is the height before it loads */
+.preview-frame.ma-fit { height: 320px; }
+
+/* Outbox (UI-28): a mail client. The page does not scroll: the banner and filters stay, the list and the
+   open message scroll in their own panels. */
+.content-inner.ma-fill { height: 100%; display: flex; flex-direction: column; padding-bottom: var(--s-4); }
+.ma-ob { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 29fr); gap: var(--s-4); }
+.ma-ob-list { display: flex; flex-direction: column; min-height: 0; }
+.ma-ob-list .toolbar { flex: none; flex-wrap: nowrap; }
+.ma-ob-list .toolbar .search { width: auto; flex: 1; min-width: 0; }
+.ma-ob-list .toolbar select.field { min-width: 0; width: 110px; }
+.ma-ob-rows { flex: 1; min-height: 0; overflow-y: auto; outline: none; }
+.ma-ob-list .pager { flex: none; }
+.ma-ob-keys { font-size: var(--fs-xs); }
+.ma-ob-t tbody td { height: 44px; line-height: 18px; }
+.ma-ob-t tbody tr[data-ob-row] { cursor: pointer; }
+.ma-ob-t tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--teal); }
+.ma-ob-name { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 500; }
+.ma-ob-name:hover { color: var(--teal-ink); }
+.ma-ob-mail { display: block; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); color: var(--muted); }
+.ma-ob-read { min-height: 0; overflow-y: auto; background: var(--white); border: var(--rule); }
+.ma-ob-head { padding: var(--s-3) var(--s-4); border-bottom: var(--rule); background: var(--stone-50); }
+.ma-ob-subject { display: flex; align-items: flex-start; gap: var(--s-3); margin-bottom: var(--s-2); }
+.ma-ob-subject h2 { flex: 1; font-size: var(--fs-lg); font-weight: 600; line-height: 1.35; }
+.ma-ob-subject .tag { margin-top: 3px; }
+.ma-ob-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px var(--s-3); font-size: var(--fs-sm); line-height: 20px; }
+.ma-ob-meta dt { color: var(--muted); text-align: right; }
+.ma-ob-meta dd { margin: 0; overflow-wrap: anywhere; }
+.ma-ob-frame { display: block; width: 100%; height: 240px; border: 0; background: var(--white); }
+
+/* Template letter (UI-31): editor beside its preview */
+.ma-tpl-letter { margin-top: var(--s-4); align-items: start; }
+.rte-area.ma-letter { min-height: 220px; max-height: none; }
+.rte-area.ma-msg { min-height: 140px; }
+.ma-act-gap { display: inline-block; width: 71px; }
 .ma-preview-seg { margin: var(--s-3) 0 var(--s-1); }
 .ma-preview-seg .btn[aria-pressed="true"] { background: var(--charcoal); border-color: var(--charcoal); color: var(--on-charcoal); position: relative; z-index: 1; }
 

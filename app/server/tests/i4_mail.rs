@@ -226,7 +226,7 @@ async fn t07_14_batch_from_calendar_row() {
     assert_eq!(subject, one(&app, &format!("SELECT subject FROM mail_templates WHERE uuid = '{tpl}'")));
     assert_eq!(html, one(&app, &format!("SELECT html_template FROM mail_templates WHERE uuid = '{tpl}'")));
     assert_eq!(serial, 49);
-    assert_eq!(title, "Suscripción de Préstamos FHA · 14 de septiembre de 2026");
+    assert_eq!(title, "Confirmación de su matrícula: Suscripción de Préstamos FHA", "template subject and course");
     // BR-MAIL-02: name copied; work e-mail and e-mail joined; empty addresses dropped.
     let elena = one(&app, "SELECT uuid FROM students WHERE email_work IS NOT NULL");
     let (work, mail_): (String, String) = app
@@ -276,10 +276,13 @@ async fn t07_15_render_send_and_errors() {
         r.html.contains("Hola Andrés Demo Prueba, el examen es el lunes."),
         "<SCI_BODY> with the {{nombre}} merge field"
     );
-    assert!(r.html.contains("Escuela MBA Demo<br>\nCoordinación académica"), "<SCI_USER> and <SCI_TITLE>");
+    assert!(r.html.contains("Escuela MBA Demo<br>Coordinación académica"), "sender name and title");
     assert!(!r.html.contains("SCI_") && !r.html.contains("{{"), "no raw token left");
     let preview = body(app.get(&format!("/mail/emails/{e}/preview"), Some(&staff)).await).await;
-    assert!(preview.contains("sandbox srcdoc=") && preview.contains("Hola Andrés Demo Prueba, el examen es el lunes."));
+    assert!(
+        preview.contains("sandbox=\"allow-same-origin\" srcdoc=")
+            && preview.contains("Hola Andrés Demo Prueba, el examen es el lunes.")
+    );
     assert!(!preview.contains("allow-scripts"), "sandboxed frame: no scripts");
     let outline = body(app.get(&format!("/mail/emails/{e}/preview?ver=plantilla"), Some(&staff)).await).await;
     assert!(outline.contains("[Nombre del estudiante]"));
@@ -446,7 +449,15 @@ async fn t07_20_duplicate_profile_refused() {
         )
         .await;
     assert_eq!(res.status(), StatusCode::OK);
-    assert!(body(res).await.contains("hx-swap-oob=\"innerHTML:#tpl-pv\""), "the sample preview comes back out of band");
+    assert!(
+        body(res).await.contains("hx-swap-oob=\"innerHTML:#doc-preview\""),
+        "the sample preview comes back out of band"
+    );
+    // A design in the source form is stored as editor fields (UI-31 rich-text editor), tags outside the list dropped.
+    let saved = one(&app, &format!("SELECT html_template FROM mail_templates WHERE uuid = '{tpl}'"));
+    assert_eq!(saved, "<p>Hola {{nombre}}</p>{{mensaje}}");
+    let page = body(app.get(&format!("/admin/mail/templates/{tpl}"), Some(&admin)).await).await;
+    assert!(page.contains("data-rte") && page.contains("data-token=\"mensaje\"") && !page.contains("SCI_"));
     let res = app.patch(&format!("/admin/mail/templates/{tpl}"), &admin, "name=", true).await;
     assert_eq!(res.status(), StatusCode::UNPROCESSABLE_ENTITY);
     // A profile in use, or the default, is not removed.
@@ -561,7 +572,7 @@ async fn ap03_ap06_mail_pages_and_lock() {
     post(&app, &format!("/mail/emails/{e}/send"), &staff, "").await;
     assert_eq!(app.count(&format!("SELECT COUNT(*) FROM mail_outbox WHERE email_uuid = '{e}'")), 2);
     // A draft batch is deleted with its e-mails.
-    let draft = batch(&app, 44);
+    let draft = batch(&app, 45);
     assert_eq!(delete(&app, &format!("/mail/batches/{draft}"), &staff).await.status(), StatusCode::SEE_OTHER);
     assert_eq!(app.count(&format!("SELECT COUNT(*) FROM mail_emails WHERE batch_uuid = '{draft}'")), 0);
 }
@@ -576,7 +587,7 @@ async fn br_mail_05_summary_text_on_the_pages() {
     let staff = app.staff().await;
     let page = body(app.get("/mail/batches", Some(&staff)).await).await;
     assert!(
-        page.contains(">10 enviados</span>") && page.contains(">3 enviados</span>") && page.contains(">Nuevo</span>")
+        page.contains(">9 enviados</span>") && page.contains(">3 enviados</span>") && page.contains(">Nuevo</span>")
     );
     let b = new_batch(&app, &staff).await;
     write_message(&app, &staff, &b).await;
@@ -585,7 +596,7 @@ async fn br_mail_05_summary_text_on_the_pages() {
     let page = body(app.get(&format!("/mail/batches/{b}"), Some(&staff)).await).await;
     assert!(page.contains(">0 enviados 1 error</span>"), "only errors: not «Nuevo»");
     let list = body(app.get("/mail/batches?estatus=errores", Some(&staff)).await).await;
-    assert!(list.contains(">0 enviados 1 error</span>") && !list.contains(">10 enviados</span>"));
+    assert!(list.contains(">0 enviados 1 error</span>") && !list.contains(">9 enviados</span>"));
 }
 
 // ================================================================================================================
@@ -601,7 +612,7 @@ async fn t05_08_send_without_key_writes_the_outbox() {
     let app = App::new();
     assert_eq!(app.state.mail.kind(), ProviderKind::Mock);
     let staff = app.staff().await;
-    let b = batch(&app, 46);
+    let b = batch(&app, 48);
     let before = app.count("SELECT COUNT(*) FROM mail_outbox");
     let e =
         one(&app, &format!("SELECT uuid FROM mail_emails WHERE batch_uuid = '{b}' AND sent = 0 ORDER BY name LIMIT 1"));
@@ -628,9 +639,34 @@ async fn t05_08_send_without_key_writes_the_outbox() {
             "{path}: only the CSS class"
         );
     }
+    // UI-28: plain status words, no provider chip or filter (one provider), no ids; the first message is open.
     let outbox = body(app.get("/mail/outbox", Some(&staff)).await).await;
-    assert!(outbox.contains(">Demostración</span>") && outbox.contains(">Guardado</span>"));
-    assert!(outbox.contains("modo demostración: guardado aquí, no salió"));
+    assert!(outbox.contains(">Enviado</span>") && !outbox.contains("Guardado"));
+    assert!(
+        !outbox.contains(">Demostración<") && !outbox.contains("name=\"proveedor\"") && !outbox.contains("Servicio")
+    );
+    assert!(!outbox.contains("Mensaje #") && !outbox.contains("Envío #") && !outbox.contains("envío #"));
+    assert!(outbox.contains("id=\"ob-read\"") && outbox.contains("aria-selected=\"true\""));
+    // A row swaps only the reading pane (htmx), named by the student and the batch title.
+    let id = one(&app, &format!("SELECT CAST(id AS TEXT) FROM mail_outbox WHERE email_uuid = '{e}'"));
+    let req = axum::http::Request::get(format!("/mail/outbox/{id}"))
+        .header("cookie", &staff.cookie)
+        .header("hx-request", "true")
+        .header("hx-target", "ob-read")
+        .body(axum::body::Body::empty())
+        .unwrap();
+    let pane = body(app.send(req).await).await;
+    assert!(pane.trim_start().starts_with("<section class=\"ma-ob-read\" id=\"ob-read\""), "{pane}");
+    assert!(!pane.contains("data-ob-list") && pane.contains(">Enviado</span>"));
+    let (name, title) = app
+        .conn()
+        .query_row(
+            "SELECT e.name, b.title FROM mail_emails e JOIN mail_batches b ON b.uuid = e.batch_uuid WHERE e.uuid = ?1",
+            [&e],
+            |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+        )
+        .unwrap();
+    assert!(pane.contains(&name) && pane.contains(&format!(">{title}</a>")));
 }
 
 // ================================================================================================================
@@ -673,7 +709,7 @@ async fn t05_09_resend_adapter_contract() {
     let v: serde_json::Value = serde_json::from_str(&json).unwrap();
     assert_eq!(v["from"], "Escuela MBA Demo <escuela@ejemplo.com>");
     assert_eq!(v["to"], serde_json::json!(["andres.demo37@ejemplo.com"]));
-    assert_eq!(v["subject"], "Suscripción de Préstamos FHA · 14 de septiembre de 2026");
+    assert_eq!(v["subject"], "Confirmación de su matrícula: Suscripción de Préstamos FHA");
     assert!(v["html"].as_str().unwrap().contains("Hola Andrés Demo Prueba, el examen es el lunes."));
     assert_eq!(v["attachments"][0]["filename"], "Prontuario.pdf");
     assert_eq!(v["attachments"][0]["content"], "JVBERi0xLjQgZGVtbw==");
@@ -832,4 +868,13 @@ fn seed_mail_for_the_demo() {
     assert_eq!(n("SELECT COUNT(*) FROM mail_outbox"), n("SELECT COUNT(*) FROM mail_emails WHERE sent = 1"));
     assert_eq!(n("SELECT COUNT(*) FROM mail_templates WHERE name IS NULL"), 0);
     assert_eq!(n("SELECT COUNT(*) FROM mail_profiles WHERE is_default = 1"), 1);
+    // Real subjects (not "<course> · <date>"), sent before the class they announce (all classes are on or after
+    // 23 Nov 2026; the last seed send is 21 Nov 2026), and the outbox subject is the batch subject.
+    assert_eq!(n("SELECT COUNT(*) FROM mail_batches WHERE title LIKE '% · %'"), 0);
+    assert_eq!(n("SELECT COUNT(*) FROM mail_outbox WHERE created_at >= '2026-11-22'"), 0);
+    assert_eq!(
+        n("SELECT COUNT(*) FROM mail_outbox o JOIN mail_emails e ON e.uuid = o.email_uuid
+            JOIN mail_batches b ON b.uuid = e.batch_uuid WHERE o.subject <> b.title"),
+        0
+    );
 }

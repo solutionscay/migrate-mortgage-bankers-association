@@ -196,7 +196,7 @@ pub fn email_status(sent: bool, error: bool) -> (&'static str, &'static str) {
     } else if error {
         ("Error", "err")
     } else {
-        ("Borrador", "")
+        ("Por enviar", "")
     }
 }
 
@@ -263,9 +263,11 @@ pub fn create_batch_from_calendar(tx: &Transaction, who: &Who, kind: Kind, calen
     }
     let first = crate::school::offerings::calendar_row(tx, kind, calendar)?.and_then(|r| r.first_date);
     let when = first.as_deref().and_then(crate::clock::spanish_date);
-    let title = match &when {
-        Some(d) => format!("{offering} · {d}"),
-        None => offering.clone(),
+    // The subject starts as the default template's subject and the course ("Confirmación de su matrícula:
+    // Suscripción de Préstamos FHA"); the class date stays in the source label.
+    let title = match default_template(tx)? {
+        Some((_, subject, _)) if !subject.trim().is_empty() => format!("{}: {offering}", subject.trim()),
+        _ => offering.clone(),
     };
     let label = match &when {
         Some(d) => format!("{offering}, {d}"),
@@ -275,9 +277,9 @@ pub fn create_batch_from_calendar(tx: &Transaction, who: &Who, kind: Kind, calen
 }
 
 /// BR-MAIL-01 and BR-MAIL-02: the default sender profile and the default template (setting), subject and HTML
-/// copied from the template, one e-mail per contact with the name copied. Changed: the title names the class
-/// ("Suscripción de Préstamos FHA · 14 de septiembre de 2026") instead of "Sin título", so the student sees what
-/// the e-mail is about even when staff keep it.
+/// copied from the template, one e-mail per contact with the name copied. Changed: from a class row the subject
+/// is the template subject and the course ("Confirmación de su matrícula: Suscripción de Préstamos FHA") instead
+/// of "Sin título", so the student sees what the e-mail is about even when staff keep it.
 pub fn create_batch(
     tx: &Transaction,
     who: &Who,
@@ -317,7 +319,7 @@ pub fn create_batch(
         "mail.batch_create",
         Some("mail_batches"),
         Some(&uuid),
-        Some(&json!({ "text": format!("Envío #{serial} «{title}»: {} correos", contacts.len()) })),
+        Some(&json!({ "text": format!("Envío «{title}»: {} correos", contacts.len()) })),
     )?;
     Ok(uuid)
 }
@@ -381,11 +383,11 @@ pub fn patch_batch(
 ) -> Result<Option<autosave::Outcome>, crate::error::AppError> {
     ap03_domain(who).map_err(|_| crate::error::AppError::Forbidden)?;
     let Some(def) = BATCH.get(name) else { return Ok(None) };
-    let serial: i64 = conn
-        .query_row("SELECT serial FROM mail_batches WHERE uuid = ?1", [batch], |r| r.get(0))
+    let title: String = conn
+        .query_row("SELECT title FROM mail_batches WHERE uuid = ?1", [batch], |r| r.get(0))
         .optional()?
         .ok_or(crate::error::AppError::NotFound)?;
-    let record = format!("Envío #{serial}");
+    let record = format!("Envío «{title}»");
     let ctx = autosave::Ctx { actor: &who.actor, request_id, record: &record };
     let key = Value::Text(batch.to_owned());
     let outcome = autosave::save(conn, &BATCH, &key, def, raw, &ctx, |tx, _old, new| {
@@ -461,8 +463,8 @@ pub fn delete_email(tx: &Transaction, who: &Who, email: &str) -> DResult<String>
 /// Deletes a batch and its e-mails: only while none is sent (AP-06).
 pub fn delete_batch(tx: &Transaction, who: &Who, batch: &str) -> DResult<()> {
     ap06_child_remove(who)?;
-    let (serial, title): (i64, String) = tx
-        .query_row("SELECT serial, title FROM mail_batches WHERE uuid = ?1", [batch], |r| Ok((r.get(0)?, r.get(1)?)))
+    let title: String = tx
+        .query_row("SELECT title FROM mail_batches WHERE uuid = ?1", [batch], |r| r.get(0))
         .optional()?
         .ok_or(DomainError::NotFound)?;
     ap06_batch_editable(tx, batch)?;
@@ -473,7 +475,7 @@ pub fn delete_batch(tx: &Transaction, who: &Who, batch: &str) -> DResult<()> {
         "mail.batch_delete",
         Some("mail_batches"),
         Some(batch),
-        Some(&json!({ "text": format!("Envío #{serial} «{title}» borrado") })),
+        Some(&json!({ "text": format!("Envío «{title}» borrado") })),
     )?;
     Ok(())
 }
@@ -482,27 +484,97 @@ pub fn delete_batch(tx: &Transaction, who: &Who, batch: &str) -> DResult<()> {
 // OP-MAIL-05 / BR-MAIL-03: rendering
 // ---------------------------------------------------------------------------------------------------------------
 
-/// BR-MAIL-03: `<SCI_NAME>` (recipient name), `<SCI_BODY>` (batch message as HTML), `<SCI_USER>` and `<SCI_TITLE>`
-/// (sender profile name and title) in the template HTML. `name`, `user` and `title` are plain text (escaped here);
-/// `body_html` is HTML.
+/// The template letter fields of UI-31 beside the student fields of [`crate::admin::templates::MAIL_FIELDS`]:
+/// (token, label). `{{nombre}}` (a student field) is the recipient name (`<SCI_NAME>` of the source).
+pub const DESIGN_FIELDS: &[(&str, &str)] = &[
+    ("mensaje", "Mensaje del envío"),
+    ("remitente", "Nombre del remitente"),
+    ("cargo_remitente", "Cargo del remitente"),
+];
+
+/// The source tokens and the editor fields that replace them (a migrated FileMaker design opens in the editor).
+const LEGACY_TOKENS: &[(&str, &str)] = &[
+    ("<SCI_NAME>", "{{nombre}}"),
+    ("<SCI_BODY>", "{{mensaje}}"),
+    ("<SCI_USER>", "{{remitente}}"),
+    ("<SCI_TITLE>", "{{cargo_remitente}}"),
+];
+
+/// A design in the source form (`<SCI_*>` tags) with the editor fields instead.
+pub fn legacy_to_fields(html: &str) -> String {
+    LEGACY_TOKENS.iter().fold(html.to_owned(), |s, (from, to)| s.replace(from, to))
+}
+
+/// The letter frame every e-mail shares (UI-31 edits only the letter): font, width and the inline styles of the
+/// editor tags, because mail clients drop style sheets.
+pub fn mail_frame(letter: &str) -> String {
+    let styled = style_tags(letter);
+    format!(
+        "<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d1c1a;max-width:600px;margin:0 auto\">{styled}</div>"
+    )
+}
+
+/// Text typed on the first line of the editor has no paragraph: wrap it, so the letter keeps its spacing.
+pub fn lead_paragraph(html: &str) -> String {
+    const BLOCKS: [&str; 3] = ["<p", "<h2", "<ul"];
+    let t = html.trim();
+    if t.is_empty() || BLOCKS.iter().any(|b| t.starts_with(b)) {
+        return t.to_owned();
+    }
+    let cut = BLOCKS.iter().filter_map(|b| t.find(b)).min().unwrap_or(t.len());
+    format!("<p>{}</p>{}", &t[..cut], &t[cut..])
+}
+
+/// Inline styles for the bare editor tags (template letter and batch message).
+pub fn style_tags(html: &str) -> String {
+    html.replace("<h2>", "<h2 style=\"margin:0 0 18px;font-size:18px;font-weight:700;color:#0f6e66\">")
+        .replace("<p>", "<p style=\"margin:0 0 14px\">")
+        .replace("<ul>", "<ul style=\"margin:0 0 14px;padding-left:22px\">")
+}
+
+/// BR-MAIL-03: the recipient name, the batch message (HTML) and the sender profile name and title go into the
+/// template. A UI-31 design uses the editor fields (`{{nombre}}`, `{{mensaje}}`, `{{remitente}}`,
+/// `{{cargo_remitente}}`) and gets [`mail_frame`]; a migrated design keeps the source tags (`<SCI_NAME>`,
+/// `<SCI_BODY>`, `<SCI_USER>`, `<SCI_TITLE>`) and its own HTML. `name`, `user` and `title` are plain text (escaped
+/// here); `body_html` is HTML. Other student fields stay for [`merge_mail`].
 pub fn render_template(template_html: &str, body_html: &str, name: &str, user: &str, title: &str) -> String {
     let esc = crate::admin::templates::escape;
-    template_html
-        .replace("<SCI_NAME>", &esc(name))
-        .replace("<SCI_USER>", &esc(user))
-        .replace("<SCI_TITLE>", &esc(title))
-        .replace("<SCI_BODY>", body_html)
+    if template_html.contains("<SCI_") {
+        return template_html
+            .replace("<SCI_NAME>", &esc(name))
+            .replace("<SCI_USER>", &esc(user))
+            .replace("<SCI_TITLE>", &esc(title))
+            .replace("<SCI_BODY>", body_html);
+    }
+    let letter = template_html
+        .replace("{{nombre}}", &esc(name))
+        .replace("{{remitente}}", &esc(user))
+        .replace("{{cargo_remitente}}", &esc(title));
+    // The message is block HTML: a paragraph that holds only the field gives way to it.
+    let (before, after) = match letter.split_once("<p>{{mensaje}}</p>") {
+        Some((b, a)) => (b.to_owned(), a.to_owned()),
+        None => match letter.split_once("{{mensaje}}") {
+            Some((b, a)) => (b.to_owned(), a.to_owned()),
+            None => (letter, String::new()),
+        },
+    };
+    let framed = mail_frame(&format!("{before}\u{1}{after}"));
+    framed.replacen('\u{1}', body_html, 1)
 }
 
 /// The template with readable placeholders where the fields go (the "Plantilla" view of UI-27).
 pub fn template_outline(template_html: &str) -> String {
-    render_template(
+    let mut out = render_template(
         template_html,
         "<p style=\"background:#eef6f5;padding:8px\">[Mensaje del envío]</p>",
         "[Nombre del estudiante]",
         "[Nombre del remitente]",
         "[Cargo del remitente]",
-    )
+    );
+    for f in crate::admin::templates::fields("mail") {
+        out = out.replace(&format!("{{{{{}}}}}", f.token), &format!("[{}]", f.label));
+    }
+    out
 }
 
 /// One e-mail, rendered as it would leave now (OP-MAIL-05 preview and OP-MAIL-03 send).
@@ -582,7 +654,9 @@ pub fn render(conn: &Connection, email: &str) -> DResult<Rendered> {
         &render_template(&template_html, "\u{1}SCI_BODY\u{1}", &name, &from_name, ptitle.as_deref().unwrap_or("")),
         &values,
     );
-    let html = shell.replace("\u{1}SCI_BODY\u{1}", &merge_mail(&body_entry, &values));
+    let message = lead_paragraph(&merge_mail(&body_entry, &values));
+    let message = if template_html.contains("<SCI_") { message } else { style_tags(&message) };
+    let html = shell.replace("\u{1}SCI_BODY\u{1}", &message);
     Ok(Rendered {
         email_uuid: uuid,
         batch_uuid: batch,
@@ -770,8 +844,9 @@ fn ap08(who: &Who) -> DResult<()> {
     }
 }
 
-/// The HTML a new template starts with: the four fields in a plain layout.
-pub const NEW_TEMPLATE_HTML: &str = "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1d1c1a;max-width:600px\">\n<p>Hola <SCI_NAME>:</p>\n<SCI_BODY>\n<p style=\"margin-top:24px\"><SCI_USER><br>\n<SCI_TITLE></p>\n</div>";
+/// The letter a new template starts with: greeting, message, signature.
+pub const NEW_TEMPLATE_HTML: &str =
+    "<p>Hola {{nombre}}:</p><p>{{mensaje}}</p><p>{{remitente}}<br>{{cargo_remitente}}</p>";
 
 pub fn create_template(tx: &Transaction, who: &Who, name: &str) -> DResult<String> {
     ap08(who)?;
@@ -885,13 +960,15 @@ pub static TEMPLATE: Registry = Registry {
     fields: &[
         FieldDef::new("name", "name", "Nombre", |s| autosave::required_text(s, 100)),
         FieldDef::new("subject", "subject", "Asunto", |s| autosave::required_text(s, 200)),
-        FieldDef::new("html_template", "html_template", "Diseño", |s| {
-            if s.trim().is_empty() {
-                Err("Escriba el diseño del correo.".into())
-            } else if s.len() > 100_000 {
-                Err("El diseño es demasiado largo.".into())
+        // The UI-31 editor sends p, br, b, i, h2 and lists with {{field}} chips; anything else is dropped.
+        FieldDef::new("html_template", "html_template", "Carta", |s| {
+            let clean = crate::admin::templates::sanitize(&legacy_to_fields(s));
+            if !crate::admin::templates::has_text(&clean) {
+                Err("Escriba la carta del correo.".into())
+            } else if clean.len() > 100_000 {
+                Err("La carta es demasiado larga.".into())
             } else {
-                Ok(Value::Text(s.trim().to_owned()))
+                Ok(Value::Text(clean.trim().to_owned()))
             }
         }),
     ],
@@ -988,5 +1065,17 @@ mod tests {
         let t = "<p>Hola <SCI_NAME>:</p><SCI_BODY><p><SCI_USER><br><SCI_TITLE></p>";
         let out = render_template(t, "<p>Mensaje</p>", "Ana <Demo>", "Escuela", "Coordinación");
         assert_eq!(out, "<p>Hola Ana &lt;Demo&gt;:</p><p>Mensaje</p><p>Escuela<br>Coordinación</p>");
+    }
+
+    #[test]
+    fn editor_fields_are_replaced_inside_the_frame() {
+        let t = "<p>Hola {{nombre}}:</p><p>{{mensaje}}</p><p>{{remitente}}<br>{{cargo_remitente}}</p>";
+        let out = render_template(t, "<p>Mensaje</p>", "Ana <Demo>", "Escuela", "Coordinación");
+        assert!(out.starts_with("<div style=\"font-family:Arial"), "{out}");
+        assert!(out.contains(">Hola Ana &lt;Demo&gt;:</p><p>Mensaje</p><p style"), "{out}");
+        assert!(out.contains(">Escuela<br>Coordinación</p></div>"), "{out}");
+        assert_eq!(legacy_to_fields("<SCI_NAME>|<SCI_BODY>"), "{{nombre}}|{{mensaje}}");
+        assert_eq!(lead_paragraph("Uno <b>dos</b><p>tres</p>"), "<p>Uno <b>dos</b></p><p>tres</p>");
+        assert_eq!(lead_paragraph("<p>uno</p>"), "<p>uno</p>");
     }
 }

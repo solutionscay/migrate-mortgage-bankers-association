@@ -31,6 +31,7 @@ pub fn routes() -> Router<AppState> {
         .route("/mail/templates/{id}", get(template_show).patch(template_patch))
         .route("/mail/templates/{id}/default", post(template_default))
         .route("/mail/templates/{id}/preview", get(template_preview))
+        .route("/mail/templates/{id}/sample", post(template_sample))
         .route("/mail/profiles", get(profiles_index).post(profile_create))
         .route("/mail/profiles/{email}", axum::routing::patch(profile_patch).delete(profile_delete))
 }
@@ -68,6 +69,24 @@ pub struct TplRecord {
     pub used: i64,
 }
 
+/// One group of the "Insertar campo" menu of the letter editor.
+pub struct MenuGroup {
+    pub label: &'static str,
+    pub fields: Vec<(&'static str, &'static str)>,
+}
+
+/// Letter fields first, then the student and organization fields (no logo: a mail client cannot load it).
+fn letter_menu() -> Vec<MenuGroup> {
+    let mut out = vec![MenuGroup { label: "Carta", fields: super::DESIGN_FIELDS.to_vec() }];
+    for g in crate::admin::templates::field_groups("mail") {
+        let fields: Vec<_> = g.fields.iter().filter(|f| f.token != "logo").map(|f| (f.token, f.label)).collect();
+        if !fields.is_empty() {
+            out.push(MenuGroup { label: g.label, fields });
+        }
+    }
+    out
+}
+
 pub struct ProfileRow {
     pub email: String,
     pub name_f: FieldView,
@@ -94,6 +113,7 @@ pub struct AdminPage {
     pub profiles: Vec<ProfileRow>,
     pub new_profile: NewProfile,
     pub new_template_error: Option<String>,
+    pub menu: Vec<MenuGroup>,
     pub open: Option<&'static str>,
     pub notice: Option<String>,
     pub refusal: Option<String>,
@@ -115,7 +135,10 @@ fn tpl_field(id: &str, name: &str, saved: String) -> FieldView {
         "name" => FieldView::new(tpl_url(id), name, "tp-nombre", Control::Text, saved),
         "subject" => FieldView::new(tpl_url(id), name, "tp-asunto", Control::Text, saved)
             .hint("Asunto sugerido; cada envío tiene el suyo."),
-        _ => FieldView::new(tpl_url(id), name, "tp-html", Control::Textarea(14), saved).class(" ma-code"),
+        // The hidden autosave field under the rich-text editor (UI-30 pattern); a migrated design shows the
+        // editor fields instead of the source tags.
+        _ => FieldView::new(tpl_url(id), name, "tp-html", Control::Textarea(4), super::legacy_to_fields(&saved))
+            .class(" rte-source"),
     }
 }
 
@@ -187,7 +210,7 @@ fn template_record(conn: &Connection, id: &str) -> Result<TplRecord, AppError> {
         is_default: default_template_uuid(conn)? == id,
         name_f: tpl_field(id, "name", name.clone()),
         subject_f: tpl_field(id, "subject", subject),
-        sample: sample(conn, &html)?,
+        sample: sample_frame(&sample(conn, &html)?),
         html_f: tpl_field(id, "html_template", html),
         name,
         used,
@@ -237,6 +260,7 @@ fn admin_page(
         profiles: profile_rows(conn)?,
         new_profile: NewProfile::default(),
         new_template_error: None,
+        menu: letter_menu(),
         open: None,
         notice: None,
         refusal: None,
@@ -347,14 +371,11 @@ async fn template_patch(
     Ok(match outcome {
         Outcome::Saved { changed, .. } => {
             let extra = match (changed, def.name) {
-                (true, "html_template") => autosave::oob(
-                    "tpl-pv",
-                    &format!(
-                        "<iframe class=\"preview-frame ma-preview-frame\" title=\"Vista previa de la plantilla\" sandbox srcdoc=\"{}\"></iframe>",
-                        escape(&sample(&conn, &saved)?)
-                    ),
-                ),
-                (true, "name") => autosave::oob(&format!("tpl-name-{id}"), &escape(&saved)) + &autosave::oob("tpl-title", &escape(&saved)),
+                (true, "html_template") => autosave::oob("doc-preview", &sample_frame(&sample(&conn, &saved)?)),
+                (true, "name") => {
+                    autosave::oob(&format!("tpl-name-{id}"), &escape(&saved))
+                        + &autosave::oob("tpl-title", &escape(&saved))
+                }
                 _ => String::new(),
             };
             autosave::respond(&view, &extra)
@@ -437,6 +458,32 @@ async fn template_preview(
         from,
     };
     Ok(render_page(&headers, &page)?.into_response())
+}
+
+/// The preview frame of UI-31 (natural height: app.js fits `data-fit` frames to their letter).
+pub fn sample_frame(srcdoc: &str) -> String {
+    format!(
+        "<iframe class=\"preview-frame ma-fit\" data-fit title=\"Vista previa de la plantilla\" sandbox=\"allow-same-origin\" srcdoc=\"{}\"></iframe>",
+        escape(srcdoc)
+    )
+}
+
+#[derive(Deserialize)]
+struct SampleForm {
+    #[serde(default)]
+    body_html: String,
+}
+
+/// `POST /admin/mail/templates/{id}/sample`: the live preview while the letter is typed (nothing is saved).
+async fn template_sample(
+    State(state): State<AppState>,
+    _admin: RequireAdmin,
+    Path(_id): Path<String>,
+    Form(f): Form<SampleForm>,
+) -> Result<Response, AppError> {
+    let conn = state.db();
+    let letter = crate::admin::templates::sanitize(&super::legacy_to_fields(&f.body_html));
+    Ok(axum::response::Html(sample_frame(&sample(&conn, &letter)?)).into_response())
 }
 
 #[derive(Deserialize)]

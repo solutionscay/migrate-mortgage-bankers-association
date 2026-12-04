@@ -2,7 +2,7 @@
 {% block title %}Vista previa · {{ r.name }}{% endblock %}
 {% block pagebar %}
     <div class="pagebar">
-      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches/{{ r.batch_uuid }}">Envío #{{ r.batch_serial }}</a><span class="sep">/</span><span>Vista previa</span></div>
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches">Envíos</a><span class="sep">/</span><a href="/mail/batches/{{ r.batch_uuid }}">Envío</a><span class="sep">/</span><span>Vista previa</span></div>
       <h1 class="title"><b>Vista previa</b> <span class="sub">· {{ r.name }}</span></h1>
       <div class="actions">
         <a class="btn" href="/mail/batches/{{ r.batch_uuid }}"><svg class="i"><use href="#i-chevron-left"/></svg>Volver al envío</a>
@@ -29,9 +29,9 @@
               <dl class="kv">
                 <dt>De</dt><dd>{{ r.from_header() }}</dd>
                 <dt>Para</dt><dd>{% match r.to %}{% when Some(t) %}{{ t }}{% when None %}<span class="muted">sin correo</span>{% endmatch %}</dd>
-                <dt>CC</dt><dd>{% match r.cc %}{% when Some(t) %}{{ t }}{% when None %}<span class="muted">—</span>{% endmatch %}</dd>
+                {%- if let Some(t) = r.cc %}<dt>CC</dt><dd>{{ t }}</dd>{% endif %}
                 <dt>Asunto</dt><dd>{{ r.subject }}</dd>
-                <dt>Adjunto</dt><dd>{% if let Some(n) = r.attachment_name %}{% if let Some(u) = r.attachment_uuid %}<a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a> <span class="muted">{{ attachment_size }}</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</dd>
+                {%- if let Some(n) = r.attachment_name %}{% if let Some(u) = r.attachment_uuid %}<dt>Adjunto</dt><dd><a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a> <span class="muted">{{ attachment_size }}</span></dd>{% endif %}{% endif %}
                 <dt>Enviado</dt><dd>{% if sent_on.is_empty() %}<span class="muted">todavía no</span>{% else %}{{ sent_on }}{% endif %}</dd>
                 {%- if !error_line.is_empty() %}<dt>Error</dt><dd class="ma-errtext">{{ error_line }}</dd>{% endif %}
               </dl>
@@ -47,7 +47,7 @@
               </div>
             </div>
           </div>
-          <iframe class="preview-frame ma-preview-frame" title="Vista previa del correo a {{ r.name }}" sandbox srcdoc="{{ srcdoc }}"></iframe>
+          <iframe class="preview-frame ma-fit" data-fit title="Vista previa del correo a {{ r.name }}" sandbox="allow-same-origin" srcdoc="{{ srcdoc }}"></iframe>
         </div>
         </div>
       </div>

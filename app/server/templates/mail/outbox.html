@@ -10,55 +10,61 @@
     </div>
 {% endblock %}
 {% block content %}
-      <div class="content-inner">
-        <div class="stack">
+      <div class="content-inner ma-fill">
           {% include "mail/banner.html" %}
-          <div>
-          <form class="toolbar" method="get" action="/mail/outbox" hx-get="/mail/outbox" hx-trigger="change, submit" hx-target="#main" hx-push-url="true">
-            <label class="search"><span class="sr-only">Buscar en la bandeja</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Destinatario o asunto"></label>
-            <select class="field" name="proveedor" aria-label="Servicio"><option value="">Todos los servicios</option><option value="demostracion"{% if provider == "demostracion" %} selected{% endif %}>Demostración</option><option value="resend"{% if provider == "resend" %} selected{% endif %}>Resend</option></select>
-            <select class="field" name="estatus" aria-label="Estatus"><option value="">Todos los estatus</option><option value="aceptado"{% if status == "aceptado" %} selected{% endif %}>Aceptado o guardado</option><option value="rechazado"{% if status == "rechazado" %} selected{% endif %}>Rechazado</option></select>
-            <button class="btn" type="submit">Filtrar</button>
-          </form>
-          <div class="table-wrap" style="border-top:1px solid var(--stone-300)">
-            <table class="t">
-              <colgroup><col style="width:170px"><col style="width:130px"><col style="width:250px"><col><col style="width:110px"><col style="width:220px"></colgroup>
-              <thead><tr><th class="num" aria-sort="descending">Hora</th><th>Servicio</th><th>Para</th><th>Asunto</th><th>Estatus</th><th>Error</th></tr></thead>
-              <tbody>
-              {%- for r in rows %}
-              <tr{% if r.tag == "err" %} class="ma-err"{% endif %}{% if let Some(d) = detail %}{% if d.id == r.id %} aria-selected="true"{% endif %}{% endif %}><td class="num"><a href="/mail/outbox/{{ r.id }}?{{ keep }}p={{ page }}#mensaje">{{ r.at }}</a></td><td><span class="tag plain">{{ r.provider }}</span></td><td>{{ r.to }}</td><td>{{ r.subject }}</td><td><span class="tag {{ r.tag }}">{{ r.status }}</span></td><td class="ma-errtext">{{ r.error }}</td></tr>
-              {%- endfor %}
-              {%- if rows.is_empty() %}
-              <tr><td colspan="6"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Bandeja vacía</h4><p>{% if q.is_empty() && provider.is_empty() && status.is_empty() %}Cada correo que se envía queda aquí.{% else %}Ningún mensaje cumple el filtro.{% endif %}</p></div></td></tr>
-              {%- endif %}
-              </tbody>
-            </table>
+          <div class="ma-ob">
+            <section class="ma-ob-list" aria-label="Mensajes">
+              <form class="toolbar" method="get" action="/mail/outbox" hx-get="/mail/outbox" hx-trigger="change, submit" hx-target="#main" hx-push-url="true">
+                <label class="search"><span class="sr-only">Buscar en la bandeja</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Nombre, correo o asunto"></label>
+                {%- if providers %}
+                <select class="field" name="proveedor" aria-label="Servicio"><option value="">Todos los servicios</option><option value="demostracion"{% if provider == "demostracion" %} selected{% endif %}>Demostración</option><option value="resend"{% if provider == "resend" %} selected{% endif %}>Resend</option></select>
+                {%- endif %}
+                <select class="field" name="estatus" aria-label="Estatus"><option value="">Todos</option><option value="enviado"{% if status == "enviado" %} selected{% endif %}>Enviado</option><option value="error"{% if status == "error" %} selected{% endif %}>Error</option></select>
+                <button class="btn" type="submit">Filtrar</button>
+              </form>
+              <div class="table-wrap ma-ob-rows" data-ob-list tabindex="-1">
+                <table class="t ma-ob-t">
+                  <colgroup><col style="width:31%"><col><col style="width:94px"><col style="width:92px"></colgroup>
+                  <thead><tr><th>Para</th><th>Asunto</th><th class="num" aria-sort="descending">Fecha</th><th>Estatus</th></tr></thead>
+                  <tbody>
+                  {%- for r in rows %}
+                  <tr data-ob-row="/mail/outbox/{{ r.id }}?{{ keep }}p={{ page }}"{% if let Some(d) = detail %}{% if d.id == r.id %} aria-selected="true"{% endif %}{% endif %}>
+                    <td><a class="ma-ob-name" href="/mail/outbox/{{ r.id }}?{{ keep }}p={{ page }}">{% if r.name.is_empty() %}{{ r.to }}{% else %}{{ r.name }}{% endif %}</a>{% if !r.name.is_empty() %}<span class="ma-ob-mail">{{ r.to }}</span>{% endif %}</td>
+                    <td title="{{ r.subject }}">{{ r.subject }}</td><td class="num">{{ r.date }}</td><td><span class="tag {{ r.tag }}">{{ r.status }}</span></td></tr>
+                  {%- endfor %}
+                  {%- if rows.is_empty() %}
+                  <tr class="empty"><td colspan="4"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Bandeja vacía</h4><p>{% if q.is_empty() && provider.is_empty() && status.is_empty() %}Cada correo que se envía queda aquí.{% else %}Ningún mensaje cumple el filtro.{% endif %}</p></div></td></tr>
+                  {%- endif %}
+                  </tbody>
+                </table>
+              </div>
+              <div class="pager"><span>{{ first }}–{{ last }} de {{ total }}</span><span class="muted ma-ob-keys">↑ ↓ para moverse</span><div class="pages">
+                {%- for (n, cur) in pages %}
+                <a class="btn btn-sm" href="/mail/outbox?{{ keep }}p={{ n }}"{% if *cur %} aria-current="page"{% endif %}>{{ n }}</a>
+                {%- endfor %}
+              </div></div>
+            </section>
+            {% block reading %}
+            <section class="ma-ob-read" id="ob-read" aria-label="Mensaje abierto">
+            {%- if let Some(d) = detail %}
+              <header class="ma-ob-head">
+                <div class="ma-ob-subject"><h2>{{ d.subject }}</h2><span class="tag {{ d.tag }}">{{ d.status }}</span></div>
+                <dl class="ma-ob-meta">
+                  <dt>De</dt><dd>{{ d.from }}</dd>
+                  <dt>Para</dt><dd>{% if !d.name.is_empty() %}{{ d.name }} &lt;{{ d.to }}&gt;{% else %}{{ d.to }}{% endif %}</dd>
+                  {%- if !d.cc.is_empty() %}<dt>CC</dt><dd>{{ d.cc }}</dd>{% endif %}
+                  <dt>Fecha</dt><dd>{{ d.at }}</dd>
+                  {%- if let Some((u, t)) = d.batch %}<dt>Envío</dt><dd><a href="/mail/batches/{{ u }}">{{ t }}</a></dd>{% endif %}
+                  {%- if let Some((u, n)) = d.attachment %}<dt>Adjunto</dt><dd><a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a></dd>{% endif %}
+                  {%- if !d.error.is_empty() %}<dt>Error</dt><dd class="ma-errtext">{{ d.error }}</dd>{% endif %}
+                </dl>
+              </header>
+              <iframe class="ma-ob-frame" data-fit title="Mensaje a {% if d.name.is_empty() %}{{ d.to }}{% else %}{{ d.name }}{% endif %}" sandbox="allow-same-origin" srcdoc="{{ d.srcdoc }}"></iframe>
+            {%- else %}
+              <div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Ningún mensaje abierto</h4><p>Escoja un mensaje de la lista.</p></div>
+            {%- endif %}
+            </section>
+            {% endblock %}
           </div>
-          <div class="pager"><span>{{ first }}–{{ last }} de {{ total }}</span><div class="pages">
-            {%- for (n, cur) in pages %}
-            <a class="btn btn-sm" href="/mail/outbox?{{ keep }}p={{ n }}"{% if *cur %} aria-current="page"{% endif %}>{{ n }}</a>
-            {%- endfor %}
-          </div></div>
-          </div>
-          {%- if let Some(d) = detail %}
-          <div class="grid ma-preview" id="mensaje">
-            <div class="block">
-              <div class="block-head"><h3>Mensaje #{{ d.id }}</h3><span class="tag {{ d.tag }}">{{ d.status }}</span></div>
-              <div class="block-body"><dl class="kv">
-                <dt>Hora</dt><dd>{{ d.at }}</dd>
-                <dt>Servicio</dt><dd>{{ d.provider }} · {{ d.provider_note }}</dd>
-                <dt>De</dt><dd>{{ d.from }}</dd>
-                <dt>Para</dt><dd>{{ d.to }}</dd>
-                {%- if !d.cc.is_empty() %}<dt>CC</dt><dd>{{ d.cc }}</dd>{% endif %}
-                <dt>Asunto</dt><dd>{{ d.subject }}</dd>
-                {%- if let Some((u, s, t)) = d.batch %}<dt>Envío</dt><dd><a href="/mail/batches/{{ u }}">#{{ s }} · {{ t }}</a></dd>{% endif %}
-                {%- if let Some((u, n)) = d.attachment %}<dt>Adjunto</dt><dd><a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a></dd>{% endif %}
-                {%- if !d.error.is_empty() %}<dt>Error</dt><dd class="ma-errtext">{{ d.error }}</dd>{% endif %}
-              </dl></div>
-            </div>
-            <iframe class="preview-frame ma-preview-frame" title="Mensaje #{{ d.id }}" sandbox srcdoc="{{ d.srcdoc }}"></iframe>
-          </div>
-          {%- endif %}
-        </div>
       </div>
 {% endblock %}

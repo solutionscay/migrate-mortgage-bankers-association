@@ -189,8 +189,11 @@
   document.addEventListener("htmx:beforeRequest", (e) => { if (e.target.matches("[hx-patch]")) setSave("saving"); });
   // The server's 422 field fragment carries data-unsaved on its wrapper (htmx.config.responseHandling
   // swaps 422); a 200 fragment does not. After any swap, count what is left.
-  document.addEventListener("htmx:afterSettle", settle);
-  document.addEventListener("htmx:responseError", settle);
+  // Only an autosave (PATCH) answer moves the footer: a swap that saves nothing (the outbox reading pane, a
+  // filter) must not say "Guardado".
+  const isSave = (e) => !e.detail || !e.detail.requestConfig || e.detail.requestConfig.verb === "patch";
+  document.addEventListener("htmx:afterSettle", (e) => { if (isSave(e)) settle(); });
+  document.addEventListener("htmx:responseError", (e) => { if (isSave(e)) settle(); });
   // Static design pages have no server and no htmx: show the same cycle locally.
   document.addEventListener("change", (e) => {
     if (window.htmx || !e.target.matches || !e.target.matches("[hx-patch]")) return;
@@ -442,4 +445,53 @@
     box.rte = { load, value };
   }
   document.addEventListener("DOMContentLoaded", () => $$("[data-rte]").forEach(rteInit));
+
+  // ---- E-mail frames at their natural height: <iframe data-fit sandbox="allow-same-origin" srcdoc> ----
+  // The frame runs no script; the page reads its height once the letter has loaded (load does not bubble).
+  function fit(f) {
+    try {
+      const d = f.contentDocument;
+      if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.scrollHeight) + "px";
+    } catch (_) {}
+  }
+  document.addEventListener("load", (e) => { if (e.target.matches && e.target.matches("iframe[data-fit]")) fit(e.target); }, true);
+  document.addEventListener("DOMContentLoaded", () => $$("iframe[data-fit]").forEach((f) => {
+    if (f.contentDocument && f.contentDocument.readyState === "complete") fit(f);
+  }));
+
+  // ---- Outbox (UI-28): a row opens its message in the reading pane; Up and Down move the selection ----
+  function openRow(tr, focus) {
+    const list = tr.closest("[data-ob-list]");
+    $$("tr[aria-selected=true]", list).forEach((r) => r.removeAttribute("aria-selected"));
+    tr.setAttribute("aria-selected", "true");
+    tr.scrollIntoView({ block: "nearest" });
+    const url = tr.dataset.obRow;
+    history.replaceState(history.state, "", url);
+    if (window.htmx) htmx.ajax("GET", url, { target: "#ob-read", swap: "outerHTML" });
+    else location.href = url;
+    if (focus) list.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", (e) => {
+    const tr = e.target.closest && e.target.closest("tr[data-ob-row]");
+    if (!tr || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    openRow(tr, true);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const list = $("[data-ob-list]");
+    if (!list || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (t.closest && t.closest("input, select, textarea, [contenteditable=true], dialog, .menu")) return;
+    const rows = $$("tr[data-ob-row]", list);
+    if (!rows.length) return;
+    const i = rows.findIndex((r) => r.getAttribute("aria-selected") === "true");
+    const next = rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+    e.preventDefault();
+    if (next && next !== rows[i]) openRow(next, true);
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    const sel = $("[data-ob-list] tr[aria-selected=true]");
+    if (sel) sel.scrollIntoView({ block: "nearest" });
+  });
 })();

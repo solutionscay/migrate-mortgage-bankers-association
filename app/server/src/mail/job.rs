@@ -81,10 +81,7 @@ async fn send_if_unsent(state: &AppState, who: &Who, email: &str) -> bool {
 
 fn log_done(state: &AppState, who: &Who, batch: &str) -> DResult<()> {
     let conn = state.db();
-    let (serial, title): (i64, String) =
-        conn.query_row("SELECT serial, title FROM mail_batches WHERE uuid = ?1", [batch], |r| {
-            Ok((r.get(0)?, r.get(1)?))
-        })?;
+    let title: String = conn.query_row("SELECT title FROM mail_batches WHERE uuid = ?1", [batch], |r| r.get(0))?;
     let c = counts(&conn, batch)?;
     crate::audit::log(
         &conn,
@@ -92,7 +89,7 @@ fn log_done(state: &AppState, who: &Who, batch: &str) -> DResult<()> {
         "mail.send_batch",
         Some("mail_batches"),
         Some(batch),
-        Some(&json!({ "text": format!("Envío #{serial} «{title}»: {}", c.summary()) })),
+        Some(&json!({ "text": format!("Envío «{title}»: {}", c.summary()) })),
     )?;
     Ok(())
 }

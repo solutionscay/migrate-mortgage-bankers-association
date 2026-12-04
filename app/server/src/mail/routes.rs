@@ -295,6 +295,9 @@ pub struct BatchPage {
     pub filter: String,
     pub q: String,
     pub first_email: Option<String>,
+    /// The CC and Error columns show only when a row has one (no column of dashes).
+    pub cc_col: bool,
+    pub err_col: bool,
 }
 
 impl Page for BatchPage {
@@ -477,11 +480,13 @@ fn build_batch(
     };
     let mut emails = email_rows(conn, id)?;
     let first_email = emails.first().map(|e| e.uuid.clone());
+    let cc_col = emails.iter().any(|e| !e.cc.is_empty());
+    let err_col = emails.iter().any(|e| e.error);
     let total_rows = emails.len();
     let needle = q.q.trim().to_lowercase();
     emails.retain(|e| {
         let st = match q.estatus.as_str() {
-            "borrador" => !e.sent && !e.error,
+            "por-enviar" | "borrador" => !e.sent && !e.error,
             "enviado" => e.sent,
             "error" => e.error,
             _ => true,
@@ -548,6 +553,8 @@ fn build_batch(
         filter: q.estatus.clone(),
         q: q.q.clone(),
         first_email,
+        cc_col,
+        err_col,
     })
 }
 
@@ -899,34 +906,34 @@ async fn preview_page(
 
 pub struct OutboxRow {
     pub id: i64,
-    pub at: String,
-    pub provider: &'static str,
+    pub date: String,
+    pub name: String,
     pub to: String,
     pub subject: String,
     pub status: &'static str,
     pub tag: &'static str,
-    pub error: String,
 }
 
 pub struct OutboxDetail {
     pub id: i64,
     pub at: String,
-    pub provider: &'static str,
-    pub provider_note: &'static str,
     pub from: String,
+    pub name: String,
     pub to: String,
     pub cc: String,
     pub subject: String,
     pub status: &'static str,
     pub tag: &'static str,
     pub error: String,
-    pub batch: Option<(String, i64, String)>,
+    pub batch: Option<(String, String)>,
     pub attachment: Option<(String, String)>,
     pub srcdoc: String,
 }
 
+/// UI-28 as a mail client: the list on the left (its own scroll), the open message on the right. A row click
+/// swaps only the reading pane (`reading` block, `HX-Target: ob-read`), so the list keeps its scroll position.
 #[derive(Template)]
-#[template(path = "mail/outbox.html", blocks = ["content"])]
+#[template(path = "mail/outbox.html", blocks = ["content", "reading"])]
 pub struct OutboxPage {
     pub shell: Shell,
     pub mock: bool,
@@ -937,6 +944,8 @@ pub struct OutboxPage {
     pub q: String,
     pub provider: String,
     pub status: String,
+    /// The provider filter shows only when the outbox holds more than one provider.
+    pub providers: bool,
     pub pages: Vec<(i64, bool)>,
     pub page: i64,
     pub keep: String,
@@ -950,20 +959,12 @@ impl Page for OutboxPage {
     }
 }
 
-/// Provider and status as a business viewer reads them (no product jargon for the demo mode).
-fn provider_label(p: &str) -> &'static str {
-    if p == "resend" {
-        "Resend"
-    } else {
-        "Demostración"
-    }
-}
-
+/// Status as a business viewer reads it: the provider took the message, or it refused it. In demo mode the
+/// message stays on the server; the banner says so once, the rows do not repeat it.
 fn outbox_status(s: &str) -> (&'static str, &'static str) {
     match s {
-        "sent" => ("Aceptado", "ok"),
-        "mocked" => ("Guardado", "ok"),
-        _ => ("Rechazado", "err"),
+        "sent" | "mocked" => ("Enviado", "ok"),
+        _ => ("Error", "err"),
     }
 }
 
@@ -973,8 +974,8 @@ fn outbox(state: &AppState, user: &CurrentUser, q: &ListQuery, selected: Option<
     let conn = state.db();
     let like = format!("%{}%", q.q.trim());
     let status_sql = match q.estatus.as_str() {
-        "aceptado" => " AND status IN ('sent', 'mocked')",
-        "rechazado" => " AND status = 'failed'",
+        "enviado" => " AND o.status IN ('sent', 'mocked')",
+        "error" => " AND o.status = 'failed'",
         _ => "",
     };
     let provider = match q.proveedor.as_str() {
@@ -982,30 +983,30 @@ fn outbox(state: &AppState, user: &CurrentUser, q: &ListQuery, selected: Option<
         "resend" => "resend",
         _ => "",
     };
-    let where_sql =
-        format!("WHERE (?1 = '%%' OR to_addrs LIKE ?1 OR subject LIKE ?1) AND (?2 = '' OR provider = ?2){status_sql}");
-    let total: i64 = conn.query_row(
-        &format!("SELECT COUNT(*) FROM mail_outbox {where_sql}"),
-        rusqlite::params![like, provider],
-        |r| r.get(0),
-    )?;
+    let from_sql = "FROM mail_outbox o LEFT JOIN mail_emails e ON e.uuid = o.email_uuid";
+    let where_sql = format!(
+        "WHERE (?1 = '%%' OR o.to_addrs LIKE ?1 OR o.subject LIKE ?1 OR e.name LIKE ?1) AND (?2 = '' OR o.provider = ?2){status_sql}"
+    );
+    let total: i64 =
+        conn.query_row(&format!("SELECT COUNT(*) {from_sql} {where_sql}"), rusqlite::params![like, provider], |r| {
+            r.get(0)
+        })?;
     let page = q.p.unwrap_or(1).clamp(1, ((total + OUTBOX_PER_PAGE - 1) / OUTBOX_PER_PAGE).max(1));
     let rows: Vec<OutboxRow> = conn
         .prepare(&format!(
-            "SELECT id, created_at, provider, to_addrs, subject, status, COALESCE(error, '') FROM mail_outbox {where_sql}
-              ORDER BY created_at DESC, id DESC LIMIT ?3 OFFSET ?4"
+            "SELECT o.id, o.created_at, COALESCE(e.name, ''), o.to_addrs, o.subject, o.status {from_sql} {where_sql}
+              ORDER BY o.created_at DESC, o.id DESC LIMIT ?3 OFFSET ?4"
         ))?
         .query_map(rusqlite::params![like, provider, OUTBOX_PER_PAGE, (page - 1) * OUTBOX_PER_PAGE], |r| {
             let (status, tag) = outbox_status(&r.get::<_, String>(5)?);
             Ok(OutboxRow {
                 id: r.get(0)?,
-                at: short_datetime(&r.get::<_, String>(1)?),
-                provider: provider_label(&r.get::<_, String>(2)?),
+                date: short_date(&r.get::<_, String>(1)?),
+                name: r.get(2)?,
                 to: r.get(3)?,
                 subject: r.get(4)?,
                 status,
                 tag,
-                error: r.get(6)?,
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -1018,6 +1019,7 @@ fn outbox(state: &AppState, user: &CurrentUser, q: &ListQuery, selected: Option<
         return Err(AppError::NotFound);
     }
     let all: i64 = conn.query_row("SELECT COUNT(*) FROM mail_outbox", [], |r| r.get(0))?;
+    let providers: i64 = conn.query_row("SELECT COUNT(DISTINCT provider) FROM mail_outbox", [], |r| r.get(0))?;
     let first = if total == 0 { 0 } else { (page - 1) * OUTBOX_PER_PAGE + 1 };
     let last = (first + rows.len() as i64 - 1).max(0);
     Ok(OutboxPage {
@@ -1027,6 +1029,7 @@ fn outbox(state: &AppState, user: &CurrentUser, q: &ListQuery, selected: Option<
         detail,
         total,
         all,
+        providers: providers > 1 || !provider.is_empty(),
         pages: pages(total, OUTBOX_PER_PAGE, page),
         page,
         keep: keep(&[("q", &q.q), ("proveedor", &q.proveedor), ("estatus", &q.estatus)]),
@@ -1039,37 +1042,27 @@ fn outbox(state: &AppState, user: &CurrentUser, q: &ListQuery, selected: Option<
 }
 
 fn outbox_detail(conn: &Connection, id: i64) -> Result<Option<OutboxDetail>, AppError> {
-    type Row = (
-        String,
-        String,
-        String,
-        String,
-        Option<String>,
-        String,
-        String,
-        Option<String>,
-        Option<String>,
-        Option<String>,
-    );
+    type Row = (String, String, String, Option<String>, String, String, Option<String>, Option<String>, Option<String>);
     let row: Option<Row> = conn
         .query_row(
-            "SELECT created_at, provider, from_addr, to_addrs, cc, subject, status, error, email_uuid, attachment_file_uuid
+            "SELECT created_at, from_addr, to_addrs, cc, subject, status, error, email_uuid, attachment_file_uuid
                FROM mail_outbox WHERE id = ?1",
             [id],
-            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?, r.get(8)?, r.get(9)?)),
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?, r.get(8)?)),
         )
         .optional()?;
-    let Some((at, provider, from, to, cc, subject, status, error, email, att)) = row else { return Ok(None) };
+    let Some((at, from, to, cc, subject, status, error, email, att)) = row else { return Ok(None) };
     let html: String = conn.query_row("SELECT html FROM mail_outbox WHERE id = ?1", [id], |r| r.get(0))?;
-    let batch = match email {
+    let (name, batch) = match email {
         Some(e) => conn
             .query_row(
-                "SELECT b.uuid, b.serial, b.title FROM mail_emails e JOIN mail_batches b ON b.uuid = e.batch_uuid WHERE e.uuid = ?1",
+                "SELECT e.name, b.uuid, b.title FROM mail_emails e JOIN mail_batches b ON b.uuid = e.batch_uuid WHERE e.uuid = ?1",
                 [e],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                |r| Ok((r.get::<_, Option<String>>(0)?.unwrap_or_default(), Some((r.get(1)?, r.get(2)?)))),
             )
-            .optional()?,
-        None => None,
+            .optional()?
+            .unwrap_or_default(),
+        None => (String::new(), None),
     };
     let attachment = match att {
         Some(u) => files::get_file(conn, &u)?.map(|f| (f.uuid, f.filename)),
@@ -1079,13 +1072,8 @@ fn outbox_detail(conn: &Connection, id: i64) -> Result<Option<OutboxDetail>, App
     Ok(Some(OutboxDetail {
         id,
         at: short_datetime(&at),
-        provider_note: if provider == "resend" {
-            "entregado al servicio de correo"
-        } else {
-            "modo demostración: guardado aquí, no salió"
-        },
-        provider: provider_label(&provider),
         from,
+        name,
         to,
         cc: cc.unwrap_or_default(),
         subject,
@@ -1108,6 +1096,7 @@ async fn outbox_page(
     Ok(render_page(&headers, &page)?.into_response())
 }
 
+/// A row of the list: the whole page, or only the reading pane when htmx asks for `#ob-read`.
 async fn outbox_message(
     State(state): State<AppState>,
     staff: RequireStaff,
@@ -1116,5 +1105,8 @@ async fn outbox_message(
     Query(q): Query<ListQuery>,
 ) -> Result<Response, AppError> {
     let page = outbox(&state, &staff.0, &q, Some(id))?;
+    if headers.get("hx-target").is_some_and(|v| v == "ob-read") {
+        return Ok(axum::response::Html(page.as_reading().render()?).into_response());
+    }
     Ok(render_page(&headers, &page)?.into_response())
 }
