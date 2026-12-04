@@ -402,7 +402,8 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Route: `GET /mail/batches`. Source: `objects/MBS_SendMail.fmp12/layouts/7-Batches.txt`.
 - Columns: title, created, sender, e-mails, sent, errors, summary text ("n enviado(s)" plus " m error(es)" when errors > 0, "Nuevo" when nothing is sent; BR-MAIL-05).
-- As built (I4): search by title or number, sender and status filters, 25 per page; row menu "Abrir envío" and, while nothing is sent, "Borrar envío…" with a confirm.
+- As built (I4): search by subject, sender and status filters, 25 per page; row menu "Abrir envío" and, while nothing is sent, "Borrar envío…" with a confirm.
+- Pass 2 (UI fixes): no batch number column or "#" search; the first column is "Asunto" (the batch title, which is the subject line). Mail screens name a batch by its subject and a message by the student's name, never by a number.
 
 ### UI-26 Envío de correos (batch and e-mails) — meaty
 
@@ -420,12 +421,18 @@ No SSN field exists (D-06).
   - The aside lists the merge fields by their Spanish labels instead of the `<SCI_*>` tokens.
   - After the first send the header shows the saved values as text with a note; the row menu offers "Reenviar…" (a new copy) and "Ver en la bandeja".
   - "Enviar" and "Enviar todos" are plain form posts; the page reloads with the result in a banner. While JOB-01 runs, the progress block polls every second and every send button is off.
+- Pass 2 (UI fixes):
+  - The page bar shows the subject only (no "envío #n"); the crumb ends in "Envío".
+  - An unsent e-mail is "Por enviar" (the same words as the "Por enviar" count), a sent one "Enviado", a refused one "Error". "Borrador" and "Guardado" are not mail statuses.
+  - The CC and Error columns show only when a row of the batch has a value. A sent row has no greyed-out "Enviar" button; "Reenviar…" stays in its row menu.
+  - The batch block takes its own height (no empty white area beside the aside); the message editor starts at 140 px.
+  - A new batch from a calendar row starts with the subject "<template subject>: <course>" (07 BR-MAIL-01).
 
 #### Fields and controls
 
 | Label | Data field | Control | Stored/display values | Required/validation owner | Read/write rule | Source evidence |
 |---|---|---|---|---|---|---|
-| Título | `mail_batches.title` | text | default "Sin título" | BR-MAIL-01 | AP-03 | `objects/MBS_SendMail.fmp12/tables/132-batches.txt` #23 |
+| Asunto (source "Título") | `mail_batches.title` | text | default "Sin título"; from a calendar row "<template subject>: <course>" | BR-MAIL-01 | AP-03 | `objects/MBS_SendMail.fmp12/tables/132-batches.txt` #23 |
 | Remitente | `mail_batches.from_email` | select | `mail_profiles` | BR-MAIL-01 | AP-03 | value list `profiles` |
 | Asunto | `mail_batches.subject` | text | from template | BR-MAIL-01 | AP-03 | #10 |
 | Mensaje | `mail_batches.body_entry` | textarea | plain text, rendered as HTML into `<SCI_BODY>` | BR-MAIL-03 | AP-03 | `objects/MBS_SendMail.fmp12/scripts/17-emails.setBody.txt` |
@@ -441,7 +448,7 @@ No SSN field exists (D-06).
 
 | Object key/component | Condition | Effect (style or hide) | Server rule cross-reference | Evidence |
 |---|---|---|---|---|
-| Status badge (key 65) | Draft | neutral badge "Borrador" | BR-MAIL-05 | `objects/MBS_SendMail.fmp12/layouts/4-Emails.txt` key 65 |
+| Status badge (key 65) | Draft | neutral badge "Por enviar" | BR-MAIL-05 | `objects/MBS_SendMail.fmp12/layouts/4-Emails.txt` key 65 |
 | Status badge (key 65) | Sent | green badge "Enviado" | BR-MAIL-05 | key 65 |
 | Status badge (key 65) | Error | red badge "Error" + message | BR-MAIL-04 | key 65 |
 | Mock banner | no `RESEND_API_KEY` | shown | BR-MAIL-08 | D-05 |
@@ -451,12 +458,17 @@ No SSN field exists (D-06).
 - Readiness: behavior-ready. Routes: `GET /mail/emails/{id}/preview`, `GET /admin/mail/templates/{id}/preview`. Source: `objects/MBS_SendMail.fmp12/layouts/10-Email_Preview.txt`, `objects/MBS_SendMail.fmp12/layouts/9-Template_Preview.txt`.
 - Rendered HTML in a sandboxed `iframe srcdoc` (no scripts, no same-origin).
 - As built (I4): "Correo" / "Plantilla" switch (the template shows "[Nombre del estudiante]" and the other placeholders), "Anterior" / "Siguiente" through the recipients of the batch, and "Enviar este correo" / "Reenviar este correo". The template preview uses the first student by name and the default sender.
+- Pass 2 (UI fixes): the frame takes the letter's natural height (`sandbox="allow-same-origin"`, still no scripts; `app.js` reads the height of `iframe[data-fit]`), so there is no large empty white panel. CC and Adjunto rows show only when the e-mail has them. The crumb links back to "Envío", without a number. Text typed on the first line of the message is wrapped in a paragraph, so the letter keeps its spacing before the signature.
 
 ### UI-28 Bandeja de salida (outbox)
 
 - Readiness: behavior-ready. Routes: `GET /mail/outbox`, `GET /mail/outbox/{id}`. New screen (D-05, OP-MAIL-08).
 - List: time, provider (mock / resend), to, subject, status, error. Detail: headers, HTML preview, attachment link. The API key never appears (AP-13).
-- As built (I4): the provider column is "Servicio" with "Demostración" (mock) or "Resend"; status "Guardado" (mock), "Aceptado" (Resend) or "Rechazado"; 50 per page; a row opens its message below the list (`/mail/outbox/{id}#mensaje`); the newest message shows when none is picked.
+- As built (Pass 2, replaces the I4 layout): a mail client.
+  - The list sits on the left (about 42 %) and the open message on the right. The page does not scroll at 1440 × 900: the demo banner, the filters and the column headers stay; the list and the message scroll in their own panels.
+  - List columns: Para (student name over the e-mail address), Asunto, Fecha, Estatus. Status words: "Enviado" (the provider took it; in demo mode the message stays on the server, and the banner says so once) and "Error" (refused). No provider column; the provider filter shows only when the outbox holds more than one provider. Search covers name, address and subject; status filter Todos / Enviado / Error; 50 per page.
+  - The newest message is open by default and its row is highlighted (teal tint, teal left edge). A row click swaps only the reading pane: htmx `GET /mail/outbox/{id}` with `HX-Target: ob-read` returns the `reading` block, and the URL follows (`history.replaceState`), so the list keeps its scroll position. Up and Down move the selection when the focus is not in a field.
+  - Reading pane: the subject as its title with the status tag, then De, Para (name and address), CC when present, Fecha, Envío (a link named by the batch subject), Adjunto and Error when present. No "Servicio" row and no message or batch number. The letter follows at its natural height.
 
 ### UI-29 Usuarios (users) — admin
 
@@ -476,7 +488,8 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Routes: `GET /admin/mail/templates`, `GET /admin/mail/profiles`. Source: `objects/MBS_SendMail.fmp12/layouts/8-Templates.txt`, `objects/MBS_SendMail.fmp12/layouts/12-profiles.txt`.
 - Template editor (name, subject, HTML with the four tokens listed beside it, BR-MAIL-03) with preview (UI-27). Profiles: e-mail (unique, BR-MAIL-09), name, title, default.
-- As built (I4): the HTML field is labelled "Diseño"; a sample preview of the template sits under the editor and refreshes after each HTML save; "Usar para envíos nuevos" sets the default template; the default profile is a "Predeterminado" tag, the others have "Usar este"; "Quitar remitente" only for a profile that is not the default and that no batch uses.
+- As built (I4): "Usar para envíos nuevos" sets the default template; the default profile is a "Predeterminado" tag, the others have "Usar este"; "Quitar remitente" only for a profile that is not the default and that no batch uses.
+- Pass 2 (UI fixes): the raw HTML field and the `<SCI_*>` list are gone. "Carta" is the UI-30 rich-text editor (Título, Negrita, Cursiva, Lista, Insertar campo) beside a live sample "Así se ve con <student>" (`POST /admin/mail/templates/{id}/sample` 400 ms after typing; the saved letter also comes back out of band in `#doc-preview`). "Insertar campo" groups: Carta (Mensaje del envío, Nombre del remitente, Cargo del remitente), Destinatario (the student fields) and the organization fields. The letter is stored as editor tags with `{{token}}` chips; the font, width and inline styles come from a fixed frame in code (07 BR-MAIL-03). A migrated design with `<SCI_*>` tags opens with the matching chips.
 
 ### UI-32 Certificaciones y profesores — admin
 
