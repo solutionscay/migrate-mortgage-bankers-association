@@ -89,6 +89,14 @@ pub enum DomainError {
     LimitReached(i64),
     /// I3 BR-ENR-08: the enrollment has a payment; cancel it (BAJA or Canceló) instead.
     EnrollmentPaid,
+    /// I4 AP-06: e-mails of the batch are sent (count); the batch and its e-mails no longer change.
+    BatchLocked(i64),
+    /// I4 JOB-01: a send-all of this batch is running (05: one job per batch, 409).
+    AlreadyRunning,
+    /// I4 AP-09: send-all with an empty scope (every e-mail is sent).
+    NothingToSend,
+    /// I4 OP-MAIL-03/04: the batch has no message yet.
+    EmptyMessage,
     Db(String),
 }
 
@@ -149,6 +157,11 @@ impl DomainError {
             DomainError::NoEnrollments => "Esta fecha no tiene matrículas.".into(),
             DomainError::LimitReached(n) => format!("Hasta {n} elementos; no se añade otro."),
             DomainError::EnrollmentPaid => "La matrícula tiene un pago. No se borra: cámbiela a BAJA o Canceló.".into(),
+            DomainError::BatchLocked(1) => "Ya salió 1 correo de este envío. El envío ya no se cambia.".into(),
+            DomainError::BatchLocked(n) => format!("Ya salieron {n} correos de este envío. El envío ya no se cambia."),
+            DomainError::AlreadyRunning => "Este envío se está enviando. Espere a que termine.".into(),
+            DomainError::NothingToSend => "No quedan correos por enviar en este envío.".into(),
+            DomainError::EmptyMessage => "Escriba el mensaje antes de enviar.".into(),
             DomainError::Db(_) => "Ocurrió un error. Intente otra vez.".into(),
         }
     }

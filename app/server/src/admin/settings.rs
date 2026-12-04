@@ -128,7 +128,9 @@ fn setting_id(key: &str) -> &'static str {
 
 fn template_options(conn: &Connection) -> rusqlite::Result<Vec<(String, String)>> {
     let mut out = vec![(String::new(), "Sin plantilla".to_owned())];
-    let mut stmt = conn.prepare("SELECT uuid, subject FROM mail_templates ORDER BY subject")?;
+    let mut stmt = conn.prepare(
+        "SELECT uuid, COALESCE(name, subject) FROM mail_templates ORDER BY COALESCE(name, subject) COLLATE NOCASE",
+    )?;
     for row in stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))? {
         out.push(row?);
     }

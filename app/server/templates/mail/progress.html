@@ -1,0 +1,3 @@
+<div class="block ma-progress" id="send-progress" hx-get="/mail/batches/{{ uuid }}/progress" hx-trigger="every 1s" hx-swap="outerHTML">
+  <div class="block-body"><div class="progress-row"><span><b>Enviando {{ p.total }} correo{% if p.total != 1 %}s{% endif %}…</b> la página se actualiza cada segundo.</span><span class="num">{{ p.done }} de {{ p.total }}</span><div class="progress" style="grid-column:1/-1" role="progressbar" aria-valuemin="0" aria-valuemax="{{ p.total }}" aria-valuenow="{{ p.done }}" aria-label="Correos enviados"><i style="width:{{ p.percent() }}%"></i></div></div></div>
+</div>

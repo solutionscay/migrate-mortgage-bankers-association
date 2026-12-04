@@ -693,6 +693,9 @@ async fn offering_page(
     let kind = kind_of(&kind)?;
     let mut page = offering_page_of(&state.db(), &staff.0, kind, Some(&id), None)?;
     page.tab_det = q.tab.as_deref() == Some("det");
+    if q.hecho.as_deref() == Some("sin-matriculas") {
+        page.notice = Some("Esa fecha no tiene matrículas, así que no se creó ningún envío de correo.");
+    }
     Ok(render_oob(StatusCode::OK, &headers, &page))
 }
 

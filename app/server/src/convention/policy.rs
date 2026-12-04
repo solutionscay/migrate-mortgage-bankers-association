@@ -71,7 +71,7 @@ pub fn ap06_batch_editable(conn: &Connection, batch_uuid: &str) -> DResult<()> {
             r.get(0)
         })?;
     if sent > 0 {
-        Err(DomainError::InUse(sent))
+        Err(DomainError::BatchLocked(sent))
     } else {
         Ok(())
     }

@@ -918,16 +918,32 @@ fn insert_registration(
 }
 
 struct Mail {
-    sent_batch: (i64, String, i64),       // (serial, title, sent)
-    error_batch: (i64, String, i64, i64), // (serial, title, sent, errors)
+    sent_batch: (i64, String, i64),    // (serial, title, sent)
+    partial_batch: (i64, String, i64), // (serial, title, sent)
 }
 
-fn seed_mail(tx: &Transaction, g: &mut Gen, students: &[(String, String, String)]) -> rusqlite::Result<Mail> {
+/// The e-mail layout of the demo templates: organization name on top, the four BR-MAIL-03 fields, a grey footer.
+fn mail_layout(intro: &str) -> String {
+    format!(
+        "<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d1c1a;max-width:600px;margin:0 auto\">\n\
+<p style=\"font-weight:700;font-size:17px;color:#0f6e66;margin:0 0 18px\">Escuela MBA Demo</p>\n\
+<p>Hola <SCI_NAME>:</p>\n{intro}<SCI_BODY>\n\
+<p style=\"margin-top:24px\"><SCI_USER><br>\n<SCI_TITLE></p>\n\
+<p style=\"color:#6b675f;font-size:12px;border-top:1px solid #d6d2c9;padding-top:8px;margin-top:24px\">Escuela MBA Demo · Calle Ejemplo 100, San Juan · (787) 555-0100</p>\n</div>"
+    )
+}
+
+/// I4 demo mail (Episode 5): the sender profiles and templates of design/admin-correo.html and five batches made from
+/// real calendar rows, each e-mail to an enrolled student. Two batches are new, one is partly sent, two are sent.
+/// Every send went to the outbox mock; no row has an error (operator: no failed sends in the seed).
+fn seed_mail(tx: &Transaction, g: &mut Gen, _students: &[(String, String, String)]) -> rusqlite::Result<Mail> {
     let a = SEED_ACTOR;
     let at = g.at(0);
     let profiles = [
-        ("escuela@ejemplo.com", "Oficina de la Escuela", "Coordinación académica", 1),
-        ("convencion@ejemplo.com", "Comité de la Convención", "Coordinación de eventos", 0),
+        ("escuela@ejemplo.com", "Escuela MBA Demo", "Coordinación académica", 1),
+        ("registro@ejemplo.com", "Registro Demo", "Oficina de registro", 0),
+        ("convencion@ejemplo.com", "Convención Demo", "Coordinación de eventos", 0),
+        ("direccion@ejemplo.com", "Dirección Ejemplo", "Dirección ejecutiva", 0),
     ];
     for (mail, name, title, def) in profiles {
         tx.execute(
@@ -937,102 +953,145 @@ fn seed_mail(tx: &Transaction, g: &mut Gen, students: &[(String, String, String)
         )?;
     }
     let mut templates = Vec::new();
-    for (subject, html) in [
-        ("Aviso de la Escuela", "<p>Saludos <SCI_NAME>:</p><SCI_BODY><p><SCI_USER><br><SCI_TITLE></p>"),
+    for (name, subject, intro) in [
+        ("Matrícula confirmada", "Confirmación de su matrícula", ""),
         (
             "Recordatorio de curso",
-            "<p>Hola <SCI_NAME>:</p><p>Le recordamos su próximo curso.</p><SCI_BODY><p><SCI_USER></p>",
+            "Recordatorio de su curso",
+            "<p>Le escribimos para recordarle su próximo curso con nosotros.</p>\n",
         ),
+        ("Aviso general", "Aviso de la Escuela", ""),
     ] {
         let tu = g.uuid();
         tx.execute(
-            "INSERT INTO mail_templates (uuid, subject, html_template, created_at, created_by, modified_at, modified_by)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?4, ?5)",
-            params![tu, subject, html, at, a],
+            "INSERT INTO mail_templates (uuid, name, subject, html_template, created_at, created_by, modified_at, modified_by)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?5, ?6)",
+            params![tu, name, subject, mail_layout(intro), at, a],
         )?;
-        templates.push((tu, subject, html));
+        templates.push((tu, subject, mail_layout(intro)));
     }
     tx.execute(
         "UPDATE app_settings SET value = ?1, modified_at = ?2, modified_by = ?3 WHERE key = 'mail.default_template_uuid'",
         params![templates[0].0, at, a],
     )?;
 
-    // (serial, title, state): draft, all sent, sent with one error.
-    let batches = [
-        (44, "Bienvenida · semestre de febrero", "draft"),
-        (45, "Cursos abiertos · febrero 2027", "draft"),
-        (46, "Recordatorio de pago", "draft"),
-        (47, "Seminario de Ética · abril", "sent"),
-        (48, "Taller de Cumplimiento · mayo", "error"),
+    // (serial, calendar table, enrollment table, calendar column, calendar serial, offering, date, template, sent,
+    //  message). `sent`: how many e-mails went out (all = every one).
+    type Spec<'s> = (i64, &'s str, &'s str, &'s str, i64, &'s str, &'s str, usize, Option<usize>, &'s str);
+    let specs: [Spec; 5] = [
+        (
+            44,
+            "calendar_course",
+            "enrollments_course",
+            "course_calendar_uuid",
+            6,
+            "Cumplimiento TILA-RESPA",
+            "25 de enero de 2027",
+            0,
+            Some(0),
+            "",
+        ),
+        (
+            45,
+            "calendar_seminar",
+            "enrollments_seminars",
+            "seminar_calendar_uuid",
+            6,
+            "Actualización Reglamentaria OCIF",
+            "10 de diciembre de 2026",
+            1,
+            Some(0),
+            "<p>El seminario <b>Actualización Reglamentaria OCIF</b> es el jueves 10 de diciembre de 2026, de 8:30 a. m. a 12:30 p. m., en el Salón B del Hotel Demo Plaza, San Juan.</p><p>Traiga una identificación con foto.</p>",
+        ),
+        (
+            46,
+            "calendar_short_course",
+            "enrollments_short_course",
+            "short_course_calendar_uuid",
+            1,
+            "Educación Continua NMLS (8 h)",
+            "5 de diciembre de 2026",
+            1,
+            Some(3),
+            "<p>Su curso <b>Educación Continua NMLS (8 h)</b> comienza el sábado 5 de diciembre de 2026 a las 8:00 a. m. en el Salón A del Hotel Demo Plaza, San Juan.</p><p>Traiga su número NMLS y una identificación con foto.</p>",
+        ),
+        (
+            47,
+            "calendar_seminar",
+            "enrollments_seminars",
+            "seminar_calendar_uuid",
+            1,
+            "Seminario de Tendencias del Mercado 2026",
+            "7 de mayo de 2026",
+            2,
+            None,
+            "<p>Gracias por asistir al <b>Seminario de Tendencias del Mercado 2026</b>. La presentación del seminario está disponible en la oficina de la Escuela.</p>",
+        ),
+        (
+            48,
+            "calendar_course",
+            "enrollments_course",
+            "course_calendar_uuid",
+            8,
+            "Análisis de Crédito Residencial",
+            "31 de agosto de 2026",
+            1,
+            None,
+            "<p>El examen final de <b>Análisis de Crédito Residencial</b> es el lunes 23 de noviembre de 2026 a las 8:30 a. m. en el Salón A del Hotel Demo Plaza, San Juan.</p><p>Traiga calculadora y una identificación con foto.</p>",
+        ),
     ];
-    let mut out = Mail { sent_batch: (0, String::new(), 0), error_batch: (0, String::new(), 0, 0) };
-    for (serial, title, state) in batches {
+    let mut out = Mail { sent_batch: (0, String::new(), 0), partial_batch: (0, String::new(), 0) };
+    for (k, (serial, cal_table, enr_table, cal_col, cal_serial, offering, date, tpl, sent_n, message)) in
+        specs.into_iter().enumerate()
+    {
+        let cal: String =
+            tx.query_row(&format!("SELECT uuid FROM {cal_table} WHERE serial = ?1"), [cal_serial], |r| r.get(0))?;
+        let contacts: Vec<(String, String, Option<String>, Option<String>)> = tx
+            .prepare(&format!(
+                "SELECT s.uuid, s.nombre, s.email_work, s.email FROM students s
+                  WHERE s.uuid IN (SELECT student_uuid FROM {enr_table} WHERE {cal_col} = ?1)
+                  ORDER BY s.nombre COLLATE NOCASE"
+            ))?
+            .query_map([&cal], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+            .collect::<Result<_, _>>()?;
         let bu = g.uuid();
-        let t = &templates[(serial % 2) as usize];
-        let bat = g.stamp();
+        let t = &templates[tpl];
+        // Batches made on days 3, 6, 9, 12, 15 of the seed period, mid-morning; sends a few minutes later.
+        let made = (3 + 3 * k as i64) * 24 * 60 + 9 * 60 + 40;
+        let bat = g.at(made);
+        let title = format!("{offering} · {date}");
         tx.execute(
             "INSERT INTO mail_batches (uuid, template_uuid, subject, body, body_entry, serial, title, from_email,
-               created_at, created_by, modified_at, modified_by)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'escuela@ejemplo.com', ?8, ?9, ?8, ?9)",
-            params![bu, t.0, t.1, t.2, format!("<p>{title}.</p>"), serial, title, bat, a],
+               source_label, created_at, created_by, modified_at, modified_by)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'escuela@ejemplo.com', ?8, ?9, ?10, ?9, ?10)",
+            params![bu, t.0, t.1, t.2, message, serial, title, format!("{offering}, {date}"), bat, a],
         )?;
-        let n = g.range(8, 16) as usize;
-        let mut picked: Vec<usize> = Vec::new();
-        while picked.len() < n {
-            let s = g.range(0, students.len() as i64 - 1) as usize;
-            if !picked.contains(&s) {
-                picked.push(s);
-            }
-        }
-        let (mut sent, mut errors) = (0, 0);
-        for (k, s) in picked.into_iter().enumerate() {
-            let (su, name, mail) = &students[s];
+        let total = contacts.len();
+        let sent_count = sent_n.unwrap_or(total).min(total);
+        for (i, (su, name, work, email)) in contacts.into_iter().enumerate() {
             let eu = g.uuid();
-            let (is_sent, is_err) = match state {
-                "sent" => (true, false),
-                "error" => (k != 0, k == 0),
-                _ => (false, false),
-            };
-            let sent_on = if is_sent { Some(bat.clone()) } else { None };
+            let to = crate::mail::recipients(work.as_deref(), email.as_deref());
+            let is_sent = i < sent_count;
+            let sent_on = is_sent.then(|| g.at(made + 25 + i as i64));
             tx.execute(
-                "INSERT INTO mail_emails (uuid, batch_uuid, student_uuid, name, to_addrs, sent, sent_on, error, error_log,
+                "INSERT INTO mail_emails (uuid, batch_uuid, student_uuid, name, to_addrs, sent, sent_on, error,
                    created_at, created_by, modified_at, modified_by)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?10, ?11)",
-                params![
-                    eu,
-                    bu,
-                    su,
-                    name,
-                    mail,
-                    is_sent as i64,
-                    sent_on,
-                    is_err as i64,
-                    if is_err { Some("550 buzón no existe (simulado)") } else { None },
-                    bat,
-                    a
-                ],
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0, ?8, ?9, ?10, ?9)",
+                params![eu, bu, su, name, to, is_sent as i64, sent_on, bat, a, sent_on.clone().unwrap_or(bat.clone())],
             )?;
-            if is_sent || is_err {
+            if let Some(on) = &sent_on {
+                let html =
+                    crate::mail::render_template(&t.2, message, &name, "Escuela MBA Demo", "Coordinación académica");
                 tx.execute(
-                    "INSERT INTO mail_outbox (email_uuid, provider, from_addr, to_addrs, subject, html, status, error, created_at)
-                     VALUES (?1, 'mock', 'escuela@ejemplo.com', ?2, ?3, ?4, ?5, ?6, ?7)",
-                    params![
-                        eu,
-                        mail,
-                        title,
-                        format!("<p>Saludos {name}:</p><p>{title}.</p>"),
-                        if is_err { "failed" } else { "sent" },
-                        if is_err { Some("550 buzón no existe (simulado)") } else { None },
-                        bat
-                    ],
+                    "INSERT INTO mail_outbox (email_uuid, provider, from_addr, to_addrs, subject, html, status, created_at, created_by)
+                     VALUES (?1, 'mock', 'Escuela MBA Demo <escuela@ejemplo.com>', ?2, ?3, ?4, 'mocked', ?5, 'mvega')",
+                    params![eu, to.unwrap_or_default(), title, html, on],
                 )?;
             }
-            sent += is_sent as i64;
-            errors += is_err as i64;
         }
-        match state {
-            "sent" => out.sent_batch = (serial, title.to_owned(), sent),
-            "error" => out.error_batch = (serial, title.to_owned(), sent, errors),
+        match serial {
+            47 => out.sent_batch = (serial, title.clone(), sent_count as i64),
+            46 => out.partial_batch = (serial, title.clone(), sent_count as i64),
             _ => {}
         }
     }
@@ -1070,7 +1129,12 @@ fn seed_settings_and_activity(
             day + 101,
             "mail_batches",
             "mail.send_batch",
-            format!("Envío #{} «{}»: {} enviados", mail.sent_batch.0, mail.sent_batch.1, mail.sent_batch.2),
+            format!(
+                "Envío #{} «{}»: {}",
+                mail.sent_batch.0,
+                mail.sent_batch.1,
+                crate::mail::summary_text(mail.sent_batch.2, 0)
+            ),
         ),
         (
             day + 185,
@@ -1106,8 +1170,10 @@ fn seed_settings_and_activity(
             "mail_batches",
             "mail.send_batch",
             format!(
-                "Envío #{} «{}»: {} enviados {} error",
-                mail.error_batch.0, mail.error_batch.1, mail.error_batch.2, mail.error_batch.3
+                "Envío #{} «{}»: {}",
+                mail.partial_batch.0,
+                mail.partial_batch.1,
+                crate::mail::summary_text(mail.partial_batch.2, 0)
             ),
         ),
     ];

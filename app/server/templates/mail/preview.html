@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Vista previa · {{ r.name }}{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches/{{ r.batch_uuid }}">Envío #{{ r.batch_serial }}</a><span class="sep">/</span><span>Vista previa</span></div>
+      <h1 class="title"><b>Vista previa</b> <span class="sub">· {{ r.name }}</span></h1>
+      <div class="actions">
+        <a class="btn" href="/mail/batches/{{ r.batch_uuid }}"><svg class="i"><use href="#i-chevron-left"/></svg>Volver al envío</a>
+        {%- if !running %}
+        <form method="post" action="/mail/emails/{{ r.email_uuid }}/send"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><input type="hidden" name="volver" value="preview"><button class="btn btn-primary" type="submit"{% if !r.has_message %} disabled title="Escriba el mensaje primero"{% endif %}><svg class="i"><use href="#i-{% if r.sent %}refresh{% else %}send{% endif %}"/></svg>{% if r.sent %}Reenviar este correo{% else %}Enviar este correo{% endif %}</button></form>
+        {%- endif %}
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner">
+        <div class="stack">
+        {% include "mail/banner.html" %}
+        {%- if let Some(n) = notice %}
+        <div class="banner {% if r.sent %}ok{% else %}err{% endif %}" role="status"><svg class="i"><use href="#i-check"/></svg><div>{{ n }}</div></div>
+        {%- endif %}
+        {%- if !r.has_message %}
+        <div class="banner warn"><svg class="i"><use href="#i-alert"/></svg><div>El envío no tiene mensaje todavía. Escríbalo en el envío antes de mandar.</div></div>
+        {%- endif %}
+        <div class="grid ma-preview">
+          <div class="block">
+            <div class="block-head"><h3>Correo</h3><span class="tag {{ tag }}">{{ status }}</span></div>
+            <div class="block-body">
+              <dl class="kv">
+                <dt>De</dt><dd>{{ r.from_header() }}</dd>
+                <dt>Para</dt><dd>{% match r.to %}{% when Some(t) %}{{ t }}{% when None %}<span class="muted">sin correo</span>{% endmatch %}</dd>
+                <dt>CC</dt><dd>{% match r.cc %}{% when Some(t) %}{{ t }}{% when None %}<span class="muted">—</span>{% endmatch %}</dd>
+                <dt>Asunto</dt><dd>{{ r.subject }}</dd>
+                <dt>Adjunto</dt><dd>{% if let Some(n) = r.attachment_name %}{% if let Some(u) = r.attachment_uuid %}<a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a> <span class="muted">{{ attachment_size }}</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</dd>
+                <dt>Enviado</dt><dd>{% if sent_on.is_empty() %}<span class="muted">todavía no</span>{% else %}{{ sent_on }}{% endif %}</dd>
+                {%- if !error_line.is_empty() %}<dt>Error</dt><dd class="ma-errtext">{{ error_line }}</dd>{% endif %}
+              </dl>
+              <div class="seg ma-preview-seg" role="group" aria-label="Qué ver">
+                <a class="btn btn-sm" href="/mail/emails/{{ r.email_uuid }}/preview" aria-pressed="{{ !template_view }}">Correo</a>
+                <a class="btn btn-sm" href="/mail/emails/{{ r.email_uuid }}/preview?ver=plantilla" aria-pressed="{{ template_view }}">Plantilla</a>
+              </div>
+              <p class="field-hint">{% if template_view %}La plantilla muestra entre corchetes dónde van el nombre, el mensaje y la firma.{% else %}Así lo recibe {{ r.name }}: su nombre y sus datos ya están en el mensaje.{% endif %}</p>
+              <div class="row" style="margin-top:12px">
+                {%- if let Some(p) = prev %}<a class="btn btn-sm" href="/mail/emails/{{ p }}/preview{% if template_view %}?ver=plantilla{% endif %}"><svg class="i i-sm"><use href="#i-chevron-left"/></svg>Anterior</a>{% else %}<button class="btn btn-sm" type="button" disabled><svg class="i i-sm"><use href="#i-chevron-left"/></svg>Anterior</button>{% endif %}
+                <span class="field-hint">{{ position }}</span>
+                {%- if let Some(n) = next %}<a class="btn btn-sm" href="/mail/emails/{{ n }}/preview{% if template_view %}?ver=plantilla{% endif %}">Siguiente<svg class="i i-sm"><use href="#i-chevron-right"/></svg></a>{% else %}<button class="btn btn-sm" type="button" disabled>Siguiente<svg class="i i-sm"><use href="#i-chevron-right"/></svg></button>{% endif %}
+              </div>
+            </div>
+          </div>
+          <iframe class="preview-frame ma-preview-frame" title="Vista previa del correo a {{ r.name }}" sandbox srcdoc="{{ srcdoc }}"></iframe>
+        </div>
+        </div>
+      </div>
+{% endblock %}

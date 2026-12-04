@@ -12,6 +12,7 @@ use tower::ServiceExt;
 
 pub struct App {
     pub router: Router,
+    pub state: AppState,
     pub db_path: std::path::PathBuf,
     _dir: tempfile::TempDir,
 }
@@ -24,12 +25,24 @@ pub struct Who {
 
 impl App {
     pub fn new() -> Self {
+        Self::build(None)
+    }
+
+    /// I4: the app with a chosen mail provider (a local Resend stub, a failing or slow provider).
+    pub fn with_mailer(mailer: mba_server::mail::Mailer) -> Self {
+        Self::build(Some(mailer))
+    }
+
+    fn build(mailer: Option<mba_server::mail::Mailer>) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let db_path = dir.path().join("t.db");
         let mut conn = db::open(&db_path).unwrap();
         seed::run(&mut conn, seed::DEFAULT_SEED).unwrap();
-        let state = AppState::new(conn, Config::for_db(&db_path));
-        App { router: router(state), db_path, _dir: dir }
+        let state = match mailer {
+            Some(m) => AppState::with_mailer(conn, Config::for_db(&db_path), m),
+            None => AppState::new(conn, Config::for_db(&db_path)),
+        };
+        App { router: router(state.clone()), state, db_path, _dir: dir }
     }
 
     pub fn conn(&self) -> Connection {

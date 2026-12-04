@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Vista previa · {{ name }}{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/admin/users">Admin</a><span class="sep">/</span><a href="/admin/mail/templates/{{ uuid }}">Plantillas y remitentes</a><span class="sep">/</span><span>Vista previa</span></div>
+      <h1 class="title"><b>Vista previa</b> <span class="sub">· plantilla «{{ name }}»</span></h1>
+      <div class="actions"><a class="btn" href="/admin/mail/templates/{{ uuid }}"><svg class="i"><use href="#i-chevron-left"/></svg>Volver a la plantilla</a></div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner">
+        <div class="grid ma-preview">
+          <div class="block">
+            <div class="block-head"><h3>Plantilla</h3></div>
+            <div class="block-body">
+              <dl class="kv">
+                <dt>Nombre</dt><dd>{{ name }}</dd>
+                <dt>Asunto</dt><dd>{{ subject }}</dd>
+                <dt>De</dt><dd>{{ from }}</dd>
+                <dt>Ejemplo con</dt><dd>{{ sample_name }}</dd>
+              </dl>
+              <p class="field-hint" style="margin-top:12px">El mensaje de ejemplo ocupa el lugar del mensaje que escribe el personal en cada envío.</p>
+            </div>
+          </div>
+          <iframe class="preview-frame ma-preview-frame" title="Vista previa de la plantilla {{ name }}" sandbox srcdoc="{{ srcdoc }}"></iframe>
+        </div>
+      </div>
+{% endblock %}

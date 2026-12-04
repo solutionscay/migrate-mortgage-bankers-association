@@ -45,6 +45,9 @@ pub struct Config {
     pub secure_cookie: bool,
     /// `RESEND_API_KEY`: set -> Resend provider; unset -> outbox mock (EXT-01, D-05). Used from I4.
     pub resend_api_key: Option<Secret>,
+    /// Pause between two e-mails of a send-all (JOB-01): 250 ms in the server (the progress bar is visible and the
+    /// Resend rate limit of 10 requests per second holds); 0 in tests.
+    pub mail_pace_ms: u64,
 }
 
 impl Config {
@@ -58,7 +61,7 @@ impl Config {
         };
         let secure_cookie = std::env::var("MBA_SECURE_COOKIE").is_ok_and(|v| v == "1");
         let resend_api_key = std::env::var("RESEND_API_KEY").ok().filter(|k| !k.is_empty()).map(Secret::new);
-        Ok(Self { bind, db_path, data_dir, secure_cookie, resend_api_key })
+        Ok(Self { bind, db_path, data_dir, secure_cookie, resend_api_key, mail_pace_ms: 250 })
     }
 
     /// For tests: a database path, everything else default.
@@ -71,6 +74,7 @@ impl Config {
             data_dir,
             secure_cookie: false,
             resend_api_key: None,
+            mail_pace_ms: 0,
         }
     }
 }

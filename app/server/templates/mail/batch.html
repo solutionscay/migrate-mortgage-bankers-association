@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Envío #{{ serial }}{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/mail/batches">Correos</a><span class="sep">/</span><a href="/mail/batches">Envíos</a><span class="sep">/</span><span>Envío #{{ serial }}</span></div>
+      <h1 class="title"><b id="batch-title">{{ title }}</b> <span class="sub">· envío #{{ serial }}</span></h1>
+      <div class="actions">
+        <span class="status-slot"><span class="tag lg {{ self.status_tag() }}">{{ self.status_text() }}</span></span>
+        {%- if let Some(e) = first_email %}
+        <a class="btn" href="/mail/emails/{{ e }}/preview"><svg class="i"><use href="#i-mail"/></svg>Vista previa</a>
+        {%- endif %}
+        {%- if running.is_some() %}
+        <button class="btn btn-primary" type="button" disabled><svg class="i"><use href="#i-send"/></svg>Enviando…</button>
+        {%- else if c.unsent() == 0 %}
+        <button class="btn btn-primary" type="button" disabled title="Nada por enviar"><svg class="i"><use href="#i-send"/></svg>Enviar todos</button>
+        {%- else %}
+        <button class="btn btn-primary" type="button" data-open="dlg-enviar-todos"><svg class="i"><use href="#i-send"/></svg>Enviar todos</button>
+        {%- endif %}
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner">
+        <div class="stack ma-mail">
+          {% include "mail/banner.html" %}
+          {%- if let Some(m) = refusal %}
+          <div class="banner err" role="alert"><svg class="i"><use href="#i-alert"/></svg><div>{{ m }}</div></div>
+          {%- endif %}
+          {%- if let Some(n) = notice %}
+          <div class="banner {% if c.errors > 0 && notice.is_some() && running.is_none() && n.contains("error") %}err{% else %}ok{% endif %}" role="status"><svg class="i"><use href="#i-check"/></svg><div>{{ n }}</div>{% if n.starts_with("Envío terminado") %}<div class="row"><a class="btn btn-sm" href="/mail/outbox"><svg class="i i-sm"><use href="#i-inbox"/></svg>Ver bandeja</a></div>{% endif %}</div>
+          {%- endif %}
+          {%- if let Some(p) = running %}
+          <div class="banner info"><svg class="i"><use href="#i-info"/></svg><div><b>Envío en curso.</b> Los botones quedan inactivos hasta que termine. Un error no detiene los demás correos.</div></div>
+          {% include "mail/progress.html" %}
+          {%- endif %}
+          {%- if !editable && running.is_none() %}
+          <div class="banner info"><svg class="i"><use href="#i-info"/></svg><div>Ya salieron correos de este envío, así que el asunto, el mensaje y el adjunto quedan fijos. Puede reenviar un correo desde su fila.</div></div>
+          {%- endif %}
+          <div class="grid cols-main-aside">
+            <div class="block" id="ce-form">
+              <div class="block-head"><h3>Envío</h3><span class="count">creado {{ created }}{% if !source.is_empty() %} desde {{ source }}{% endif %}</span></div>
+              <div class="block-body">
+              {%- if editable %}
+              <div class="form ma-form-wide">
+                <label for="ce-titulo" class="req">Asunto</label>{{ h.title.html()|safe }}
+                <label for="ce-de" class="req">Remitente</label>{{ h.from.html()|safe }}
+                <label for="ce-plantilla" class="req">Plantilla</label>{{ h.template.html()|safe }}
+                <span class="label req" id="ce-msg-l">Mensaje</span>
+                <div>
+                  <div class="rte" data-rte>
+                    <div class="rte-bar" role="toolbar" aria-label="Formato del mensaje" aria-controls="ce-msg-ed">
+                      <button type="button" class="rte-btn" data-cmd="bold" aria-pressed="false" title="Negrita (Ctrl+B)"><b>B</b><span class="sr-only">Negrita</span></button>
+                      <button type="button" class="rte-btn" data-cmd="italic" aria-pressed="false" title="Cursiva (Ctrl+I)"><i>I</i><span class="sr-only">Cursiva</span></button>
+                      <button type="button" class="rte-btn" data-cmd="list" aria-pressed="false" title="Lista con viñetas"><svg class="i"><use href="#i-list"/></svg>Lista</button>
+                      <span class="rte-sep" aria-hidden="true"></span>
+                      <button type="button" class="rte-btn" id="rte-insert" data-menu="rte-fields" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-plus"/></svg>Insertar campo<svg class="i i-sm"><use href="#i-chevron-down"/></svg></button>
+                      <div class="menu rte-menu" id="rte-fields" popover role="menu" aria-label="Campos">
+                        {%- for g in groups %}
+                        {%- if !loop.first %}<hr>{% endif %}
+                        <div class="menu-note">{{ g.label }}</div>
+                        {%- for f in g.fields %}{% if f.token != "logo" %}
+                        <button type="button" role="menuitem" data-token="{{ f.token }}" data-label="{{ f.label }}">{{ f.label }}</button>
+                        {%- endif %}{% endfor %}
+                        {%- endfor %}
+                      </div>
+                    </div>
+                    <div class="rte-area ma-msg" id="ce-msg-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ce-msg-l" spellcheck="true"></div>
+                    {{ h.message.html()|safe }}
+                  </div>
+                  <div class="field-hint">Se guarda al salir del editor. «Insertar campo» pone el nombre u otro dato de cada estudiante. El mensaje va dentro de la plantilla, entre el saludo y la firma.</div>
+                </div>
+                <span class="label">Adjunto</span><div>{{ h.attachment|safe }}</div>
+              </div>
+              {%- else %}
+              <dl class="kv">
+                <dt>Asunto</dt><dd>{{ h.title_text }}</dd>
+                <dt>Remitente</dt><dd>{{ h.from_text }}</dd>
+                <dt>Plantilla</dt><dd>{{ h.template_text }}</dd>
+                <dt>Mensaje</dt><dd><div class="ma-msg-ro">{{ h.message_html|safe }}</div></dd>
+                <dt>Adjunto</dt><dd>{% if let Some(n) = h.attachment_name %}{% if let Some(u) = h.attachment_uuid %}<a href="/files/{{ u }}" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-file"/></svg> {{ n }}</a>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</dd>
+              </dl>
+              {%- endif %}
+              </div>
+            </div>
+            <div class="stack">
+              <div class="block">
+                <div class="block-head"><h3>Conteo</h3></div>
+                <div class="block-body">
+                  <dl class="kv"><dt>Correos</dt><dd class="num">{{ c.count }}</dd><dt>Enviados</dt><dd class="num">{{ c.sent }}</dd><dt>Errores</dt><dd class="num{% if c.errors > 0 %} ma-err-ink{% endif %}">{{ c.errors }}</dd><dt>Por enviar</dt><dd class="num">{{ c.unsent() }}</dd></dl>
+                </div>
+              </div>
+              <div>
+                <div class="section-title">Campos del mensaje</div>
+                <ul class="tokens">
+                  {%- for g in groups %}{% for f in g.fields %}{% if f.group == "Destinatario" %}
+                  <li><code>{{ f.label }}</code><span>de cada estudiante</span></li>
+                  {%- endif %}{% endfor %}{% endfor %}
+                  <li><code>Remitente</code><span>firma de la plantilla</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="block" id="correos-lista">
+            <div class="block-head"><h3>Correos</h3><span class="count">{% if shown == c.count as usize %}{{ c.count }} por nombre{% else %}{{ shown }} de {{ c.count }}{% endif %}</span>
+              <form class="row" method="get" action="/mail/batches/{{ uuid }}#correos-lista"><label class="search ma-mini-search"><span class="sr-only">Buscar correo</span><svg class="i"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Nombre o correo"></label>
+              <select class="field ma-mini-select" aria-label="Estatus" name="estatus"><option value="">Todos</option><option value="borrador"{% if filter == "borrador" %} selected{% endif %}>Borrador</option><option value="enviado"{% if filter == "enviado" %} selected{% endif %}>Enviado</option><option value="error"{% if filter == "error" %} selected{% endif %}>Error</option></select><button class="btn btn-sm" type="submit">Filtrar</button></form>
+            </div>
+            <table class="t ma-mails">
+              <colgroup><col style="width:220px"><col style="width:240px"><col style="width:150px"><col style="width:110px"><col style="width:160px"><col><col style="width:170px"><col style="width:36px"></colgroup>
+              <thead><tr><th>Nombre</th><th>Para</th><th>CC</th><th>Estatus</th><th class="num">Enviado</th><th>Error</th><th><span class="sr-only">Enviar y ver</span></th><th class="col-act"><span class="sr-only">Más</span></th></tr></thead>
+              <tbody>
+              {%- for e in emails %}
+              <tr{% if e.error %} class="ma-err"{% endif %}><td>{{ e.name }}</td><td>{% if e.to.is_empty() %}<span class="muted">sin correo</span>{% else %}{{ e.to }}{% endif %}</td><td>{% if e.cc.is_empty() %}<span class="muted">—</span>{% else %}{{ e.cc }}{% endif %}</td><td><span class="tag {{ e.tag }}">{{ e.status }}</span></td><td class="num">{{ e.sent_on }}</td><td class="ma-errtext" title="{{ e.error_line }}">{{ e.error_line }}</td>
+                <td class="ma-mail-acts">{% if e.sent || running.is_some() %}<button class="btn btn-sm" type="button" disabled><svg class="i i-sm"><use href="#i-send"/></svg>Enviar</button>{% else %}<form method="post" action="/mail/emails/{{ e.uuid }}/send"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button class="btn btn-sm" type="submit"><svg class="i i-sm"><use href="#i-send"/></svg>{% if e.error %}Reenviar{% else %}Enviar{% endif %}</button></form>{% endif %}<a class="btn btn-sm btn-quiet" href="/mail/emails/{{ e.uuid }}/preview">Ver</a></td>
+                <td class="col-act"><button class="row-act" type="button" data-menu="menu-mail-{{ loop.index }}" aria-label="Acciones de la fila" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+              {%- endfor %}
+              {%- if emails.is_empty() %}
+              <tr><td colspan="8"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Sin correos</h4><p>{% if c.count == 0 %}Este envío no tiene destinatarios.{% else %}Ningún correo cumple el filtro.{% endif %}</p></div></td></tr>
+              {%- endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {%- for e in emails %}
+      <div class="menu" id="menu-mail-{{ loop.index }}" popover role="menu">
+        {%- if e.sent %}<div class="menu-note">Enviado {{ e.sent_on }}</div>{% endif %}
+        <a href="/mail/emails/{{ e.uuid }}/preview" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Vista previa</a>
+        {%- if e.sent && running.is_none() %}
+        <button type="button" role="menuitem" data-open="dlg-reenviar-{{ loop.index }}"><svg class="i"><use href="#i-refresh"/></svg>Reenviar…</button>
+        <a href="/mail/outbox?q={{ e.to|urlencode }}" role="menuitem"><svg class="i"><use href="#i-inbox"/></svg>Ver en la bandeja</a>
+        {%- endif %}
+        {%- if editable && running.is_none() %}
+        <hr>
+        <button type="button" role="menuitem" class="danger act-remove" data-open="dlg-borrar-correo-{{ loop.index }}"><svg class="i"><use href="#i-trash"/></svg>Quitar del envío…</button>
+        {%- endif %}
+      </div>
+      {%- if e.sent && running.is_none() %}
+      <dialog class="dlg" id="dlg-reenviar-{{ loop.index }}" aria-labelledby="dlg-reenviar-{{ loop.index }}-t">
+        <form method="post" action="/mail/emails/{{ e.uuid }}/send"><input type="hidden" name="_csrf" value="{{ shell.csrf }}">
+        <div class="dlg-head"><h2 id="dlg-reenviar-{{ loop.index }}-t">¿Reenviar el correo?</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="dlg-body"><p>El correo a <b>{{ e.name }}</b> ya salió el {{ e.sent_on }}. Se manda una copia nueva con el mensaje actual.</p></div>
+        <div class="dlg-foot">{% if mock %}<span class="left">Modo demostración: queda en la bandeja.</span>{% endif %}<button class="btn" type="button" data-close autofocus>Cancelar</button><button class="btn btn-primary" type="submit">Reenviar</button></div>
+        </form>
+      </dialog>
+      {%- endif %}
+      {%- if editable && running.is_none() %}
+      <dialog class="dlg" id="dlg-borrar-correo-{{ loop.index }}" aria-labelledby="dlg-borrar-correo-{{ loop.index }}-t">
+        <form method="post" action="/mail/emails/{{ e.uuid }}"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><input type="hidden" name="_method" value="DELETE">
+        <div class="dlg-head danger"><h2 id="dlg-borrar-correo-{{ loop.index }}-t">¿Quitar el correo?</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="dlg-body"><p>Se quita el correo a <b>{{ e.name }}</b>{% if !e.to.is_empty() %} ({{ e.to }}){% endif %}. No se envió, así que no queda rastro en la bandeja. El envío pasa a {{ c.count - 1 }} correos.</p></div>
+        <div class="dlg-foot"><button class="btn" type="button" data-close autofocus>Cancelar</button><button class="btn btn-danger-solid" type="submit">Quitar</button></div>
+        </form>
+      </dialog>
+      {%- endif %}
+      {%- endfor %}
+      {%- if c.unsent() > 0 && running.is_none() %}
+      <dialog class="dlg" id="dlg-enviar-todos" aria-labelledby="dlg-enviar-todos-t">
+        <form method="post" action="/mail/batches/{{ uuid }}/send-all"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><input type="hidden" name="confirm" value="1">
+        <div class="dlg-head"><h2 id="dlg-enviar-todos-t">Enviar correos</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="dlg-body">
+          <p>{{ self.confirm_text() }}</p>
+          <p class="field-hint" style="margin-top:8px">Un error no detiene los demás. El progreso se ve en esta página.</p>
+        </div>
+        <div class="dlg-foot">{% if mock %}<span class="left">Modo demostración: quedan en la bandeja.</span>{% endif %}<button class="btn" type="button" data-close autofocus>Cancelar</button><button class="btn btn-primary" type="submit">Enviar {{ c.unsent() }} correo{% if c.unsent() != 1 %}s{% endif %}</button></div>
+        </form>
+      </dialog>
+      {%- endif %}
+{% endblock %}

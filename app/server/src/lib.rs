@@ -17,6 +17,7 @@ pub mod convention;
 pub mod db;
 pub mod error;
 pub mod home;
+pub mod mail;
 pub mod school;
 pub mod seed;
 pub mod sys;
@@ -33,11 +34,19 @@ use std::sync::{Arc, Mutex, MutexGuard};
 pub struct AppState {
     db: Arc<Mutex<Connection>>,
     pub config: Arc<config::Config>,
+    /// EXT-01 provider (Resend with a key, else the outbox mock) and the JOB-01 registry (I4).
+    pub mail: Arc<mail::Mailer>,
 }
 
 impl AppState {
     pub fn new(conn: Connection, config: config::Config) -> Self {
-        Self { db: Arc::new(Mutex::new(conn)), config: Arc::new(config) }
+        let mailer = mail::Mailer::from_config(&config);
+        Self::with_mailer(conn, config, mailer)
+    }
+
+    /// Tests: a chosen mail provider (a local stub of Resend, a failing provider).
+    pub fn with_mailer(conn: Connection, config: config::Config, mailer: mail::Mailer) -> Self {
+        Self { db: Arc::new(Mutex::new(conn)), config: Arc::new(config), mail: Arc::new(mailer) }
     }
 
     /// The database connection. A poisoned lock still yields the connection: SQLite rolls back an unfinished
@@ -61,6 +70,7 @@ pub fn router(state: AppState) -> Router {
         .merge(sys::routes())
         .merge(convention::routes::routes())
         .merge(school::routes::routes())
+        .merge(mail::routes::routes())
         .nest("/admin", admin)
         .fallback(error::not_found)
         .layer(from_fn_with_state(state.clone(), auth::csrf_guard))

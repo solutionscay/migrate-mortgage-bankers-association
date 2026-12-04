@@ -989,8 +989,7 @@ fn student_title_oob(conn: &Connection, id: &str) -> Result<String, AppError> {
 /// The tags of the page bar (BR-STU-03 status, BR-AFF-01 affiliate price), out of band after an affiliate edit.
 fn student_tags_oob(conn: &Connection, id: &str) -> Result<String, AppError> {
     let a = students::academic(conn, id).map_err(|_| AppError::NotFound)?;
-    let mut html =
-        format!("<span class=\"tag lg{}\">{}</span>", status_tag(&a.status), esc(&a.status));
+    let mut html = format!("<span class=\"tag lg{}\">{}</span>", status_tag(&a.status), esc(&a.status));
     if a.is_affiliate {
         html.push_str("<span class=\"tag lg info\">Afiliado</span>");
     }

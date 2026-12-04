@@ -49,7 +49,7 @@ pub fn sanitize(html: &str) -> String {
 }
 
 /// True when the HTML has text (or a merge field) outside its tags.
-fn has_text(html: &str) -> bool {
+pub fn has_text(html: &str) -> bool {
     let mut inside = false;
     let text: String = html
         .chars()
@@ -491,6 +491,39 @@ pub fn merge(body: &str, fields: &[&MergeField], values: &HashMap<String, Value>
     out
 }
 
+/// I4 mail bodies: the merge values of one student (the "Mail" fields) plus the organization fields.
+pub fn mail_values(conn: &Connection, student_uuid: &str) -> rusqlite::Result<HashMap<String, Value>> {
+    let mut values = record_values(conn, "mail", &format!("stu:{student_uuid}"))?;
+    values.extend(org_values(&org(conn, "school")?));
+    values.remove("logo");
+    Ok(values)
+}
+
+/// [`merge`] for an e-mail: a missing value becomes nothing (an e-mail has no placeholder style), the logo field
+/// too (a mail client cannot load `/files/...`).
+pub fn merge_mail(body: &str, values: &HashMap<String, Value>) -> String {
+    let fields = fields("mail");
+    let mut out = String::with_capacity(body.len());
+    let mut rest = body;
+    while let Some(i) = rest.find("{{") {
+        out.push_str(&rest[..i]);
+        let after = &rest[i + 2..];
+        let Some(j) = after.find("}}") else {
+            out.push_str(&rest[i..]);
+            return out;
+        };
+        let token = after[..j].trim();
+        if let Some(f) = fields.iter().find(|f| f.token == token && f.fmt != Fmt::Logo) {
+            if let Some(html) = values.get(token).and_then(|v| show(f.fmt, v)) {
+                out.push_str(&html);
+            }
+        }
+        rest = &after[j + 2..];
+    }
+    out.push_str(rest);
+    out
+}
+
 #[derive(Template)]
 #[template(path = "admin/template_preview.html")]
 struct Letter {
@@ -581,7 +614,7 @@ pub struct FieldGroup {
     pub fields: Vec<&'static MergeField>,
 }
 
-fn field_groups(module: &str) -> Vec<FieldGroup> {
+pub fn field_groups(module: &str) -> Vec<FieldGroup> {
     let mut out: Vec<FieldGroup> = Vec::new();
     for f in fields(module) {
         match out.last_mut() {

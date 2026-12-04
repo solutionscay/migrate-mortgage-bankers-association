@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Plantillas y remitentes{% endblock %}
+{% block body_state %}{% if let Some(d) = open %} data-open="{{ d }}"{% endif %}{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/admin/users">Admin</a><span class="sep">/</span><span>Plantillas y remitentes</span></div>
+      <h1 class="title"><b>Plantillas y remitentes</b><span class="sub"> · {{ templates.len() }} plantilla{% if templates.len() != 1 %}s{% endif %} · {{ profiles.len() }} remitente{% if profiles.len() != 1 %}s{% endif %}</span></h1>
+      <div class="actions">
+        {%- if let Some(r) = record %}<a class="btn" href="/admin/mail/templates/{{ r.uuid }}/preview"><svg class="i"><use href="#i-mail"/></svg>Vista previa</a>{% endif %}
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner">
+          <div class="stack">
+          {% include "mail/banner.html" %}
+          {%- if let Some(n) = notice %}
+          <div class="banner ok" role="status"><svg class="i"><use href="#i-check"/></svg><div>{{ n }}</div></div>
+          {%- endif %}
+          {%- if let Some(m) = refusal %}
+          <div class="banner err" role="alert"><svg class="i"><use href="#i-alert"/></svg><div>{{ m }}</div></div>
+          {%- endif %}
+          <div class="grid ma-tpl">
+            <div class="block">
+              <div class="block-head"><h3>Plantillas</h3><span class="count">{{ templates.len() }}</span><div class="row"><button class="btn btn-sm" type="button" data-open="dlg-nueva-plantilla"><svg class="i i-sm"><use href="#i-plus"/></svg>Nueva</button></div></div>
+              <table class="t"><colgroup><col><col style="width:130px"></colgroup>
+              <thead><tr><th>Nombre</th><th></th></tr></thead><tbody>
+              {%- for t in templates %}
+              <tr{% if let Some(r) = record %}{% if r.uuid == t.uuid %} aria-selected="true"{% endif %}{% endif %}><td><a href="/admin/mail/templates/{{ t.uuid }}" id="tpl-name-{{ t.uuid }}">{{ t.name }}</a></td><td>{% if t.is_default %}<span class="tag info">Predeterminada</span>{% endif %}</td></tr>
+              {%- endfor %}
+              {%- if templates.is_empty() %}
+              <tr><td colspan="2" class="muted">Sin plantillas. Cree la primera con «Nueva».</td></tr>
+              {%- endif %}
+              </tbody></table>
+            </div>
+            {%- if let Some(r) = record %}
+            <div class="block">
+              <div class="block-head"><h3 id="tpl-title">{{ r.name }}</h3>{% if r.is_default %}<span class="tag info">Predeterminada</span>{% endif %}<span class="count">{% if r.used == 0 %}ningún envío la usa{% else %}la usa{% if r.used != 1 %}n{% endif %} {{ r.used }} envío{% if r.used != 1 %}s{% endif %}{% endif %}</span>
+                <div class="row">{% if !r.is_default %}<form method="post" action="/admin/mail/templates/{{ r.uuid }}/default"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button class="btn btn-sm" type="submit">Usar para envíos nuevos</button></form>{% endif %}</div></div>
+              <div class="block-body"><div class="grid ma-tpl-edit">
+                <div class="form">
+                  <label for="tp-nombre" class="req">Nombre</label>{{ r.name_f.html()|safe }}
+                  <label for="tp-asunto" class="req">Asunto</label>{{ r.subject_f.html()|safe }}
+                  <label for="tp-html" class="req">Diseño</label>{{ r.html_f.html()|safe }}
+                </div>
+                <div class="stack">
+                  <div><div class="section-title">Campos del diseño</div><ul class="tokens"><li><code>&lt;SCI_NAME&gt;</code><span>nombre del estudiante</span></li><li><code>&lt;SCI_BODY&gt;</code><span>mensaje del envío</span></li><li><code>&lt;SCI_USER&gt;</code><span>nombre del remitente</span></li><li><code>&lt;SCI_TITLE&gt;</code><span>cargo del remitente</span></li></ul>
+                  <p class="field-hint" style="margin-top:8px">Copie el campo tal cual en el diseño. Cada correo lo cambia por el dato real.</p></div>
+                </div>
+              </div>
+              <div class="section-title" style="margin-top:16px">Así se ve{% if !sample_name.is_empty() %} con {{ sample_name }}{% endif %}</div>
+              <div id="tpl-pv"><iframe class="preview-frame ma-preview-frame" title="Vista previa de la plantilla" sandbox srcdoc="{{ r.sample }}"></iframe></div>
+              </div>
+            </div>
+            {%- else %}
+            <div class="block"><div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Escoja una plantilla</h4><p>O cree una con «Nueva».</p></div></div>
+            {%- endif %}
+          </div>
+          <div class="block" id="remitentes">
+            <div class="block-head"><h3>Remitentes</h3><span class="count">{{ profiles.len() }}</span></div>
+            <table class="t">
+              <colgroup><col style="width:260px"><col style="width:240px"><col><col style="width:200px"><col style="width:36px"></colgroup>
+              <thead><tr><th>E-mail</th><th>Nombre</th><th>Cargo</th><th>Para envíos nuevos</th><th class="col-act"><span class="sr-only">Acciones</span></th></tr></thead>
+              <tbody>
+              {%- for p in profiles %}
+              <tr><td>{{ p.email }}</td><td>{{ p.name_f.html()|safe }}</td><td>{{ p.title_f.html()|safe }}</td>
+                <td>{% if p.is_default %}<span class="tag info">Predeterminado</span>{% else %}<form method="post" action="/admin/mail/profiles/{{ p.email|urlencode }}"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><input type="hidden" name="_method" value="PATCH"><input type="hidden" name="is_default" value="1"><button class="btn btn-sm btn-quiet" type="submit">Usar este</button></form>{% endif %}</td>
+                <td class="col-act"><button class="row-act" type="button" data-menu="menu-profile-{{ loop.index }}" aria-label="Acciones de la fila" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+              {%- endfor %}
+              <tr class="add-row"><td><input class="field" name="email" form="pr-add" aria-label="E-mail nuevo" placeholder="nombre@ejemplo.com" value="{{ new_profile.email }}"{% if new_profile.error.is_some() %} aria-invalid="true" aria-describedby="pr-err"{% endif %} required></td><td><input class="field" name="name" form="pr-add" aria-label="Nombre" placeholder="Nombre" value="{{ new_profile.name }}"></td><td><input class="field" name="title" form="pr-add" aria-label="Cargo" placeholder="Cargo" value="{{ new_profile.title }}"></td><td></td><td class="col-act"><button class="btn btn-sm btn-icon" type="submit" form="pr-add" aria-label="Añadir remitente"><svg class="i i-sm"><use href="#i-plus"/></svg></button></td></tr>
+              </tbody>
+            </table>
+            <form id="pr-add" method="post" action="/admin/mail/profiles"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"></form>
+            {%- if let Some(m) = new_profile.error %}
+            <div class="field-error ma-pad" id="pr-err" role="alert"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ m }}</div>
+            {%- endif %}
+          </div>
+          </div>
+      </div>
+      {%- for p in profiles %}
+      <div class="menu" id="menu-profile-{{ loop.index }}" popover role="menu">
+        {%- if p.is_default %}
+        <div class="menu-note">Predeterminado: no se quita</div>
+        {%- else if p.used > 0 %}
+        <div class="menu-note">Lo usa{% if p.used != 1 %}n{% endif %} {{ p.used }} envío{% if p.used != 1 %}s{% endif %}: no se quita</div>
+        {%- else %}
+        <form method="post" action="/admin/mail/profiles/{{ p.email|urlencode }}"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><input type="hidden" name="_method" value="DELETE"><button type="submit" role="menuitem" class="danger act-remove"><svg class="i"><use href="#i-trash"/></svg>Quitar remitente</button></form>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+      <dialog class="dlg" id="dlg-nueva-plantilla" aria-labelledby="dlg-nueva-plantilla-t">
+        <form method="post" action="/admin/mail/templates"><input type="hidden" name="_csrf" value="{{ shell.csrf }}">
+        <div class="dlg-head"><h2 id="dlg-nueva-plantilla-t">Nueva plantilla</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="dlg-body"><div class="form">
+          <label for="nt-n" class="req">Nombre</label><div class="field-wrap"><input class="field" id="nt-n" name="name" required{% if let Some(m) = new_template_error %} aria-invalid="true" aria-describedby="nt-n-err"><div class="field-error" id="nt-n-err"><svg class="i i-sm"><use href="#i-alert"/></svg>{{ m }}</div>{% else %}><div class="field-hint">Por ejemplo «Aviso de examen».</div>{% endif %}</div>
+        </div><p class="field-hint">Empieza con un diseño sencillo: saludo, mensaje y firma.</p></div>
+        <div class="dlg-foot"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Crear</button></div>
+        </form>
+      </dialog>
+{% endblock %}

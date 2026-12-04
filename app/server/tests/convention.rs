@@ -513,7 +513,7 @@ fn t08_10_sent_batch_is_not_editable() {
     let conn = seeded();
     let sent: String = one(&conn, "SELECT uuid FROM mail_batches WHERE serial = ?1", "47");
     let draft: String = one(&conn, "SELECT uuid FROM mail_batches WHERE serial = ?1", "44");
-    assert!(matches!(policy::ap06_batch_editable(&conn, &sent), Err(DomainError::InUse(_))));
+    assert!(matches!(policy::ap06_batch_editable(&conn, &sent), Err(DomainError::BatchLocked(_))));
     assert_eq!(policy::ap06_batch_editable(&conn, &draft), Ok(()));
 }
 
