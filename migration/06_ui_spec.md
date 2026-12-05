@@ -392,11 +392,13 @@ No SSN field exists (D-06).
 
 - Readiness: behavior-ready. Routes: `GET /reports`, `GET /reports/{code}`. Source: `objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt` (and 68, merged).
 - Criteria form per report (years, date range, certifications, number of courses left `left`, BR-RPT-07) in the query string (D-33); report years come from the data (BR-RPT-11). 8 reports (05 appendix §2). Each result page has print CSS.
+- Built (I5): launcher list on the left (grouped Estudiantes, Cursos especializados, Cursos cortos), criteria block and result block on the right. "Ver reporte" submits a GET form; "Borrar criterios" opens the report without criteria. "Imprimir" opens the matching UI-35 page with the same criteria, or prints the result block (launcher and criteria do not print). A text column with the same value on every row moves to the count line. Empty: "Sin resultados" with the reason.
 
 ### UI-24 Panel de matrículas (enrollment dashboard)
 
 - Readiness: inventory-only (charts not specified by the owner, D-17). Route: `GET /dashboard/enrollments`. Source: layouts MBS 75, 76, 77, 78, 139, 141.
 - Year range; counts per status and per offering type (BR-RPT-02, D-13 default); revenue by payer (BR-RPT-03). Charts as inline SVG drawn on the server (no chart library).
+- Built (I5) on the D-13 and D-17 defaults: year range pickers (htmx, no button); four tiles (enrollments, active, drops and cancellations, revenue); "Matrículas por año" bars; "Ingresos por pagador" bars with the split by type; a table per year. Cancelled date rows do not count. The M1 "borrador" banner is not shown (promo rule: no unfinished marks on screen); the open question stays in this file.
 
 ### UI-25 Envíos (mail batches)
 
@@ -507,11 +509,13 @@ No SSN field exists (D-06).
 - Shared print frame: screen toolbar (Imprimir, Volver) hidden in `@media print`; letter size; page breaks per registration (`break-after: page` where the layout had a sub-summary with page break); logo and signer from `app_settings`; fixed texts from `document_templates` (D-18). Badges, labels and tickets use a CSS grid with the label size in mm; quantity from `?qty=` (BR-RPT-10). Hotel-only filter default on, with a toggle (OD-07-01).
 - Lista de Facturación layout: header (org, event, "Lista de Facturación"); per registration: number, name, invoice, status, company, plan; item table (activity, start, end, cost, people, total); totals per registration and grand total (BR-REG-04, BR-REG-05).
 - States: no records -> a message page "No hay registros para imprimir" (changed: some source scripts close the window with no message, for example MBA 60 and 61, BR-RPT-01; OP-RPT-01).
+- Built (I5): one template, `templates/print/frame.html`, for all 72 pages. Toolbar (not printed): "Impreso" picker (the pages of the same scope and group), scope picker (convention or date row), "Cantidad" with "Actualizar" on label and ticket pages, "Solo registros con hotel" toggle on the BR-RPT-04 pages, a count ("60 registros", "75 etiquetas · 3 hojas") and the paper size. Body shapes: report sheets, Lista de Facturación blocks (also the invoices, one per page), letters, certificates (double frame), label sheets. Label stocks in mm: address 66.7 × 25.4 (30 per sheet), badge 101.6 × 76.2 (6), large 101.6 × 50.8 (10), bottle 101.6 × 33.9 (14), ticket 88.9 × 50.8 (10); label sheets print with a 0 mm page margin. Plan registrations show a "Plan" line with the plan price; the plan's items read "en plan". Entry points: UI-09 "Imprimir ▾" and "Exportar contabilidad (CSV)…" dialog (items checked, plan items in), UI-06 and UI-05 "Lista de facturación", UI-14 and UI-16 "Imprimir", UI-15 "Transcripción", "Imprimir ficha" and "Certificado", UI-21 "Imprimir ▾" per kind.
 
 ### UI-35 Impresos de la escuela (school print pages)
 
 - Readiness: behavior-ready. Route: `GET /print/school/{doc}`. 47 pages (05 appendix §1): enrollment lists, attendance sheets, policies and acknowledgments, letters, certificates, labels, transcript, affiliate lists, graduates.
 - Same print frame as UI-34. Spanish dates and lists use `format_date_es_long` and `list_to_sentence_es` (BR-RPT-08). White-text hiding on `Print Estudiante` becomes conditional rendering (D-39).
+- Built (I5): letters, policies, acknowledgments and certificates take their text from `document_templates` (UI-30; 12 new codes, `print::texts`); signer, signer title and place (`org.city`, migration 0005) from `app_settings`; dates from the calendar and certification rows. Policies print one copy per enrolled student ("Copia de …"); acknowledgments add the student's signature and date lines. A column with the same value on every row (payer, status) moves to the key-value block. The SSN policy layout (MBS 85) prints as "Política de privacidad del expediente" (D-06: no SSN in the demo).
 
 ## Design system and responsive decisions
 

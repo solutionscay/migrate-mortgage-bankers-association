@@ -201,13 +201,13 @@ Kind: `page` (full page, or fragment with `HX-Request`), `partial` (HTMX fragmen
 
 | Method | Path | Kind | Operation | Screen | Policy | Notes |
 |---|---|---|---|---|---|---|
-| GET | `/reports` | page | none | UI-23 | AP-10 | Report launcher with a criteria form (D-33: criteria live in the query string, not in global fields). |
-| GET | `/reports/{code}` | page | OP-RPT-03 | UI-23 | AP-10 | 8 school admin reports (18 source scripts; 10 retired, D-17, D-22); codes in `05_api_design_appendix.md` §2. HTML with print CSS. |
-| GET | `/dashboard/enrollments` | page | OP-RPT-05 | UI-24 | AP-10 | Live counts and revenue (D-17). |
-| GET | `/print/convention/{doc}` | print | OP-RPT-01 | UI-34 | AP-10 | 25 convention print pages (appendix §1). `?event=`, `?registration=`, `?event_item=`, `?sponsor=`, `?qty=`, `?hotel_only=1` (OD-07-01). |
-| GET | `/print/school/{doc}` | print | OP-RPT-02 | UI-35 | AP-10 | 47 school print pages (appendix §1). `?student=`, `?calendar=`, `?student_certification=`, `?affiliate=`, `?qty=`. |
-| GET | `/exports/accounting.csv` | file | OP-RPT-04 | UI-09 | AP-10 | `?event=&items=&plan_items=`; one row per registration, one column per picked event item, plan items in or out, + total row (BR-RPT-12, audit fix). Replaces layout `virtual_table`. |
-| GET | `/exports/csbs.csv` | file | OP-RPT-04 | UI-21 | AP-10 | Short-course CE export (BR-RPT-06); constants from `app_settings`. |
+| GET | `/reports` | page | none | UI-23 | AP-10 | Report launcher with a criteria form (D-33: criteria live in the query string, not in global fields). Opens the first report (built I5). |
+| GET | `/reports/{code}` | page | OP-RPT-03 | UI-23 | AP-10 | 8 school admin reports (18 source scripts; 10 retired, D-17, D-22); codes in `05_api_design_appendix.md` §2. HTML with print CSS. Criteria: `?cert=` (repeatable), `?left=`, `?from=` (candidates); `?year=`; `?from_year=&to_year=`. Years come from the class dates (BR-RPT-11). A result links to its print page when one exists. |
+| GET | `/dashboard/enrollments` | page | OP-RPT-05 | UI-24 | AP-10 | Live counts and revenue (D-17). `?from_year=&to_year=`, default the last five years with data up to this year. Cancelled date rows do not count. |
+| GET | `/print/convention/{doc}` | print | OP-RPT-01 | UI-34 | AP-10 | 25 convention print pages (appendix §1). `?event=` (default: the next active event; a `?registration=` alone takes its own event), `?registration=`, `?event_item=`, `?sponsor=`, `?qty=` (1 to 1000), `?hotel_only=1\|0` (default on for badges, confirmation letters, package labels and the convencionista list, OD-07-01). A registration, item or sponsor of another event gives the empty page. Unknown doc: 404. |
+| GET | `/print/school/{doc}` | print | OP-RPT-02 | UI-35 | AP-10 | 47 school print pages (appendix §1). `?student=`, `?calendar=` (the date row of the page's kind; default: a confirmed row with the most enrollments), `?student_certification=` (certificate: only when graduated, else the empty page), `?affiliate=`, `?year=`, and the candidate criteria of `/reports`. |
+| GET | `/exports/accounting.csv` | file | OP-RPT-04 | UI-09 | AP-10 | `?event=&items=&plan_items=`; `items` repeatable or a comma list (none: every item); `plan_items=0\|1` (default 1). One row per registration with a picked line, sorted by number; two columns per picked event item (tickets, total); a Total column; a total row that sums every column (BR-RPT-12, audit fix). UTF-8 with BOM, CRLF. Replaces layout `virtual_table`. Picked in a dialog on UI-09 ("Exportar contabilidad"). |
+| GET | `/exports/csbs.csv` | file | OP-RPT-04 | UI-21 | AP-10 | Short-course CE export (BR-RPT-06); constants from `app_settings`. `?calendar=` (none: every short-course date); cancelled enrollments left out. Columns: State, Provider ID, Course ID, Offering Start Date, Offering End Date, Begin Time, Postal Code, NMLS ID, Student Name, Course Title. |
 
 ### MAIL
 
