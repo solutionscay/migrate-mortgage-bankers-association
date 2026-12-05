@@ -1,0 +1,5 @@
+            <table class="lf-items">
+              <colgroup><col><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:10%"><col style="width:5%"><col style="width:11%"></colgroup>
+              <thead><tr><th>Actividad</th><th colspan="2">Comienza</th><th colspan="2">Termina</th><th class="money">Costo</th><th class="num">Pers.</th><th class="money">Total</th></tr></thead>
+              <tbody>{% for x in r.lines %}<tr><td><span class="lf-type">{{ x.kind }}</span> · {{ x.name }}</td><td>{{ x.d1 }}</td><td class="lf-time">{{ x.t1 }}</td><td>{{ x.d2 }}</td><td class="lf-time">{{ x.t2 }}</td><td class="money">{{ self.usd(x.cost) }}</td><td class="num">{{ x.qty }}</td><td class="money">{% if x.in_plan %}<span class="lf-type">en plan</span>{% else %}{{ self.usd(x.total) }}{% endif %}</td></tr>{% endfor %}</tbody>
+            </table>

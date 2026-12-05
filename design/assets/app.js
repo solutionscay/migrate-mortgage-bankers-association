@@ -494,4 +494,16 @@
     const sel = $("[data-ob-list] tr[aria-selected=true]");
     if (sel) sel.scrollIntoView({ block: "nearest" });
   });
+
+  // ---- I5 print pages: the Imprimir button and the pickers that open another page ----
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-print]");
+    if (!b) return;
+    e.preventDefault();
+    window.print();
+  });
+  document.addEventListener("change", (e) => {
+    const s = e.target.closest && e.target.closest("select[data-go]");
+    if (s && s.value) location.href = s.value;
+  });
 })();

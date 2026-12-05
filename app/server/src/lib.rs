@@ -16,8 +16,11 @@ pub mod config;
 pub mod convention;
 pub mod db;
 pub mod error;
+pub mod exports;
 pub mod home;
 pub mod mail;
+pub mod print;
+pub mod reports;
 pub mod school;
 pub mod seed;
 pub mod sys;
@@ -71,6 +74,9 @@ pub fn router(state: AppState) -> Router {
         .merge(convention::routes::routes())
         .merge(school::routes::routes())
         .merge(mail::routes::routes())
+        .merge(print::routes())
+        .merge(reports::routes())
+        .merge(exports::routes())
         .nest("/admin", admin)
         .fallback(error::not_found)
         .layer(from_fn_with_state(state.clone(), auth::csrf_guard))

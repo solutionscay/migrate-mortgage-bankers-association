@@ -11,7 +11,7 @@
         <a class="btn" href="/grades/import"><svg class="i"><use href="#i-upload"/></svg>Importar notas</a>
         {%- endif %}
         {%- if !calendar.is_empty() %}
-        <span class="split"><button class="btn" type="button" data-menu="menu-mat-print"><svg class="i"><use href="#i-print"/></svg>Imprimir</button><button class="btn" type="button" data-menu="menu-mat-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
+        <span class="split"><a class="btn" href="/print/school/{{ self.print_links()[0].0 }}?calendar={{ self.cal_q() }}"><svg class="i"><use href="#i-print"/></svg>Imprimir</a><button class="btn" type="button" data-menu="menu-mat-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
         <a class="btn btn-primary" href="/enrollments/{{ self.slug() }}/new?calendar={{ self.cal_q() }}"><svg class="i"><use href="#i-plus"/></svg>Matricular</a>
         {%- endif %}
       </div>
@@ -59,7 +59,7 @@
           </table>
         </div>
         {%- endif %}
-        <p class="field-hint" style="margin-top:8px">{% if self.is_short() %}CSV CSBS en Imprimir. {% endif %}{% if self.is_course() %}Importar notas actualiza esta fecha por serial. {% endif %}Una matrícula con pago no se borra: se da de baja.</p>
+        <p class="field-hint" style="margin-top:8px">{% if self.is_short() %}El archivo CSBS está en el menú de Imprimir. {% endif %}{% if self.is_course() %}Importar notas actualiza esta fecha por serial. {% endif %}Una matrícula con pago no se borra: se da de baja.</p>
         {%- for l in lines %}
         <div class="menu" id="menu-enr-{{ l.n }}" popover role="menu">
           {%- if l.paid > 0 %}<div class="menu-note">Con pago: se da de baja, no se borra</div>{% endif %}
@@ -85,15 +85,10 @@
         {%- if !calendar.is_empty() %}
         <div class="menu" id="menu-mat-print" popover role="menu">
           <div class="menu-note">Impresos de esta fecha</div>
-          <a role="menuitem" href="/print/school/lista-de-matricula?calendar={{ self.cal_q() }}">Lista de matrícula</a>
-          <a role="menuitem" href="/print/school/listado-por-compania?calendar={{ self.cal_q() }}">Listado por compañía</a>
-          <a role="menuitem" href="/print/school/lista-de-facturacion?calendar={{ self.cal_q() }}">Lista de facturación</a>
-          <a role="menuitem" href="/print/school/hoja-de-asistencia?calendar={{ self.cal_q() }}">Hoja de asistencia</a>
-          <a role="menuitem" href="/print/school/lista-para-puerta?calendar={{ self.cal_q() }}">Lista para puerta</a>
-          {%- if self.is_course() %}<a role="menuitem" href="/print/school/carta-de-notas?calendar={{ self.cal_q() }}">Carta indicando notas</a>{% endif %}
-          <a role="menuitem" href="/print/school/certificados?calendar={{ self.cal_q() }}">Certificados</a>
-          <a role="menuitem" href="/print/school/etiquetas?calendar={{ self.cal_q() }}">Etiquetas</a>
-          {%- if self.is_short() %}<a role="menuitem" href="/exports/csbs.csv?calendar={{ self.cal_q() }}">CSV CSBS</a>{% endif %}
+          {%- for (slug, label) in self.print_links() %}
+          <a role="menuitem" href="/print/school/{{ slug }}?calendar={{ self.cal_q() }}"><svg class="i"><use href="#i-print"/></svg>{{ label }}</a>
+          {%- endfor %}
+          {%- if self.is_short() %}<a role="menuitem" href="/exports/csbs.csv?calendar={{ self.cal_q() }}" download><svg class="i"><use href="#i-file"/></svg>Exportar CSBS (CSV)</a>{% endif %}
         </div>
         {%- endif %}
         {{ dialog|safe }}

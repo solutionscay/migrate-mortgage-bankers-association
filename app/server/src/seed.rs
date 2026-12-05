@@ -216,6 +216,12 @@ pub fn run_in(conn: &mut Connection, seed: u64, data_dir: Option<&std::path::Pat
     seed_settings_and_activity(&tx, &g, &school, &convention, &mail)?;
     tx.commit()?;
 
+    // I5: graduates and certification candidates for the reports and the certificate. Its own generator, so the
+    // data above stays as it was.
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    school_data::seed_graduates(&tx, &mut Gen::new(seed ^ 0x15))?;
+    tx.commit()?;
+
     db::integrity_check(conn)?;
     db::foreign_key_check(conn)?;
 
@@ -735,8 +741,26 @@ fn seed_convention(tx: &Transaction, g: &mut Gen, files: &mut Vec<SeedFile>) -> 
     // Synthetic registrations: #1201..#1282 for 2027 and the Foro de Otoño, older numbers for past events.
     let mut number = 1200i64;
     let mut old_number = 1000i64;
+    let mut used: Vec<(usize, usize)> = named.iter().map(|r| (r.event, r.person)).collect();
     for _ in 0..110 {
         let ei = *g.pick(&[0usize, 0, 0, 0, 0, 1, 2, 3, 3, 4, 5]);
+        let mut person = g.range(8, people.len() as i64 - 1) as usize;
+        // One registration per person and event: take the next free person (I5 print pages list people once).
+        let mut ei = ei;
+        // The last two people never register (a person with no registration, UI-04 and OP-PPL-02).
+        let pool = people.len() - 10;
+        let free = |ei: usize, used: &[(usize, usize)], from: usize| {
+            (0..pool).map(|k| 8 + (from - 8 + k) % pool).find(|p| !used.contains(&(ei, *p)))
+        };
+        match free(ei, &used, person) {
+            Some(p) => person = p,
+            None => {
+                // The event is full of distinct people: the registration goes to the autumn forum instead.
+                ei = 1;
+                person = free(ei, &used, person).unwrap_or(person);
+            }
+        }
+        used.push((ei, person));
         let n = if ei <= 1 && number < 1282 {
             number += 1;
             number
@@ -744,7 +768,6 @@ fn seed_convention(tx: &Transaction, g: &mut Gen, files: &mut Vec<SeedFile>) -> 
             old_number += 1;
             old_number
         };
-        let person = g.range(8, people.len() as i64 - 1) as usize;
         let event_plans: Vec<&str> = plans.iter().filter(|p| p.0 == ei).map(|p| p.1).collect();
         let plan = if g.chance(0.6) && !event_plans.is_empty() { Some(*g.pick(&event_plans)) } else { None };
         let status = if EVENTS[ei].4 == "Inactivo" {

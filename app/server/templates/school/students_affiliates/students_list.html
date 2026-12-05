@@ -6,7 +6,7 @@
       <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/students">Escuela</a><span class="sep">/</span><span>Estudiantes</span></div>
       <h1 class="title"><b>Estudiantes</b> <span class="sub">· {{ n(results.total_all) }} en total, {{ n(active) }} activo{% if active != 1 %}s{% endif %}</span></h1>
       <div class="actions">
-        <span class="split"><button class="btn" type="button" data-menu="menu-est-print"><svg class="i"><use href="#i-print"/></svg>Imprimir</button><button class="btn" type="button" data-menu="menu-est-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
+        <span class="split"><a class="btn" href="/print/school/lista-de-estudiantes-activos"><svg class="i"><use href="#i-print"/></svg>Imprimir</a><button class="btn" type="button" data-menu="menu-est-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
         <a class="btn btn-primary" href="/students/new" data-open="dlg-nuevo"><svg class="i"><use href="#i-plus"/></svg>Nuevo estudiante</a>
       </div>
     </div>
@@ -25,9 +25,10 @@
         {{ results.render().unwrap_or_default()|safe }}
         <p class="field-hint" style="margin-top:8px">ACTIVO: tiene una matrícula de curso en una fecha Confirmado.</p>
         <div class="menu" id="menu-est-print" popover role="menu">
-          <div class="menu-note">Impresos de Escuela (Reportes)</div>
-          <a role="menuitem" href="/reports">Lista de estudiantes activos</a>
-          <a role="menuitem" href="/reports">Transcripción de créditos</a>
+          <a role="menuitem" href="/print/school/lista-de-estudiantes-activos"><svg class="i"><use href="#i-print"/></svg>Lista de estudiantes activos</a>
+          <a role="menuitem" href="/print/school/transcripcion-de-creditos"><svg class="i"><use href="#i-print"/></svg>Transcripciones de estudiantes activos</a>
+          <a role="menuitem" href="/print/school/candidatos-para-certificacion"><svg class="i"><use href="#i-print"/></svg>Candidatos a certificación</a>
+          <a role="menuitem" href="/print/school/estudiantes-graduados"><svg class="i"><use href="#i-print"/></svg>Estudiantes graduados</a>
         </div>
 {% include "school/students_affiliates/new_student_dialog.html" %}
       </div>

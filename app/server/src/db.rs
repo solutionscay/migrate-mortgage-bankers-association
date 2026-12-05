@@ -16,6 +16,7 @@ pub const MIGRATIONS: &[(i64, &str, &str)] = &[
     (2, "0002_door_no_asistio", include_str!("../migrations/0002_door_no_asistio.sql")),
     (3, "0003_student_status_last_course", include_str!("../migrations/0003_student_status_last_course.sql")),
     (4, "0004_mail_template_name", include_str!("../migrations/0004_mail_template_name.sql")),
+    (5, "0005_print_settings", include_str!("../migrations/0005_print_settings.sql")),
 ];
 
 #[derive(Debug)]
@@ -228,7 +229,12 @@ mod tests {
         .unwrap();
         assert_eq!(
             migrate(&mut conn).unwrap(),
-            ["0002_door_no_asistio", "0003_student_status_last_course", "0004_mail_template_name"]
+            [
+                "0002_door_no_asistio",
+                "0003_student_status_last_course",
+                "0004_mail_template_name",
+                "0005_print_settings"
+            ]
         );
         let n = |sql: &str| conn.query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
         assert_eq!(n("SELECT COUNT(*) FROM registration_items WHERE registration_uuid = 'r'"), 1);
@@ -293,7 +299,10 @@ mod tests {
             .unwrap()
         };
         let before = rows(&conn);
-        assert_eq!(migrate(&mut conn).unwrap(), ["0003_student_status_last_course", "0004_mail_template_name"]);
+        assert_eq!(
+            migrate(&mut conn).unwrap(),
+            ["0003_student_status_last_course", "0004_mail_template_name", "0005_print_settings"]
+        );
         assert_eq!(rows(&conn), before, "no data changes");
         assert_eq!(status(&conn, "baja"), ("INACTIVO".to_owned(), Some("2026-09-14".to_owned())));
         assert_eq!(status(&conn, "ok"), ("ACTIVO".to_owned(), Some("2026-09-14".to_owned())));

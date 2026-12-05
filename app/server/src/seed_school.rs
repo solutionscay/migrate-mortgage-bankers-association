@@ -4,7 +4,7 @@
 //! synthetic rows, no SSN (D-06: there is no column).
 
 use super::{ascii, Gen, School, CITIES, FIRST, LAST, SEED_ACTOR};
-use rusqlite::{params, Transaction};
+use rusqlite::{params, OptionalExtension, Transaction};
 
 /// design/afiliados.html: (account, name, business, membership, city, phone, status).
 const AFFILIATES: &[(i64, &str, &str, &str, &str, &str, &str)] = &[
@@ -608,4 +608,125 @@ pub(super) fn seed_school(tx: &Transaction, g: &mut Gen) -> rusqlite::Result<Sch
         first_course: (COURSES[0].0.to_owned(), "18/1/2027".to_owned()),
         seminar_enrollment,
     })
+}
+
+/// I5 (BR-RPT-07, OP-CRT-03): a graduating class of Originador Hipotecario (COH) on 2026-06-30, with Elena; one
+/// student who completed every course but has no graduation date yet; and five candidates with one course left
+/// (Suscripción de Préstamos FHA, offered again on 2027-01-18). Passing grades go on the completed date rows of the
+/// required courses: an existing enrollment there gets a passing score, else the student is enrolled there.
+pub(super) fn seed_graduates(tx: &Transaction, g: &mut Gen) -> rusqlite::Result<()> {
+    let a = SEED_ACTOR;
+    let at = g.at(0);
+    let coh: String = tx.query_row("SELECT uuid FROM certifications WHERE certification = 'COH'", [], |r| r.get(0))?;
+    let required: Vec<String> = {
+        let mut st = tx.prepare(
+            "SELECT course_uuid FROM certification_requirements WHERE certification_uuid = ?1 AND type = 'Requisito'",
+        )?;
+        let rows = st.query_map([&coh], |r| r.get(0))?;
+        rows.collect::<Result<_, _>>()?
+    };
+    let fha: String =
+        tx.query_row("SELECT uuid FROM courses WHERE course = 'Suscripción de Préstamos FHA'", [], |r| r.get(0))?;
+    // Synthetic students, the furthest along first.
+    let order: Vec<(String, bool)> = {
+        let mut st = tx.prepare(
+            "SELECT s.uuid, EXISTS (SELECT 1 FROM enrollments_course e WHERE e.student_uuid = s.uuid AND e.course_uuid = ?2
+                                     AND e.puntuacion > 69)
+               FROM students s JOIN v_student_certification_progress p ON p.student_uuid = s.uuid AND p.certification_uuid = ?1
+              WHERE CAST(s.student_id AS INTEGER) >= 5000 AND p.graduation_date IS NULL
+              ORDER BY p.completed DESC, CAST(s.student_id AS INTEGER)",
+        )?;
+        let rows = st.query_map(params![coh, fha], |r| Ok((r.get(0)?, r.get(1)?)))?;
+        rows.collect::<Result<_, _>>()?
+    };
+    let graduates: Vec<&String> = order.iter().take(6).map(|x| &x.0).collect();
+    let ready = &order[6].0;
+    let candidates: Vec<&String> = order.iter().skip(7).filter(|x| !x.1).take(5).map(|x| &x.0).collect();
+    let next = |col: &str| -> rusqlite::Result<i64> {
+        tx.query_row(&format!("SELECT COALESCE(MAX({col}), 0) + 1 FROM enrollments_course"), [], |r| r.get(0))
+    };
+    let pass = |student: &str, course: &str, g: &mut Gen| -> rusqlite::Result<()> {
+        let done: bool = tx.query_row(
+            "SELECT EXISTS (SELECT 1 FROM enrollments_course WHERE student_uuid = ?1 AND course_uuid = ?2 AND puntuacion > 69)",
+            [student, course],
+            |r| r.get(0),
+        )?;
+        if done {
+            return Ok(());
+        }
+        let score = g.range(76, 97);
+        let existing: Option<String> = tx
+            .query_row(
+                "SELECT e.uuid FROM enrollments_course e JOIN calendar_course c ON c.uuid = e.course_calendar_uuid
+                  WHERE e.student_uuid = ?1 AND e.course_uuid = ?2 AND c.status = 'Completado' AND e.status = 'ACTIVO'",
+                [student, course],
+                |r| r.get(0),
+            )
+            .optional()?;
+        if let Some(e) = existing {
+            tx.execute(
+                "UPDATE enrollments_course SET puntuacion = ?1, promedio_final = ?1, pago = costo,
+                   fecha_de_pago = COALESCE(fecha_de_pago, (SELECT MIN(d.date) FROM calendar_course_dates d
+                                                             WHERE d.calendar_course_uuid = course_calendar_uuid))
+                 WHERE uuid = ?2",
+                params![score, e],
+            )?;
+            return Ok(());
+        }
+        // The latest completed date row of the course.
+        let (cal, first, member, ind): (String, String, i64, i64) = tx.query_row(
+            "SELECT c.uuid, MIN(d.date), c.cost_member, c.cost_individual FROM calendar_course c
+               JOIN calendar_course_dates d ON d.calendar_course_uuid = c.uuid
+              WHERE c.course_uuid = ?1 AND c.status = 'Completado' GROUP BY c.uuid ORDER BY MIN(d.date) DESC LIMIT 1",
+            [course],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )?;
+        let is_member: bool = tx.query_row(
+            "SELECT COALESCE(a.cust_type = 'ACTIVO', 0) FROM students s LEFT JOIN affiliates a ON a.uuid = s.member_uuid
+              WHERE s.uuid = ?1",
+            [student],
+            |r| r.get(0),
+        )?;
+        let price = if is_member { member } else { ind };
+        let (serial, id_num, invoice) = (next("serial")?, next("id_num")?, next("invoice_num")?);
+        tx.execute(
+            "INSERT INTO enrollments_course (uuid, serial, student_uuid, course_uuid, course_calendar_uuid, costeado_por, costo, pago,
+               id_num, invoice_num, fecha_de_pago, puntuacion, status, promedio_final, created_at, created_by, modified_at, modified_by)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7, ?8, ?9, ?10, ?11, 'ACTIVO', ?11, ?12, ?13, ?12, ?13)",
+            params![
+                g.uuid(),
+                serial,
+                student,
+                course,
+                cal,
+                if is_member { "COMPAÑIA" } else { "INDIVIDUAL" },
+                price,
+                id_num,
+                invoice,
+                first,
+                score,
+                at,
+                a
+            ],
+        )?;
+        Ok(())
+    };
+    for s in graduates.iter().copied().chain(std::iter::once(ready)) {
+        for c in &required {
+            pass(s, c, g)?;
+        }
+    }
+    for s in &candidates {
+        for c in required.iter().filter(|c| **c != fha) {
+            pass(s, c, g)?;
+        }
+    }
+    for s in &graduates {
+        tx.execute(
+            "UPDATE student_certifications SET graduation_date = '2026-06-30', modified_at = ?1, modified_by = ?2
+              WHERE student_uuid = ?3 AND certification_uuid = ?4",
+            params![at, a, s, coh],
+        )?;
+    }
+    Ok(())
 }

@@ -1,0 +1,75 @@
+{#- UI-23 Reportes administrativos: launcher, criteria form (query string, D-33), result. Print: only the result. -#}
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+{% block body_state %} class="report-page"{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/students">Escuela</a><span class="sep">/</span><span>Reportes</span></div>
+      <h1 class="title"><b>Reportes administrativos</b> <span class="sub">· {{ def.title }}{% if def.group != "Estudiantes" %} · {{ def.group|lower }}{% endif %}</span></h1>
+      <div class="actions">
+        <a class="btn" href="/dashboard/enrollments"><svg class="i"><use href="#i-list"/></svg>Panel de matrículas</a>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner">
+        <div class="rp-grid">
+          <div class="block rp-side">
+            <div class="block-head"><h3>Reportes</h3></div>
+            <table class="t"><tbody>
+              {%- for g in self.groups() %}
+              <tr><th class="sch-grp">{{ g }}</th></tr>
+              {%- for r in self.in_group(g) %}
+              <tr{% if r.code == def.code %} aria-selected="true"{% endif %}><td><a href="/reports/{{ r.code }}"{% if r.code == def.code %} aria-current="page"{% endif %}>{{ r.title }}</a></td></tr>
+              {%- endfor %}
+              {%- endfor %}
+            </tbody></table>
+          </div>
+          <div class="rp-main">
+            {%- if !def.crits.is_empty() %}
+            <form class="block rp-criteria" method="get" action="/reports/{{ def.code }}">
+              <div class="block-head"><h3>{{ def.title }}</h3><span class="count">{{ def.help }}</span></div>
+              <div class="block-body rp-crit">
+                {%- if self.has(Crit::Certs) %}
+                <fieldset class="rp-set"><legend>Certificaciones</legend>
+                  {%- for (code, label, on) in certs %}<label class="check"><input type="checkbox" name="cert" value="{{ code }}"{% if *on %} checked{% endif %}> {{ label }}</label>{% endfor %}
+                  <span class="field-hint">Ninguna marcada: todas.</span>
+                </fieldset>
+                {%- endif %}
+                <div class="form">
+                  {%- if self.has(Crit::Left) %}
+                  <label for="rp-left">Cursos que faltan</label><div class="field-wrap"><input class="field num" id="rp-left" name="left" type="number" value="{{ left }}" min="0" max="20" style="width:96px"><div class="field-hint">Cursos requeridos que le faltan al estudiante.</div></div>
+                  {%- endif %}
+                  {%- if self.has(Crit::From) %}
+                  <label for="rp-desde">Último curso desde</label><div class="field-wrap"><input class="field" id="rp-desde" name="from" type="date" value="{{ from }}" style="width:170px"><div class="field-hint">Vacío: cualquier fecha.</div></div>
+                  {%- endif %}
+                  {%- if self.has(Crit::Year) %}
+                  <label for="rp-ano">Año</label><div class="field-wrap"><select class="field" id="rp-ano" name="year" style="width:160px">{% if def.code == "stu-graduados" %}<option value="">Todos los años</option>{% endif %}{% for y in years %}<option value="{{ y }}"{% if *y == year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+                  {%- endif %}
+                  {%- if self.has(Crit::YearRange) %}
+                  <label for="rp-de">Años</label><div class="field-wrap row"><select class="field" id="rp-de" name="from_year" aria-label="Desde" style="width:100px">{% for y in years %}<option value="{{ y }}"{% if *y == from_year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select><span class="muted">a</span><select class="field" name="to_year" aria-label="Hasta" style="width:100px">{% for y in years %}<option value="{{ y }}"{% if *y == to_year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+                  {%- endif %}
+                </div>
+              </div>
+              <div class="dlg-foot"><a class="btn" href="/reports/{{ def.code }}">Borrar criterios</a><button class="btn btn-primary" type="submit">Ver reporte</button></div>
+            </form>
+            {%- endif %}
+            <div class="block rp-result">
+              <div class="block-head"><h3>{% if def.crits.is_empty() %}{{ def.title }}{% else %}Resultado{% endif %}</h3><span class="count">{% if def.crits.is_empty() %}{{ def.help }} · {% endif %}{{ result.count }}</span>
+                <div class="row no-print">{% if !result.rows.is_empty() %}{% if let Some(h) = print_href %}<a class="btn btn-sm" href="{{ h }}"><svg class="i i-sm"><use href="#i-print"/></svg>Imprimir</a>{% else %}<button class="btn btn-sm" type="button" data-print><svg class="i i-sm"><use href="#i-print"/></svg>Imprimir</button>{% endif %}{% endif %}</div></div>
+              {%- if result.rows.is_empty() %}
+              <div class="empty"><svg class="i"><use href="#i-inbox"/></svg><h4>Sin resultados</h4><p>{{ result.empty }}</p></div>
+              {%- else %}
+              <div class="rp-table">
+              <table class="t">
+                <thead><tr>{% for (l, cl) in result.cols %}<th class="{{ cl }}">{{ l }}</th>{% endfor %}</tr></thead>
+                <tbody>{% for r in result.rows %}<tr>{% for (i, v) in r.iter().enumerate() %}<td class="{{ result.class(i) }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+                {%- if let Some(t) = result.total %}<tfoot><tr>{% for (i, v) in t.iter().enumerate() %}<td class="{{ result.class(i) }}">{{ v }}</td>{% endfor %}</tr></tfoot>{% endif %}
+              </table>
+              </div>
+              {%- endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+{% endblock %}

@@ -6,7 +6,7 @@
       <div class="crumbs"><a href="/people">Convención</a><span class="sep">/</span><a href="/registrations">Registros</a><span class="sep">/</span><span>#{{ h.number }}</span></div>
       <h1 class="title"><b>Registro</b> #{{ h.number }} · {{ h.name() }} <span class="sub">· {{ kind }}</span></h1>
       <div class="actions">
-        <div class="status-slot"><label for="r-st">Estatus</label><div style="width:150px">{{ status.html()|safe }}</div></div><a class="btn" href="/print/convention/lista-facturacion?registration={{ h.uuid }}"><svg class="i"><use href="#i-print"/></svg>Lista de facturación</a><button class="btn btn-icon" type="button" data-menu="menu-reg" aria-label="Más acciones del registro" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button>
+        <div class="status-slot"><label for="r-st">Estatus</label><div style="width:150px">{{ status.html()|safe }}</div></div><a class="btn" href="/print/convention/lista-de-facturacion?registration={{ h.uuid }}"><svg class="i"><use href="#i-print"/></svg>Lista de facturación</a><button class="btn btn-icon" type="button" data-menu="menu-reg" aria-label="Más acciones del registro" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button>
       </div>
     </div>
 {% endblock %}

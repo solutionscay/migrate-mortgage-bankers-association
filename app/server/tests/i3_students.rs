@@ -154,7 +154,7 @@ async fn ui15_student_page_and_tabs() {
     assert_eq!(html.matches(">Certificado</a>").count(), 1, "only the graduated certification (BR-CRT-04)");
     assert!(html.contains("Documentación de Cierre") && html.contains("hx-push-url=\"true\""));
     assert!(html.contains(&format!("href=\"/students/{id}/enrollments/seminar/new\"")));
-    assert!(html.contains(&format!("href=\"/students/{id}/transcript\"")));
+    assert!(html.contains(&format!("href=\"/print/school/transcripcion-de-creditos?student={id}\"")));
     assert!(!html.contains("Borrar estudiante"), "staff (AP-04)");
 
     let html = body(app.get(&format!("/students/{id}?tab=courses"), Some(&staff)).await).await;

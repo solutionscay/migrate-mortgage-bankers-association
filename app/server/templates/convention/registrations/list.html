@@ -33,7 +33,7 @@
         {% for r in rows %}
         <div class="menu" id="menu-reg-{{ r.uuid }}" popover role="menu">
           <a href="/registrations/{{ r.uuid }}" role="menuitem"><svg class="i"><use href="#i-file"/></svg>Abrir registro</a>
-          <a href="/print/convention/lista-facturacion?registration={{ r.uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Lista de facturación</a>
+          <a href="/print/convention/lista-de-facturacion?registration={{ r.uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Lista de facturación</a>
           {% if shell.is_admin %}<hr>
           <a href="/registrations/{{ r.uuid }}?open=dlg-borrar" role="menuitem" class="danger act-delete"><svg class="i"><use href="#i-trash"/></svg>Borrar registro…<span class="admin-mark">admin</span></a>{% endif %}
         </div>

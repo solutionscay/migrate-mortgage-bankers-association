@@ -1,0 +1,146 @@
+{#- The one print frame of UI-34 and UI-35 (I5). Screen: app shell, page bar with Volver and Imprimir, a toolbar of
+    pickers that does not print, then Letter-size sheets. Print: only the sheets (app.css "pages: print"). -#}
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body_state %} class="print-page"{% endblock %}
+{% block pagebar %}
+    <div class="pagebar">
+      <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="{{ module_href }}">{{ module_label }}</a><span class="sep">/</span><a href="{{ back.0 }}">{{ back.1 }}</a><span class="sep">/</span><span>{{ title }}</span></div>
+      <h1 class="title"><b>{{ title }}</b>{% if !scope_label.is_empty() %} <span class="sub">· {{ scope_label }}</span>{% endif %}</h1>
+      <div class="actions">
+        <a class="btn" href="{{ back.0 }}"><svg class="i"><use href="#i-chevron-left"/></svg>Volver</a>{% if !self.is_empty() %}<button class="btn btn-primary" type="button" data-print><svg class="i"><use href="#i-print"/></svg>Imprimir</button>{% endif %}
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+      <div class="content-inner pp-wrap">
+        <div class="toolbar no-print pp-toolbar">
+          {%- if docs.len() > 1 %}
+          <select class="field" data-go aria-label="Impreso" style="min-width:260px">{% for (u, l, s) in docs %}<option value="{{ u }}"{% if *s %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+          {%- endif %}
+          {%- if !scopes.is_empty() %}
+          <select class="field" data-go aria-label="{{ scope_aria }}" style="min-width:300px">{% for (u, l, s) in scopes %}<option value="{{ u }}"{% if *s %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+          {%- endif %}
+          {%- if let Some((q, hidden)) = qty %}
+          <form class="row pp-qty" method="get">
+            {%- for (k, v) in hidden %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+            <label for="pp-qty">Cantidad</label><input class="field num" id="pp-qty" name="qty" type="number" min="1" max="1000" value="{{ q }}" style="width:84px"><button class="btn" type="submit">Actualizar</button>
+          </form>
+          {%- endif %}
+          {%- if let Some((on, url)) = hotel %}
+          <a class="btn{% if *on %} btn-on{% endif %}" href="{{ url }}" aria-pressed="{{ on }}" role="button"><svg class="i"><use href="#i-check"/></svg>Solo registros con hotel</a>
+          {%- endif %}
+          <span class="spacer"></span>
+          {%- if !count.is_empty() %}<span class="pp-count">{{ count }}</span>{% endif %}
+          <span class="field-hint">{{ paper }} · la barra no se imprime</span>
+        </div>
+        {%- match body %}
+        {%- when Body::Empty %}
+        <div class="lf-paper lf-empty">
+          <div class="empty"><svg class="i"><use href="#i-print"/></svg><h4>No hay registros para imprimir</h4><p>{{ empty_text }}</p><a class="btn btn-sm" href="{{ back.0 }}">Volver</a></div>
+        </div>
+        {%- when Body::Sheets with (sheets) %}
+        {%- for s in sheets %}
+        <article class="lf-paper pp-sheet{% if s.break_before %} pp-break{% endif %}">
+          <header class="lf-head">
+            <div class="lf-org">{{ org }}</div>
+            <div class="lf-doc">{{ s.heading }}</div>
+            {%- if !s.sub.is_empty() %}<div class="lf-event">{{ s.sub }}</div>{% endif %}
+          </header>
+          {%- if !s.kv.is_empty() %}
+          <dl class="pp-kv">{% for (k, v) in s.kv %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+          {%- endif %}
+          {%- for sec in s.sections %}
+          <section class="pp-sec">
+            {%- if !sec.title.is_empty() %}<h6 class="pp-sec-title">{{ sec.title }}</h6>{% endif %}
+            <table class="lf-items pp-t">
+              <colgroup>{% for c in sec.cols %}<col{% if !c.width.is_empty() %} style="width:{{ c.width }}"{% endif %}>{% endfor %}</colgroup>
+              <thead><tr>{% for c in sec.cols %}<th class="{{ c.class }}">{{ c.label }}</th>{% endfor %}</tr></thead>
+              <tbody>{% for r in sec.rows %}<tr>{% for (i, v) in r.iter().enumerate() %}<td class="{{ sec.class(i) }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+              {%- if let Some(t) = sec.total %}
+              <tfoot><tr>{% for (i, v) in t.iter().enumerate() %}<td class="{{ sec.class(i) }}">{{ v }}</td>{% endfor %}</tr></tfoot>
+              {%- endif %}
+            </table>
+          </section>
+          {%- endfor %}
+          {%- if !s.note.is_empty() %}<p class="pp-note">{{ s.note }}</p>{% endif %}
+          <footer class="lf-foot">{{ printed }}</footer>
+        </article>
+        {%- endfor %}
+        {%- when Body::Billing with (b) %}
+        {%- if b.per_page %}
+        {%- for r in b.regs %}
+        <article class="lf-paper pp-sheet pp-inv{% if loop.index0 > 0 %} pp-break{% endif %}">
+          <header class="pp-inv-head">
+            <div><div class="lf-org">{{ org }}</div><div class="lf-event">{{ b.event }}</div></div>
+            <div class="pp-inv-doc"><b>{{ b.doc }}</b>{% if !r.invoice.is_empty() %}<span>Núm. {{ r.invoice }}</span>{% endif %}<span>Registro {{ r.number }}</span></div>
+          </header>
+          <div class="pp-inv-to">
+            <div><span class="k">{% if r.payer == "Afiliado" %}Facturar a{% else %}Cliente{% endif %}</span>{% for l in r.bill_to %}<div{% if loop.first %} class="strong"{% endif %}>{{ l }}</div>{% endfor %}</div>
+            <dl class="pp-kv"><dt>Convencionista</dt><dd>{{ r.name }}</dd><dt>Plan</dt><dd>{% if r.plan.is_empty() %}Sin plan{% else %}{{ r.plan }}{% endif %}</dd><dt>Estatus</dt><dd>{{ r.status }}</dd>{% if !r.guests.is_empty() %}<dt>Invitados</dt><dd>{{ r.guests }}</dd>{% endif %}</dl>
+          </div>
+          {% include "print/bill_items.html" %}
+          {%- if !r.payments.is_empty() %}
+          <section class="pp-sec"><h6 class="pp-sec-title">Pagos recibidos</h6>
+            <table class="lf-items pp-t"><colgroup><col style="width:22%"><col><col style="width:18%"></colgroup><thead><tr><th>Fecha</th><th>Forma de pago</th><th class="money">Monto</th></tr></thead>
+            <tbody>{% for (d, t, a) in r.payments %}<tr><td>{{ d }}</td><td>{{ t }}</td><td class="money">{{ self.usd(a) }}</td></tr>{% endfor %}</tbody></table>
+          </section>
+          {%- endif %}
+          <dl class="lf-totals"><dt>Total</dt><dd>{{ self.usd(r.total) }}</dd><dt>Total pago</dt><dd>{{ self.usd(r.paid) }}</dd><dt>Balance</dt><dd>{{ self.usd(r.balance) }}</dd></dl>
+          <footer class="lf-foot">{{ printed }}</footer>
+        </article>
+        {%- endfor %}
+        {%- else %}
+        <article class="lf-paper">
+          <header class="lf-head">
+            <div class="lf-org">{{ org.to_uppercase() }}</div>
+            <div class="lf-event">{{ b.event }}</div>
+            <div class="lf-doc">{{ b.doc }}</div>
+          </header>
+          {%- for r in b.regs %}
+          <section class="lf-reg">
+            <dl class="lf-meta">
+              <dt>Registro</dt><dd class="strong">{{ r.number }}</dd><dt>Nombre</dt><dd class="strong">{{ r.name }}</dd><dt>Factura</dt><dd>{{ r.invoice }}</dd><dt>Estatus</dt><dd class="strong">{{ r.status }}</dd>
+              <dt>Pagado por</dt><dd>{{ r.payer }}</dd><dt>Compañía</dt><dd class="strong">{{ r.company }}</dd><dt></dt><dd></dd><dt>Plan</dt><dd class="strong">{% if r.plan.is_empty() %}Sin plan{% else %}{{ r.plan }}{% endif %}</dd>
+            </dl>
+            {% include "print/bill_items.html" %}
+            <dl class="lf-totals"><dt>Total</dt><dd>{{ self.usd(r.total) }}</dd><dt>Total pago</dt><dd>{{ self.usd(r.paid) }}</dd><dt>Balance</dt><dd>{{ self.usd(r.balance) }}</dd></dl>
+          </section>
+          {%- endfor %}
+          {%- if let Some((n, total, paid, balance)) = b.grand %}
+          <dl class="lf-grand"><dt>Registros</dt><dd>{{ n }}</dd><dt>Gran total</dt><dd>{{ self.usd(total) }}</dd><dt>Total pago</dt><dd>{{ self.usd(paid) }}</dd><dt>Balance</dt><dd>{{ self.usd(balance) }}</dd></dl>
+          {%- endif %}
+          <footer class="lf-foot">{{ printed }}</footer>
+        </article>
+        {%- endif %}
+        {%- when Body::Letters with (l) %}
+        {%- for pg in l.pages %}
+        <article class="lf-paper pp-letter pp-{{ l.style }}{% if loop.index0 > 0 %} pp-break{% endif %}">
+          {%- if l.style != "cert" %}
+          <header class="pp-lh">{% if let Some(u) = l.logo_url %}<img src="{{ u }}" alt="Logo">{% else %}<span class="pp-lh-mark">{{ l.initials }}</span>{% endif %}<span class="pp-lh-org">{{ l.org }}</span></header>
+          {%- else %}
+          <div class="pp-cert-org">{% if let Some(u) = l.logo_url %}<img src="{{ u }}" alt="Logo">{% else %}<span class="pp-lh-mark">{{ l.initials }}</span>{% endif %}<div>{{ l.org }}</div></div>
+          {%- endif %}
+          {%- if !pg.top.is_empty() %}<p class="pp-copy">{{ pg.top }}</p>{% endif %}
+          <div class="pp-text">{{ pg.html|safe }}</div>
+          {%- if !pg.bottom.is_empty() %}<p class="pp-place">{{ pg.bottom }}</p>{% endif %}
+          {%- if let Some((n, t)) = pg.signer %}<div class="pp-sign"><span class="pp-line"></span><b>{{ n }}</b><span>{{ t }}</span></div>{% endif %}
+          {%- if let Some(who) = pg.sign_for %}<div class="pp-ack"><div><span class="pp-line"></span>Firma de {{ who }}</div><div><span class="pp-line"></span>Fecha</div></div>{% endif %}
+        </article>
+        {%- endfor %}
+        {%- when Body::Labels with (l) %}
+        {%- for sheet in l.sheets %}
+        <div class="pp-labelsheet" style="{{ l.stock.style() }}">
+          {%- for c in sheet %}
+          <div class="pp-label k-{{ l.stock.kind }}">
+            {%- if !c.top.is_empty() %}<div class="pp-l-top">{{ c.top }}</div>{% endif %}
+            {%- if !c.big.is_empty() %}<div class="pp-l-big">{{ c.big }}</div>{% endif %}
+            {%- for x in c.lines %}<div class="pp-l-line">{{ x }}</div>{% endfor %}
+            {%- if !c.foot.is_empty() %}<div class="pp-l-foot">{{ c.foot }}</div>{% endif %}
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+        {%- endmatch %}
+      </div>
+{% endblock %}

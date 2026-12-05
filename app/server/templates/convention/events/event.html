@@ -159,14 +159,32 @@
 {%- endif %}
         <div class="menu" id="menu-print" popover role="menu">
           <a href="/print/convention/lista-de-facturacion?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Lista de facturación</a>
-          <a href="/print/convention/factura-individual?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Registros individuos</a>
-          <a href="/print/convention/factura-convencionista?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Registros afiliados</a>
+          <a href="/print/convention/factura-individual?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Facturas de individuos</a>
+          <a href="/print/convention/factura-convencionista?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Facturas de afiliados</a>
+          <a href="/print/convention/lista-de-convencionistas-imprimir?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Lista de convencionistas</a>
+          <a href="/print/convention/registro-puerta?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Registro en puerta</a>
+          <a href="/print/convention/carta-de-confirmacion?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Cartas de confirmación</a>
           <a href="/print/convention/name-badge-principal?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Badges</a>
           <a href="/print/convention/labels-sobres?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Etiquetas</a>
+          <a href="/print/convention/boletos-convencion?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Boletos</a>
           <a href="/print/convention/carta-auspicio-espanol?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-print"/></svg>Cartas a auspiciadores</a>
         </div>
+        <dialog class="dlg" id="dlg-contab" aria-labelledby="dlg-contab-t">
+          <form method="get" action="/exports/accounting.csv"><input type="hidden" name="event" value="{{ uuid }}">
+          <div class="dlg-head"><h2 id="dlg-contab-t">Exportar contabilidad</h2><button class="btn btn-icon btn-quiet" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+          <div class="dlg-body">
+            <p class="field-hint" style="margin:0 0 8px">Un archivo CSV con una fila por registro y, por cada actividad marcada, los boletos y el total. La última fila suma cada columna.</p>
+            <fieldset class="rp-set"><legend>Actividades</legend>
+              {%- for i in items %}<label class="check"><input type="checkbox" name="items" value="{{ i.uuid }}" checked> {{ i.kind }} · {{ i.name }} · {{ i.d1 }}</label>{% endfor %}
+            </fieldset>
+            <input type="hidden" name="plan_items" value="0">
+            <label class="check" style="margin-top:8px"><input type="checkbox" name="plan_items" value="1" checked> Incluir las actividades que vienen en un plan</label>
+          </div>
+          <div class="dlg-foot"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit"><svg class="i"><use href="#i-file"/></svg>Descargar CSV</button></div>
+          </form>
+        </dialog>
         <div class="menu" id="menu-ev-more" popover role="menu">
-          <a href="/exports/accounting.csv?event={{ uuid }}" role="menuitem"><svg class="i"><use href="#i-file"/></svg>Exportar contabilidad (CSV)</a>
+          <button type="button" role="menuitem" data-open="dlg-contab"><svg class="i"><use href="#i-file"/></svg>Exportar contabilidad (CSV)…</button>
           {% if shell.is_admin %}<hr class="admin-only">
           <button type="button" role="menuitem" class="danger act-delete admin-only" data-open="dlg-borrar-ev"><svg class="i"><use href="#i-trash"/></svg>Borrar convención…<span class="admin-mark">admin</span></button>{% endif %}
         </div>

@@ -163,6 +163,8 @@ pub const CONVENTION_FIELDS: &[MergeField] = &[
     mf("fecha", "Fecha del evento", "Evento", Fmt::Date),
     mf("fecha_fin", "Último día del evento", "Evento", Fmt::Date),
     mf("lugar", "Lugar del evento", "Evento", Fmt::Text),
+    mf("actividad", "Seminario o actividad", "Evento", Fmt::Text),
+    mf("fecha_actividad", "Fecha de la actividad", "Evento", Fmt::Date),
     mf("auspiciador", "Auspiciador", "Auspiciador", Fmt::Text),
     mf("saludo", "Saludo de la carta", "Auspiciador", Fmt::Text),
     mf("categoria", "Categoría de auspicio", "Auspiciador", Fmt::Text),
@@ -320,7 +322,11 @@ impl Kind {
                         t.registration_type AS tipo_registro, t.total AS total, t.payment_total AS pagos,
                         t.balance AS balance, t.arrival_date AS llegada, t.departure_date AS salida,
                         e.name AS evento, e.date_start AS fecha, COALESCE(e.date_end, e.date_start) AS fecha_fin,
-                        e.location AS lugar
+                        e.location AS lugar,
+                        (SELECT l.event_item_name FROM v_registration_item_lines l
+                          WHERE l.registration_uuid = r.uuid AND l.event_type = 'Seminario' LIMIT 1) AS actividad,
+                        (SELECT l.date_start FROM v_registration_item_lines l
+                          WHERE l.registration_uuid = r.uuid AND l.event_type = 'Seminario' LIMIT 1) AS fecha_actividad
                    FROM registration r JOIN people p ON p.uuid = r.person_uuid
                    JOIN v_registration_totals t ON t.registration_uuid = r.uuid
                    LEFT JOIN events e ON e.uuid = r.event_uuid
@@ -741,14 +747,14 @@ pub fn seed_document_templates(conn: &Connection, at: &str, actor: &str) -> rusq
             "school",
             "Certificado de graduación",
             Some("objects/MBS.fmp12/layouts/47-Certificado_Graduacion.txt"),
-            "<h2>Certificado de graduación</h2><p>Se certifica que <b>{{nombre}}</b> completó los requisitos de la certificación {{certificacion}} el {{fecha_graduacion}}.</p><p><b>{{firmante}}</b><br>{{titulo_firmante}}</p>",
+            "<h2>Certificado de graduación</h2><p>La {{organizacion}} certifica que</p><h2>{{nombre}}</h2><p>completó los requisitos de la certificación <b>{{certificacion}}</b> el {{fecha_graduacion}}.</p>",
         ),
         (
             "mbs.course_attendance_certificate",
             "school",
             "Certificado de asistencia a curso",
             None,
-            "<h2>Certificado de asistencia</h2><p><b>{{nombre}}</b> asistió al curso {{curso}} el {{fecha}}.</p><p><b>{{firmante}}</b><br>{{titulo_firmante}}</p>",
+            "<h2>Certificado de asistencia</h2><p>Se certifica que</p><h2>{{nombre}}</h2><p>asistió a <b>{{curso}}</b> ({{horas}} horas), ofrecido el {{fecha}}.</p>",
         ),
         (
             "mba.cancellation_policy",
@@ -765,6 +771,8 @@ pub fn seed_document_templates(conn: &Connection, at: &str, actor: &str) -> rusq
             "<p>Estimado/a {{nombre}}:</p><p>Bienvenido/a a la Escuela. Su primer curso, {{curso}}, comienza el {{fecha}}.</p><p><b>{{firmante}}</b><br>{{titulo_firmante}}</p>",
         ),
     ];
+    // I5 adds the print texts (letters, policies, acknowledgments, certificates).
+    let rows = rows.into_iter().chain(crate::print::texts::I5_TEXTS.iter().copied());
     for (code, module, title, source, body) in rows {
         conn.execute(
             "INSERT INTO document_templates (code, module, title, body_html, source_layout, modified_at, modified_by)

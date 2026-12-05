@@ -2347,6 +2347,41 @@ impl ListPage {
     pub fn cal_q(&self) -> String {
         urlencode(&self.calendar)
     }
+    /// I5: the print pages of this date row (UI-35), first one = the Imprimir button.
+    pub fn print_links(&self) -> &'static [(&'static str, &'static str)] {
+        match self.kind {
+            Kind::Course => &[
+                ("lista-de-matriculas-ce-print", "Lista de matrícula"),
+                ("listado-de-matricula-por-compania-ce", "Listado por compañía"),
+                ("lista-de-facturacion-ce", "Lista de facturación"),
+                ("hoja-de-asistencia-90", "Hoja de asistencia"),
+                ("lista-para-puerta", "Lista para puerta"),
+                ("carta-indicando-notas", "Carta indicando notas"),
+                ("certificado-ce", "Certificados"),
+                ("labels-ce", "Etiquetas"),
+                ("reglamento-estudiantes", "Reglamento y políticas"),
+            ],
+            Kind::Seminar => &[
+                ("lista-de-matriculas-de-seminarios-print", "Lista de matrícula"),
+                ("listado-de-matricula-de-seminarios-por-compania", "Listado por compañía"),
+                ("lista-de-facturacion-seminarios", "Lista de facturación"),
+                ("hoja-de-registro-de-seminario", "Hoja de registro"),
+                ("hoja-de-asistencia-106", "Hoja de asistencia"),
+                ("certificados-seminarios", "Certificados"),
+                ("labels-nombre-se", "Etiquetas de nombre"),
+                ("labels-matricula-seminario", "Etiquetas de dirección"),
+                ("lista-de-asistentes-email", "Correos de asistentes"),
+            ],
+            Kind::ShortCourse => &[
+                ("lista-de-matriculas-cc-print", "Lista de matrícula"),
+                ("listado-de-matricula-por-compania-cc", "Listado por compañía"),
+                ("lista-de-facturacion-cc", "Lista de facturación"),
+                ("lista-de-asistencia-cc", "Lista de asistencia"),
+                ("hoja-de-asistencia-cc", "Hoja de asistencia"),
+                ("certificado-cc", "Certificados"),
+            ],
+        }
+    }
 }
 
 impl OobPage for ListPage {

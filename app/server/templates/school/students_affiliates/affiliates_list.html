@@ -6,7 +6,7 @@
       <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/students">Escuela</a><span class="sep">/</span><span>Afiliados</span></div>
       <h1 class="title"><b>Afiliados</b> <span class="sub">· {{ active }} activo{% if active != 1 %}s{% endif %} de {{ total_all }}</span></h1>
       <div class="actions">
-        <span class="split"><button class="btn" type="button" data-menu="menu-afi-print"><svg class="i"><use href="#i-print"/></svg>Imprimir</button><button class="btn" type="button" data-menu="menu-afi-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
+        <span class="split"><a class="btn" href="/print/school/imprimir-lista-de-afiliados"><svg class="i"><use href="#i-print"/></svg>Imprimir</a><button class="btn" type="button" data-menu="menu-afi-print" aria-haspopup="menu" aria-expanded="false" aria-label="Más impresos"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
         <a class="btn btn-primary" href="/affiliates/new" data-open="dlg-nuevo-afi"><svg class="i"><use href="#i-plus"/></svg>Nuevo afiliado</a>
       </div>
     </div>
@@ -52,10 +52,11 @@
         {%- endif %}
         </div>
         <div class="menu" id="menu-afi-print" popover role="menu">
-          <div class="menu-note">Impresos de Escuela (Reportes)</div>
-          <a role="menuitem" href="/reports">Lista de afiliados</a>
-          <a role="menuitem" href="/reports">Directorio de afiliados</a>
-          <a role="menuitem" href="/reports">Etiquetas para afiliados</a>
+          <a role="menuitem" href="/print/school/imprimir-lista-de-afiliados"><svg class="i"><use href="#i-print"/></svg>Lista de afiliados</a>
+          <a role="menuitem" href="/print/school/directorio-de-afiliados"><svg class="i"><use href="#i-print"/></svg>Directorio de afiliados</a>
+          <a role="menuitem" href="/print/school/afiliados-por-membresia"><svg class="i"><use href="#i-print"/></svg>Afiliados por membresía</a>
+          <a role="menuitem" href="/print/school/lista-de-e-mail-de-afiliados"><svg class="i"><use href="#i-print"/></svg>Correos de afiliados</a>
+          <a role="menuitem" href="/print/school/labels-para-afiliados"><svg class="i"><use href="#i-print"/></svg>Etiquetas para afiliados</a>
         </div>
         <dialog class="dlg" id="dlg-nuevo-afi" aria-labelledby="dlg-nuevo-afi-t">
           <form method="post" action="/affiliates"><input type="hidden" name="_csrf" value="{{ shell.csrf }}">

@@ -7,7 +7,7 @@
       <h1 class="title" id="stu-title"><b>{{ nombre }}</b> <span class="sub">{% if !compania.is_empty() %} · {{ compania }}{% endif %}{% if !number.is_empty() %} · #{{ number }}{% endif %}</span></h1>
       <div class="actions">
         <span id="stu-tags" style="display:contents"><span class="tag lg{{ self.status_tag() }}">{{ academic.status }}</span>{% if academic.is_affiliate %}<span class="tag lg info">Afiliado</span>{% endif %}</span>
-        <a class="btn" href="/students/{{ uuid }}/transcript"><svg class="i"><use href="#i-print"/></svg>Transcripción</a>
+        <a class="btn" href="/print/school/transcripcion-de-creditos?student={{ uuid }}"><svg class="i"><use href="#i-print"/></svg>Transcripción</a>
         <span class="split"><a class="btn" href="{{ self.enroll_link("course") }}"><svg class="i"><use href="#i-plus"/></svg>Matricular</a><button class="btn" type="button" id="btn-matricular" data-menu="menu-matricular" aria-haspopup="menu" aria-expanded="false" aria-label="Escoger tipo"><svg class="i i-sm"><use href="#i-chevron-down"/></svg></button></span>
         <button class="btn btn-quiet" type="button" data-menu="menu-stu" id="btn-stu" aria-haspopup="menu" aria-expanded="false" aria-label="Más acciones"><svg class="i"><use href="#i-more"/></svg></button>
       </div>
@@ -113,6 +113,7 @@
         <div class="menu" id="menu-stu" popover role="menu">
           <button type="button" role="menuitem" data-open="dlg-nuevo"><svg class="i"><use href="#i-plus"/></svg>Nuevo estudiante</button>
           <form method="post" action="/students/{{ uuid }}/duplicate"><input type="hidden" name="_csrf" value="{{ shell.csrf }}"><button type="submit" role="menuitem"><svg class="i"><use href="#i-file"/></svg>Duplicar estudiante</button></form>
+          <a role="menuitem" href="/print/school/print-estudiante?student={{ uuid }}"><svg class="i"><use href="#i-print"/></svg>Imprimir ficha</a>
           {%- if !email.is_empty() %}
           <a role="menuitem" href="{{ self.mailto() }}"><svg class="i"><use href="#i-mail"/></svg>Escribir a E-mail</a>
           {%- endif %}

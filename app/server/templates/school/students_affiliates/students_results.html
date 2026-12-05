@@ -24,7 +24,7 @@
         <div class="menu" id="menu-est-{{ loop.index }}" popover role="menu">
           <a role="menuitem" href="/students/{{ s.uuid }}"><svg class="i"><use href="#i-file"/></svg>Abrir estudiante</a>
           <a role="menuitem" href="/students/{{ s.uuid }}/enrollments/course/new"><svg class="i"><use href="#i-plus"/></svg>Matricular en curso</a>
-          <a role="menuitem" href="/students/{{ s.uuid }}/transcript"><svg class="i"><use href="#i-print"/></svg>Transcripción de créditos</a>
+          <a role="menuitem" href="/print/school/transcripcion-de-creditos?student={{ s.uuid }}"><svg class="i"><use href="#i-print"/></svg>Transcripción de créditos</a>
           {%- if is_admin %}
           <hr class="admin-only">
           {%- if s.enrollments > 0 %}
