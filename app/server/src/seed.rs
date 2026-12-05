@@ -796,6 +796,14 @@ fn seed_convention(tx: &Transaction, g: &mut Gen, files: &mut Vec<SeedFile>) -> 
                 }
             }
         }
+        // One hotel stay per registration: a second hotel item would book the same nights twice.
+        let mut hotel = false;
+        idx.retain(|(k, _)| {
+            let is_hotel = EVENTS[ei].5[*k].1 == "Hotel";
+            let keep = !(is_hotel && hotel);
+            hotel |= is_hotel;
+            keep
+        });
         let pay_total = status != "Canceló" && status != "Nuevo" && g.chance(0.75);
         let r = SeedReg {
             number: n,

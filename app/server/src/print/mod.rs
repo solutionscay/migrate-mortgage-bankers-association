@@ -627,7 +627,12 @@ fn render(
         back: (String::new(), String::new()),
         empty_text: String::new(),
     };
-    let body = (def.build)(&mut ctx)?;
+    let mut body = (def.build)(&mut ctx)?;
+    if let Body::Sheets(sheets) = &mut body {
+        for sh in sheets {
+            sh.kv.retain(|(_, v)| !v.trim().is_empty());
+        }
+    }
     let convention = module == "convention";
     let base = format!("/print/{module}");
 
@@ -664,11 +669,7 @@ fn render(
             if convention { ("/events".into(), "Convenciones".into()) } else { ("/reports".into(), "Reportes".into()) };
     }
     let frame = Frame {
-        shell: Shell::new(
-            user,
-            if convention { "convencion" } else { "escuela" },
-            if convention { "convenciones" } else { "reportes" },
-        ),
+        shell: Shell::new(user, if convention { "convencion" } else { "escuela" }, nav_for(&back.0)),
         module_label: if convention { "Convención" } else { "Escuela" },
         module_href: if convention { "/events" } else { "/students" },
         org: crate::db::setting(&conn, "org.name")?.unwrap_or_default(),
@@ -692,6 +693,18 @@ fn render(
     };
     drop(conn);
     Ok(Html(frame.render()?))
+}
+
+/// The nav tab of the screen the page was opened from ("Volver").
+fn nav_for(back: &str) -> &'static str {
+    match back.split(['/', '?']).nth(1).unwrap_or("") {
+        "registrations" => "registros",
+        "events" | "event-items" | "sponsors" => "convenciones",
+        "students" => "estudiantes",
+        "affiliates" => "afiliados",
+        "enrollments" => "matriculas",
+        _ => "reportes",
+    }
 }
 
 /// Convention picker: every event, latest first.

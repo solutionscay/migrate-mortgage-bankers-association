@@ -152,13 +152,11 @@ async fn ap_10_both_roles_print_report_and_export() {
 async fn br_rpt_01_no_records_page() {
     let app = App::new();
     let staff = app.staff().await;
+    // An event with registrations paid by affiliates only.
     let old = event(&app, "Convención Demo 2025");
-    assert_eq!(
-        app.count(&format!(
-            "SELECT COUNT(*) FROM registration WHERE event_uuid = '{old}' AND costeado_por = 'Individuo'"
-        )),
-        0
-    );
+    app.conn()
+        .execute(&format!("UPDATE registration SET costeado_por = 'Afiliado' WHERE event_uuid = '{old}'"), [])
+        .unwrap();
     let (s, html) = page(&app, &staff, &format!("/print/convention/factura-individual?event={old}")).await;
     assert_eq!(s, StatusCode::OK);
     assert!(html.contains(EMPTY) && html.contains("no tiene registros pagados por individuo"));

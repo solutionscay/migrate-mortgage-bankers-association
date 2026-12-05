@@ -129,6 +129,9 @@
         </article>
         {%- endfor %}
         {%- when Body::Labels with (l) %}
+        {#- Label stock needs the whole sheet: a 0 mm page margin. A plain @page rule here, because Firefox does not
+            apply the margin of a named page (@page labels). #}
+        <style>@page { size: letter; margin: 0; }</style>
         {%- for sheet in l.sheets %}
         <div class="pp-labelsheet" style="{{ l.stock.style() }}">
           {%- for c in sheet %}
