@@ -374,6 +374,20 @@ async fn br_rpt_11_report_years_come_from_the_data() {
     assert!(!html.contains("<option value=\"2014\""));
     let (_, html) = page(&app, &staff, "/dashboard/enrollments?from_year=2024&to_year=2026").await;
     assert!(html.contains("Matrículas 2024–2026"));
+    // An htmx range change swaps #main; the heading outside it comes out of band with the same range.
+    let res = app
+        .send(
+            Request::get("/dashboard/enrollments?from_year=2024&to_year=2027")
+                .header(header::COOKIE, &staff.cookie)
+                .header("hx-request", "true")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    let frag = body(res).await;
+    assert!(frag.contains("Matrículas 2024–2027"));
+    assert!(frag.contains("id=\"pagebar\" hx-swap-oob=\"true\""));
+    assert!(frag.contains("<span class=\"sub\">· 2024–2027</span>") && !frag.contains("2024–2026"));
 }
 
 // --- T-07-19 ---------------------------------------------------------------------------------------------------

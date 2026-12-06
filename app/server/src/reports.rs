@@ -623,7 +623,7 @@ pub struct Bar {
 }
 
 #[derive(Template)]
-#[template(path = "reports/dashboard.html", blocks = ["content"])]
+#[template(path = "reports/dashboard.html", blocks = ["pagebar", "content"])]
 struct Dashboard {
     shell: Shell,
     years: Vec<i64>,
@@ -665,8 +665,9 @@ impl Dashboard {
 }
 
 impl Page for Dashboard {
+    /// The content, then the pagebar out of band (it sits outside `#main`): one range for heading and tiles.
     fn render_fragment(&self) -> askama::Result<String> {
-        self.as_content().render()
+        Ok(self.as_content().render()? + &self.as_pagebar().render()?)
     }
 }
 

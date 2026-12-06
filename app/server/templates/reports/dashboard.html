@@ -1,8 +1,9 @@
-{#- UI-24 Panel de matrículas (OP-RPT-05): year range, tiles, two server-drawn SVG charts, a table per year. -#}
+{#- UI-24 Panel de matrículas (OP-RPT-05): year range, tiles, two server-drawn SVG charts, a table per year.
+    The pagebar sits outside #main: an htmx range change also sends it out of band, so the heading follows the tiles. -#}
 {% extends "base.html" %}
 {% block title %}Panel de matrículas{% endblock %}
 {% block pagebar %}
-    <div class="pagebar">
+    <div class="pagebar" id="pagebar" hx-swap-oob="true">
       <div class="crumbs"><a href="/">Inicio</a><span class="sep">/</span><a href="/students">Escuela</a><span class="sep">/</span><span>Panel de matrículas</span></div>
       <h1 class="title"><b>Panel de matrículas</b> <span class="sub">· {{ self.period() }}</span></h1>
       <div class="actions">
