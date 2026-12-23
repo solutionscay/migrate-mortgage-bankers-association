@@ -1,0 +1,109 @@
+# script 1: g.createEmails ( contact_ids )
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=1]
+# steps: 25 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Show/Hide Toolbars
+        | [ Hide ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Hide
+   3    Perform Script [ “g.adjustWindow ( resize )” ]
+        DisableStepCollapsed state=False
+        Script id=2 name="g.adjustWindow ( resize )"
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $ids; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $ids
+   6    Set Variable [ $count; Value:ValueCount ( $ids ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+   7    #Create batch
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Go to Layout [ “Batches” (batches) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=7 name=Batches
+   9    New Record/Request
+        DisableStepCollapsed state=False
+  10    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  11    Set Variable [ $batch_id; Value:batches::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: batches::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $batch_id
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Go to Layout [ “Emails” (emails) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=4 name=Emails
+  14    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  16    New Record/Request
+        DisableStepCollapsed state=False
+  17    Set Field [ emails::contact_id; GetValue ( $ids ; $counter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:GetValue
+        Field table=emails id=2 name=contact_id
+  18    Set Field [ emails::batch_id; $batch_id ]
+        DisableStepCollapsed state=False
+        Field table=emails id=15 name=batch_id
+  19    Exit Loop If [ $counter  ≥ $count ]
+        DisableStepCollapsed state=False
+  20    End Loop
+        DisableStepCollapsed state=False
+  21    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Perform Find [ Specified Find Requests: Find Records; Criteria: emails::batch_id: “$batch_id” ]
+        | [ Restore ]
+        DisableStepCollapsed state=False
+        Restore state=True
+        Query
+          RequestRow operation=Include
+            Criteria
+              Field table=emails id=15 name=batch_id
+              Text: $batch_id
+  23    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    Perform Script [ “batch.updateCounts” ]
+        DisableStepCollapsed state=False
+        Script id=6 name=batch.updateCounts
+  25    Select Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current

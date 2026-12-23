@@ -1,0 +1,12 @@
+# layout 92: registration_guests
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=92]
+# objects: 0
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=92 name=registration_guests
+  Table id=1065094 name=registration_guests
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

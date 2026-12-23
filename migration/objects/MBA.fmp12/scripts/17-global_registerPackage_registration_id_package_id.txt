@@ -1,0 +1,155 @@
+# script 17: global_registerPackage ( registration_id ; package_id )
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=17]
+# steps: 27 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Set Variables
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $var; Value:Let ([
+        | 
+        | $sp = Get ( ScriptParameter ) ;
+        | $registration_id = GetValue ( $sp ; 1 ) ;
+        | $package_id = GetValue ( $sp ; 2 )
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptParameter, fn:GetValue
+        Name: $var
+   6    Set Variable [ $package_details; Value:ExecuteSQL (
+        | 
+        | "SELECT \"uuid\"
+        | 
+        | FROM package_details
+        | 
+        | WHERE \"package_uuid\" ='" & $package_id & "' ";
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL
+        Repetition
+          Calculation:
+            | 1
+        Name: $package_details
+   7    Set Variable [ $count; Value:ValueCount ( $package_details ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+   8    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    #Create Registration Details
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Go to Layout [ “registration” (registration) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=87 name=registration
+  12    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    #Item Counter
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  15    Set Variable [ $package_item_id; Value:GetValue ( $package_details ; $counter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:GetValue
+        Repetition
+          Calculation:
+            | 1
+        Name: $package_item_id
+  16    Set Variable [ $package_item_price; Value:ExecuteSQL (
+        | 
+        | "SELECT \"price\"
+        | 
+        | FROM package_details
+        | 
+        | WHERE \"uuid\" ='" & $package_item_id & "' ";
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL
+        Repetition
+          Calculation:
+            | 1
+        Name: $package_item_price
+  17    Set Variable [ $event_item_id; Value:ExecuteSQL (
+        | 
+        | "SELECT \"event_item_uuid\"
+        | 
+        | FROM package_details
+        | 
+        | WHERE \"uuid\" ='" & $package_item_id & "' ";
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_item_id
+  18    #Create Record
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    New Record/Request
+        DisableStepCollapsed state=False
+  20    Set Field [ registration_items::package_item_uuid; $package_item_id ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=17 name=package_item_uuid
+  21    Set Field [ registration_items::event_item_uuid; $event_item_id ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=12 name=event_item_uuid
+  22    Set Field [ registration_items::price; $price ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=15 name=price
+  23    #Exit Loop
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    Exit Loop If [ $counter  ≥ $count ]
+        DisableStepCollapsed state=False
+  25    End Loop
+        DisableStepCollapsed state=False
+  26    #Die
+        DisableStepCollapsed state=False
+        Restore state=False
+  27    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

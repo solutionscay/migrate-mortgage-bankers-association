@@ -1,0 +1,30 @@
+# layout 12: profiles
+# file: MBS_SendMail.fmp12
+# source: LayoutCatalog/Layout[@id=12]
+# objects: 8
+# theme: Enlightened
+
+Layout width=1024 quickFind=True includeInMenu=True id=12 name=profiles
+  Table id=1065096 name=profiles
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=55,91,73,127
+    Text: email
+  Object type=Field key=2 LabelKey=1 bounds=52,138,74,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: profiles::email#1
+  Object type=Text key=3 LabelKey=0 bounds=79,90,97,127
+    Text: name
+  Object type=Field key=4 LabelKey=3 bounds=76,138,98,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: profiles::name#2
+  Object type=Text key=5 LabelKey=0 bounds=103,103,121,127
+    Text: title
+  Object type=Field key=6 LabelKey=5 bounds=100,138,122,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: profiles::title#3
+  Object type=Field key=8 LabelKey=9 bounds=124,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: profiles::default#4
+  Object type=Text key=9 LabelKey=0 bounds=127,81,145,127
+    Text: default

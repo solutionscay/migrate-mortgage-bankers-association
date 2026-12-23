@@ -1,0 +1,26 @@
+# script 160: globals.loadIcons
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=160]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Go to Layout [ “util.globals” (globals) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=161 name=util.globals
+   4    Set Field [ globals::MBS Logo; globals::logo_stored ]
+        DisableStepCollapsed state=False
+        refs: globals::logo_stored#12
+        Field table=globals id=1 name="MBS Logo"
+   5    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

@@ -1,0 +1,44 @@
+# script 21: people_create_registration
+# file: MBA.fmp12
+# folder: people
+# source: ScriptCatalog/Script[@id=21]
+# steps: 10 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=20 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Set Variables
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $person_id; Value:people::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: people::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $person_id
+   6    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    #Create Registration
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Perform Script [ “registration_newRecord” ]
+        DisableStepCollapsed state=False
+        Script id=33 name=registration_newRecord
+  10    Set Field [ registration::person_uuid; $person_id ]
+        DisableStepCollapsed state=False
+        Field table=registration id=8 name=person_uuid

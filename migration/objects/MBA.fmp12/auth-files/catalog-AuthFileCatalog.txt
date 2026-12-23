@@ -1,0 +1,5 @@
+# auth file catalog: AuthFileCatalog
+# file: MBA.fmp12
+# source: AuthFileCatalog
+
+requireAuthorization=False

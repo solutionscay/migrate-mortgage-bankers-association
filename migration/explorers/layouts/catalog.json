@@ -1,0 +1,1822 @@
+{
+  "format_version": 3,
+  "objects": "../../objects",
+  "kinds": [
+    "layouts"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 181,
+  "entries": [
+    {
+      "source_id": "MBA.fmp12/layouts/1-MBA.txt",
+      "source_hash": "3e02b54940a133c47cff0f336aa53aa99d3451774a1c11cbf7b00a1ea1e17ac0",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "1",
+      "name": "MBA",
+      "lines": 10,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/25-Convencionista.txt",
+      "source_hash": "deae11e6e6d7070e6eb756da9ad2886e1a9080e809e95ac2e639b43b84a5d17b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "25",
+      "name": "Convencionista",
+      "lines": 200,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/26-Lista_de_Convencionistas.txt",
+      "source_hash": "388a2cdda475cde32e33d2bdad7e6f5f4b0cfd2c303932447e5b7e1697244457",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "26",
+      "name": "Lista de Convencionistas",
+      "lines": 100,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/27-Lista_de_Convencionistas_PRINT.txt",
+      "source_hash": "b9eee8c8afe42bca70748c311f01eb7bf637c770df5c7c3533afea330ce1563b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "27",
+      "name": "Lista de Convencionistas PRINT",
+      "lines": 39,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/28-Tabla_de_Convencionistas.txt",
+      "source_hash": "88ea86700ee53c2a8eb783b5a507b8d2d85720a52521d4a9f53fd8fcd2c04b0b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "28",
+      "name": "Tabla de Convencionistas",
+      "lines": 88,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/29-Registro.txt",
+      "source_hash": "f4c96e9d9439b569c5646de144693997c4c9c55ad1c31cceea3dadade0653dab",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "29",
+      "name": "Registro",
+      "lines": 372,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Registro--890086b1-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/30-Lista_de_Registro.txt",
+      "source_hash": "6129ae507aa1728d16271bf090c9a80b80d468ce1fda090959a76fa86ff08cf1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "30",
+      "name": "Lista de Registro",
+      "lines": 122,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Registro--890086b1-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/31-Tabla_de_Registro.txt",
+      "source_hash": "c8dfc124788a56a4846154360a7a8b1c1b2295578e931dae6ef8be1371d69fcb",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "31",
+      "name": "Tabla de Registro",
+      "lines": 85,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Registro--890086b1-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/32-Planes_Activos.txt",
+      "source_hash": "4b0699209158a4f7f69cf4644c4382abaaac779486cea796d32cc72f56000e1a",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "32",
+      "name": "Planes Activos",
+      "lines": 91,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Registro--890086b1-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/33-Eventos_Activos.txt",
+      "source_hash": "94b21a4ff3efe31f1ff2d4e13ae5e1ad8e4f5a1a4b7741a8abf98fa9a2483868",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "33",
+      "name": "Eventos Activos",
+      "lines": 83,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Registro--890086b1-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/35-Convencion.txt",
+      "source_hash": "427ab533ff405af3782838482aabb374d1cc9eac31c2097342f106eac72961b1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "35",
+      "name": "Convencion",
+      "lines": 418,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/36-Detalle_de_Evento.txt",
+      "source_hash": "d742bc5811c3d51fdd2f46c48d4cd2da4078c8bc04ba1a284e0a24e502caadd6",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "36",
+      "name": "Detalle de Evento",
+      "lines": 169,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/37-Lista_de_Eventos.txt",
+      "source_hash": "d86f5abf0118bb436ca6a9a9ccf022f0f4624437fde647e371c0cca2f82e274e",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "37",
+      "name": "Lista de Eventos",
+      "lines": 94,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/38-Tabla_de_Eventos.txt",
+      "source_hash": "8e391b473f6eb56b33d28ca804d498745b9ceded03cec6a50ae3fef8041d9eaf",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "38",
+      "name": "Tabla de Eventos",
+      "lines": 88,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/40-Planes.txt",
+      "source_hash": "cc57ee6654d1f7ea621938a530b8140f088da22b484b8bb6afe3e8d81cb25823",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "40",
+      "name": "Planes",
+      "lines": 195,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/41-Lista_de_Planes.txt",
+      "source_hash": "51a66c2d450d452087d105c2581091df04c80ad6790ee28c0f0fc2388227b305",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "41",
+      "name": "Lista de Planes",
+      "lines": 83,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/44-Tabla_de_Planes.txt",
+      "source_hash": "90ce7984888c95adb3b42590141d8648b9e8f7a3e31baf01d01b5da713f43390",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "44",
+      "name": "Tabla de Planes",
+      "lines": 76,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Manejo_de_Convenciones--366a196a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/45-Auspiciadores.txt",
+      "source_hash": "9580bc4413e9a75fdbb27f7167154972651c8bf7e545f9fa62c65bcf55c5e93c",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "45",
+      "name": "Auspiciadores",
+      "lines": 90,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/46-Lista_de_Auspiciadores_Totales.txt",
+      "source_hash": "998287f3f8cb2af168a890a1a5216c4dbc340b844039846f462e40c30d2af30b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "46",
+      "name": "Lista de Auspiciadores (Totales)",
+      "lines": 49,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/47-Lista_Solicitudes_de_Auspicio.txt",
+      "source_hash": "079d62edf072cc12ff009ad0193db5119215b0657973fe81f0bcc6f78b4fad48",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "47",
+      "name": "Lista Solicitudes de Auspicio",
+      "lines": 74,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/48-Carta_Auspicio_espa\u00f1ol.txt",
+      "source_hash": "829879cdc7d21c38cf079c0cb870267f009ec54b093b54eef5ad82a386959a9e",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "48",
+      "name": "Carta Auspicio (espa\u00f1ol)",
+      "lines": 92,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/49-Carta_Auspicio_ingles.txt",
+      "source_hash": "f4701b8bc48a822b17a4d2c7e5c0e08a6e1a17a3e2cf69b56d5104ea03785346",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "49",
+      "name": "Carta Auspicio (ingles)",
+      "lines": 99,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/50-Labels_Carta_Auspiciadores.txt",
+      "source_hash": "1d65d0c2b9889ff291c9df220aecd644c2f963abd4af92ab1a57cc8162880810",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "50",
+      "name": "Labels Carta Auspiciadores",
+      "lines": 25,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Auspiciadores--d05373fd-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/51-Lista_de_Convencionistas_Imprimir.txt",
+      "source_hash": "1ab92e8c6d7d13d8737d46da6dcdf98bf689d02f8db8a4950cb739f480991615",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "51",
+      "name": "Lista de Convencionistas Imprimir",
+      "lines": 48,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/55-Registro_Puerta.txt",
+      "source_hash": "60090fc8e13c5287f11d071c1e7cae9bfe9629fa757cfb9280897520575534cc",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "55",
+      "name": "Registro Puerta",
+      "lines": 89,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/56-Reporte_de_Mesas.txt",
+      "source_hash": "0c853d6f6d21ff0e6befe41ffd5b239f3ab5afd42c1e4854e62c3620bbd6b3e4",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "56",
+      "name": "Reporte de Mesas",
+      "lines": 47,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/57-Lista_de_Facturacion.txt",
+      "source_hash": "c13060088ff3e2c7f9a7c5dea47fe7344c638c2f86636c74e3b28b395170eda1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "57",
+      "name": "Lista de Facturacion",
+      "lines": 153,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/58-Lista_de_Facturacion_Copy.txt",
+      "source_hash": "66bdf8a4647b683a0ded7164745b1080ef8e4fadb48b976e0f67af87af25dc8b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "58",
+      "name": "Lista de Facturacion Copy",
+      "lines": 130,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/59-Lista_de_Facturacion_por_Actividad.txt",
+      "source_hash": "1833716c6e6a456ca5d1a627d609985da346b65dc3b514528ec20fc8ae8b8196",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "59",
+      "name": "Lista de Facturacion por Actividad",
+      "lines": 86,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/60-Lista_de_Facturacion_-_Actividades.txt",
+      "source_hash": "17e92b84142b2199b2494c46ff66d8b45c9dce03c30c527ef5b0ce9bbf89f3cb",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "60",
+      "name": "Lista de Facturacion - Actividades",
+      "lines": 100,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/61-Carta_de_Confirmacion.txt",
+      "source_hash": "bbedbb3edca6310f9ca20e28a69f01498f16b20b9bac353eb89a4aa20102a311",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "61",
+      "name": "Carta de Confirmacion",
+      "lines": 121,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/62-Certificado_Seminario.txt",
+      "source_hash": "9b3ed3ddbf1e2ccf0d1c119825c996f7dfaea0364a4f89faecaec77ba0ca14c1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "62",
+      "name": "Certificado Seminario",
+      "lines": 48,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/63-Certificado_Seminario_Copy.txt",
+      "source_hash": "085bf7d7a49acbe80085ef7485b4feb081193f143bb18b7ce091c2a2cc3457f2",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "63",
+      "name": "Certificado Seminario Copy",
+      "lines": 32,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/64-Registro_Convencionista.txt",
+      "source_hash": "ec9a33a7c5b4f0075a33361e6910b6c463ca8bd30dfb107e07ee5a35eb977085",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "64",
+      "name": "Registro Convencionista",
+      "lines": 158,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/65-Factura_Convencionista.txt",
+      "source_hash": "96816429529bbb7fe2f187a167764414c5079a5285342b004e43414ed08820ce",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "65",
+      "name": "Factura Convencionista",
+      "lines": 144,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/66-Factura_Individual.txt",
+      "source_hash": "bf628685aef364dc479e939d06155982f5d91443429942c7fed3ed571231b63b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "66",
+      "name": "Factura Individual",
+      "lines": 156,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/67-Registro_de_Asistencia.txt",
+      "source_hash": "afefe60b8884fe6762d7413f588475f554ba7aa35fd021c885be847a5d8a2fe5",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "67",
+      "name": "Registro de Asistencia",
+      "lines": 50,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/68-Lista_por_Mesa.txt",
+      "source_hash": "78d561f30fb8771fe3b0192c9edbe18de8f38301ea5956f10279c547e0d3f554",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "68",
+      "name": "Lista por Mesa",
+      "lines": 54,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/69-Name_Badge_Principal.txt",
+      "source_hash": "7448b2ddb10c00e40005415e8e78ecaff7abf4fac076d8bfc6c91ae326e34529",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "69",
+      "name": "Name Badge Principal",
+      "lines": 33,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/70-Name_Badge_Acompa\u00f1ante.txt",
+      "source_hash": "a49f54a3705f71f957e9b74afefb076453ae73f798617f06dd536fa2a92c9a78",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "70",
+      "name": "Name Badge Acompa\u00f1ante",
+      "lines": 33,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/71-Labels_Sobres.txt",
+      "source_hash": "1be52f2adbc898ee7cf60ba85079e54e26f04f1d82462ccfbaeeac8e023f739e",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "71",
+      "name": "Labels Sobres",
+      "lines": 21,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/72-Labels_Paquete_de_Convencion.txt",
+      "source_hash": "f1f23c5458f216210ceb864ef19f543597c3a177ee837a6a086fc66171acba2c",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "72",
+      "name": "Labels Paquete de Convencion",
+      "lines": 43,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/73-Labels_Mesa.txt",
+      "source_hash": "f657fe2686a707c4b520ec8f68457d8221df8a129bbda311acc735e0e200da4f",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "73",
+      "name": "Labels Mesa",
+      "lines": 35,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/76-Labels_Botellas_Agua.txt",
+      "source_hash": "fbcbf4d90b370acc017b6bd7f72af848fd322fa87a5a7ff925073e3107e11203",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "76",
+      "name": "Labels Botellas Agua",
+      "lines": 18,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/78-Labels_Cajas.txt",
+      "source_hash": "2457b0c0df1c893c8671fe34ea86916d0d7bcf2928d1205ecc674700d6a602f1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "78",
+      "name": "Labels Cajas",
+      "lines": 29,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/80-Boletos_Convencion.txt",
+      "source_hash": "64cbffb5635e7661ef227038b34335e5195aef715711d5499555ec568fa55cae",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "80",
+      "name": "Boletos Convencion",
+      "lines": 33,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/81-Boletos_Rifas_Exhibidores.txt",
+      "source_hash": "dfdd641b3af87e8ac8b962d5e5457201f4cda3ffb3f642af178c2216cbb292e4",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "81",
+      "name": "Boletos Rifas Exhibidores",
+      "lines": 26,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Documentos--22a3ce5a-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/82-sponsor.txt",
+      "source_hash": "dfecef2ef8b1dc653ff1c3d45dfffb3424d696c1eb8a2ee8329f197b742dcab1",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "82",
+      "name": "sponsor",
+      "lines": 66,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/83-globals.txt",
+      "source_hash": "96cade4661e9898f66a7e0d1a4c50f08d136eb68a9043381ebd92aacb753432d",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "83",
+      "name": "globals",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/84-people.txt",
+      "source_hash": "49accdb959cf64d6b3216772573b850b13fa410412858ee4124f0d195a126cd6",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "84",
+      "name": "people",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/85-events.txt",
+      "source_hash": "d15007cb60ca647518432c20bc6ff0518266987ca3abb957d408ca507a669f61",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "85",
+      "name": "events",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/86-event_items.txt",
+      "source_hash": "682a21d2e668e9d68d05fb2fbad55b84e7a15649841f2fe311f2806451916d6b",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "86",
+      "name": "event_items",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/87-registration.txt",
+      "source_hash": "3d8741bb15439611e7e57d7932863588907ee29714875368734fe2c7d31ead71",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "87",
+      "name": "registration",
+      "lines": 24,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/88-packages.txt",
+      "source_hash": "b8e05b5b7dc496337717e51f37aed29e6acd074000f5ca490e14d502ed8cd64e",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "88",
+      "name": "packages",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/89-package_items.txt",
+      "source_hash": "3d5f018c0df15478564f90f47c1d8d0dbb444cbc9c3d1ec06fa8f9f3b5384d33",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "89",
+      "name": "package_items",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/90-registration_items.txt",
+      "source_hash": "225bf66ff43b82ae7755ee7201e255e212a755b988b89206a716580a6e40214f",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "90",
+      "name": "registration_items",
+      "lines": 80,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/91-payments.txt",
+      "source_hash": "863f52b3d3340a45b9b25f7243ba5d1e0e597dd686ab6d5def7fdcc9fa0102d0",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "91",
+      "name": "payments",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/92-registration_guests.txt",
+      "source_hash": "05ab459b2728f434409abd3019d2a538562b3e9191aa52f0685e3133c1a10a69",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "92",
+      "name": "registration_guests",
+      "lines": 12,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Util--fb6f4ec3-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/97-Convencion_Print.txt",
+      "source_hash": "2458e1425053597be93893e94fb59690c092446024a7661d1350e764ebce481e",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "97",
+      "name": "Convencion Print",
+      "lines": 117,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/98-Convencion_View.txt",
+      "source_hash": "9ed0b426d6e3e436f252969cad7a088d52001fe3233c2ab86c67014ecb6e5cec",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "98",
+      "name": "Convencion View",
+      "lines": 178,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/99-Convencion_Edit.txt",
+      "source_hash": "ce7999fbd059a4496aab8903c168c1cecd732d13a37a6243cd83925d58e0efab",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "99",
+      "name": "Convencion Edit",
+      "lines": 325,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/Convencionistas--bf7c188d-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/101-Lista_de_Facturacion_por_Plan.txt",
+      "source_hash": "de6eaddadd9719316ecaac307a5abeabe2989d9f2ec3ca0e2fe5b141093f838c",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "101",
+      "name": "Lista de Facturacion por Plan",
+      "lines": 144,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/102-billing.txt",
+      "source_hash": "8b031eb054e0a084b0658ed0d3957c2b4c22f01ae0cece2fd997fd0192d29c98",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "102",
+      "name": "billing",
+      "lines": 30,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/layouts/103-virtual_table.txt",
+      "source_hash": "09c1158b80f9650be930893180b0fa278f20d1d006858ed23936c44358050a11",
+      "file": "MBA.fmp12",
+      "kind": "layouts",
+      "id": "103",
+      "name": "virtual_table",
+      "lines": 224,
+      "output_file": "layouts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/1-MBS.txt",
+      "source_hash": "3c66d8c65bee49c589b4d726b9f16737b0995291c28104c70d4e5f8579b8c90a",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "1",
+      "name": "MBS",
+      "lines": 10,
+      "output_file": "layouts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt",
+      "source_hash": "38a92cbebdf38c90c71cff0391fc2487541ee1094187e062898b708fd7cb5bc4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "42",
+      "name": "Lista de Estudiantes",
+      "lines": 109,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/43-Estudiante.txt",
+      "source_hash": "d72dbe5b09c33f764cb7787256ce101250f207fa8990361708bd182612b562cb",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "43",
+      "name": "Estudiante",
+      "lines": 690,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt",
+      "source_hash": "60fc3d29d6435fae3959cb89ca2a13b7ed4502e5238bb84ecb3afaa5f3d0f5c3",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "44",
+      "name": "Estudiante - Entrada Manual",
+      "lines": 458,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt",
+      "source_hash": "571c6f06647692dcf8d4bd4a95aff2af7e7bfbc052a4d5038be2f7be4aa08c9e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "45",
+      "name": "Tabla de Estudiantes",
+      "lines": 99,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/46-Lista_de_Estudiantes_Activos.txt",
+      "source_hash": "92abaf2523b5d47187ba6de7e4c0c6dbcbeadd26f75aab675ce284baca3ef693",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "46",
+      "name": "Lista de Estudiantes Activos",
+      "lines": 34,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/47-Certificado_Graduacion.txt",
+      "source_hash": "e22d13622565fdb22496c63b8288d87399d2a67d3bd07dd28ef4f970aa77a7c7",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "47",
+      "name": "Certificado Graduacion",
+      "lines": 39,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Estudiantes--ac94c0d0-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/48-Afiliado.txt",
+      "source_hash": "633936bc81782089a6bdb3ff68f86626d303839dcb23bbf3db682d0a42fc9ad9",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "48",
+      "name": "Afiliado",
+      "lines": 200,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/49-Lista_de_Afiliados.txt",
+      "source_hash": "5c44f7d85ffbf0b2352ea3bf1c98c33ca7ebb33b70e126b1ea13b56a0689c6fb",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "49",
+      "name": "Lista de Afiliados",
+      "lines": 108,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt",
+      "source_hash": "2c85394fdc8aea36f3cc8e7c27d38f6aa8ee03510cf4e45cd7a68fe22f9a21b7",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "50",
+      "name": "Tabla de Afiliados",
+      "lines": 69,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/51-Imprimir_Lista_de_Afiliados.txt",
+      "source_hash": "efb7e504cf5763ca2aa996fe3cb29c50e2e1dfccc83b1b582e6ec2f02f004d6e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "51",
+      "name": "Imprimir Lista de Afiliados",
+      "lines": 43,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/52-Directorio_de_Afiliados.txt",
+      "source_hash": "724cf4b060a084780d2dc47fc2887d19c80c74de6db9bb25cb2c73368f20a4e0",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "52",
+      "name": "Directorio de Afiliados",
+      "lines": 64,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/53-Afiliados_por_Membresia.txt",
+      "source_hash": "ff00bcccf5f2de4d6b3958b7628a75c90bea808e4aa24aa8a71fe98d61e854d4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "53",
+      "name": "Afiliados por Membresia",
+      "lines": 49,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/55-Lista_de_E-mail_de_Afiliados.txt",
+      "source_hash": "d1c212c0d9e827264ada668baacb4030f360aa500d1c3f7c75083810f51918cb",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "55",
+      "name": "Lista de E-mail de Afiliados",
+      "lines": 49,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/56-Labels_para_Afiliados.txt",
+      "source_hash": "a568875d1cf16c98d81870cfa656a20779792f5a7ea450ced281478092777f5e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "56",
+      "name": "Labels para Afiliados",
+      "lines": 28,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Afiliados--baf67132-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/57-Cursos_Especializados.txt",
+      "source_hash": "7dfa7e4041f8eef3ac6293d9a1c3ae44f6635fe856e94252db411ba43e6f34a2",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "57",
+      "name": "Cursos Especializados",
+      "lines": 260,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/58-Fechas_de_Curso.txt",
+      "source_hash": "fc8dfda896f49eff93fd3d3486fa05d93d3a3e73997f8431c5f6d6301ff3ff9b",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "58",
+      "name": "Fechas de Curso",
+      "lines": 74,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/59-Certificaciones.txt",
+      "source_hash": "644ff68f4796e20f31e37fecd75a2fc82bd10a34e394a118441e946a81e98927",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "59",
+      "name": "Certificaciones",
+      "lines": 73,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/60-Seminarios.txt",
+      "source_hash": "f911a029e5b45228444237ae78ce384f306ce94f204e60591456044028128b9e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "60",
+      "name": "Seminarios",
+      "lines": 223,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/61-Fechas_del_Seminarios.txt",
+      "source_hash": "ab8ef6eeb04cf9c6062730e240ee484f47c85ae668b5f3eb97b35bfb65b6be0c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "61",
+      "name": "Fechas del Seminarios",
+      "lines": 33,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/62-Labels_-_Matricula_Seminario.txt",
+      "source_hash": "282b44b0cd4a73edba2f80c5cbb1256b36e55b5e87e853ee5012a63334d3321f",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "62",
+      "name": "Labels - Matricula Seminario",
+      "lines": 27,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/63-Labels_NOMBRE_-_SE.txt",
+      "source_hash": "ffc0ef055a2987bdbf1915d7608a08f2694a803e46cc904bd04c6d5b8c51e13b",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "63",
+      "name": "Labels NOMBRE - SE",
+      "lines": 16,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/64-Cursos_Cortos.txt",
+      "source_hash": "3ebc3559ea1dad2206c7c77ceaefc90278cbff8584c8c81bd3afaf0514bb9a44",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "64",
+      "name": "Cursos Cortos",
+      "lines": 225,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/65-Fechas_del_Curso_Corto.txt",
+      "source_hash": "fda69f75fb2d4c85fbda86b60374f1a8331955e3b41296a2d633d53db1bacebf",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "65",
+      "name": "Fechas del Curso Corto",
+      "lines": 43,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/66-Tabla_de_Profesores.txt",
+      "source_hash": "a5ca5a33f1d5deae5bb115f90677075144a315cf7ddf2edd69f36a377241bc39",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "66",
+      "name": "Tabla de Profesores",
+      "lines": 17,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/67-Transcripcion_de_Creditos.txt",
+      "source_hash": "077ec27c8a34e2120398e972886351e23c873e7d6a8a26b293e0bb5142e6264e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "67",
+      "name": "Transcripcion de Creditos",
+      "lines": 91,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Manejo_de_Ofrecimientos--d4d126a8-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/68-Reporte_de_Candidatos_para_Certificacion.txt",
+      "source_hash": "c16b3a827743e3e1474c30136f7393e6e10352e2c97ca6127ebb9ca8769f49db",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "68",
+      "name": "Reporte de Candidatos para Certificacion",
+      "lines": 38,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/69-Candidatos_para_Certificacion.txt",
+      "source_hash": "d4580a3c096e1abc146b7783be69544826337c839a4c3b1458958271d2b55935",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "69",
+      "name": "Candidatos para Certificacion",
+      "lines": 65,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/70-Candidatos_para_Graduacion.txt",
+      "source_hash": "e8b48ca18d636f7a97d5fd5833d2da7e4c16dece540c42454829ee9c8abe7d09",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "70",
+      "name": "Candidatos para Graduacion",
+      "lines": 55,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/71-Estudiantes_Graduados.txt",
+      "source_hash": "5417b1bf47369df2e8ae951f5db8028922ccd7752119054ff29d1cacea100eed",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "71",
+      "name": "Estudiantes Graduados",
+      "lines": 73,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/72-Graduados_-_por_A\u00f1o_y_Afiliado.txt",
+      "source_hash": "1946991c8db7ff2599fde6ea16a851f93df913c1c1c3b4f6d3a3e7663b43cbe0",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "72",
+      "name": "Graduados - por A\u00f1o y Afiliado",
+      "lines": 61,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/73-Graduados_-_Estudiantes_por_A\u00f1o_y_Afiliado.txt",
+      "source_hash": "a45c67704d126c6eda7196284470be39eb7441fe9979bdf4ef888514298a21ec",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "73",
+      "name": "Graduados - Estudiantes por A\u00f1o y Afiliado",
+      "lines": 77,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/74-Cursos_Especializados_por_A\u00f1o_y_Afiliado.txt",
+      "source_hash": "1c748042867de78e5974e94f5c6c725c4ccb16cff3daf7e171d25e16020e2d2e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "74",
+      "name": "Cursos Especializados por A\u00f1o y Afiliado",
+      "lines": 77,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/75-L\u00ednea_-_Matr\u00edculas_Cursos_Especializados_por_A\u00f1o.txt",
+      "source_hash": "2f17c2bb2117b9111219faf4b62d8a5922194e8af44cbc95bb5cd57770ccb77e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "75",
+      "name": "L\u00ednea - Matr\u00edculas Cursos Especializados por A\u00f1o",
+      "lines": 146,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/76-Bar_-_Cursos_por_A\u00f1o.txt",
+      "source_hash": "82473addbe0986f6170d9dac58187079afeb894dad41fae64d2b198f0bd349a4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "76",
+      "name": "Bar - Cursos por A\u00f1o",
+      "lines": 129,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/77-Bar_-_Matr\u00edculas_por_A\u00f1o.txt",
+      "source_hash": "65dbdfca561451509973c4fc821bca9196271518aa080ba89f108a7b1ec5e88c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "77",
+      "name": "Bar - Matr\u00edculas por A\u00f1o",
+      "lines": 132,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/78-Bar_-_Curso_atraves_de_los_a\u00f1os.txt",
+      "source_hash": "085ee9e118dd1712ae84b48a718e7f57542647293f098a6d3346e5cb4b655654",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "78",
+      "name": "Bar - Curso atraves de los a\u00f1os",
+      "lines": 129,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/79-Cursos_Cortos_por_A\u00f1o_y_Afiliado.txt",
+      "source_hash": "c90022472e54913d44179f7d5cfaa8357f1f46e16ac665f6b4cb51ce884bbaa9",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "79",
+      "name": "Cursos Cortos por A\u00f1o y Afiliado",
+      "lines": 76,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Reportes--772ffb65-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/81-Lista_de_Matr\u00edculas_de_Cursos_Especializados.txt",
+      "source_hash": "b428807c1cab311241400809c947bb9fe776098d0f34c258f417cf431d4da7e1",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "81",
+      "name": "Lista de Matr\u00edculas de Cursos Especializados",
+      "lines": 91,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/82-Matricula_de_Curso.txt",
+      "source_hash": "8ea46085ebbe9bd6ade53fe1fd4a4d73abb1305b596dedb113c5ae0a7c154037",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "82",
+      "name": "Matricula de Curso",
+      "lines": 193,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/83-Matricula_de_Curso_0.2.txt",
+      "source_hash": "670183ecb4d50cb715dc58fb5b461887a7735bf7f52144c8a0526b5181b0e0e5",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "83",
+      "name": "Matricula de Curso 0.2",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/84-Reglamento_Estudiantes.txt",
+      "source_hash": "58745bbccb00c9a0bd8d84ec4189446425742b51aa3149caca1fe571e0b5902d",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "84",
+      "name": "Reglamento Estudiantes",
+      "lines": 118,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/85-Politica_para_utilizacion_del_SS.txt",
+      "source_hash": "7221751e8eba5bfa518a30a9c9d8f2556478e36409bde8c9f3f0eb9b34b89fb4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "85",
+      "name": "Politica para utilizacion del SS",
+      "lines": 80,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/86-Acuse_de_Recibo.txt",
+      "source_hash": "ec0a34fdcf1e6a758c7892173268794992b8658675b61d68f9802f6a295ab3a7",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "86",
+      "name": "Acuse de Recibo",
+      "lines": 46,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/87-Politica_ASMA.txt",
+      "source_hash": "76b8120f0c21dc4f936bf018551da3049de11035538b5fdd6ad6d0aff16a622b",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "87",
+      "name": "Politica ASMA",
+      "lines": 55,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/88-Acuse_de_Recibo_Seguridad_y_ASMA.txt",
+      "source_hash": "2af23c6fe4b7e88bb80da33e1babca4dccb520b10fa10b6a65527d6611405330",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "88",
+      "name": "Acuse de Recibo Seguridad y ASMA",
+      "lines": 25,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/89-Politica_Prevencion_y_Seguridad.txt",
+      "source_hash": "bfdc2b45448c4ee34f2b764c10e0348bf41824d48ebeb1b4abc0e7cd02550161",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "89",
+      "name": "Politica Prevencion y Seguridad",
+      "lines": 73,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/90-Hoja_de_Asistencia.txt",
+      "source_hash": "95e7391eb47aaf025c0d2594aca5ae6d03eada0900d11655084c53157a5fbad3",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "90",
+      "name": "Hoja de Asistencia",
+      "lines": 54,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/91-Acuse_de_Recibo_Manual_y_Reglamento.txt",
+      "source_hash": "0a82c26ee630cdf6fa27b9aa0bccbda9b986507a62d2762af436a3aaaa00c1d7",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "91",
+      "name": "Acuse de Recibo: Manual y Reglamento",
+      "lines": 55,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/92-Carta_Indicando_Notas.txt",
+      "source_hash": "f902ef161e4208a2c6a4787d8ed6ebec7fb4818e52858e6c38ab15768f0797a8",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "92",
+      "name": "Carta Indicando Notas",
+      "lines": 41,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/93-Carta_F.txt",
+      "source_hash": "8b0197f6426cf6fedcc032f585fd79892586e1f408612d4ef3e538c00fb1db67",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "93",
+      "name": "Carta F",
+      "lines": 46,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/94-Lista_para_Puerta.txt",
+      "source_hash": "c75229adffcd04dcdd3040318904a9fb41728aab2f07ea0ab010738b1b4c1a9f",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "94",
+      "name": "Lista para Puerta",
+      "lines": 37,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/95-Lista_de_Matr\u00edculas_CE_-_PRINT.txt",
+      "source_hash": "28f0773387507f13f811daa58ff07d771f45e694b30e44779a0a83a42ab75b13",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "95",
+      "name": "Lista de Matr\u00edculas CE - PRINT",
+      "lines": 79,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/96-Listado_de_Matr\u00edcula_por_Compa\u00f1\u00eda_-_CE.txt",
+      "source_hash": "7d623237c8b545e3cfdc03c8ac060d6a4cabeda075359fe705773c0d63789e00",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "96",
+      "name": "Listado de Matr\u00edcula por Compa\u00f1\u00eda - CE",
+      "lines": 44,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/97-Lista_de_Asistencia_-_CE.txt",
+      "source_hash": "449df034634a8200c2ed27fde961ec688ecdcab305abd0010fa0444e1bd2c6d9",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "97",
+      "name": "Lista de Asistencia - CE",
+      "lines": 36,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/98-Lista_de_Facturaci\u00f3n_-_CE.txt",
+      "source_hash": "0ebbe84ed5fa13d22d3e2344ae184a92d85a3cd3c96bf3da2452ebaf2b30a7d5",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "98",
+      "name": "Lista de Facturaci\u00f3n - CE",
+      "lines": 87,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/99-Labels_-_CE.txt",
+      "source_hash": "d7eb51be52cfe87fbb0ce8b447a8e49fde19ae85b9c0082d15211d9adc561242",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "99",
+      "name": "Labels - CE",
+      "lines": 27,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/100-Certificado_-_CE.txt",
+      "source_hash": "7d1d60c38c6180828cd67831732a20d716bd00a0b6bf0b7666a7b5db825867f4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "100",
+      "name": "Certificado - CE",
+      "lines": 41,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/102-Lista_de_Matr\u00edculas_de_Seminarios.txt",
+      "source_hash": "e93008d10de2105711953f72c7e577af74c2574de4cd35dad9beb24d7535a9e2",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "102",
+      "name": "Lista de Matr\u00edculas de Seminarios",
+      "lines": 81,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/103-Matricula_de_Seminario.txt",
+      "source_hash": "ba82a8fd37743a964eee4bb15f27b6fe276266e69e754f161e8ca9b2645f7f1e",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "103",
+      "name": "Matricula de Seminario",
+      "lines": 121,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/104-Lista_de_Matr\u00edculas_de_Seminarios_PRINT.txt",
+      "source_hash": "d73d75150bd22bf1f01daa05c042ed01f4331b6741d914a210701e2f68ea6627",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "104",
+      "name": "Lista de Matr\u00edculas de Seminarios PRINT",
+      "lines": 77,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/105-Listado_de_Matr\u00edcula_de_Seminarios_por_Compa\u00f1\u00eda.txt",
+      "source_hash": "876c42561ca6840a08006549cb8c216ea5d761ae8f05e1e5eebc83257d47f178",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "105",
+      "name": "Listado de Matr\u00edcula de Seminarios por Compa\u00f1\u00eda",
+      "lines": 46,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/106-Hoja_de_Asistencia.txt",
+      "source_hash": "0d8a3963aa8963c926fd41b8d6f374d70a77aee91efaf826dda664ae22161725",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "106",
+      "name": "Hoja de Asistencia",
+      "lines": 54,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/107-Hoja_de_Registro_de_Seminario.txt",
+      "source_hash": "49cc17f87073fcb6d082576abdca57a123f143aef7dfef69ac6ab25bda2c7dde",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "107",
+      "name": "Hoja de Registro de Seminario",
+      "lines": 44,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/108-Lista_de_Facturaci\u00f3n_-_Seminarios.txt",
+      "source_hash": "a95296f315d050d395af3ccee575d5a4ba0eb42ad448a42d13cbf25791f02d04",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "108",
+      "name": "Lista de Facturaci\u00f3n - Seminarios",
+      "lines": 85,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/109-Certificados_-_Seminarios.txt",
+      "source_hash": "6d73877c0d0f7b4fd8b8de4a10082b159d12b589bbc122cd92db8e18e69f559f",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "109",
+      "name": "Certificados - Seminarios",
+      "lines": 33,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/111-Lista_de_Matr\u00edculas_de_Cursos_Cortos.txt",
+      "source_hash": "8552b157b5da50001b0fe515f5e381c80dba7168503d3ecde18c23d484b2f529",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "111",
+      "name": "Lista de Matr\u00edculas de Cursos Cortos",
+      "lines": 75,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt",
+      "source_hash": "e14d63d8303f7fe105be4fa1ee0f2f4d5b3b97659243c802d704e2665402e224",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "113",
+      "name": "Matricula de Curso Corto",
+      "lines": 130,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/114-Lista_de_Facturaci\u00f3n_-_CC.txt",
+      "source_hash": "45b096439c6b846db80f5b311b8f92b274a5cdc913d9dc314bbcc97438d2265f",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "114",
+      "name": "Lista de Facturaci\u00f3n - CC",
+      "lines": 86,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/115-Lista_de_Asistencia_-_CC.txt",
+      "source_hash": "9bda621b9f7baed1684f41a4ec0d816bad84a7055ca889d34d8a6fd323318acd",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "115",
+      "name": "Lista de Asistencia - CC",
+      "lines": 45,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/116-Lista_de_Matr\u00edculas_CC_-_PRINT.txt",
+      "source_hash": "bc5ea1d9f5ab12b034e4edec61a0b2f3ee26273c19ef56412640ba76bd8a2d2d",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "116",
+      "name": "Lista de Matr\u00edculas CC - PRINT",
+      "lines": 77,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/117-Listado_de_Matr\u00edcula_por_Compa\u00f1\u00eda_-_CC.txt",
+      "source_hash": "b2f79b32bf2097513a78e569cfdf18fd8840c084dc08e47dc8be361c5db136df",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "117",
+      "name": "Listado de Matr\u00edcula por Compa\u00f1\u00eda - CC",
+      "lines": 47,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/118-Lista_de_Facturaci\u00f3n_-_CC_Participantes_por_Compa\u00f1ia.txt",
+      "source_hash": "f9826cda499ce2f7dd69aff29fd08d74ab43a162721daa17e4eb557b2b8cbfd4",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "118",
+      "name": "Lista de Facturaci\u00f3n - CC (Participantes por Compa\u00f1ia)",
+      "lines": 50,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/119-Certificado_-_CC.txt",
+      "source_hash": "2088fbcbd7d3fc388cef0c6a7da647ffe2382813acb3fab634612c3e43201f8d",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "119",
+      "name": "Certificado - CC",
+      "lines": 43,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/120-util.Export_Students.txt",
+      "source_hash": "44391261d13c7c0a39a106542b3bc9981ad6d426052f953cb17b81ffc1dc6b0b",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "120",
+      "name": "util.Export Students",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/121-util.Certification_Requirements.txt",
+      "source_hash": "8a6ca5461258b948e181a3d3327357e8ba24b6408ff920ca1ce1c2fe257c3025",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "121",
+      "name": "util.Certification Requirements",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/122-util.Students_2.txt",
+      "source_hash": "9fd24f069e0e8b421103a8399d2636bc808c7db97fc1c331a769de812ea279d6",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "122",
+      "name": "util.Students 2",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/123-util.Student_Certfications.txt",
+      "source_hash": "fdb8c064fa132257258ac91b3ae7d2b4743e9c3968524604188ce0a892da81dc",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "123",
+      "name": "util.Student Certfications",
+      "lines": 84,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/124-util.Courses.txt",
+      "source_hash": "8933f55ef076154936cde55886011ade0fcab5f8e3137de55e051bf859ec5550",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "124",
+      "name": "util.Courses",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/125-util.Short_Course_Calendar.txt",
+      "source_hash": "3268b0a4c30b4d2ad63aeca41701eb99cfa72a86ba10d24a8a0a10b759c28efb",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "125",
+      "name": "util.Short Course Calendar",
+      "lines": 45,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/126-utill.Course_Enrollments.txt",
+      "source_hash": "d11b82bd9f2ac1ac256eeae943d8636da87faeb441eeb7fc638fcc8b76790313",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "126",
+      "name": "utill.Course Enrollments",
+      "lines": 36,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/127-utill.Course_Calendar.txt",
+      "source_hash": "7d425dcad6760ef8d65b07637701a2cf45f1f82fc8301fbdbb37009d2f91096d",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "127",
+      "name": "utill.Course Calendar",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/128-util.Seminar_Calendar.txt",
+      "source_hash": "47a500eb933e3280cc19dcf96be48d1200ec58e08acc811361cdd3ec83243859",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "128",
+      "name": "util.Seminar Calendar",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/129-util.Short_Course_Enrollments.txt",
+      "source_hash": "268d700b5d4eebb1dcce16b172aeef7d4c9737e816b84af993ecacdf303b1136",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "129",
+      "name": "util.Short Course Enrollments",
+      "lines": 36,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/130-util.Stat_Daily.txt",
+      "source_hash": "d5fa422791b995f6b7eb4d25f032feb09d8761946f72b80b91e33e789bcb94a1",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "130",
+      "name": "util.Stat Daily",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/131-util.Course_Calendar_Enrollments.txt",
+      "source_hash": "fd6ffa4c30a8597d580303f8d4f0c2170d28aa903a151f55e32847cc3df899c7",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "131",
+      "name": "util.Course Calendar Enrollments",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/133-Student_Dedup.txt",
+      "source_hash": "9c8c0ddc4fc22dafe609801ee1ff1211677ba169a79018f99e42be0db6c7f62c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "133",
+      "name": "Student Dedup",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/134-SASE_Course_Calendar.txt",
+      "source_hash": "481e1d8211c9a9ea5c8736cb986e89dad3e931f981778abb93fb45fe229b73a5",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "134",
+      "name": "SASE Course Calendar",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/135-SASE_Course_Enrollments.txt",
+      "source_hash": "5c08faa82deb0e04ac28d949f1db342d2ce5f9952435b7281fdac0037c24347c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "135",
+      "name": "SASE Course Enrollments",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/137-Reportes_Administrativos.txt",
+      "source_hash": "c9d7e80ac9c2e2c2d2b3245eb38b2e761e5ad6062bd59a7f4b63818db892be50",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "137",
+      "name": "Reportes Administrativos",
+      "lines": 258,
+      "output_file": "layouts/MBS.fmp12--857e02d2/source--41cf6794-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/139-Resumen_de_Cursos.txt",
+      "source_hash": "e3375052a027b137e59049bd2e324a83feb9e55a81e6ee2ec4e542d9a1377b81",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "139",
+      "name": "Resumen de Cursos",
+      "lines": 319,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/141-Ingresos_de_Cursos.txt",
+      "source_hash": "80a74a9173124aeeaf7aaebbece5d7475cdad8310a46cb421d7d0f51caa2d119",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "141",
+      "name": "Ingresos de Cursos",
+      "lines": 156,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/142-serverSettings.txt",
+      "source_hash": "3a3cb97ed556ba65b5fbe37b7af2541118ca915f6040bc1ab45b5662482e4576",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "142",
+      "name": "serverSettings",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/server--b3eacd33-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/143-serverLog.txt",
+      "source_hash": "6dc74bf71029b6916320cdc738964fbdd8cc443dcbb464d327795ed74496243c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "143",
+      "name": "serverLog",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/server--b3eacd33-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/144-util.Seminar_Enrollments.txt",
+      "source_hash": "e9009bfeb7dc85bf4c28cfb6688d8d665bf8792f7733adb3442d2b361936350d",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "144",
+      "name": "util.Seminar Enrollments",
+      "lines": 30,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/145-util.Professors.txt",
+      "source_hash": "5d640e8afdb7eaf219877fedc191a634093765b1eb95072571b2ec41581a948c",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "145",
+      "name": "util.Professors",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/146-util.Affiliates.txt",
+      "source_hash": "f5ae3b05ffb42ba9b28e0bad8a86bad27afd8772a1e0d8dc5ccf763f2022b72a",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "146",
+      "name": "util.Affiliates",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/147-util.Students.txt",
+      "source_hash": "dd1527309c27e828fe7c45d80e402cf938b4a4f655ed93251453fa4161cfec93",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "147",
+      "name": "util.Students",
+      "lines": 21,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/148-util.Seminars.txt",
+      "source_hash": "44bc752835b2e6e5794944db6f2e98ed35e7b8cf7da71f13d9f5bd9f880f30e0",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "148",
+      "name": "util.Seminars",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/149-util.Progress.txt",
+      "source_hash": "e2b04719657c1e8272e866d9fd31a42f9999f324f3b7ac2993498ccfac4aae28",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "149",
+      "name": "util.Progress",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/150-util.Short_Courses.txt",
+      "source_hash": "e6d10d8a8af65f270964fb9ec95a8a49706a1f14e31a91b1df13eb43ba310382",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "150",
+      "name": "util.Short Courses",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/151-util.Certifications.txt",
+      "source_hash": "a59cf7a2fb61f137c47699950f321fb9a28aa5cfe499efea94d226925cd39b50",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "151",
+      "name": "util.Certifications",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/158-util.Course_Calendar_Dates.txt",
+      "source_hash": "222cfe8603e0e1d1a3b573b82d8b737d4f3a06e6ea252b73cd13950179604d62",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "158",
+      "name": "util.Course Calendar Dates",
+      "lines": 30,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/161-util.globals.txt",
+      "source_hash": "32f1b994ba3802eb877d8d509fda4c45431d289b2e87a53173d4be5611d3288f",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "161",
+      "name": "util.globals",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/163-util.virtual_table.txt",
+      "source_hash": "6f97619c8d1144820f5bc80a996faa8c2604babd8bf0f14364ebf4d8c548e509",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "163",
+      "name": "util.virtual_table",
+      "lines": 12,
+      "output_file": "layouts/MBS.fmp12--857e02d2/util--9342af22-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/165-Globals.txt",
+      "source_hash": "cba221b0a2e3346053d3f42ac90e602346ce2fe7d98a642567cf702f457af4f3",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "165",
+      "name": "Globals",
+      "lines": 16,
+      "output_file": "layouts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/171-Hoja_de_Asistencia_-_CC.txt",
+      "source_hash": "7a99338fded5cd56b25d1b71d05f1f07042b1ef7e21b762f88a0b9241a52337a",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "171",
+      "name": "Hoja de Asistencia - CC",
+      "lines": 54,
+      "output_file": "layouts/MBS.fmp12--857e02d2/Matriculas--d73cad55-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/172-Print_Estudiante.txt",
+      "source_hash": "f2cb1dd496b765882583c6fef056fda5e16637f75a7d5b382dc67017f2f2a2ee",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "172",
+      "name": "Print Estudiante",
+      "lines": 534,
+      "output_file": "layouts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/layouts/173-Lista_de_Asistentes_email.txt",
+      "source_hash": "6c53cf53408f458afdcdaf13fcc05a6ed96dfd1519a01ad0efda8468743c9a42",
+      "file": "MBS.fmp12",
+      "kind": "layouts",
+      "id": "173",
+      "name": "Lista de Asistentes (email)",
+      "lines": 57,
+      "output_file": "layouts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/4-Emails.txt",
+      "source_hash": "c33407346cf2bf211082beeaf4265bd40d109b2b5ceb086f0d095796acb010e6",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "4",
+      "name": "Emails",
+      "lines": 127,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/7-Batches.txt",
+      "source_hash": "6a9fd0d5b3912584eeba108fb077506984619cf252d73367e6015dbb5d98cf1b",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "7",
+      "name": "Batches",
+      "lines": 54,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/8-Templates.txt",
+      "source_hash": "91836ffc59aa03734a752721103690aee6c154b4e62e527964990b74c390b97e",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "8",
+      "name": "Templates",
+      "lines": 24,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/9-Template_Preview.txt",
+      "source_hash": "224caae108cb0052c4bf4b9d5b1f78c97e3bb88a33875e664de2ec6aa9e8ab93",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "9",
+      "name": "Template Preview",
+      "lines": 28,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/10-Email_Preview.txt",
+      "source_hash": "0fa018538322c13b440ee859d7a6b0ba0ce3d1eb711d1aef0ef063b39104f7b8",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "10",
+      "name": "Email Preview",
+      "lines": 119,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/11-emails_table.txt",
+      "source_hash": "57026ec5593460c5f87060ca4e3093eab208a0c26555a47ae9ab47ad35f3b8c7",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "11",
+      "name": "emails table",
+      "lines": 37,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/12-profiles.txt",
+      "source_hash": "f9a16cbc1dd228076b55d7ee08fdd73f6ac1b7e2101db89ab84a56224a6db47b",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "12",
+      "name": "profiles",
+      "lines": 30,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/layouts/13-globals.txt",
+      "source_hash": "7a9528abe2dc551bc2a6d24871147dbb8ea5d24123734e6611a2eadfd0ffe608",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "layouts",
+      "id": "13",
+      "name": "globals",
+      "lines": 20,
+      "output_file": "layouts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    }
+  ]
+}

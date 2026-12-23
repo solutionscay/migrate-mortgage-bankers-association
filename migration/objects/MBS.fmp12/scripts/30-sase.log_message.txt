@@ -1,0 +1,15 @@
+# script 30: sase.log( message )
+# file: MBS.fmp12
+# folder: sase
+# source: ScriptCatalog/Script[@id=30]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=17 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ <unknown> from file: “mbs_sase” (file not open); Parameter: Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        FileReference id=1 name=mbs_sase
+          UniversalPathList: file:sci_admin
+        refs: fn:Get, fn:ScriptParameter
+        Script id=30 ref=external

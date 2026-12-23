@@ -1,0 +1,156 @@
+# layout 66: Factura Individual
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=66]
+# objects: 54
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=66 name="Factura Individual"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=54,13,69,106
+    Text: "Num. Reservacion"
+  Object type=Field key=2 LabelKey=1 bounds=53,112,67,175
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::registration_number#28
+  Object type=Text key=3 LabelKey=0 bounds=54,182,69,280
+    Text: "Fecha Reservacion"
+  Object type=Field key=4 LabelKey=3 bounds=53,284,67,357
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::event_start_date#13
+  Object type=Text key=5 LabelKey=0 bounds=85,55,100,107
+    Text: Compañia
+  Object type=Field key=6 LabelKey=5 bounds=84,111,98,305
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Text key=7 LabelKey=0 bounds=99,66,112,107
+    Text: Nombre
+  Object type=Field key=8 LabelKey=7 bounds=98,111,112,305
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Text key=9 LabelKey=0 bounds=113,32,126,107
+    Text: "Nombre Badge"
+  Object type=Field key=10 LabelKey=9 bounds=112,111,126,305
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_badge#27
+  Object type=Text key=11 LabelKey=0 bounds=127,37,140,107
+    Text: Acompañante
+  Object type=Field key=12 LabelKey=11 bounds=126,111,140,305
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::guest_names#31
+  Object type=Text key=13 LabelKey=0 bounds=86,307,99,356
+    Text: Direccion
+  Object type=Field key=14 LabelKey=13 bounds=84,359,122,570
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::address_block#25
+  Object type=Text key=15 LabelKey=0 bounds=124,311,137,356
+    Text: Telefono
+  Object type=Field key=16 LabelKey=15 bounds=122,359,136,570
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone1#17
+  Object type=Text key=17 LabelKey=0 bounds=137,334,150,356
+    Text flags=2: Fax
+  Object type=Field key=18 LabelKey=17 bounds=136,359,150,570
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::fax#26
+  Object type=Field key=19 LabelKey=0 bounds=8,357,46,568
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::package_name#22
+  Object type=Text key=20 LabelKey=0 bounds=188,495,201,527
+    Text: Costo
+  Object type=Text key=21 LabelKey=0 bounds=232,461,245,488
+    Text: Total
+  Object type=Field key=22 LabelKey=21 bounds=231,496,245,576
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::total#14
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=23 LabelKey=0 bounds=260,446,273,488
+    Text: Balance
+  Object type=Field key=24 LabelKey=23 bounds=259,496,273,576
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::balance#29
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=25 LabelKey=0 bounds=188,5,201,42
+    Text: Evento
+  Object type=Text key=26 LabelKey=0 bounds=232,2,245,70
+    Text: Comentarios:
+  Object type=Field key=27 LabelKey=26 bounds=250,5,334,424
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::comments#26
+  Object type=Line key=28 LabelKey=0 flags=12288 bounds=73,0,73,576
+  Object type=Line key=29 LabelKey=0 flags=12288 bounds=183,0,183,576
+  Object type=Line key=30 LabelKey=0 flags=12288 bounds=227,0,227,576
+  Object type=Text key=31 LabelKey=0 bounds=22,12,43,170
+    Text: "Factura Individual"
+  Object type=Text key=32 LabelKey=0 bounds=246,433,259,488
+    Text: "Total Pago"
+  Object type=Field key=33 LabelKey=32 bounds=245,496,259,576
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::payment_total#19
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No; date format=3 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=34 LabelKey=0 bounds=161,111,175,191
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::package_name#22
+  Object type=Text key=35 LabelKey=0 bounds=162,77,175,102
+    Text: Plan
+  Object type=Line key=36 LabelKey=0 flags=12288 bounds=200,0,200,576
+  Object type=Field key=37 LabelKey=0 bounds=201,324,222,352
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::ticket_qty#13
+  Object type=Field key=38 LabelKey=0 bounds=201,527,222,576
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::total#16
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=39 LabelKey=0 bounds=201,125,222,177
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_item_event_item::date_start#14
+      Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=40 LabelKey=0 bounds=201,475,222,527
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::price#15
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=41 LabelKey=0 bounds=201,224,222,276
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_item_event_item::date_end#15
+      Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=42 LabelKey=0 bounds=201,276,222,325
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_item_event_item::time_end#20
+  Object type=Field key=43 LabelKey=0 bounds=201,176,222,225
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_item_event_item::time_start#19
+  Object type=Field key=44 LabelKey=0 bounds=201,0,222,125
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_item_event_item::event_type_and_name#23
+  Object type=GroupButton key=45 LabelKey=0 flags=65536 bounds=201,352,222,476
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registration_items_edit_attributes” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=37 name=registration_items_edit_attributes
+      Object type=Field key=46 LabelKey=0 bounds=201,352,222,476
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: registration_items::display_attributes#25
+          Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=47 LabelKey=0 bounds=188,125,201,225
+    Text flags=2: Comienza
+  Object type=Text key=48 LabelKey=0 bounds=188,224,201,325
+    Text flags=2: Termina
+  Object type=Text key=49 LabelKey=0 bounds=188,324,201,352
+    Text flags=2: PP
+  Object type=Text key=50 LabelKey=0 bounds=188,549,201,576
+    Text: Total
+  Object type=Field key=51 LabelKey=0 bounds=140,111,154,305
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::guest_name_badges#52
+  Object type=Text key=52 LabelKey=0 bounds=141,4,154,107
+    Text: "Acompañante Badge"
+  Object type=Text key=53 LabelKey=0 bounds=344,0,360,575
+    Text flags=8 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=54 LabelKey=0 bounds=366,0,382,575
+    Text flags=10 tableViewVisibility=0: "{{CurrentDate}} • {{CurrentTime}} • {{UserName}}"
+      FieldList quickFind=False

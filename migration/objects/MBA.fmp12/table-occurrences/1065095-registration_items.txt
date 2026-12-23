@@ -1,0 +1,68 @@
+# table occurrence 1065095: registration_items
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065095]
+# base table: MBA.fmp12/tables/135-registration_items.txt
+
+Table id=1065095 color=#787878 baseTableId=135 baseTable=registration_items name=registration_items
+
+relationships: 5
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_items id=5 name=registration_uuid
+
+Relationship id=10
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=package_items to=1065097 base=MBA.fmp12/tables/137-package_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=17 name=package_item_uuid
+      RightField
+        Field table=package_items id=5 name=uuid
+
+Relationship id=11
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_item_event_item to=1065106 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=12 name=event_item_uuid
+      RightField
+        Field table=registration_item_event_item id=1 name=uuid
+
+Relationship id=19
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_item_event to=1065113 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=50 name=event_uuid
+      RightField
+        Field table=registration_item_event id=1 name=uuid
+
+Relationship id=26
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=virtual_table to=1065117 base=MBA.fmp12/tables/142-virtual_table.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=53 name=g_
+      RightField
+        Field table=virtual_table id=2 name=uuid

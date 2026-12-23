@@ -1,0 +1,16 @@
+# layout 63: Labels NOMBRE - SE
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=63]
+# objects: 1
+# theme: Classic
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=63 name="Labels NOMBRE - SE"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=23,21,150,283
+    Text flags=10 tableViewVisibility=0: <<students::NOMBRE>>
+      FieldList quickFind=True
+        Field table=students id=17 name=NOMBRE

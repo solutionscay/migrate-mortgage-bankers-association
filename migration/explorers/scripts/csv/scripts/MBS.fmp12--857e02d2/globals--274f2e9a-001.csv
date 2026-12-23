@@ -1,0 +1,127 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/2-Re-Login.txt,a1f9252746957850395d92d9130de449019ccc8708c299f6a2025e89faa8c267,scripts,MBS.fmp12,2,Re-Login,security,client-ui,tier3,Shows the FileMaker sign-in dialog so that another account can sign in to this file.,none,"account: Re-Login (step 1, entered in the dialog)",none,none found (in Scripts menu),none,none
+MBS.fmp12/scripts/3-globals_start.txt,70748c7673b55b85b8ab3400594f02107b6a6dc0284a944481c9e12f5e06568b,scripts,MBS.fmp12,3,globals_start,session-setup,client-ui,tier3,"Runs when the file opens: loads the logo and the default report years, goes to the student list, shows the toolbar and all students, and fits the window.",none,none,"MBS.fmp12/scripts/160 (step 3)
+MBS.fmp12/scripts/170 (step 4)",objects/MBS.fmp12/file/0-options.txt,none,"Steps 5, 7 and 8 (find students created today) are disabled."
+MBS.fmp12/scripts/4-global_script_header.txt,d7983b74d5cfcec2a188cfb1248b1bfcb58aa136464919a80916897225318541,scripts,MBS.fmp12,4,global_script_header,utility,client-ui,tier3,Common header that other scripts call first: turns error capture on and user abort off for the rest of the run.,none,none,none,"objects/MBS.fmp12/scripts/33-student_new_record.txt
+objects/MBS.fmp12/scripts/34-student_create_certification_records_student_uuid.txt
+objects/MBS.fmp12/scripts/37-student_new_course_enrollment.txt
+objects/MBS.fmp12/scripts/38-student_new_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/39-student_new_short_course_enrollment.txt
+objects/MBS.fmp12/scripts/41-student_open_course_enrollment.txt
+objects/MBS.fmp12/scripts/42-student_open_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/43-student_open_short_course_enrollment.txt
+objects/MBS.fmp12/scripts/45-student_quick_find.txt
+objects/MBS.fmp12/scripts/53-course_view_calendar.txt
+objects/MBS.fmp12/scripts/54-course_view_enrollments.txt
+objects/MBS.fmp12/scripts/59-short_course_view_calendar.txt
+objects/MBS.fmp12/scripts/60-short_course_view_enrollments.txt
+objects/MBS.fmp12/scripts/65-seminar_view_enrollments.txt
+objects/MBS.fmp12/scripts/76-adminReports.enroll_course_bar_by_year.txt
+objects/MBS.fmp12/scripts/77-enroll_year_bar_2.txt
+objects/MBS.fmp12/scripts/78-enroll_matriculas_year_line_2.txt
+objects/MBS.fmp12/scripts/81-affiliates_print_list.txt
+objects/MBS.fmp12/scripts/82-affiliates_print_email_list.txt
+objects/MBS.fmp12/scripts/83-affiliates_print_directorio.txt
+objects/MBS.fmp12/scripts/84-affiliates_print_miembros.txt
+objects/MBS.fmp12/scripts/85-affiliates_print_labels.txt
+objects/MBS.fmp12/scripts/87-course_enrollments_print_labels.txt
+objects/MBS.fmp12/scripts/88-seminar_enrollments_print_labels.txt
+objects/MBS.fmp12/scripts/89-seminar_enrollments_print_labels_NOMBRE.txt
+objects/MBS.fmp12/scripts/91-students_credit_transcription.txt
+objects/MBS.fmp12/scripts/92-reports.STU.certificationCandidates.txt
+objects/MBS.fmp12/scripts/93-students_graduation_candidates.txt
+objects/MBS.fmp12/scripts/94-reports.STU.graduados.txt
+objects/MBS.fmp12/scripts/95-students_graduate_history.txt
+objects/MBS.fmp12/scripts/97-reports.STU.graduadosPorAño.txt
+objects/MBS.fmp12/scripts/121-reports.CE.ingresosPorCursoYAfiliado.txt
+objects/MBS.fmp12/scripts/123-reports.CE.compararCursosPorAño.txt
+objects/MBS.fmp12/scripts/124-reports.CE.totalMatriculasPorAño.txt
+objects/MBS.fmp12/scripts/125-enroll_matriculas_year_line.txt
+objects/MBS.fmp12/scripts/140-reports.CC.ingresosPorCursoYAfiliado.txt
+objects/MBS.fmp12/scripts/144-graduates_total_cost_by_year_and_affiliate-0.1.txt
+objects/MBS.fmp12/scripts/145-graduates_total_students_by_year_and_affiliate-0.1.txt
+objects/MBS.fmp12/scripts/146-students_certification_candidates-0.1.txt
+objects/MBS.fmp12/scripts/169-enroll_matriculas_year_line_Copy.txt",none,none
+MBS.fmp12/scripts/5-global_center_window_caller.txt,8765740a185ba013261b2f3e36fd27ed0093ca20e2e49fbb34e1dbb83be74ccc,scripts,MBS.fmp12,5,global_center_window_caller,utility,client-ui,tier3,"Stores the position and size of the current window in four $$window variables, for the scripts that open an enrollment window.",none,none,none,"objects/MBS.fmp12/scripts/37-student_new_course_enrollment.txt
+objects/MBS.fmp12/scripts/38-student_new_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/39-student_new_short_course_enrollment.txt
+objects/MBS.fmp12/scripts/41-student_open_course_enrollment.txt
+objects/MBS.fmp12/scripts/42-student_open_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/43-student_open_short_course_enrollment.txt",none,none
+MBS.fmp12/scripts/6-global_center_window_destroyer.txt,18bbfe784391810577461046552a048e6729d5d41629906c0097b551c8b4be7f,scripts,MBS.fmp12,6,global_center_window_destroyer,utility,client-ui,tier3,"Clears the four $$window variables that script 5 sets, after an enrollment window is open.",none,none,none,"objects/MBS.fmp12/scripts/37-student_new_course_enrollment.txt
+objects/MBS.fmp12/scripts/38-student_new_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/39-student_new_short_course_enrollment.txt
+objects/MBS.fmp12/scripts/42-student_open_seminar_enrollment.txt
+objects/MBS.fmp12/scripts/43-student_open_short_course_enrollment.txt",none,none
+MBS.fmp12/scripts/7-global_commit.txt,0b17e3336bec2b95381274aca37a0d36d05cb5ca4fd02161a67d2f84e763249f,scripts,MBS.fmp12,7,global_commit,utility,client-ui,tier3,Saves the current record without field validation and with no dialog. A field on each of the three enrollment forms runs it when the field is saved.,none,none,none,"objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt
+objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt
+objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt",none,Skip data entry validation is on.
+MBS.fmp12/scripts/8-login_user_password.txt,dfefdabd067f836cda3c1bcbb7036e6e86450f32bf2155965237ca91961b88ed,scripts,MBS.fmp12,8,login ( user ; password ),security,client-ui,tier3,"Signs in to this file with the account name and password in lines 1 and 2 of the script parameter, with no dialog, and returns the error code.",none,"account: Re-Login (step 2, $user)",none,none found,none,"secret: step 2 signs in with a password passed as a script parameter. No caller is found, so the source of the credentials is not shown."
+MBS.fmp12/scripts/10-global.loadStudents.txt,16375d22051cdf2b85befcca7fd37a243262adbdedd806b636985dab80ba96a9,scripts,MBS.fmp12,10,global.loadStudents,navigation,client-ui,tier3,"Goes to the student layout that matches the current view (form, list or table): Estudiante, Lista de Estudiantes or Tabla de Estudiantes.",none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/11-global.loadAfiliates.txt,294bc13d8aa11babfba121054db0e6095da842527aec25483797ef47ec8e40d1,scripts,MBS.fmp12,11,global.loadAfiliates,navigation,client-ui,tier3,"Goes to the affiliate layout that matches the current view (form, list or table): Afiliado, Lista de Afiliados (set to list view) or Tabla de Afiliados.",none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/12-global.loadCourses.txt,1e5d9aeeff2007e05db7e983882d6b297ad631ee72d532fbf5fab82309a97063,scripts,MBS.fmp12,12,global.loadCourses,navigation,client-ui,tier3,Navigation bar button: goes to the specialized courses (Cursos Especializados) layout.,none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/13-global.loadSeminars.txt,3ac63ed197722989739a6df3bc3505496b22012b5c1415b33e37574e1b62b763,scripts,MBS.fmp12,13,global.loadSeminars,navigation,client-ui,tier3,Navigation bar button: goes to the seminars (Seminarios) layout.,none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/14-global.loadShortCoutses.txt,22d8e124f9d1756769d2b2076a3d6187f836556fbbf7789d8f31b11a458e4e4d,scripts,MBS.fmp12,14,global.loadShortCoutses,navigation,client-ui,tier3,Navigation bar button: goes to the short courses (Cursos Cortos) layout.,none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/15-global.loadReports.txt,75f925888ddf1198180a6c9c4cc2ecb26355778cbe99864da5cfd72a9e12249a,scripts,MBS.fmp12,15,global.loadReports,navigation,client-ui,tier3,Navigation bar button: goes to the administrative reports (Reportes Administrativos) layout.,none,none,none,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt",none,none
+MBS.fmp12/scripts/160-globals.loadIcons.txt,51f795c37d79772ec24cec13f4155981b0b6e3cb655d7cc82d9aa3f1799930d7,scripts,MBS.fmp12,160,globals.loadIcons,session-setup,client-ui,tier3,"Copies the stored logo into the global logo field at startup, so that the layouts can show it.",globals::logo_stored#12 (step 4),"globals::MBS Logo#1 (step 4, global)",none,objects/MBS.fmp12/scripts/3-globals_start.txt,none,none
+MBS.fmp12/scripts/164-g.deletePortalRow_access.txt,dbcf51bebada524ecdbb6868454e171c27600ecdeaa5cc9bb6dbd3c11e4130d4,scripts,MBS.fmp12,164,g.deletePortalRow ( access ),data-change,server-domain,tier2,"Delete button of the calendar portals. With parameter 1 it asks to confirm and deletes the portal row; with any other value it shows ""No tiene acceso para borrar.""",none,"delete: course_calendar, seminar_calendar or short_course_calendar, by calling layout (Delete Portal Row step 6, portal row)",none,"objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt",none,"The three calling buttons (layouts 57, 60 and 64) all pass 0, so the delete never runs from them. On layout 57 the parameter holds a commented-out rule: allow the delete when the calendar status is Pendiente."
+MBS.fmp12/scripts/165-gEnrollment.deleteRecord.txt,d3e84e6fc838d78fc795a18c362c4a0d425de8e1e807db78359f6c1cc8caad01,scripts,MBS.fmp12,165,gEnrollment.deleteRecord,data-change,server-domain,tier2,"Replaces Delete Record in the Records menu of course enrollments: asks to confirm, flags the student for recalculation, saves, then deletes the enrollment and closes the window. When the save fails it shows ""No se pudo completar la acción.""",none,"students::need_update#81 (step 3, related via students)
+delete: course_enrollments (Delete Record step 6, current record)",none,objects/MBS.fmp12/custom-menus/49-Records_Course_Enrollments.txt,none,No check on payments before the delete. Only the course enrollment menu runs it; no seminar or short course menu does. The result of the delete in step 6 is not checked.
+MBS.fmp12/scripts/166-gEnrollment.guardar.txt,5fac0351457f901e222a92f44034df36e3c4828c576894ff29e9f13046880e38,scripts,MBS.fmp12,166,gEnrollment.guardar,data-change,server-domain,tier2,"Save button of the course enrollment form: flags the student for recalculation, saves the record and closes the window.",none,"students::need_update#81 (step 1, related via students)",none,objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt,none,Only the course enrollment form (layout 82) runs it. The window closes even when the save fails.
+MBS.fmp12/scripts/170-globals.loadGlobals.txt,0964f28ac2b388ca26c836759c6eff35197168aa9f824d93f0507beab9de57ab,scripts,MBS.fmp12,170,globals.loadGlobals,session-setup,client-ui,tier3,"Sets the default report years at startup: repetitions 1, 2, 4, 6 and 8 to the current year, and 3, 5 and 7 to the previous year. The report forms use them as single years and ranges.",none,"globals::g_report_years#13 (steps 3-10, global, repetitions 1 to 8)",none,objects/MBS.fmp12/scripts/3-globals_start.txt,none,none

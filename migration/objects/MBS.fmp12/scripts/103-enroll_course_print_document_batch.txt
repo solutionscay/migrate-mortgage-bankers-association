@@ -1,0 +1,24 @@
+# script 103: enroll_course_print_document_batch
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=103]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $path; Value:Let ([
+        | $sp=Get(ScriptParameter) ;
+        | $style = GetValue ( $sp ; 1 );
+        | $filename = GetValue ( $sp ; 2) ;
+        | $path = Get(TemporaryPath) & $filename & ".pdf" ;
+        | $email = GetValue ( $sp ; 3)
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptParameter, fn:GetValue, fn:TemporaryPath
+        Name: $path

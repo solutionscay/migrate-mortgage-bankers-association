@@ -1,0 +1,25 @@
+# script 142: estudiante_print
+# file: MBS.fmp12
+# source: ScriptCatalog/Script[@id=142]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 11"; Scaling: 63% ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=.62999999523162841797 PrintableHeight=914.28570556640625 PrintableWidth=1165.079345703125 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (7070 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+   2    Print [  ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        Restore state=False
+        PrintSettings PageNumberingOffset=-1 PrintToFile=False AllPages=True collated=True NumCopies=1 PrintType=CurrentRecord
+          PlatformData PlatformType=PrNm: (108 bytes of printer settings, not shown)
+          PlatformData PlatformType=M_PM: (40687 bytes of printer settings, not shown)
+          PlatformData PlatformType=M_PD: (42 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (11 bytes of printer settings, not shown)

@@ -1,0 +1,375 @@
+# table 138: enrollments_seminars
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=138]
+# fields: 49
+# records: 483
+
+Field id=59 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=60 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=seminar_enrollments:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=61 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=632 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=71 dataType=Text fieldType=Normal name=student_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=72 dataType=Text fieldType=Normal name=seminar_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=92 dataType=Text fieldType=Normal name=seminar_calendar_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=91 dataType=Number fieldType=Calculated name=constant1
+  Calculation table=seminar_enrollments:
+    | 1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=62 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=63 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=64 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=65 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=66 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=67 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=68 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=69 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=102 dataType=Text fieldType=Calculated name=seminar_date
+  Calculation table=seminar_enrollments:
+    | FMDate (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT \"date\" FROM seminar_calendar WHERE \"uuid\" = '" & seminar_calendar_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: cf:FMDate, fn:ExecuteSQL, seminar_enrollments::seminar_calendar_uuid#92
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=103 dataType=Text fieldType=Calculated name=seminar_status
+  Calculation table=seminar_enrollments:
+    | ExecuteSQL (
+    | 
+    | "SELECT \"status\" FROM seminar_calendar WHERE \"uuid\" = '" & seminar_calendar_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, seminar_enrollments::seminar_calendar_uuid#92
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=73 dataType=Text fieldType=Normal name=NOMBRE
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=74 dataType=Text fieldType=Normal name=COMPAÑIA
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=76 dataType=Text fieldType=Normal name=Status
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=77 dataType=Number fieldType=Summary name="TOTAL ASISTIO"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=76 name=Status
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=78 dataType=Number fieldType=Normal name=CUENTA
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=79 dataType=Text fieldType=Normal name="NO CHARGE"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=81 dataType=Text fieldType=Normal name=Reservacion
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=82 dataType=Text fieldType=Normal name="Reserv. tardías"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=83 dataType=Text fieldType=Normal name=Departamento
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=84 dataType=Text fieldType=Normal name=Autorizado
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=85 dataType=Text fieldType=Normal name=Sesión
+  AutoEnter allowEditing=True
+  Validation valuelist=True(list-not-named-in-DDR) type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=86 dataType=Number fieldType=Normal name=Cargo
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=seminar_enrollments:
+      | If (
+      | students::is_affiliate = 1  ; get_seminar_date::cost_member ;
+      | get_seminar_date::cost_individual
+      | )
+      refs: fn:If, students::is_affiliate#63, get_seminar_date::cost_member#19, get_seminar_date::cost_individual#20
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=88 dataType=Text fieldType=Normal name=Tel.
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=89 dataType=Text fieldType=Normal name=Email
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=90 dataType=Text fieldType=Normal name=SOCIO?
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=93 dataType=Number fieldType=Normal name=hours
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=seminar_enrollments:
+      | seminars::hours
+      refs: seminars::hours#34
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=94 dataType=Text fieldType=Normal name="COSTEADO POR"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=95 dataType=Number fieldType=Normal name=PAGO
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=96 dataType=Number fieldType=Normal name=BALANCE
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=seminar_enrollments:
+      | Cargo - PAGO
+      refs: seminar_enrollments::Cargo#86, seminar_enrollments::PAGO#95
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=97 dataType=Text fieldType=Normal name=expectations
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=98 dataType=Number fieldType=Normal name=invoice_number
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=631 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=99 dataType=Date fieldType=Normal name=date_of_payment
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=100 dataType=Number fieldType=Normal name=check_number
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=101 dataType=Text fieldType=Normal name=notas
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=87 dataType=Number fieldType=Summary name="Total Cargo"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=86 name=Cargo
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=75 dataType=Number fieldType=Summary name="Total Reservaciones"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=60 name=uuid
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=80 dataType=Number fieldType=Summary name="TOTAL NO CHARGE"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=79 name="NO CHARGE"
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=104 dataType=Number fieldType=Normal name=sase_update
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=105 dataType=Date fieldType=Normal name=sase_operation_date
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=seminar_enrollments:
+      | /*If ( sase_update = 1 ;
+      | 
+      | 
+      | 
+      | 		FMDate ( ExecuteSQL (
+      | 
+      | 			"SELECT \"date\" 
+      | 			FROM seminar_calendar 
+      | 			WHERE \"uuid\" = '" & seminar_enrollments::seminar_calendar_uuid & "'" 
+      | 
+      | 		; "" ; ""
+      | 
+      | 		) )
+      | 
+      | 	)*/
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=106 dataType=Text fieldType=Normal name=sase_operation_status
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=seminar_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 
+      | 
+      | 		ExecuteSQL (
+      | 
+      | 			"SELECT \"status\" 
+      | 			FROM seminar_calendar 
+      | 			WHERE \"uuid\" = '" & seminar_calendar_uuid & "'" 
+      | 
+      | 		; "" ; ""
+      | 
+      | 		) 
+      | 
+      | 	)
+      refs: fn:If, seminar_enrollments::sase_update#104, fn:ExecuteSQL, seminar_enrollments::seminar_calendar_uuid#92
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=107 dataType=Number fieldType=Summary name="Total Pago"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=95 name=PAGO
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=108 dataType=Number fieldType=Summary name="Total Balance"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=96 name=BALANCE
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+

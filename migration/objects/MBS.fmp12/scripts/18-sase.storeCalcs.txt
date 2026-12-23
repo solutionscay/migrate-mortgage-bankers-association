@@ -1,0 +1,50 @@
+# script 18: sase.storeCalcs
+# file: MBS.fmp12
+# folder: sase
+# source: ScriptCatalog/Script[@id=18]
+# steps: 10 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=17 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   3    Go to Layout [ “util.Students” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=147 name=util.Students
+   4    Set Field [ students::need_update; 1 ]
+        DisableStepCollapsed state=False
+        Field table=students id=81 name=need_update
+   5    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    If [ Get ( LastError ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+   8    Replace Field Contents [ student_certifications::update; Replace with calculation: 1 ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        Restore state=False
+        With value=Calculation
+        SerialNumbers PerformAutoEnter=False UpdateEntryOptions=False UseEntryOptions=True
+        Field table=student_certifications id=44 name=update
+   9    Replace Field Contents [ students::need_update; Replace with calculation: "" ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=False
+        With value=Calculation
+        SerialNumbers PerformAutoEnter=False UpdateEntryOptions=False UseEntryOptions=True
+        Field table=students id=81 name=need_update
+  10    End If
+        DisableStepCollapsed state=False

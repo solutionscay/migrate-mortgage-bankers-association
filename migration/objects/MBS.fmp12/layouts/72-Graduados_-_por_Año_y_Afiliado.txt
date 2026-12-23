@@ -1,0 +1,61 @@
+# layout 72: Graduados - por Año y Afiliado
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=72]
+# objects: 14
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=72 name="Graduados - por Año y Afiliado"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=12,0,43,511
+    Text flags=2
+      | Mortgage Bankers School of P.R
+      | REPORTE DE Graduados por año y afiliado
+  Object type=Text key=2 LabelKey=0 bounds=49,0,71,511
+    Text flags=10 tableViewVisibility=0: "<<count_records>> graduados"
+      Display: number flags=2 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      FieldList quickFind=False
+        Field table=student_certifications id=40 name=count_records
+  Object type=Field key=3 LabelKey=0 bounds=113,15,129,391
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::affiliate_display#70
+  Object type=Field key=4 LabelKey=0 bounds=161,396,181,472
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=5 LabelKey=0 bounds=113,396,129,472
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=6 LabelKey=0 bounds=164,134,186,391
+    Text flags=10 tableViewVisibility=0: "Total en <<globals::g_report_years[2]>>"
+      FieldList quickFind=False
+        Field table=globals id=13 repetition=2 name=g_report_years
+  Object type=Field key=7 LabelKey=0 bounds=133,15,148,391
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::CURSO#9
+  Object type=Field key=8 LabelKey=0 bounds=133,396,148,472
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=9 LabelKey=0 bounds=79,15,110,267
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_year#97
+  Object type=Rect key=10 LabelKey=0 bounds=126,0,138,12
+  Object type=Field key=11 LabelKey=0 bounds=199,396,225,503
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=12 LabelKey=0 bounds=203,260,225,391
+    Text flags=2: "Gran Total:"
+  Object type=Text key=13 LabelKey=0 bounds=87,399,104,506
+    Text: "# de Graduados"
+  Object type=Text key=14 LabelKey=0 bounds=236,145,275,367
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

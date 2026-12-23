@@ -1,0 +1,20 @@
+source_id,source_hash,kind,file,id,name,records,record_rules,field_rules,layouts,value_lists,scripts,flags,extended,target_role,open_question
+MBS_SendMail.fmp12/privilege-sets/1-Full_Access.txt,eaca958a08fd835ddce7cced6579c31245ec25ae358a9bb7a241ad81f6f02db1,privilege-sets,MBS_SendMail.fmp12,1,[Full Access],all,none,none,all,all,all,"allowModifyPassword
+manageAccounts
+managedExtended
+overrideValidationWarning
+exporting
+printing
+menu=All","fmapp
+fmreauthenticate10",ROLE-ADMIN,
+MBS_SendMail.fmp12/privilege-sets/2-Data_Entry_Only.txt,e53a8163d9b3c1c33608259cdc1c645d287faa4722d1919374f8ce9892cc0127,privilege-sets,MBS_SendMail.fmp12,2,[Data Entry Only],all,none,none,view-only,view-only,executable-only,"allowModifyPassword
+idleDisconnect
+exporting
+printing
+menu=All","fmapp
+fmreauthenticate10",ROLE-STAFF,
+MBS_SendMail.fmp12/privilege-sets/3-Read-Only_Access.txt,afd97387ff61f17c46c4226cec58e43e53f2abbe2f8e26fa84d979b611a5c7f2,privilege-sets,MBS_SendMail.fmp12,3,[Read-Only Access],view-only,none,none,view-only,view-only,executable-only,"allowModifyPassword
+idleDisconnect
+exporting
+printing
+menu=All",fmreauthenticate10,"none: retired, only the inactive guest account uses this set (D-08)",

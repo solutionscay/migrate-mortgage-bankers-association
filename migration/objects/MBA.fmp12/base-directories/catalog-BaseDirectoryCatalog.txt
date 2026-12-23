@@ -1,0 +1,6 @@
+# base directory catalog: BaseDirectoryCatalog
+# file: MBA.fmp12
+# source: BaseDirectoryCatalog
+
+Options
+  Thumbnails type=Temporary state=True

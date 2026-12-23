@@ -1,0 +1,129 @@
+# layout 78: Bar - Curso atraves de los años
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=78]
+# objects: 1
+# theme: Enlightened
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=78 name="Bar - Curso atraves de los años"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=ExternalObject key=1 LabelKey=0 bounds=0,0,479,724
+    ExternalObj typeID=CHRT typeIndex=0 externalFlagSet=19
+      Title
+        Text
+          Calculation:
+            | "MBS - Matrículas por Año -" & course_enrollments::CURSO
+            refs: course_enrollments::CURSO#9
+      SeriesSource source="Current Found Set"
+        ShowRecordGroupDataWhenSorted: True
+      ChartSeries
+        XSeriesList
+          Series
+            Value
+              Calculation:
+                | course_enrollments::course_year
+                refs: course_enrollments::course_year#97
+            DataSymbol: 1
+        YSeriesList
+          Series
+            Value
+              Calculation:
+                | course_enrollments::count_records
+                refs: course_enrollments::count_records#88
+            Title
+              Text
+                Calculation:
+                  | course_enrollments::CURSO
+                  refs: course_enrollments::CURSO#9
+            DataSymbol: 1
+        WSeriesList
+          Series
+            DataSymbol: 1
+        ZSeriesList
+          Series
+            DataSymbol: 1
+      Visual
+        Type: Bar
+        Style: Solid
+        Appearance: Flat
+        Scheme: Earth
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        ShowDataPoints pieShowPercent=True pieShowActual=True value=True
+      VisualExtension
+        MajorGridLines value=False
+          Color: #666666FF
+        MinorGridLines value=False
+          Color: #AAAAAAFF
+        SeriesColor
+          Color: #3879A3FF
+          Color: #D89241FF
+        SchemeColorTransparency value=""
+        DataLabel
+          font-family fontID=4 postscript=Helvetica codeset=Roman: Helvetica
+          Font-size: 10
+          Face: 0
+          Color: #333333FF
+      Legend style=None
+        Border
+          Style: No Border
+          Width: 1
+          Color: #333333FF
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        LegendPosition: Top
+      ChartAxis
+        XAxisList
+          Axis
+            Title
+              Text
+                Calculation:
+                  | "Años"
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          XAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          XAxisFormat
+            FormatType value=NoFormat
+              Display: number falseString="" trueString="" decimalDigits=0 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=# negativeStyle=0 flags=8; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+        YAxisList
+          Axis
+            Title
+              Text
+                Calculation:
+                  | "Estudiantes"
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          YAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          YAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+      DataLabelFormat
+        FormatType value=NoFormat
+          Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136

@@ -1,0 +1,8 @@
+# table occurrence 1065097: globals
+# file: MBS_SendMail.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065097]
+# base table: MBS_SendMail.fmp12/tables/131-globals.txt
+
+Table id=1065097 color=#787878 baseTableId=131 baseTable=globals name=globals
+
+relationships: 0

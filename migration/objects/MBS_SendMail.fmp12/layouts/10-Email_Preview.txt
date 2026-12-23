@@ -1,0 +1,119 @@
+# layout 10: Email Preview
+# file: MBS_SendMail.fmp12
+# source: LayoutCatalog/Layout[@id=10]
+# objects: 42
+# theme: Enlightened Touch
+
+Layout width=1020 quickFind=False includeInMenu=True id=10 name="Email Preview"
+  Table id=1065090 name=emails
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=ExternalObject key=47 LabelKey=0 flags=-1073741824 bounds=110,120,1237,891
+    ExternalObj typeID=WEBV typeIndex=0 externalFlagSet=32801
+      Calculation index=0:
+        | "data:text/html," & emails::body
+        refs: emails::body#4
+  Object type=Field key=148 LabelKey=149 bounds=32,1151,76,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::uuid#1
+  Object type=Text key=149 LabelKey=0 bounds=46,1104,66,1140
+    Text: uuid
+  Object type=Field key=150 LabelKey=151 bounds=80,1151,124,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::template_id#12
+  Object type=Text key=151 LabelKey=0 bounds=94,1052,114,1140
+    Text: template_id
+  Object type=Field key=152 LabelKey=153 bounds=128,1151,172,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::batch_id#15
+  Object type=Text key=153 LabelKey=0 bounds=142,1074,162,1140
+    Text: batch_id
+  Object type=Field key=154 LabelKey=155 bounds=176,1151,220,1230
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::contact_id#2
+  Object type=Text key=155 LabelKey=0 bounds=190,1062,210,1140
+    Text: contact_id
+  Object type=Field key=156 LabelKey=157 bounds=224,1151,268,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::name#13
+  Object type=Text key=157 LabelKey=0 bounds=238,1094,258,1140
+    Text: name
+  Object type=Field key=158 LabelKey=159 bounds=272,1151,316,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::to#5
+  Object type=Text key=159 LabelKey=0 bounds=286,1121,306,1140
+    Text: to
+  Object type=Field key=160 LabelKey=161 bounds=320,1151,364,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::from#6
+  Object type=Text key=161 LabelKey=0 bounds=334,1103,354,1140
+    Text: from
+  Object type=Field key=162 LabelKey=163 bounds=368,1151,412,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::bcc#8
+  Object type=Text key=163 LabelKey=0 bounds=382,1110,402,1140
+    Text: bcc
+  Object type=Field key=164 LabelKey=165 bounds=416,1151,460,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::cc#7
+  Object type=Text key=165 LabelKey=0 bounds=430,1119,450,1140
+    Text: cc
+  Object type=Field key=166 LabelKey=167 bounds=464,1151,508,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::subject#3
+  Object type=Text key=167 LabelKey=0 bounds=478,1084,498,1140
+    Text: subject
+  Object type=Field key=168 LabelKey=169 bounds=512,1151,556,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::body#4
+  Object type=Text key=169 LabelKey=0 bounds=526,1100,546,1140
+    Text: body
+  Object type=Field key=170 LabelKey=171 bounds=560,1151,604,1230
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::sent#9
+  Object type=Text key=171 LabelKey=0 bounds=574,1104,594,1140
+    Text: sent
+  Object type=Field key=172 LabelKey=173 bounds=608,1151,652,1392
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::sent_on#10
+  Object type=Text key=173 LabelKey=0 bounds=622,1078,642,1140
+    Text: sent_on
+  Object type=Field key=174 LabelKey=175 bounds=656,1151,700,1392
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::created_on#11
+  Object type=Text key=175 LabelKey=0 bounds=670,1054,690,1140
+    Text: created_on
+  Object type=Field key=176 LabelKey=177 bounds=704,1151,748,1230
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::error#17
+  Object type=Text key=177 LabelKey=0 bounds=718,1101,738,1140
+    Text: error
+  Object type=Field key=178 LabelKey=179 bounds=752,1151,796,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::error_log#18
+  Object type=Text key=179 LabelKey=0 bounds=766,1070,786,1140
+    Text: error_log
+  Object type=Field key=188 LabelKey=189 bounds=800,1151,844,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::status#19
+  Object type=Text key=189 LabelKey=0 bounds=814,1092,834,1140
+    Text: status
+  Object type=Field key=190 LabelKey=191 bounds=848,1151,892,1404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: emails::status_display#20
+  Object type=Text key=191 LabelKey=0 bounds=862,1033,882,1140
+    Text: status_display
+  Object type=Rect key=202 LabelKey=0 flags=1073741824 bounds=0,0,85,1026
+  Object type=Graphic key=203 LabelKey=0 bounds=16,13,69,67
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name=1390790169_MB__back.png
+  Object type=GroupButton key=204 LabelKey=0 flags=65536 bounds=17,13,68,67
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Emails” (emails) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=4 name=Emails
+      Object type=Oval key=205 LabelKey=0 bounds=17,13,68,67
+  Object type=Text key=206 LabelKey=0 bounds=20,85,65,358
+    Text flags=2: Preview

@@ -1,0 +1,79 @@
+source_id,source_hash,kind,file,id,name,menus,installed_by,target,open_question
+MBS.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt,f64bce0595209b62ef2357dc7819628f15fbb5698a9587a1910eaf50739b24e2,custom-menu-sets,MBS.fmp12,1,[Standard FileMaker Menus],"none (no menu list, FileMaker standard menus)","objects/MBS.fmp12/file/0-options.txt
+objects/MBS.fmp12/layouts/95-Lista_de_Matrículas_CE_-_PRINT.txt
+objects/MBS.fmp12/layouts/104-Lista_de_Matrículas_de_Seminarios_PRINT.txt
+objects/MBS.fmp12/layouts/116-Lista_de_Matrículas_CC_-_PRINT.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt",drop-candidate,
+MBS.fmp12/custom-menu-sets/2-courses.txt,54972b8e3ad1b7e58389d6b688cc9a7ce9558a7cc1403d090569c1da08cf3111,custom-menu-sets,MBS.fmp12,2,courses,"File Copy (id 25)
+Edit Copy (id 31)
+View_Courses (id 32)
+Insert Copy (id 26)
+[Format] (id 1)
+Records Copy (id 27)
+Requests Copy (id 46)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)",none found,drop-candidate,"No layout, script or file option installs this set. Can it be dropped (D-35)?"
+MBS.fmp12/custom-menu-sets/3-students.txt,4cb0dd8b3e65b593b151399d41801a621d85ea3c9558137316ae332c47ebb1a3,custom-menu-sets,MBS.fmp12,3,students,"File_Students (id 48)
+Edit Copy (id 31)
+View_Students (id 33)
+Insert Copy (id 26)
+[Format] (id 1)
+Records_Students (id 41)
+Requests Copy (id 46)
+Reports_Students (id 35)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)","objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt
+objects/MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt",ui-actions,
+MBS.fmp12/custom-menu-sets/4-affiliates.txt,0d76a963181140a37069487991357e8841243162a1adda4c533eb2b6205a67de,custom-menu-sets,MBS.fmp12,4,affiliates,"File_Affiliates (id 42)
+Edit Copy (id 31)
+View_Affiliates (id 34)
+Insert Copy (id 26)
+[Format] (id 1)
+Reportes_Affiliates (id 40)
+Records Copy (id 27)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)","objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt
+objects/MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt",ui-actions,"The set has no Requests menu, so Find mode on the affiliate layouts has no Requests commands. Is this intended?"
+MBS.fmp12/custom-menu-sets/5-enroll_course.txt,687d5e97e61618edb9ef71321a4b2b6d1a69467667b50db96cce397779576b2b,custom-menu-sets,MBS.fmp12,5,enroll_course,"File Copy (id 25)
+Edit Copy (id 31)
+View_Enroll_Course (id 43)
+Insert Copy (id 26)
+[Format] (id 1)
+Records_Course_Enrollments (id 49)
+Requests Copy (id 46)
+Reports_course_enrollments (id 37)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)","objects/MBS.fmp12/layouts/81-Lista_de_Matrículas_de_Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt
+objects/MBS.fmp12/layouts/83-Matricula_de_Curso_0.2.txt",ui-actions,
+MBS.fmp12/custom-menu-sets/6-enroll_short_course.txt,cb1f1d12969845fd0e1fde79096a6d48a47c8b45c7d7254b4eb56ff341cbf9f1,custom-menu-sets,MBS.fmp12,6,enroll_short_course,"File Copy (id 25)
+Edit Copy (id 31)
+View_Enroll_Short_Course (id 44)
+Insert Copy (id 26)
+[Format] (id 1)
+Reports_Short_Course_Enrollments (id 39)
+Records Copy (id 27)
+Requests Copy (id 46)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)","objects/MBS.fmp12/layouts/111-Lista_de_Matrículas_de_Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt",ui-actions,
+MBS.fmp12/custom-menu-sets/7-enroll_seminar.txt,fbc6e02c139c46e8f46dc6e96e5ff60434ffed7fe296188a9572e9d18d0fae8f,custom-menu-sets,MBS.fmp12,7,enroll_seminar,"File_Seminar (id 47)
+Edit Copy (id 31)
+View_Enroll_Seminar (id 45)
+Insert Copy (id 26)
+[Format] (id 1)
+Reports_Seminar_Enrollments (id 38)
+Requests Copy (id 46)
+Records Copy (id 27)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 29)","objects/MBS.fmp12/layouts/102-Lista_de_Matrículas_de_Seminarios.txt
+objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt",ui-actions,

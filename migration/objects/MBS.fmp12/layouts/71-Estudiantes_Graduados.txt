@@ -1,0 +1,73 @@
+# layout 71: Estudiantes Graduados
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=71]
+# objects: 14
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=71 name="Estudiantes Graduados"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=92,0,109,428
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::title#15
+  Object type=Text key=2 LabelKey=0 bounds=51,0,73,690
+    Text flags=10 tableViewVisibility=0: "<<count_records>> estudiantes  GRADUADOS"
+      FieldList quickFind=False
+        Field table=student_certifications id=40 name=count_records
+  Object type=Text key=3 LabelKey=0 bounds=109,3,124,168
+    Text flags=10 tableViewVisibility=0: <<students::NOMBRE>>
+      FieldList quickFind=True
+        Field table=students id=17 name=NOMBRE
+  Object type=Text key=4 LabelKey=0 bounds=109,171,142,364
+    Text flags=10 tableViewVisibility=0
+      | <<students::DIR. RESIDENCIAL>> <<students::Residencial 2>>
+      | <<students::home_city>>, <<students::home_state>> <<students::home_zip>>
+      FieldList quickFind=True
+        Field table=students id=13 name="DIR. RESIDENCIAL"
+        Field table=students id=18 name="Residencial 2"
+        Field table=students id=30 name=home_city
+        Field table=students id=31 name=home_state
+        Field table=students id=32 name=home_zip
+  Object type=Text key=5 LabelKey=0 bounds=123,3,138,168
+    Text flags=10 tableViewVisibility=0: <<students::COMPAÑIA>>
+      FieldList quickFind=True
+        Field table=students id=12 name=COMPAÑIA
+  Object type=Text key=6 LabelKey=0 bounds=110,363,132,510
+    Text flags=10 tableViewVisibility=0: "R. <<students::TELEFONO R.>>"
+      FieldList quickFind=True
+        Field table=students id=20 name="TELEFONO R."
+  Object type=Text key=7 LabelKey=0 bounds=124,363,139,510
+    Text flags=10 tableViewVisibility=0: "T. <<students::TELEFONO T.>>"
+      FieldList quickFind=True
+        Field table=students id=21 name="TELEFONO T."
+  Object type=Text key=8 LabelKey=0 bounds=110,518,143,665
+    Text flags=10 tableViewVisibility=0: "Fecha Graduación <<graduation_date>>"
+      FieldList quickFind=True
+        Field table=student_certifications id=26 name=graduation_date
+  Object type=Field key=9 LabelKey=0 bounds=73,0,91,428
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::graduation_year#42
+  Object type=Field key=10 LabelKey=0 bounds=73,427,91,690
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: student_certifications::count_records#40
+      Display: number flags=260 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=11 LabelKey=0 bounds=92,427,109,690
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: student_certifications::count_records#40
+      Display: number flags=260 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=12 LabelKey=0 bounds=16,90,47,601
+    Text flags=2
+      | Mortgage Bankers School of P.R
+      | REPORTE DE Estudiantes Graduados
+  Object type=Field key=13 LabelKey=0 bounds=92,317,109,415
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::graduation_year#42
+  Object type=Text key=14 LabelKey=0 bounds=152,235,191,457
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

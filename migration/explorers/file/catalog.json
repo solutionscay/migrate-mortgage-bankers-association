@@ -1,0 +1,165 @@
+{
+  "format_version": 3,
+  "objects": "../../objects",
+  "kinds": [
+    "auth-files",
+    "base-directories",
+    "data-sources",
+    "file"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 15,
+  "entries": [
+    {
+      "source_id": "MBA.fmp12/auth-files/catalog-AuthFileCatalog.txt",
+      "source_hash": "06cc37ad5a6d000ccc6a069deffa475ef71a5fb10243c55868f947de74258c19",
+      "file": "MBA.fmp12",
+      "kind": "auth-files",
+      "id": "catalog",
+      "name": "AuthFileCatalog",
+      "lines": 5,
+      "output_file": "auth-files/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/base-directories/0-BaseDirectory.txt",
+      "source_hash": "5fe39be0b1a5ac77dbb464def7b6435fd3863f3dda039753295298a4a1cab9ef",
+      "file": "MBA.fmp12",
+      "kind": "base-directories",
+      "id": "0",
+      "name": "BaseDirectory",
+      "lines": 6,
+      "output_file": "base-directories/MBA.fmp12--be4e84c8/BaseDirectoryList--92fb0b3e-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt",
+      "source_hash": "18e1ef460df7b529942014f699460053d79bc4cfa7e04d1639d3a0d3a6df3aeb",
+      "file": "MBA.fmp12",
+      "kind": "base-directories",
+      "id": "catalog",
+      "name": "BaseDirectoryCatalog",
+      "lines": 6,
+      "output_file": "base-directories/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/file/0-options.txt",
+      "source_hash": "822ffd7f7b7b5a074793224444617d0c4e92f40fe2f7227379c4dfd96ca87e1e",
+      "file": "MBA.fmp12",
+      "kind": "file",
+      "id": "0",
+      "name": "options",
+      "lines": 19,
+      "output_file": "file/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/auth-files/catalog-AuthFileCatalog.txt",
+      "source_hash": "6f40adf577bd34b45e2cff3c1da2576e7f4dca6e593c8d6ff8a6ca4e06378d19",
+      "file": "MBS.fmp12",
+      "kind": "auth-files",
+      "id": "catalog",
+      "name": "AuthFileCatalog",
+      "lines": 5,
+      "output_file": "auth-files/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/base-directories/0-BaseDirectory.txt",
+      "source_hash": "a4e8b940d6411f706aa46f30aab13bd730926a468366e95b7d2d6bd6f57a4ff3",
+      "file": "MBS.fmp12",
+      "kind": "base-directories",
+      "id": "0",
+      "name": "BaseDirectory",
+      "lines": 6,
+      "output_file": "base-directories/MBS.fmp12--857e02d2/BaseDirectoryList--92fb0b3e-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt",
+      "source_hash": "4d0bc684cfa1ab864b7696f5292490ffedfcc58a62fdd729f06041cf518f9334",
+      "file": "MBS.fmp12",
+      "kind": "base-directories",
+      "id": "catalog",
+      "name": "BaseDirectoryCatalog",
+      "lines": 6,
+      "output_file": "base-directories/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/data-sources/1-mbs_sase.txt",
+      "source_hash": "4c2f722075b4647a20b77656e5f097e6d118126b9e128419adfcf22f7e0b5e72",
+      "file": "MBS.fmp12",
+      "kind": "data-sources",
+      "id": "1",
+      "name": "mbs_sase",
+      "lines": 5,
+      "output_file": "data-sources/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/data-sources/2-MBS_sendMail.txt",
+      "source_hash": "cee3e8996033b9ca4263dbe360bf6d0f2ead4d6b5522f88992c22c24bc64cd62",
+      "file": "MBS.fmp12",
+      "kind": "data-sources",
+      "id": "2",
+      "name": "MBS_sendMail",
+      "lines": 5,
+      "output_file": "data-sources/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/file/0-options.txt",
+      "source_hash": "3221078c09f37d62ce4a304b2d28ab9601ca5299f853889835feef7f0cba651f",
+      "file": "MBS.fmp12",
+      "kind": "file",
+      "id": "0",
+      "name": "options",
+      "lines": 19,
+      "output_file": "file/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/auth-files/catalog-AuthFileCatalog.txt",
+      "source_hash": "f41f63959ebb7ef73a759d52bd7bab07f584c59b89e8b53726292ade4ebc0f3b",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "auth-files",
+      "id": "catalog",
+      "name": "AuthFileCatalog",
+      "lines": 5,
+      "output_file": "auth-files/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/base-directories/0-BaseDirectory.txt",
+      "source_hash": "e6ab3cab2d67eaff0a17cc048877b75060a7a3d85ecb1a066093f5cf08617370",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "base-directories",
+      "id": "0",
+      "name": "BaseDirectory",
+      "lines": 6,
+      "output_file": "base-directories/MBS_SendMail.fmp12--1fef2279/BaseDirectoryList--92fb0b3e-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt",
+      "source_hash": "a5409c7bf1f6223b9229426117e8d92f88e71b02178345ec2376fb92cd4ebba0",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "base-directories",
+      "id": "catalog",
+      "name": "BaseDirectoryCatalog",
+      "lines": 6,
+      "output_file": "base-directories/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/data-sources/1-mbs.txt",
+      "source_hash": "36804f604fe8e0742aa0fa99b22d6e0cef5f2cc6bd60411a2f8ff00c87d11287",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "data-sources",
+      "id": "1",
+      "name": "mbs",
+      "lines": 5,
+      "output_file": "data-sources/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/file/0-options.txt",
+      "source_hash": "7e3c8c4bfb3680734a1cf4411ab0fdd8b789767afe3ffd3f13b325c187cd7040",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "file",
+      "id": "0",
+      "name": "options",
+      "lines": 19,
+      "output_file": "file/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    }
+  ]
+}

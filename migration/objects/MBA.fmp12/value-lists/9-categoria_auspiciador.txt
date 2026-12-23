@@ -1,0 +1,13 @@
+# value list 9: categoria_auspiciador
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=9]
+
+ValueList id=9 name=categoria_auspiciador
+  Source value=Custom
+  CustomValues
+    Text
+      | Platino
+      | Oro
+      | Plata
+      | Bronce
+      | Otro

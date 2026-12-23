@@ -1,0 +1,9 @@
+# privilege set 2: [Data Entry Only]
+# file: MBA.fmp12
+# source: PrivilegesCatalog/PrivilegeSet[@id=2]
+
+PrivilegeSet comment="write access to all records, no design access" id=2 allowModifyPassword=True manageAccounts=False managedExtended=False menu=All idleDisconnect=True overrideValidationWarning=False exporting=True printing=True name="[Data Entry Only]"
+  Records value=CreateEditDelete
+  Layouts value=ViewOnly allowCreation=False
+  ValueLists value=ViewOnly allowCreation=False
+  Scripts value=ExecutableOnly allowCreation=False

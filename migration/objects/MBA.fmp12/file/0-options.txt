@@ -1,0 +1,19 @@
+# file 0: options
+# file: MBA.fmp12
+# source: Options
+# host: MBA.fmp12
+# ddr: FileMaker 26.0.3 11/13/2026
+
+Options
+  Encryption type=0
+  OnOpen
+    MinimumAllowedVersion name=12.0 id=1208
+    AllowKeychainAccessToSavePassword state=True
+    RequireIOSPasscode state=False
+    ShowSignInFields state=False
+    HideAllToolbars state=False
+  WindowTriggers
+    OnFirstWindowOpen
+      Script id=3 name=global_start
+  DefaultCustomMenuSet
+    CustomMenuSet id=1 name="[Standard FileMaker Menus]"

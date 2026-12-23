@@ -1,0 +1,173 @@
+# script 21: sase.updateStudentRecord
+# file: MBS.fmp12
+# folder: sase
+# source: ScriptCatalog/Script[@id=21]
+# steps: 25 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=17 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $active; Value:Let ([
+        | 
+        | 
+        | x = ExecuteSQL (
+        | 
+        | "SELECT count ( \"id\" )
+        | 
+        | FROM course_enrollments
+        | 
+        | WHERE student_uuid = '" & students::uuid & "'
+        | 
+        | AND course_status ='Confirmado' " ;
+        | 
+        | "" ; ""
+        | 
+        | )
+        | 
+        | ];
+        | 
+        | If ( x > 0 ; 1 ; "" )
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:ExecuteSQL, students::uuid#2, fn:If
+        Name: $active
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #Activate
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    If [ $active = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Field [ course_calendar_enrollment_student::is_active; 1 ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollment_student id=45 name=is_active
+   8    Set Field [ course_calendar_enrollment_student::status; "ACTIVO" ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollment_student id=44 name=status
+   9    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  10    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Commit Records [Skip data entry validation; No dialog]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $log = "activated student " & course_calendar_enrollment_student::display_name & x & " uuid: " & course_calendar_enrollment_student::uuid ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "log: " & $log & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, course_calendar_enrollment_student::display_name#34, course_calendar_enrollment_student::uuid#2, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  11    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  12    Exit Script [ Result: $error ]
+        DisableStepCollapsed state=False
+  13    End If
+        DisableStepCollapsed state=False
+  14    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #Inactivate
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    If [ $active  ≠ 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Set Field [ course_calendar_enrollment_student::is_active; "" ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollment_student id=45 name=is_active
+  20    Set Field [ course_calendar_enrollment_student::status; "INACTIVO" ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollment_student id=44 name=status
+  21    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  22    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Commit Records [Skip data entry validation; No dialog]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $log = "inactivated student " & course_calendar_enrollment_student::display_name & x & " uuid: " & course_calendar_enrollment_student::uuid ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "log: " & $log & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, course_calendar_enrollment_student::display_name#34, course_calendar_enrollment_student::uuid#2, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  23    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  24    Exit Script [ Result: $error ]
+        DisableStepCollapsed state=False
+  25    End If
+        DisableStepCollapsed state=False

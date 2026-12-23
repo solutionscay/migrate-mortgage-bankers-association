@@ -1,0 +1,12 @@
+# value list 17: activo_inactivo
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=17]
+
+ValueList id=17 name=activo_inactivo
+  Source value=Custom
+  CustomValues
+    Text
+      | ACTIVO
+      | INACTIVO
+      | -
+      | No Afiliado

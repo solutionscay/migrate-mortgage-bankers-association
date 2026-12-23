@@ -1,0 +1,44 @@
+# layout 96: Listado de Matrícula por Compañía - CE
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=96]
+# objects: 11
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=96 name="Listado de Matrícula por Compañía - CE"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=12 LabelKey=0 bounds=182,246,215,503
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::NOMBRE#1
+  Object type=Text key=13 LabelKey=0 bounds=244,0,277,508
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=14 LabelKey=0 bounds=153,17,168,401
+    Text flags=10 tableViewVisibility=0: "Fecha: <<course_first_day_spanish>>"
+      FieldList quickFind=True
+        Field table=course_enrollments id=91 name=course_first_day_spanish
+  Object type=Text key=15 LabelKey=0 bounds=80,50,99,458
+    Text flags=2: "LISTADO DE MATRíCULA POR COMPAñÌA"
+  Object type=Text key=16 LabelKey=0 bounds=129,17,142,444
+    Text flags=10 tableViewVisibility=0: "Curso <<courses::course>>"
+      FieldList quickFind=True
+        Field table=courses id=13 name=course
+  Object type=Field key=17 LabelKey=0 bounds=182,10,215,246
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=18 LabelKey=0 bounds=149,438,171,498
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+  Object type=Text key=19 LabelKey=0 bounds=153,325,166,438
+    Text flags=2: "Total de Estudiantes:"
+  Object type=Field key=20 LabelKey=0 bounds=221,111,236,254
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+  Object type=Field key=21 LabelKey=0 bounds=0,125,68,383
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=22 LabelKey=0 bounds=222,11,235,110
+    Text: "Total de Matriculas:"

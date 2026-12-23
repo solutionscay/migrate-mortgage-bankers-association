@@ -1,0 +1,37 @@
+# layout 11: emails table
+# file: MBS_SendMail.fmp12
+# source: LayoutCatalog/Layout[@id=11]
+# objects: 9
+# theme: Enlightened Touch
+
+Layout width=1024 quickFind=True includeInMenu=True id=11 name="emails table"
+  Table id=1065090 name=emails
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=24,0,45,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::template_id#12
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=24,120,45,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::batch_id#15
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=24,240,45,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::contact_id#2
+  Object type=Field key=9 LabelKey=0 flags=8320 bounds=24,360,45,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::sent#9
+  Object type=Field key=10 LabelKey=0 flags=8320 bounds=24,480,45,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::sent_on#10
+  Object type=Field key=11 LabelKey=0 flags=8320 bounds=24,600,45,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::created_on#11
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=24,720,45,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::error#17
+  Object type=Field key=13 LabelKey=0 flags=8320 bounds=24,840,45,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::error_log#18
+  Object type=Field key=25 LabelKey=0 flags=8320 bounds=24,960,45,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: emails::body#4

@@ -1,0 +1,99 @@
+# layout 45: Tabla de Estudiantes
+# file: MBS.fmp12
+# folder: Estudiantes
+# source: LayoutCatalog/Layout[@id=45]
+# objects: 25
+# theme: Sophisticated
+# folder group: id=26 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=45 name="Tabla de Estudiantes"
+  Table id=1065091 name=students
+  CustomMenuSet id=3 name=students
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Line key=1 LabelKey=0 flags=12288 bounds=1,3,1,317
+  Object type=Line key=2 LabelKey=0 flags=12288 bounds=1,3,1,317
+  Object type=GroupButton key=4 LabelKey=0 flags=65536 bounds=10,33,29,116
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=5 LabelKey=0 bounds=10,33,29,116
+        Text: Estudiantes
+  Object type=Rect key=6 LabelKey=0 bounds=1,33,5,116
+  Object type=GroupButton key=7 LabelKey=0 flags=65536 bounds=10,438,29,512
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=8 LabelKey=0 bounds=10,438,29,512
+        Text: Seminarios
+  Object type=GroupButton key=9 LabelKey=0 flags=65536 bounds=11,156,30,212
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=10 LabelKey=0 bounds=11,156,30,212
+        Text: Afiliados
+  Object type=GroupButton key=11 LabelKey=0 flags=65536 bounds=11,257,30,402
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=12 LabelKey=0 bounds=11,257,30,402
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=13 LabelKey=0 flags=65536 bounds=11,551,30,644
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=14 LabelKey=0 bounds=11,551,30,644
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=15 LabelKey=0 flags=65536 bounds=11,683,30,743
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=16 LabelKey=0 bounds=11,683,30,743
+        Text: Reportes
+  Object type=Field key=14 LabelKey=0 flags=8320 bounds=19,0,35,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=15 LabelKey=0 flags=8320 bounds=19,120,35,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::DIR. RESIDENCIAL#13
+  Object type=Field key=16 LabelKey=0 flags=8320 bounds=19,240,35,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::DIR. TRABAJO#14
+  Object type=Field key=17 LabelKey=0 flags=8320 bounds=19,360,35,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::EMAIL#15
+  Object type=Field key=18 LabelKey=0 flags=8320 bounds=19,480,35,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::Fax#16
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=19,600,35,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Field key=20 LabelKey=0 flags=8320 bounds=19,720,35,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::Residencial 2#18
+  Object type=Field key=21 LabelKey=0 flags=8320 bounds=19,840,35,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::S.S.#19
+  Object type=Field key=22 LabelKey=0 flags=8320 bounds=19,960,35,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::TELEFONO R.#20
+  Object type=Field key=23 LabelKey=0 flags=8320 bounds=19,1080,35,1200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::TELEFONO T.#21

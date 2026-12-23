@@ -1,0 +1,135 @@
+# script 144: graduates_total_cost_by_year_and_affiliate-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=144]
+# steps: 29 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Field [ globals::g_number; "" ]
+        DisableStepCollapsed state=False
+        Field table=globals id=2 name=g_number
+   5    Show Custom Dialog [ Title: "Graduados por Año"; Message: "Entre el año de graduación."; Default Button: “OK”, Commit: “Yes”; Button 2: “Cancel”, Commit: “No”; Input #1: globals::g_number, "Año" ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False: "Cancel"
+          Button 3 CommitState=False
+        InputFields
+          InputField UsePasswordCharacter=False
+            Field table=globals id=2 name=g_number
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    If [ Get ( LastMessageChoice  )  = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastMessageChoice
+   8    Halt Script
+        DisableStepCollapsed state=False
+   9    End If
+        DisableStepCollapsed state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+  12    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  13    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+  14    Go to Layout [ “Graduados - por Año y Afiliado” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=72 name="Graduados - por Año y Afiliado"
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Set Field [ student_certifications::is_graduated; "*" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=25 name=is_graduated
+  17    Set Field [ student_certifications::graduation_date; globals::g_number ]
+        DisableStepCollapsed state=False
+        refs: globals::g_number#2
+        Field table=student_certifications id=26 name=graduation_date
+  18    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  20    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  22    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  23    Halt Script
+        DisableStepCollapsed state=False
+  24    End If
+        DisableStepCollapsed state=False
+  25    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  26    Sort Records [ Keep records in sorted order; Specified Sort Order: course_enrollments::course_year; ascending
+        | students::member_uuid; ascending
+        | course_enrollments::course_uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=course_enrollments id=97 name=course_year
+          Sort type=Ascending
+            PrimaryField
+              Field table=students id=35 name=member_uuid
+          Sort type=Ascending
+            PrimaryField
+              Field table=course_enrollments id=72 name=course_uuid
+  27    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  28    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (7366 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  29    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

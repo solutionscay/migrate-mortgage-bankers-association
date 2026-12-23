@@ -1,0 +1,506 @@
+# table 133: registration
+# file: MBA.fmp12
+# source: BaseTableCatalog/BaseTable[@id=133]
+# fields: 52
+# records: 401
+
+Field id=9 dataType=Text fieldType=Normal name====Keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=1 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=registration:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Normal name=person_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Text fieldType=Normal name=event_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Normal name=package_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Number fieldType=Normal name=registration_number
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=454 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name====Log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====Data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Calculated name=guest_names
+  Calculation table=registration:
+    | Substitute ( List ( registration_guests::name_full ) ; "¶"; ", " )
+    refs: fn:Substitute, fn:List, registration_guests::name_full#8
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=52 dataType=Text fieldType=Normal name=guest_name_badges
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Calculated name=guests_count
+  Calculation table=registration:
+    | Count ( registration_guests::uuid )
+    refs: fn:Count, registration_guests::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Text fieldType=Normal name=status
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Nuevo
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=event
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Date fieldType=Calculated name=arrival_date
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | 	"SELECT Min ( date_start )
+    | 
+    | 	FROM registration_items
+    | 
+    | 	WHERE registration_uuid ='" & registration::uuid & "'
+    | 
+    | 	AND is_hotel = 1" ; 
+    | 
+    | 	"" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::uuid#1
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=60 dataType=Time fieldType=Calculated name=arrival_time
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | 	"SELECT Min ( time_start )
+    | 
+    | 	FROM registration_items
+    | 
+    | 	WHERE registration_uuid ='" & registration::uuid & "'
+    | 
+    | 	AND is_hotel = 1" ; 
+    | 
+    | 	"" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::uuid#1
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Date fieldType=Calculated name=departure_date
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | 	"SELECT Max ( date_end )
+    | 
+    | 	FROM registration_items
+    | 
+    | 	WHERE registration_uuid ='" & registration::uuid & "'
+    | 
+    | 	AND is_hotel = 1" ; 
+    | 
+    | 	"" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::uuid#1
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=61 dataType=Time fieldType=Calculated name=departure_time
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | 	"SELECT Max ( time_end )
+    | 
+    | 	FROM registration_items
+    | 
+    | 	WHERE registration_uuid ='" & registration::uuid & "'
+    | 
+    | 	AND is_hotel = 1" ; 
+    | 
+    | 	"" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::uuid#1
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=62 dataType=Text fieldType=Calculated name=event_items_summary
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | 	"SELECT event_item_display
+    | 
+    | 	FROM registration_items
+    | 
+    | 	WHERE registration_uuid ='" & registration::uuid & "'" ;
+    | 
+    | 	"" ; " / "
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Text fieldType=Normal name=comments
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name====System===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Text fieldType=Calculated name=event_end_date
+  Calculation table=registration:
+    | FMDate (  
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT \"date_end\"
+    | 
+    | FROM events
+    | 
+    | WHERE \"uuid\" = '" & registration::event_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: cf:FMDate, fn:ExecuteSQL, registration::event_uuid#21
+  Storage storeCalculationResults=True autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Number fieldType=Normal name=confirmation_letter_sent
+  Comment: <person-12>: Para confirmar si la carta fue enviada.
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=TimeStamp fieldType=Normal name=confirmation_letter_sent_time
+  Comment: <person-12>: Para confirmar si la carta fue enviada.
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Text fieldType=Calculated name=event_name
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | "SELECT \"name\"
+    | 
+    | FROM events
+    | 
+    | WHERE \"uuid\" = '" & registration::event_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::event_uuid#21
+  Storage storeCalculationResults=True autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=55 dataType=Text fieldType=Calculated name=event_display
+  Calculation table=registration:
+    | event_name & " • " & 
+    | event_start_date & " - " &
+    | event_end_date & " @ " &
+    | event_location
+    refs: registration::event_name#40, registration::event_start_date#13, registration::event_end_date#45, registration::event_location#46
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Date fieldType=Calculated name=event_start_date
+  Calculation table=registration:
+    | FMDate (  
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT \"date_start\"
+    | 
+    | FROM events
+    | 
+    | WHERE \"uuid\" = '" & registration::event_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: cf:FMDate, fn:ExecuteSQL, registration::event_uuid#21
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Text fieldType=Calculated name=event_location
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | "SELECT \"location\"
+    | 
+    | FROM events
+    | 
+    | WHERE \"uuid\" = '" & registration::event_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration::event_uuid#21
+  Storage storeCalculationResults=True autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Calculated name=package_name
+  Calculation table=registration:
+    | If (
+    | 
+    | IsEmpty ( package_uuid ) ; "IND" ;
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT \"name\"
+    | 
+    | FROM packages
+    | 
+    | WHERE \"uuid\" = '" & package_uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: fn:If, fn:IsEmpty, registration::package_uuid#30, fn:ExecuteSQL
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=50 dataType=Number fieldType=Calculated name=is_convencionista
+  Calculation table=registration:
+    | ExecuteSQL (
+    | 
+    | "SELECT Count ( \"uuid\" )
+    | 
+    | FROM registration_items
+    | 
+    | WHERE registration_uuid ='" & registration_items::registration_uuid & "'
+    | 
+    | AND is_hotel = 1" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, registration_items::registration_uuid#5
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=49 dataType=Text fieldType=Calculated name=registration_type
+  Calculation table=registration:
+    | If (
+    | 
+    | is_convencionista = 1 ; "Convencionista" ;
+    | 
+    | "Participante"
+    | 
+    | )
+    refs: fn:If, registration::is_convencionista#50
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=51 dataType=Text fieldType=Calculated name=registration_type_cp
+  Calculation table=registration:
+    | If (
+    | 
+    | is_convencionista = 1 ; "C" ;
+    | 
+    | "P"
+    | 
+    | )
+    refs: fn:If, registration::is_convencionista#50
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Number fieldType=Calculated name=total
+  Calculation table=registration:
+    | If (
+    | 
+    | not IsEmpty ( package_uuid ) ; packages::price + Sum ( registration_items_IND::total ) ;
+    | 
+    | Sum ( registration_items::total )
+    | 
+    | )
+    refs: fn:If, fn:not, fn:IsEmpty, registration::package_uuid#30, packages::price#13, fn:Sum, registration_items_IND::total#16, registration_items::total#16
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Number fieldType=Calculated name=payment_total
+  Calculation table=registration:
+    | Sum ( payments::payment )
+    refs: fn:Sum, payments::payment#11
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Number fieldType=Calculated name=balance
+  Calculation table=registration:
+    | total - payment_total
+    refs: registration::total#14, registration::payment_total#19
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Number fieldType=Summary name=sum_count_registrations
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=1 name=uuid
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=33 dataType=Number fieldType=Summary name=sum_count_guests
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=17 name=guests_count
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=34 dataType=Number fieldType=Summary name=sum_total
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=14 name=total
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=35 dataType=Number fieldType=Summary name=sum_payment_total
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=19 name=payment_total
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=37 dataType=Number fieldType=Summary name=sum_balance
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=29 name=balance
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=48 dataType=Text fieldType=Normal name====Deprecated===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=47 dataType=Number fieldType=Calculated name=has_hotel
+  Calculation table=registration:
+    | If ( Sum ( registration_items::is_hotel ) > 0 ; 1 ; 0 )
+    refs: fn:If, fn:Sum, registration_items::is_hotel#28
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Date fieldType=Normal name=payment_received
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=53 dataType=TimeStamp fieldType=Normal name=time_stamp
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=56 dataType=Text fieldType=Normal name=costeado_por
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=57 dataType=Number fieldType=Calculated name=hotel_reservation_num
+  Calculation table=registration:
+    | registration_items::hotel_reservation_num
+    refs: registration_items::hotel_reservation_num#19
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=59 dataType=Number fieldType=Calculated name=constant1
+  Calculation table=registration:
+    | 1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

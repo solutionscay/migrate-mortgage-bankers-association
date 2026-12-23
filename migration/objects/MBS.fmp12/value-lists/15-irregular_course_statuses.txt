@@ -1,0 +1,11 @@
+# value list 15: irregular_course_statuses
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=15]
+
+ValueList id=15 name=irregular_course_statuses
+  Source value=Custom
+  CustomValues
+    Text
+      | Asistió
+      | Canceló
+      | No Canceló

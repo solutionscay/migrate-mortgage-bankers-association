@@ -1,0 +1,44 @@
+# table occurrence 1065092: event_items
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065092]
+# base table: MBA.fmp12/tables/132-event_items.txt
+
+Table id=1065092 color=#787878 baseTableId=132 baseTable=event_items name=event_items
+
+relationships: 3
+
+Relationship id=17
+  LeftTable cascadeCreate=False cascadeDelete=False name=package_items to=1065097 base=MBA.fmp12/tables/137-package_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=event_items to=1065092 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=package_items id=13 name=event_item_uuid
+      RightField
+        Field table=event_items id=1 name=uuid
+
+Relationship id=18
+  LeftTable cascadeCreate=False cascadeDelete=False name=event_items to=1065092 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=event_item_registration_items to=1065111 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=event_items id=1 name=uuid
+      RightField
+        Field table=event_item_registration_items id=12 name=event_item_uuid
+
+Relationship id=20
+  LeftTable cascadeCreate=True cascadeDelete=True name=event_items to=1065092 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=event_items id=12 name=event_uuid
+      RightField
+        Field table=events id=1 name=uuid

@@ -1,0 +1,77 @@
+# layout 73: Graduados - Estudiantes por Año y Afiliado
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=73]
+# objects: 18
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=73 name="Graduados - Estudiantes por Año y Afiliado"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=11,0,42,511
+    Text flags=2
+      | Mortgage Bankers School of P.R
+      | REPORTE DE cursos por año y afiliado
+  Object type=Text key=2 LabelKey=0 bounds=48,0,70,511
+    Text flags=10 tableViewVisibility=0: "<<count_records>> matriculas"
+      Display: number flags=2 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      FieldList quickFind=False
+        Field table=course_enrollments id=88 name=count_records
+  Object type=Field key=3 LabelKey=0 bounds=112,5,128,283
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::affiliate_display#70
+  Object type=Field key=4 LabelKey=0 bounds=156,378,176,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Costo#18
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=5 LabelKey=0 bounds=112,378,128,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Costo#18
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=6 LabelKey=0 bounds=160,18,182,275
+    Text flags=10 tableViewVisibility=0: "Total para el año <<course_year>>"
+      FieldList quickFind=True
+        Field table=course_enrollments id=97 name=course_year
+  Object type=Field key=7 LabelKey=0 bounds=132,5,147,283
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::CURSO#9
+  Object type=Field key=8 LabelKey=0 bounds=132,378,147,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Costo#18
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=9 LabelKey=0 bounds=78,5,109,278
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_year#97
+  Object type=Rect key=10 LabelKey=0 bounds=125,0,137,12
+  Object type=Field key=11 LabelKey=0 bounds=202,378,228,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Costo#18
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=12 LabelKey=0 bounds=206,139,228,270
+    Text flags=2: "Gran Total:"
+  Object type=Field key=13 LabelKey=0 bounds=157,283,177,368
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=14 LabelKey=0 bounds=112,283,128,359
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=15 LabelKey=0 bounds=132,283,147,359
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=16 LabelKey=0 bounds=202,275,228,368
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::count_records#88
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=17 LabelKey=0 bounds=86,283,105,396
+    Text: "# de estudiantes"
+  Object type=Text key=18 LabelKey=0 bounds=246,145,285,367
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

@@ -1,0 +1,20 @@
+# relationship 32: get_seminar_date = seminar_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=32]
+
+Relationship id=32
+  LeftTable cascadeCreate=False cascadeDelete=False name=get_seminar_date to=1065126 base=MBS.fmp12/tables/144-calendar_seminar.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=seminar_enrollments to=1065098 base=MBS.fmp12/tables/138-enrollments_seminars.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=get_seminar_date id=14 name=seminar_uuid
+      RightField
+        Field table=seminar_enrollments id=72 name=seminar_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=get_seminar_date id=24 name=is_active
+      RightField
+        Field table=seminar_enrollments id=91 name=constant1

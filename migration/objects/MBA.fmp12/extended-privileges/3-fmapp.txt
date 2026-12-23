@@ -1,0 +1,7 @@
+# extended privilege 3: fmapp
+# file: MBA.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=3]
+
+ExtendedPrivilege id=3 comment="Access via FileMaker Network" name=fmapp
+  PrivilegeSetList
+    PrivilegeSet id=1 name="[Full Access]"

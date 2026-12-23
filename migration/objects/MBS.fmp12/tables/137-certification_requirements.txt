@@ -1,0 +1,151 @@
+# table 137: certification_requirements
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=137]
+# fields: 21
+# records: 45
+
+Field id=1 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=certification_requirements:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=48 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name=certification_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Text fieldType=Normal name=certification_uuid_SQL
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=certification_requirements:
+      | "'" & certification_uuid & "'"
+      refs: certification_requirements::certification_uuid#14
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=course_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=type
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Normal name=required
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=certification_requirements:
+      | If (
+      |  type = "Requisito" ; 1 ; ""
+      | )
+      refs: fn:If, certification_requirements::type#19
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Normal name=elective
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=certification_requirements:
+      | If (
+      |  type = "Electiva" ; 1 ; ""
+      | )
+      refs: fn:If, certification_requirements::type#19
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Normal name=other_requirements
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=5
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name====system===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Calculated name=course
+  Calculation table=certification_requirements:
+    | courses::course
+    refs: courses::course#13
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Calculated name=certification
+  Calculation table=certification_requirements:
+    | certifications::certification
+    refs: certifications::certification#13
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

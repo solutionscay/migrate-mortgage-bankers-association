@@ -1,0 +1,41 @@
+# layout 100: Certificado - CE
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=100]
+# objects: 7
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=100 name="Certificado - CE"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=256,68,300,701
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Graphic key=2 LabelKey=0 bounds=420,254,514,528
+    GraphicObj pictFormat=3 mixColor=#0
+  Object type=Text key=3 LabelKey=0 bounds=229,215,448,555
+    Text flags=2
+      | Por la presente se certifica que
+      | 
+      | 
+      | ha aprobado el curso de
+      | 
+      | 
+      | 
+      | Otorgado en San Juan, Puerto Rico
+      | 8 de abril de 2014
+  Object type=Text key=4 LabelKey=0 bounds=467,290,499,491
+    Text
+      | _________________________
+      | Presidenta MBS
+  Object type=Field key=5 LabelKey=0 bounds=337,68,377,701
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::course#13
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Graphic key=6 LabelKey=0 bounds=109,250,194,534
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=7 LabelKey=0 bounds=193,228,225,556
+    Text: "Mortgage Bankers School of Puerto Rico, Inc."

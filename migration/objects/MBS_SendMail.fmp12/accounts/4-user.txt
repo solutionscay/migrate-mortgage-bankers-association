@@ -1,0 +1,5 @@
+# account 4: user
+# file: MBS_SendMail.fmp12
+# source: AccountCatalog/Account[@id=4]
+
+Account id=4 privilegeSet="[Data Entry Only]" emptyPassword=False changePasswordOnNextLogin=False managedBy=FileMaker status=Active name=user

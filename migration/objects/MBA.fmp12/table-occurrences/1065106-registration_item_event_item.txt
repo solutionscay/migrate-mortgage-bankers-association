@@ -1,0 +1,20 @@
+# table occurrence 1065106: registration_item_event_item
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065106]
+# base table: MBA.fmp12/tables/132-event_items.txt
+
+Table id=1065106 color=#777777 baseTableId=132 baseTable=event_items name=registration_item_event_item
+
+relationships: 1
+
+Relationship id=11
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_item_event_item to=1065106 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=12 name=event_item_uuid
+      RightField
+        Field table=registration_item_event_item id=1 name=uuid

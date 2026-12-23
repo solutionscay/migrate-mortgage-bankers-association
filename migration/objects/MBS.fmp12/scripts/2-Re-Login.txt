@@ -1,0 +1,12 @@
+# script 2: Re-Login
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=2]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Re-Login [ Current File ]
+        NoInteract state=False
+        DisableStepCollapsed state=False

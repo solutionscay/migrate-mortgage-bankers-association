@@ -1,0 +1,13 @@
+# script 54: util_viewAsList
+# file: MBA.fmp12
+# folder: utils
+# source: ScriptCatalog/Script[@id=54]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=53 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    View As
+        | [ View as List ]
+        DisableStepCollapsed state=False
+        View value=List

@@ -1,0 +1,12 @@
+# layout 130: util.Stat Daily
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=130]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=130 name="util.Stat Daily"
+  Table id=1065111 name=stat_daily
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

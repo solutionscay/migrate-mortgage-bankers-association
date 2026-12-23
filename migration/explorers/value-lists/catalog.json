@@ -1,0 +1,372 @@
+{
+  "format_version": 3,
+  "objects": "../../objects",
+  "kinds": [
+    "value-lists"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 36,
+  "entries": [
+    {
+      "source_id": "MBA.fmp12/value-lists/1-event_status.txt",
+      "source_hash": "1d25fe472f610f5ddd516746b5c67a7e363019d56774cae9160b7a5f14a1845b",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "1",
+      "name": "event_status",
+      "lines": 10,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/2-registration_status.txt",
+      "source_hash": "ab2d47bb4684e581b0a510cb349206c85ef3aa1263a1e0737e8a18fc5ed9f1c0",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "2",
+      "name": "registration_status",
+      "lines": 14,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/3-package_active_events.txt",
+      "source_hash": "b1595538981b945a768f13c7644bd3f35deb373ca51e09a10546f1f71426140c",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "3",
+      "name": "package_active_events",
+      "lines": 10,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/4-package_select_event_items.txt",
+      "source_hash": "951bc3cb2c09ef4d55d2b1d0766c2ce8c180eae8c382a13cf3cad8628d3c8a88",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "4",
+      "name": "package_select_event_items",
+      "lines": 12,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/5-1.txt",
+      "source_hash": "caf37c7d1f8774e62f7c91d5b3ee015fd9157fcaa491d7b0b419187010bef342",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "5",
+      "name": "1",
+      "lines": 8,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/6-event_item_types.txt",
+      "source_hash": "c453ed89225a48370d6dd75b291970aececa7035ff9498827abd6a89afc8df95",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "6",
+      "name": "event_item_types",
+      "lines": 16,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/7-tipo_de_pago.txt",
+      "source_hash": "4f934ff77149dbe9f1ff0481e9afaabe4d1685d72809ab2febd7e4d72ff2141d",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "7",
+      "name": "tipo_de_pago",
+      "lines": 13,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/8-registro_puerta_status.txt",
+      "source_hash": "ace5ad788bda3c9eb6213570dd4b2d315939c3c73ef79455f3573bbf977a9138",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "8",
+      "name": "registro_puerta_status",
+      "lines": 11,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/9-categoria_auspiciador.txt",
+      "source_hash": "fe6ce5894944bd3e4804896dec00293bba18ee5d2cdb31c11d8af75a890ba422",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "9",
+      "name": "categoria_auspiciador",
+      "lines": 13,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/10-convenciones.txt",
+      "source_hash": "3d34a7fee8f083e5e4be9aec09d8714083036f95006a0c6a05089c6c81f1747c",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "10",
+      "name": "convenciones",
+      "lines": 9,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/11-registrationSelectEventItems.txt",
+      "source_hash": "34f4f69161e3dfce01ac89f92b9416f68cc31d2ffd713c9c2afa38545799012a",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "11",
+      "name": "registrationSelectEventItems",
+      "lines": 12,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/12-sponsors.txt",
+      "source_hash": "25412e2947e272241831d7bab2d70908052cf887775edfa189ef9976d25f007b",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "12",
+      "name": "sponsors",
+      "lines": 9,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/13-costeado_por.txt",
+      "source_hash": "d1fee75947b4c23c997062ab4615165cd49a4d3087a6d5e5707cb944a79d5c4f",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "13",
+      "name": "costeado_por",
+      "lines": 10,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/14-people.company.txt",
+      "source_hash": "0b1c8b78cdb5c2eba9e7d3bd75d31dd8f9c671f55b99654a36c85daa305c7d7e",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "14",
+      "name": "people.company",
+      "lines": 9,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/value-lists/15-event.event_items_name.txt",
+      "source_hash": "b4539058b62516841a5cd2c8b91fdfd4cec160245fb8d6db83050ebda6111519",
+      "file": "MBA.fmp12",
+      "kind": "value-lists",
+      "id": "15",
+      "name": "event.event_items_name",
+      "lines": 10,
+      "output_file": "value-lists/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/1-affiliates.txt",
+      "source_hash": "6271c3cabb2e15d936705e5aebe04bb6cf22ea1c34b5083e210534fe4bb60e33",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "1",
+      "name": "affiliates",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/2-affiliates_by_name.txt",
+      "source_hash": "baa29e5bd37f1131f9a777fe684a0222758d0a2bfd3ad1302820cf862eaeaa0a",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "2",
+      "name": "affiliates_by_name",
+      "lines": 9,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/3-certifications.txt",
+      "source_hash": "a057d7deec603a3c41800e648ff250063c4139fa845216ce38170c772398dd89",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "3",
+      "name": "certifications",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/4-course_types.txt",
+      "source_hash": "113f4722a4ca5b279e043bfc920156ff3f18004becd64d7158ee5d34676f86f7",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "4",
+      "name": "course_types",
+      "lines": 10,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/5-course_statuses.txt",
+      "source_hash": "de131d92e1032af2f3cad061a7c92102ca07b8bddc4d11022f9fccdf47442dde",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "5",
+      "name": "course_statuses",
+      "lines": 13,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/6-course_uuids.txt",
+      "source_hash": "9238dfd4ab17e8a4e777048a119f27d11df496ce1490d9f883e88d432b0dac2d",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "6",
+      "name": "course_uuids",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/7-course_get_calendar_date.txt",
+      "source_hash": "ef9b7f9c2387d2de2e1e58d4a23e5b66ec643ecec2cc0b9ec652f4b47f604cee",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "7",
+      "name": "course_get_calendar_date",
+      "lines": 12,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/8-course_calendar_day_type.txt",
+      "source_hash": "ea25e62186315a7a41e4438aa271bd4a2a48afbc3599c4d0773cb0d3ef61a77b",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "8",
+      "name": "course_calendar_day_type",
+      "lines": 10,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/9-course_enrollment_paid_by.txt",
+      "source_hash": "020bab6006ad9b53478473f4118606cd6cf0b1881452407b0171a558ae903152",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "9",
+      "name": "course_enrollment_paid_by",
+      "lines": 10,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/10-seminar_uuids.txt",
+      "source_hash": "6595ac8b2ce69a0d9cf8c4bdda4f94b5760a82645a7f482effdcb5c0a9a1c4d0",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "10",
+      "name": "seminar_uuids",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/11-seminar_get_calendar_date.txt",
+      "source_hash": "d537940c8085dfc4cb65714e5af9d90b7f34282091d15fd5ffca9d8ccb626765",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "11",
+      "name": "seminar_get_calendar_date",
+      "lines": 12,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/13-short_course_uuids.txt",
+      "source_hash": "b5c1ab11d79ca09f0303ae7ce55967d9fca41bf8c49984d57e099ed5116b48c0",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "13",
+      "name": "short_course_uuids",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/14-short_course_get_calendar_date.txt",
+      "source_hash": "b5e8b3006ab0ee8a1bc9a110fafe8597dec5cd81f65b1de1a66e340ee390d94b",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "14",
+      "name": "short_course_get_calendar_date",
+      "lines": 12,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/15-irregular_course_statuses.txt",
+      "source_hash": "ebed47f59675590bc1236660b36020e10e377a9aae6a0dde366b85a1649e8b99",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "15",
+      "name": "irregular_course_statuses",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/16-Professors.txt",
+      "source_hash": "00d3efbe4c855071c6093fd225689fc2c0528063171f6ba874f5cb5ee0bcb33b",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "16",
+      "name": "Professors",
+      "lines": 9,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/17-activo_inactivo.txt",
+      "source_hash": "b67a3408f342387f2ea6e17f1f620b95eb4bedbd827a523465671e655259ff13",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "17",
+      "name": "activo_inactivo",
+      "lines": 12,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/18-1.txt",
+      "source_hash": "1ef2a423cc3bb00a26c8df7c1b79f36621073a138580bff308be56cc03020a41",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "18",
+      "name": "1",
+      "lines": 8,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/19-affiliates_membresia.txt",
+      "source_hash": "1745471eef9a686dafeee53234f88a9fb1cfa713af227e71f76a028a06cc7829",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "19",
+      "name": "affiliates_membresia",
+      "lines": 11,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/value-lists/20-report.years.txt",
+      "source_hash": "968e3ec567da788014fe066577856a48a1aff890cad5240acd01c5e91d25075f",
+      "file": "MBS.fmp12",
+      "kind": "value-lists",
+      "id": "20",
+      "name": "report.years",
+      "lines": 13,
+      "output_file": "value-lists/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/value-lists/1-templates.txt",
+      "source_hash": "dbb144eac16d7541acd54bfda98461ac1142fcadd7b864868bb6d40a06ea0434",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "value-lists",
+      "id": "1",
+      "name": "templates",
+      "lines": 11,
+      "output_file": "value-lists/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/value-lists/2-profiles.txt",
+      "source_hash": "36c2c13d4cba63bc118af4d7bdd549acd44f4207de9b7f03de2bdddfe96d5b48",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "value-lists",
+      "id": "2",
+      "name": "profiles",
+      "lines": 11,
+      "output_file": "value-lists/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    }
+  ]
+}

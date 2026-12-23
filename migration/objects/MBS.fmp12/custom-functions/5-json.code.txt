@@ -1,0 +1,16 @@
+# custom function 5: json.code
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=5]
+
+CustomFunction id=5 functionArity=1 visible=True parameters=x name=json.code
+  Calculation:
+    | Case (
+    | 
+    | x = "new" ; "{" ;
+    | x = "value"; ":" ;
+    | x = "next" ; "," ;
+    | x = "quo" ; "'" ;
+    | x = "end" ; "}" 
+    | 
+    | )
+    refs: fn:Case

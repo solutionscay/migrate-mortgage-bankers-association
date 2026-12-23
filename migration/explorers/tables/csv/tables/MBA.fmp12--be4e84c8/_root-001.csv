@@ -1,0 +1,184 @@
+source_id,source_hash,kind,file,id,name,role,fields,regular,calculated,summary,global,container,repeating,keys,logic,logic_count,target,open_question
+MBA.fmp12/tables/129-MBA.txt,6e32fe3d3c8186753a136b186cb314c2310ae2c735023421c1d5b2838c829a0b,tables,MBA.fmp12,129,MBA,utility,0,0,0,0,0,0,0,none,none,0,drop-candidate,none
+MBA.fmp12/tables/130-people.txt,d49c03910a7f4a02ce74cd31cc4e11dfbd3155539cf901c294c29dd746c3eb2d,tables,MBA.fmp12,130,people,entity,26,24,2,0,0,0,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 1, 24","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+2 log_date_created | auto-created | Creation date
+3 log_time_created | auto-created | Creation time
+4 log_created_by | auto-created | Account name that created the record
+5 log_date_modified | auto-modified | Modification date
+6 log_time_modified | auto-modified | Modification time
+7 log_modified_by | auto-modified | Account name that modified the record last
+24 full_name | calc-stored | name_first & "" "" & name_last
+25 address_block | calc-stored | address, line break, then city, state and zip with spaces between them",9,table,none
+MBA.fmp12/tables/131-events.txt,e4127b86bbb4ef6fabec3494c674e7589c08c5ca8dbefcd6eff063fbd5b7c3c8,tables,MBA.fmp12,131,events,entity,29,19,10,0,0,1,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 19, 20, 21, 25
+event_key (id 19): packages::event_uuid finds the event by this text (ExecuteSQL); no unique validation","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+2 log_date_created | auto-created | Creation date
+3 log_time_created | auto-created | Creation time
+4 log_created_by | auto-created | Account name that created the record
+5 log_date_modified | auto-modified | Modification date
+6 log_time_modified | auto-modified | Modification time
+7 log_modified_by | auto-modified | Account name that modified the record last
+15 date_end | auto-calc | date_start when date_end is empty, else date_end; replaces the existing value
+13 price | calc-unstored | Sum of event_items::price of the event
+17 status | auto-data | Constant ""Activo"" at creation
+18 is_active | auto-calc | 1 when status = ""Activo"", else 0; replaces the existing value
+19 event_key | auto-calc | name & "" · "" & date_start; replaces the existing value
+21 count_registrations | calc-stored | Number of registrations of the event (ExecuteSQL)
+22 count_guests | calc-stored | Sum of guests_count of the registrations of the event (ExecuteSQL)
+23 count_total | calc-stored | count_registrations + count_guests
+25 total | calc-stored | Sum of total of the registrations of the event (ExecuteSQL)
+26 payments | calc-stored | Sum of payment_total of the registrations of the event (ExecuteSQL)
+27 balance | calc-stored | Sum of balance of the registrations of the event (ExecuteSQL)
+29 sponsor_promised | calc-unstored | Sum of sponsor::promised of the event
+30 sponsor_received | calc-unstored | Sum of sponsor::amount_received of the event
+31 sponsor_total | calc-unstored | sponsor_promised + sponsor_received; evaluates also when both are empty",21,table,none
+MBA.fmp12/tables/132-event_items.txt,15a68ebd541f0e36917667fdbc19c9c80a9ff1e2c091e0ba6ebdd3aaeb47480f,tables,MBA.fmp12,132,event_items,entity,28,23,5,0,0,0,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 11, 17, 18
+event_uuid (id 12) FK -> events::uuid","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+2 log_date_created | auto-created | Creation date
+3 log_time_created | auto-created | Creation time
+4 log_created_by | auto-created | Account name that created the record
+5 log_date_modified | auto-modified | Modification date
+6 log_time_modified | auto-modified | Modification time
+7 log_modified_by | auto-modified | Account name that modified the record last
+29 date_display | calc-stored | date_start when it equals date_end, else date_start & "" - "" & date_end
+15 date_end | auto-calc | Copies date_start each time date_start changes; replaces the existing value
+27 qty | auto-data | Constant 1 at creation
+22 order | auto-calc | Number of items the event has, plus 1, at creation (ExecuteSQL); does not replace a value
+21 event_item_key | auto-calc | type · name · start date and time - end date and time @ location_room; replaces the existing value
+23 event_type_and_name | calc-stored | type & ""  • "" & name
+28 event_typeNameDate | calc-stored | type • name • date_start - date_end
+25 count_registration_items | calc-unstored | Number of registration items of this event item (relationship 18)
+26 event_display | calc-unstored | Event name • start date - end date @ location (events)",16,table,none
+MBA.fmp12/tables/133-registration.txt,64d0d9d67c3088f7467e1b0c57a96ac12d82e242eb340002c57293b82f27ec2b,tables,MBA.fmp12,133,registration,entity,52,25,22,5,0,0,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 4, 5, 6, 7, 23, 28
+registration_number (id 28): serial auto-enter, next value 454
+person_uuid (id 8) FK -> people::uuid
+event_uuid (id 21) FK -> events::uuid (read by ExecuteSQL; relationship 8 uses it to list the event's items)
+package_uuid (id 30) FK -> packages::uuid","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+28 registration_number | auto-serial | Registration number, serial at creation
+2 log_date_created | auto-created | Creation date
+3 log_time_created | auto-created | Creation time
+4 log_created_by | auto-created | Account name that created the record
+5 log_date_modified | auto-modified | Modification date
+6 log_time_modified | auto-modified | Modification time
+7 log_modified_by | auto-modified | Account name that modified the record last
+31 guest_names | calc-unstored | Full names of the guests, joined with "", ""
+17 guests_count | calc-unstored | Number of guests
+16 status | auto-data | Constant ""Nuevo"" at creation
+23 arrival_date | calc-unstored | Earliest date_start of the registration's items with is_hotel = 1 (ExecuteSQL)
+60 arrival_time | calc-unstored | Earliest time_start of the registration's items with is_hotel = 1 (ExecuteSQL)
+24 departure_date | calc-unstored | Latest date_end of the registration's items with is_hotel = 1 (ExecuteSQL)
+61 departure_time | calc-unstored | Latest time_end of the registration's items with is_hotel = 1 (ExecuteSQL)
+62 event_items_summary | calc-stored | event_item_display of all items of the registration, joined with "" / "" (ExecuteSQL)
+45 event_end_date | calc-stored | End date of the event (ExecuteSQL and FMDate)
+40 event_name | calc-stored | Name of the event (ExecuteSQL)
+55 event_display | calc-stored | event_name • event_start_date - event_end_date @ event_location
+13 event_start_date | calc-stored | Start date of the event (ExecuteSQL and FMDate)
+46 event_location | calc-stored | Location of the event (ExecuteSQL)
+22 package_name | calc-unstored | ""IND"" when package_uuid is empty, else the package name (ExecuteSQL)
+50 is_convencionista | calc-unstored | Number of items with is_hotel = 1 of the registration that the first related registration_items record names; empty context when the registration has no item
+49 registration_type | calc-unstored | ""Convencionista"" when is_convencionista is exactly 1, else ""Participante"" (also with two or more hotel items)
+51 registration_type_cp | calc-unstored | ""C"" when is_convencionista is exactly 1, else ""P"" (also with two or more hotel items)
+14 total | calc-unstored | With package_uuid: packages::price + sum of the totals of the items with from_package other than 1; without it: sum of all item totals; packages is reached through registration_items and package_items, not through package_uuid
+19 payment_total | calc-unstored | Sum of payments::payment
+29 balance | calc-unstored | total - payment_total
+20 sum_count_registrations | summary | Count of uuid (registrations in the found set)
+33 sum_count_guests | summary | Count of records that have a guests_count value; it does not add the guests
+34 sum_total | summary | Total of total
+35 sum_payment_total | summary | Total of payment_total
+37 sum_balance | summary | Total of balance
+47 has_hotel | calc-unstored | 1 when at least one item has is_hotel = 1, else 0
+57 hotel_reservation_num | calc-unstored | hotel_reservation_num of the first related registration item
+59 constant1 | calc-stored | Constant 1 for relationships 6 (is_hotel) and 28 (from_package not equal)",36,table,"registration_type (id 49) and registration_type_cp (id 51) test is_convencionista = 1, and is_convencionista (id 50) is a count: should a registration with two or more hotel items be ""Participante"", as the formula says?"
+MBA.fmp12/tables/134-registration_guests.txt,8753d14a1bce82207107260fc1872dfb2b6dbb82e2331120466d83af8c5844a9,tables,MBA.fmp12,134,registration_guests,entity,11,10,1,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+registration_uuid (id 5) FK -> registration::uuid","2 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+11 event_uuid | auto-calc | Copies registration::event_uuid; replaces the existing value
+8 name_full | calc-stored | name_first & "" "" & name_last",3,table,none
+MBA.fmp12/tables/135-registration_items.txt,6bf3bc2380e2872c8f5b01e01ca5afb2b1063762af5b9ac00d050521f6b4d954,tables,MBA.fmp12,135,registration_items,join,52,41,4,6,1,0,0,"uuid (id 22): Get ( UUID ) auto-enter; right side of relationship 9, which compares it with an event item uuid
+invoice_number (id 36): serial auto-enter, next value 931
+registration_uuid (id 5) FK -> registration::uuid
+package_item_uuid (id 17) FK -> package_items::uuid
+event_item_uuid (id 12) FK -> event_items::uuid
+event_uuid (id 50) FK -> events::uuid","22 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+12 event_item_uuid | auto-calc | Copies package_items::event_item_uuid; replaces the existing value
+6 log_date_created | auto-created | Creation date
+7 log_time_created | auto-created | Creation time
+8 log_created_by | auto-created | Account name that created the record
+9 log_date_modified | auto-modified | Modification date
+10 log_time_modified | auto-modified | Modification time
+11 log_modified_by | auto-modified | Account name that modified the record last
+15 price | auto-calc | package_items::price when package_item_uuid is set, else the price of the event item; replaces the existing value
+13 ticket_qty | auto-data | Constant 1 at creation; the old formula (package quantity, or guests + 1) is inactive
+16 total | auto-calc | 0 when no_charge = 1 or package_item_uuid is set, else ticket_qty x price; replaces the existing value
+48 event_item_name | auto-calc | Name of the event item (ExecuteSQL); replaces the existing value
+36 invoice_number | auto-serial | Invoice number, serial at creation
+24 event_type | auto-calc | Type of the event item (ExecuteSQL); replaces the existing value
+25 display_attributes | auto-calc | Hotel item: ""Reservacion # <number> -  Adicional: <adicional>""; seating item: ""Mesa #:<mesa>""; else empty; replaces the existing value
+28 is_hotel | auto-calc | 1 when event_type = ""Hotel"", else empty; replaces the existing value
+29 is_seating | auto-calc | 1 when event_type is ""Cena"", ""Almuerzo"", ""Seminario"" or ""Desayuno"", else empty; replaces the existing value
+33 package | auto-calc | Empty when uuid is empty; package name when package_item_uuid is set; else ""IND""; replaces the existing value
+38 count_invitados | calc-unstored | 0 when ticket_qty = 1, else ticket_qty - 1 (guests)
+37 count_records | summary | Count of uuid
+32 sum_ticket_qty | summary | Total of ticket_qty
+34 sum_total | summary | Total of total
+43 sum_total_display | summary | Total of total_display
+35 sum_price | summary | Total of price
+39 sum_invitados | summary | Total of count_invitados
+41 price_display | calc-unstored | total when package_item_uuid is empty, else 0
+42 total_display | calc-unstored | price_display x ticket_qty; price_display is the line total, which already includes ticket_qty
+40 guest_names | calc-unstored | Full name of the first related guest when ticket_qty > 1, else empty
+44 date_start | auto-calc | Copies date_start of the event item; replaces the existing value; the field type is Text
+45 date_end | auto-calc | Copies date_end of the event item; replaces the existing value; the field type is Text
+46 time_start | auto-calc | Copies time_start of the event item; replaces the existing value; the field type is Text
+47 time_end | auto-calc | Copies time_end of the event item; replaces the existing value; the field type is Text
+49 event_item_display | auto-calc | ""<ticket_qty> <event_item_name> ticket"", or ""tickets"" when ticket_qty is not 1; replaces the existing value
+51 log_timestamp_created | auto-calc | Timestamp of log_date_created and log_time_created; replaces the existing value
+52 log_timestamp_modified | auto-calc | Timestamp of log_date_modified and log_time_modified; replaces the existing value
+55 from_package | auto-calc | 1 when package_item_uuid is set, else 0; replaces the existing value
+50 event_uuid | auto-calc | Copies event_uuid of the event item; replaces the existing value",37,table,"total_display (id 42) multiplies total by ticket_qty again, although total already includes ticket_qty: is that intended?"
+MBA.fmp12/tables/136-packages.txt,cb2999b2b47893b790d5c127c28a119a985961f6fcf44b978cad3edddc8e68b5,tables,MBA.fmp12,136,packages,entity,18,16,2,0,0,0,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 14, 29
+event_uuid (id 16) FK -> events::uuid (read by ExecuteSQL; relationship 15 uses it to list the event's items)
+event_key (id 14) FK -> events::event_key (text match by ExecuteSQL)","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+16 event_uuid | auto-calc | uuid of the event whose event_key equals event_key (ExecuteSQL); replaces the existing value
+17 constant1 | calc-stored | Constant 1 for relationship 16 (active events)
+2 log_date_created | auto-created | Creation date
+3 log_time_created | auto-created | Creation time
+4 log_created_by | auto-created | Account name that created the record
+5 log_date_modified | auto-modified | Modification date
+6 log_time_modified | auto-modified | Modification time
+7 log_modified_by | auto-modified | Account name that modified the record last
+13 price | calc-stored | price_override when it is not empty, else the sum of total of the package items with active = 1 (ExecuteSQL)",10,table,none
+MBA.fmp12/tables/137-package_items.txt,5f2160a3b823c140e4ee0ebc455b8b59991aa33576664171b7008dfd0f5c384d,tables,MBA.fmp12,137,package_items,join,18,17,1,0,0,0,0,"uuid (id 5): Get ( UUID ) auto-enter; parent side of relationship 10
+package_uuid (id 12) FK -> packages::uuid
+event_item_uuid (id 13) FK -> event_items::uuid","5 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+6 log_date_created | auto-created | Creation date
+7 log_time_created | auto-created | Creation time
+8 log_created_by | auto-created | Account name that created the record
+9 log_date_modified | auto-modified | Modification date
+10 log_time_modified | auto-modified | Modification time
+11 log_modified_by | auto-modified | Account name that modified the record last
+14 price | auto-calc | Copies event_items::price; replaces the existing value
+18 total | auto-calc | price x ticket_qty; replaces the existing value
+17 ticket_qty | auto-calc | Copies event_items::qty; replaces the existing value
+16 order | calc-unstored | Sort order of the event item (event_items::order)",11,table,none
+MBA.fmp12/tables/138-payments.txt,73611b5064ac0f151dcf408956793643fc37133e4e78301202962215362474e7,tables,MBA.fmp12,138,payments,entity,15,15,0,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+registration_uuid (id 14) FK -> registration::uuid","2 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+4 log_date_created | auto-created | Creation date
+5 log_time_created | auto-created | Creation time
+6 log_created_by | auto-created | Account name that created the record
+7 log_date_modified | auto-modified | Modification date
+8 log_time_modified | auto-modified | Modification time
+9 log_modified_by | auto-modified | Account name that modified the record last",7,table,none
+MBA.fmp12/tables/139-globals.txt,b5b2f3da0865b64d25bb71071549d5ebb01697fbf378e41db648db7732e9baff,tables,MBA.fmp12,139,globals,settings-globals,7,2,0,0,5,0,0,"numero (id 4): serial auto-enter, next value 101; the label scripts 81, 82 and 85 find rows by this number",4 numero | auto-serial | Serial number at creation; the 100 rows are the number list for labels and raffle tickets,1,session-state,none
+MBA.fmp12/tables/140-sponsor.txt,993fe44b0766839ac711eddbd7859ec59cb27e05e60e9f553e40d60003ebfc5c,tables,MBA.fmp12,140,sponsor,entity,19,15,0,4,0,1,0,event_key (id 17) FK -> events::uuid,"15 total_recibido | summary | Total of amount_received
+16 total_prometido | summary | Total of promised
+18 total_sponsors | summary | Count of records with a sponsor_name value
+23 total_pedido | summary | Total of requested_amount",4,table,none
+MBA.fmp12/tables/141-billing.txt,0a3cd8ebfc0c6c1edccfdc9a29c8958f380f720973a5f84d8a7d9451c742a019,tables,MBA.fmp12,141,billing,entity,4,4,0,0,0,1,0,"uuid (id 1): Get ( UUID ) auto-enter; no relationship uses it
+event_uuid (id 4) FK -> events::uuid",1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference),1,table,none
+MBA.fmp12/tables/142-virtual_table.txt,4fe56fde04561ae2b48e308fe0ec93bb57fa873afa3ee6229ef6f6becd1c70fe,tables,MBA.fmp12,142,virtual_table,staging,14,13,0,0,1,0,2,"order (id 13): serial auto-enter, next value 13603
+uuid (id 2) FK -> registration_items::g_ (global match, relationship 26); its own UUID formula is inactive","4 log_date_created | auto-created | Creation date
+5 log_time_created | auto-created | Creation time
+6 log_created_by | auto-created | Account name that created the record
+7 log_date_modified | auto-modified | Modification date
+8 log_time_modified | auto-modified | Modification time
+9 log_modified_by | auto-modified | Account name that modified the record last
+13 order | auto-serial | Serial number at creation (row order)",7,view-or-query,none

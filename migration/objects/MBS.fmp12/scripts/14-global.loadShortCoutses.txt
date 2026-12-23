@@ -1,0 +1,13 @@
+# script 14: global.loadShortCoutses
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=14]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Layout [ “Cursos Cortos” (short_courses) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=64 name="Cursos Cortos"

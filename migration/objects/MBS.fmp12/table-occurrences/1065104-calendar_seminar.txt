@@ -1,0 +1,8 @@
+# table occurrence 1065104: calendar_seminar
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065104]
+# base table: MBS.fmp12/tables/144-calendar_seminar.txt
+
+Table id=1065104 color=#787878 baseTableId=144 baseTable=calendar_seminar name=calendar_seminar
+
+relationships: 0

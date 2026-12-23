@@ -1,0 +1,125 @@
+# script 59: registrations.print( Registro de Convencionista)
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=59]
+# steps: 25 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Show Custom Dialog [ Title: "Registro de Convencionista"; Message: "Seleccione si necesita imprimir el Registro de Convencionista para el Registro Actual, ó para Todos los Registros."; Default Button: “Actual”, Commit: “Yes”; Button 2: “Todos”, Commit: “No”; Button 3: “Cancel”, Commit: “No” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "Actual"
+          Button 2 CommitState=False: "Todos"
+          Button 3 CommitState=False: "Cancel"
+   4    Set Variable [ $choice; Value:Get ( LastMessageChoice ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastMessageChoice
+        Repetition
+          Calculation:
+            | 1
+        Name: $choice
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    If [ $choice = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Related Record [ From table: “registration_items”; Using layout: “Registro Convencionista” (registration_items) ]
+        | [ Show only related records; New window ]
+        Option state=False
+        MatchAllRecords state=False
+        ShowInNewWindow state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        LayoutDestination value=SelectedLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+        Table id=1065095 name=registration_items
+        Layout id=64 name="Registro Convencionista"
+   8    Set Variable [ $error; Value:Get ( LastError ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastError
+        Repetition
+          Calculation:
+            | 1
+        Name: $error
+   9    End If
+        DisableStepCollapsed state=False
+  10    If [ $choice = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Go to Related Record [ From table: “registration_items”; Using layout: “Registro Convencionista” (registration_items) ]
+        | [ Show only related records; Match found set; New window ]
+        Option state=False
+        MatchAllRecords state=True
+        ShowInNewWindow state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        LayoutDestination value=SelectedLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+        Table id=1065095 name=registration_items
+        Layout id=64 name="Registro Convencionista"
+  12    Set Variable [ $error; Value:Get ( LastError ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastError
+        Repetition
+          Calculation:
+            | 1
+        Name: $error
+  13    End If
+        DisableStepCollapsed state=False
+  14    If [ $choice = 3 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Halt Script
+        DisableStepCollapsed state=False
+  16    End If
+        DisableStepCollapsed state=False
+  17    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    If [ $error  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Halt Script
+        DisableStepCollapsed state=False
+  20    End If
+        DisableStepCollapsed state=False
+  21    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Sort Records [ Keep records in sorted order; Specified Sort Order: registration_items::registration_uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=registration_items id=5 name=registration_uuid
+  23    Print Setup [  ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=False
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  24    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  25    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

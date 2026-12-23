@@ -1,0 +1,438 @@
+# table 146: student_certifications
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=146]
+# fields: 35
+# records: 16480
+
+Field id=1 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=student_certifications:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=32277 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=student_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Text fieldType=Normal name=certification_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Number fieldType=Calculated name=constant1
+  Calculation table=student_certifications:
+    | 1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=title
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | ExecuteSQL ( "SELECT \"description\" FROM certifications WHERE \"uuid\" ='" & certification_uuid &  "'" ; "" ; "" )
+      | 
+      | & " (" &
+      | 
+      | ExecuteSQL ( "SELECT \"certification\" FROM certifications WHERE \"uuid\" ='" & certification_uuid &  "'" ; "" ; "" )
+      | 
+      | & ")"
+      refs: fn:ExecuteSQL, student_certifications::certification_uuid#13
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Normal name=total
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ; 
+      | 
+      | //Total Required
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT count_required_courses FROM certifications WHERE \"uuid\" = '" & certification_uuid & "'" ; "" ; ""
+      | 
+      | )
+      | 
+      | +
+      | 
+      | 
+      | // Total Electives
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT number_of_required_electives FROM certifications WHERE \"uuid\" = '" & certification_uuid & "'" ; "" ; ""
+      | 
+      | ) ;
+      | 
+      | total
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:ExecuteSQL, student_certifications::certification_uuid#13, student_certifications::total#22
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Date fieldType=Normal name=date
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Text fieldType=Normal name=is_graduated
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | not IsEmpty ( graduation_date ) ; 1 ; ""
+      | 
+      | )
+      refs: fn:If, fn:not, fn:IsEmpty, student_certifications::graduation_date#26
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Date fieldType=Normal name=graduation_date
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=42 dataType=Number fieldType=Normal name=graduation_year
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ; Year ( graduation_date ) ;
+      | 
+      | graduation_year
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Year, student_certifications::graduation_date#26, student_certifications::graduation_year#42
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Text fieldType=Normal name=nota
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Number fieldType=Normal name=completed_stored
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Number fieldType=Normal name=total_stored
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Number fieldType=Normal name=left_stored
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Number fieldType=Normal name=left
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If  (
+      | 
+      | update = 1 ;
+      | 
+      | If ( total - completed < 0 ; 0 ; total - completed ) ;
+      | 
+      | left
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, student_certifications::total#22, student_certifications::completed#21, student_certifications::left#24
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Normal name=completed
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | PatternCount (
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT applicable_certifications
+      | 
+      | FROM course_enrollments 
+      | 
+      | WHERE student_uuid = '" & student_certifications::student_uuid & "' 
+      | 
+      | AND is_passed = 1 "
+      | 
+      | ;
+      | 
+      | "" ; ""
+      | 
+      | 
+      | )
+      | 
+      | ;
+      | 
+      | student_certifications::certification_uuid
+      | 
+      | ) ;
+      | 
+      | completed
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:PatternCount, fn:ExecuteSQL, student_certifications::student_uuid#12, student_certifications::certification_uuid#13, student_certifications::completed#21
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Number fieldType=Normal name=average_points
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | Round ( Average ( student_certification_enrollments::Puntuacion ) ; 0 ) ;
+      | 
+      | average_points
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Round, fn:Average, student_certification_enrollments::Puntuacion#57, student_certifications::average_points#28
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Number fieldType=Normal name=average_grade
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | Case( 
+      | 
+      | average_points  ≥ 90;"A";
+      | average_points  ≥  80; "B";
+      | average_points ≥ 70; "C";
+      | average_points ≥ 60; "D";
+      | 
+      |   "F" 
+      | 
+      | ) ;
+      | 
+      | average_grade )
+      refs: fn:If, student_certifications::update#44, fn:Case, student_certifications::average_points#28, student_certifications::average_grade#29
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Number fieldType=Normal name=total_credits
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | Sum ( student_certification_enrollments::credits ) ;
+      | 
+      | total_credits
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Sum, student_certification_enrollments::credits#79, student_certifications::total_credits#30
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Number fieldType=Normal name=total_hours
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If  (
+      | 
+      | update = 1 ; Sum ( student_certification_enrollments::hours ) ;
+      | 
+      | total_hours
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Sum, student_certification_enrollments::hours#80, student_certifications::total_hours#31
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Number fieldType=Normal name=course_uuids_left
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | Let ([
+      | 
+      | @listA = ExecuteSQL ( "SELECT course_uuid FROM certification_requirements WHERE certification_uuid ='" & student_certifications::certification_uuid & "'" ; "" ; "" )  ;
+      | 
+      | @listB = List ( student_certification_enrollments::course_uuid ) 
+      | 
+      | 
+      | 
+      | ];
+      | 
+      | 
+      | DifferenceValues ( @listA ; @listB )
+      | 
+      | ) ;
+      | 
+      | course_uuids_left
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Let, fn:ExecuteSQL, student_certifications::certification_uuid#13, fn:List, student_certification_enrollments::course_uuid#72, cf:DifferenceValues, student_certifications::course_uuids_left#37
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Number fieldType=Normal name=courses_left
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | fromListToSentence (
+      | 
+      | List ( student_certification_requirements_left::course )
+      | 
+      | ) ;
+      | 
+      | courses_left
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, cf:fromListToSentence, fn:List, student_certification_requirements_left::course#21, student_certifications::courses_left#38
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=39 dataType=Number fieldType=Normal name=other_requirements
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=student_certifications:
+      | If (
+      | 
+      | update = 1 ;
+      | 
+      | Let ([
+      | 
+      | @electives = ExecuteSQL (
+      | 
+      | "SELECT number_of_required_electives
+      | 
+      | FROM certifications
+      | 
+      | WHERE \"uuid\" = '" & certification_uuid & "'"
+      | 
+      | ;
+      | 
+      | "" ; ""
+      | 
+      | )
+      | 
+      | ];
+      | 
+      | If ( not IsEmpty ( @electives ) ; " # de Electivas: " & @electives ; "" )
+      | 
+      | ) ;
+      | 
+      | other_requirements
+      | 
+      | )
+      refs: fn:If, student_certifications::update#44, fn:Let, fn:ExecuteSQL, student_certifications::certification_uuid#13, fn:not, fn:IsEmpty, student_certifications::other_requirements#39
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Number fieldType=Summary name=count_records
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=3 name=id
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=44 dataType=Number fieldType=Normal name=update
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

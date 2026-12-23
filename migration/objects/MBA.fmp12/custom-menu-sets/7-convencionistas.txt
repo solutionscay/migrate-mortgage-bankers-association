@@ -1,0 +1,16 @@
+# custom menu set 7: convencionistas
+# file: MBA.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=7]
+
+CustomMenuSet id=7 name=convencionistas
+  CustomMenuList
+    CustomMenu id=35 name=people.file
+    CustomMenu id=26 name="Edit Copy"
+    CustomMenu id=37 name=people.view
+    CustomMenu id=27 name="Insert Copy"
+    CustomMenu id=1 name=[Format]
+    CustomMenu id=36 name=people.records
+    CustomMenu id=29 name="Requests Copy"
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=46 name="Help Copy"

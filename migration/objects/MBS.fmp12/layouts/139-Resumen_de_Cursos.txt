@@ -1,0 +1,319 @@
+# layout 139: Resumen de Cursos
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=139]
+# objects: 5
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=139 name="Resumen de Cursos"
+  Table id=1065117 name=course_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=ExternalObject key=1 LabelKey=0 bounds=61,0,521,395
+    ExternalObj typeID=CHRT typeIndex=0 externalFlagSet=19
+      Title
+        Text
+          Calculation:
+            | "Matrículas"
+      SeriesSource source="Current Found Set"
+        ShowRecordGroupDataWhenSorted: True
+      ChartSeries
+        XSeriesList
+          Series
+            DataSymbol: 1
+        YSeriesList
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_enrollments_all
+                refs: course_calendar::sase_enrollments_all#55
+            Title
+              Text
+                Calculation:
+                  | "Matriculas"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_baja
+                refs: course_calendar::sase_baja#54
+            Title
+              Text
+                Calculation:
+                  | "Bajas"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_cancelado
+                refs: course_calendar::sase_cancelado#57
+            Title
+              Text
+                Calculation:
+                  | "Cancelados"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_enrollments_active
+                refs: course_calendar::sase_enrollments_active#56
+            Title
+              Text
+                Calculation:
+                  | "Activos"
+            DataSymbol: 1
+        WSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+        ZSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+      Visual
+        Type: Bar
+        Style: Solid
+        Appearance: Flat
+        Scheme: Saturated
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        ShowDataPoints pieShowPercent=False pieShowActual=True value=True
+      VisualExtension
+        MajorGridLines value=False
+          Color: #666666FF
+        MinorGridLines value=False
+          Color: #AAAAAAFF
+        SeriesColor
+          Color: #3879A3FF
+          Color: #D89241FF
+        SchemeColorTransparency value=""
+        DataLabel
+          font-family fontID=4 postscript=Helvetica codeset=Roman: Helvetica
+          Font-size: 12
+          Face: 0
+          Color: #333333FF
+      Legend style=Normal
+        Border
+          Style: No Border
+          Width: 1
+          Color: #333333FF
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        LegendPosition: Top
+      ChartAxis
+        XAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          XAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          XAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=# negativeStyle=0 flags=2; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+        YAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          YAxisExtension
+            MinCalc value=False
+              Calculation:
+                | 1
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          YAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+      DataLabelFormat
+        FormatType value=NoFormat
+          Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+  Object type=ExternalObject key=2 LabelKey=0 bounds=61,395,488,732
+    ExternalObj typeID=CHRT typeIndex=0 externalFlagSet=19
+      Title
+        Text
+          Calculation:
+            | "Ingresos por Individuo y Afiliado"
+      SeriesSource source="Current Record (delimited data)"
+      ChartSeries
+        XSeriesList
+          Series
+            Value
+              Calculation:
+                | "Individual¶Afiliado"
+            DataSymbol: 1
+        YSeriesList
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_revenue_individual & ¶ & course_calendar::sase_revenue_member
+                refs: course_calendar::sase_revenue_individual#60, course_calendar::sase_revenue_member#61
+            Title
+              Text
+                Calculation:
+                  | "Matriculas"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_baja
+                refs: course_calendar::sase_baja#54
+            Title
+              Text
+                Calculation:
+                  | "Bajas"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_cancelado
+                refs: course_calendar::sase_cancelado#57
+            Title
+              Text
+                Calculation:
+                  | "Cancelados"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_enrollments_active
+                refs: course_calendar::sase_enrollments_active#56
+            Title
+              Text
+                Calculation:
+                  | "Activos"
+            DataSymbol: 1
+        WSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+        ZSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+      Visual
+        Type: Pie
+        Style: Opaque
+        Appearance: Flat
+        Scheme: Saturated
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        ShowDataPoints pieShowPercent=False pieShowActual=True value=True
+      VisualExtension
+        MajorGridLines value=False
+          Color: #666666FF
+        MinorGridLines value=False
+          Color: #AAAAAAFF
+        SeriesColor
+          Color: #3879A3FF
+          Color: #D89241FF
+        SchemeColorTransparency value=""
+        DataLabel
+          font-family fontID=4 postscript=Helvetica codeset=Roman: Helvetica
+          Font-size: 12
+          Face: 0
+          Color: #333333FF
+      Legend style=Normal
+        Border
+          Style: No Border
+          Width: 1
+          Color: #333333FF
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        LegendPosition: Top
+      ChartAxis
+        XAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          XAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          XAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=# negativeStyle=0 flags=10; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+        YAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          YAxisExtension
+            MinCalc value=False
+              Calculation:
+                | 1
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          YAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=3590; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+      DataLabelFormat
+        FormatType value=NoFormat
+          Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+  Object type=Field key=3 LabelKey=0 bounds=495,437,521,690
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_calendar::sase_revenue_total#62
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=4 LabelKey=0 bounds=11,10,45,998
+    Text flags=10 tableViewVisibility=0: "<<course>> <<display>>"
+      FieldList quickFind=True
+        Field table=course_calendar id=59 name=course
+        Field table=course_calendar id=25 name=display
+  Object type=Text key=5 LabelKey=0 bounds=472,541,488,587
+    Text: "Total $"

@@ -1,0 +1,86 @@
+# layout 114: Lista de Facturación - CC
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=114]
+# objects: 23
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=114 name="Lista de Facturación - CC"
+  Table id=1065130 name=short_course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=155,63,167,105
+    Text: Compañía
+  Object type=Text key=2 LabelKey=0 bounds=154,225,166,259
+    Text: Nombre
+  Object type=Text key=3 LabelKey=0 bounds=154,345,167,409
+    Text flags=2: "Costeado x"
+  Object type=Text key=4 LabelKey=0 bounds=155,429,167,455
+    Text: Costo
+  Object type=Text key=5 LabelKey=0 bounds=155,491,167,514
+    Text: Pago
+  Object type=Text key=6 LabelKey=0 bounds=155,538,167,572
+    Text: Balance
+  Object type=Field key=7 LabelKey=0 bounds=176,62,204,223
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=8 LabelKey=0 bounds=176,225,204,341
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Field key=9 LabelKey=0 bounds=177,345,189,404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::COSTEADO POR#94
+  Object type=Field key=10 LabelKey=0 bounds=177,408,190,455
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::Cargo#86
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=11 LabelKey=0 bounds=177,455,190,514
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::PAGO#95
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=12 LabelKey=0 bounds=177,514,190,572
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::BALANCE#96
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=13 LabelKey=0 bounds=176,0,189,59
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::invoice_number#97
+  Object type=Text key=14 LabelKey=0 bounds=155,0,167,38
+    Text: "Invoice #"
+  Object type=Field key=15 LabelKey=0 bounds=4,165,70,408
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=16 LabelKey=0 bounds=79,0,97,572
+    Text flags=2: "Reporte para Facturación"
+  Object type=Text key=17 LabelKey=0 bounds=100,0,154,572
+    Text flags=10 tableViewVisibility=0
+      | Curso Corto: <<short_courses::short_course>>
+      | Fecha: <<short_course_date>>
+      FieldList quickFind=True
+        Field table=short_courses id=30 name=short_course
+        Field table=short_course_enrollments id=103 name=short_course_date
+  Object type=Text key=18 LabelKey=0 bounds=234,0,269,572
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Field key=19 LabelKey=0 bounds=207,387,220,455
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Cargo#87
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=20 LabelKey=0 bounds=207,297,220,387
+    Text flags=2: Totales:
+  Object type=Text key=21 LabelKey=0 bounds=207,63,221,299
+    Text flags=10 tableViewVisibility=0: "Total de Estudiantes: <<Total Reservaciones>>"
+      FieldList quickFind=False
+        Field table=short_course_enrollments id=75 name="Total Reservaciones"
+  Object type=Field key=22 LabelKey=0 bounds=207,455,220,514
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Pago#119
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=23 LabelKey=0 bounds=207,514,220,572
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Balance#131
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No

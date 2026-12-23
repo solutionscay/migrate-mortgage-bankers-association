@@ -1,0 +1,12 @@
+# layout 128: util.Seminar Calendar
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=128]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=128 name="util.Seminar Calendar"
+  Table id=1065127 name=seminar_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

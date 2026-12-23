@@ -1,0 +1,225 @@
+# layout 64: Cursos Cortos
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=64]
+# objects: 53
+# theme: Sophisticated
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1201 quickFind=True includeInMenu=True id=64 name="Cursos Cortos"
+  Table id=1065095 name=short_courses
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=TabControl key=2 LabelKey=0 flags=1073741824 bounds=159,0,777,1201
+    TabControlObj tabHeight=30 visPanelKey=3 defaultVisPanelKey=3 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8
+      Object type=TabPanel key=3 LabelKey=0 flags=1073741824 bounds=159,0,777,1201
+        Text: Calendario
+        TabPanelObj tabLeftEdge=0 tabWidth=612 tabPanelFlagSet=0
+          Object type=Text key=4 LabelKey=0 bounds=224,478,241,525
+            Text: Quorum
+          Object type=Text key=5 LabelKey=0 bounds=224,276,240,330
+            Text: Matricula
+          Object type=Text key=6 LabelKey=0 bounds=224,556,241,629
+            Text: "Se necesitan"
+          Object type=Text key=7 LabelKey=0 bounds=224,919,241,1005
+            Text flags=2: Status
+          Object type=Portal key=8 LabelKey=0 flags=1073741824 bounds=243,1,575,1201
+            PortalObj portalFlags=25 numOfRows=10 initialRow=1
+              TableAliasKey: short_course_calendar
+              FieldList
+                FieldReference id=13 name=date repetition=1 UUID=""
+                  TableOccurrenceReference id=1065132 name=short_course_calendar UUID=""
+                Field table=short_course_calendar id=12 name=status
+                Field table=short_course_calendar id=16 name=quorum
+                Field table=short_course_calendar id=18 name=needed
+                Field table=short_course_calendar id=19 name=cost_member
+                Field table=short_course_calendar id=20 name=cost_individual
+                Field table=short_course_calendar id=22 name=hours
+                Field table=short_course_calendar id=17 name=enrollments
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Descending
+                  PrimaryField
+                    Field table=short_course_calendar id=3 name=id
+              Object type=Button key=9 LabelKey=0 flags=65536 bounds=243,12,277,273
+                Text flags=2
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “short_course_view_calendar” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=59 name=short_course_view_calendar
+              Object type=Field key=10 LabelKey=0 bounds=243,918,277,1107
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::status#12
+                  ValueList: course_statuses#5
+              Object type=Field key=13 LabelKey=0 bounds=243,463,277,555
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::quorum#16
+                  ValueList: course_types#4
+              Object type=Field key=14 LabelKey=0 bounds=243,554,277,646
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::needed#18
+                  ValueList: course_types#4
+              Object type=Field key=15 LabelKey=0 bounds=243,736,277,828
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::cost_member#19
+                  ValueList: course_types#4
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=16 LabelKey=0 bounds=243,827,277,919
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::cost_individual#20
+                  ValueList: course_types#4
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=17 LabelKey=0 bounds=243,645,277,737
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_calendar::hours#22
+                  ValueList: course_types#4
+              Object type=Graphic key=18 LabelKey=0 bounds=248,19,269,40
+                GraphicObj pictFormat=3 mixColor=#0
+                  Image name=1346342087_schedule.png
+              Object type=Text key=21 LabelKey=0 bounds=250,47,269,386
+                Text flags=10 tableViewVisibility=0: "Clases comienzan: <<short_course_calendar::date>>"
+                  Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+                  FieldList quickFind=True
+                    Field table=short_course_calendar id=13 name=date
+              Object type=Button key=11 LabelKey=0 flags=1342177280 bounds=243,1109,277,1182
+                Text flags=2 style="Accent Button 3": Borrar
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “g.deletePortalRow ( access )”; Parameter: 0 ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | 0
+                    Script id=164 name="g.deletePortalRow ( access )"
+              Object type=GroupButton key=19 LabelKey=0 flags=65536 bounds=243,275,277,355
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “short_course_view_enrollments” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=60 name=short_course_view_enrollments
+                  Object type=Field key=20 LabelKey=0 bounds=243,275,277,355
+                    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: short_course_calendar::enrollments#17
+                      ValueList: course_types#4
+              Object type=Button key=57 LabelKey=0 flags=65536 bounds=243,355,277,406
+                Text flags=2 style="Accent Button 2"
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “sciSendMai.caller ( module )”; Parameter: "cc" ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | "cc"
+                    Script id=173 name="sciSendMai.caller ( module )"
+              Object type=Graphic key=58 LabelKey=0 bounds=250,370,270,390
+                GraphicObj pictFormat=3 mixColor=#0
+                  Image name=1394068548_message.png
+          Object type=Text key=22 LabelKey=0 bounds=224,739,240,825
+            Text flags=2: "Precio Afiliado"
+          Object type=Text key=23 LabelKey=0 bounds=224,830,241,916
+            Text flags=2: "No Afiliado"
+          Object type=Button key=24 LabelKey=0 bounds=584,1014,631,1143
+            Text flags=2 style="Accent Button 1": "Añadir Fecha"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “short_course_add_date” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=58 name=short_course_add_date
+          Object type=Text key=25 LabelKey=0 bounds=224,669,241,705
+            Text: Horas
+      Object type=TabPanel key=26 LabelKey=0 flags=1073741824 bounds=159,0,777,1201
+        Text: Detalles
+        TabPanelObj tabLeftEdge=613 tabWidth=588 tabPanelFlagSet=0
+          Object type=Text key=27 LabelKey=0 bounds=232,47,249,113
+            Text: Descripcion
+          Object type=Field key=28 LabelKey=27 bounds=255,49,682,438
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: short_courses::description#31
+          Object type=Text key=29 LabelKey=0 bounds=289,480,306,518
+            Text: Precio
+          Object type=Field key=30 LabelKey=0 bounds=278,533,312,633
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: short_courses::cost_affiliate#33
+              Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Field key=31 LabelKey=0 bounds=278,632,312,732
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: short_courses::cost_individual#32
+              Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Text key=32 LabelKey=0 bounds=255,554,272,597
+            Text: Afiliado
+          Object type=Text key=33 LabelKey=0 bounds=255,645,272,707
+            Text: "No Afiliado"
+          Object type=Text key=34 LabelKey=0 bounds=356,482,373,518
+            Text: Horas
+          Object type=Field key=35 LabelKey=0 bounds=345,533,379,633
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: short_courses::hours#34
+              Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=36 LabelKey=0 bounds=119,38,135,111
+    Text: "Curso Corto"
+  Object type=Field key=37 LabelKey=36 bounds=114,138,139,1029
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_courses::short_course#30
+  Object type=GroupButton key=41 LabelKey=0 flags=65536 bounds=9,33,27,109
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=42 LabelKey=0 bounds=9,33,27,109
+        Text: Estudiantes
+  Object type=Rect key=43 LabelKey=0 bounds=0,553,4,643
+  Object type=GroupButton key=44 LabelKey=0 flags=65536 bounds=9,438,28,512
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=45 LabelKey=0 bounds=9,438,28,512
+        Text: Seminarios
+  Object type=GroupButton key=46 LabelKey=0 flags=65536 bounds=10,156,29,212
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=47 LabelKey=0 bounds=10,156,29,212
+        Text: Afiliados
+  Object type=GroupButton key=48 LabelKey=0 flags=65536 bounds=10,257,28,402
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=49 LabelKey=0 bounds=10,257,28,402
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=50 LabelKey=0 flags=65536 bounds=10,551,28,651
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=51 LabelKey=0 bounds=10,551,28,651
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=52 LabelKey=0 flags=65536 bounds=10,683,29,743
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=53 LabelKey=0 bounds=10,683,29,743
+        Text: Reportes
+  Object type=GroupButton key=54 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+    GroupButtonObj numOfObjs=2
+      Object type=Rect key=55 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+      Object type=Text key=56 LabelKey=0 bounds=47,30,79,560
+        Text flags=2: "Cursos Cortos"

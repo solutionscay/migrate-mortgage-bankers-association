@@ -1,0 +1,15 @@
+# relationship 7: courses = certification_requirements
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=7]
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=certification_requirements to=1065097 base=MBS.fmp12/tables/137-certification_requirements.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=courses id=2 name=uuid
+      RightField
+        Field table=certification_requirements id=15 name=course_uuid

@@ -1,0 +1,55 @@
+# layout 91: Acuse de Recibo: Manual y Reglamento
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=91]
+# objects: 20
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=91 name="Acuse de Recibo: Manual y Reglamento"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=201,41,213,184
+    Text flags=8 tableViewVisibility=0: "Nombre (<<count_records>>)"
+      FieldList quickFind=False
+        Field table=course_enrollments id=88 name=count_records
+  Object type=Field key=2 LabelKey=0 bounds=215,39,237,243
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::NOMBRE#1
+  Object type=Text key=3 LabelKey=0 bounds=262,28,290,536
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=4 LabelKey=0 bounds=125,39,137,70
+    Text: Fecha
+  Object type=Text key=5 LabelKey=0 bounds=125,267,138,519
+    Text flags=10 tableViewVisibility=0: "Curso <<courses::course>>"
+      FieldList quickFind=True
+        Field table=courses id=13 name=course
+  Object type=Text key=6 LabelKey=0 bounds=82,85,101,479
+    Text flags=2: "ENTREGA DE MANUAL Y REGLAMENTO"
+  Object type=Line key=7 LabelKey=0 flags=12288 bounds=138,82,138,257
+  Object type=Text key=8 LabelKey=0 bounds=162,39,175,80
+    Text: Profesor
+  Object type=Line key=9 LabelKey=0 flags=12288 bounds=173,82,173,257
+  Object type=Text key=10 LabelKey=0 bounds=162,267,175,346
+    Text: "Profesor Invitado"
+  Object type=Line key=11 LabelKey=0 flags=12288 bounds=173,351,173,526
+  Object type=Text key=12 LabelKey=0 bounds=201,360,213,390
+    Text: Firma
+  Object type=Line key=13 LabelKey=0 flags=12288 bounds=237,360,237,536
+  Object type=Text key=14 LabelKey=0 bounds=202,251,213,282
+    Text: Manual
+  Object type=Rect key=15 LabelKey=0 bounds=217,257,235,274
+  Object type=Text key=16 LabelKey=0 bounds=202,295,213,344
+    Text: Reglamento
+  Object type=Rect key=17 LabelKey=0 bounds=217,310,235,327
+  Object type=Field key=18 LabelKey=0 bounds=0,153,68,411
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=19 LabelKey=0 bounds=243,40,256,209
+    Text flags=8 tableViewVisibility=0: "Total: <<count_records>>"
+      FieldList quickFind=False
+        Field table=course_enrollments id=88 name=count_records
+  Object type=Text key=20 LabelKey=0 bounds=161,88,192,231
+    Text flags=2: "Sra. <person-3>"

@@ -1,0 +1,32 @@
+# script 18: email.buttonAll
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=18]
+# steps: 7 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “g.smtpConnect” ]
+        DisableStepCollapsed state=False
+        Script id=10 name=g.smtpConnect
+   2    Go to Record/Request/Page
+        | [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+   3    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Perform Script [ “email.send” ]
+        DisableStepCollapsed state=False
+        Script id=8 name=email.send
+   5    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+   6    End Loop
+        DisableStepCollapsed state=False
+   7    Perform Script [ “g.smtpDisconnect” ]
+        DisableStepCollapsed state=False
+        Script id=12 name=g.smtpDisconnect

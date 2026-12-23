@@ -1,0 +1,16 @@
+# value list 6: event_item_types
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=6]
+
+ValueList id=6 name=event_item_types
+  Source value=Custom
+  CustomValues
+    Text
+      | Hotel
+      | Seminario
+      | Foro
+      | Desayuno
+      | Almuerzo
+      | Cena
+      | Cocktail
+      | Ajuste

@@ -1,0 +1,16 @@
+# layout 165: Globals
+# file: MBS.fmp12
+# source: LayoutCatalog/Layout[@id=165]
+# objects: 2
+# theme: Classic
+
+Layout width=1024 quickFind=True includeInMenu=False id=165 name=Globals
+  Table id=1065105 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=0 bounds=84,183,270,518
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Field key=5 LabelKey=0 bounds=293,183,479,518
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::logo_stored#12

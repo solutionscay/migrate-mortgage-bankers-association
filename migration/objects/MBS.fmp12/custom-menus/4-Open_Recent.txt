@@ -1,0 +1,11 @@
+# custom menu 4: [Open Recent]
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=4]
+
+CustomMenu id=4 name="[Open Recent]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Recent value=32

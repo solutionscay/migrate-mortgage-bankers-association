@@ -1,0 +1,107 @@
+# script 173: sciSendMai.caller ( module )
+# file: MBS.fmp12
+# folder: email_module
+# source: ScriptCatalog/Script[@id=173]
+# steps: 15 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=171 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $m; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $m
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    If [ $m = "ce" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Variable [ $ids; Value:ExecuteSQL (
+        | 
+        | 			"SELECT student_uuid 
+        | 
+        | 			FROM course_enrollments 
+        | 
+        | 			WHERE course_calendar_uuid = '" & course_calendar::uuid & "'" ;
+        | 
+        | 		"" ; 
+        |                 ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL, course_calendar::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $ids
+   5    Else If [ $m = "cc" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Set Variable [ $ids; Value:ExecuteSQL (
+        | 
+        | 			"SELECT student_uuid 
+        | 
+        | 			FROM short_course_enrollments 
+        | 
+        | 			WHERE short_course_calendar_uuid = '" & short_course_calendar::uuid & "'" ;
+        | 
+        | 		"" ; 
+        |                 ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL, short_course_calendar::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $ids
+   7    Else If [ $m = "s" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Set Variable [ $ids; Value:ExecuteSQL (
+        | 
+        | 			"SELECT student_uuid 
+        | 
+        | 			FROM seminar_enrollments 
+        | 
+        | 			WHERE  seminar_calendar_uuid = '" &  seminar_calendar::uuid & "'" ;
+        | 
+        | 		"" ; 
+        |                 ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL, seminar_calendar::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $ids
+   9    End If
+        DisableStepCollapsed state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    If [ IsEmpty ( $ids ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:IsEmpty
+  12    Exit Script [  ]
+        DisableStepCollapsed state=False
+  13    End If
+        DisableStepCollapsed state=False
+  14    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Perform Script [ “g.createEmails ( contact_ids )” from file: “MBS_sendMail”; Parameter: $ids ]
+        DisableStepCollapsed state=False
+        FileReference id=2 name=MBS_sendMail
+          UniversalPathList: file:MBS_SendMail
+        Script id=1 name="g.createEmails ( contact_ids )" in=MBS_SendMail.fmp12

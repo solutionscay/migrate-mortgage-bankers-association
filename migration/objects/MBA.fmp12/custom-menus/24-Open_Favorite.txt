@@ -1,0 +1,11 @@
+# custom menu 24: [Open Favorite]
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=24]
+
+CustomMenu id=24 name="[Open Favorite]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Favorites value=209

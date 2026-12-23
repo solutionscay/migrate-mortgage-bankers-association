@@ -1,0 +1,13 @@
+# value list 20: report.years
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=20]
+
+ValueList id=20 name=report.years
+  Source value=Custom
+  CustomValues
+    Text
+      | 2014
+      | 2013
+      | 2012
+      | 2011
+      | 2010

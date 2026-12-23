@@ -1,0 +1,84 @@
+# layout 123: util.Student Certfications
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=123]
+# objects: 24
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=123 name="util.Student Certfications"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::update#44
+  Object type=Field key=27 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::student_uuid#12
+  Object type=Field key=28 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::certification_uuid#13
+  Object type=Field key=29 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::date#14
+  Object type=Field key=30 LabelKey=0 flags=8320 bounds=21,480,39,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::title#15
+  Object type=Field key=31 LabelKey=0 flags=8320 bounds=21,600,39,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::completed#21
+  Object type=Field key=32 LabelKey=0 flags=8320 bounds=21,720,39,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::total#22
+  Object type=Field key=33 LabelKey=0 flags=8320 bounds=21,840,39,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::left#24
+  Object type=Field key=34 LabelKey=0 flags=8320 bounds=21,960,39,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::is_graduated#25
+  Object type=Field key=35 LabelKey=0 flags=8320 bounds=21,1080,39,1200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::graduation_date#26
+  Object type=Field key=36 LabelKey=0 flags=8320 bounds=21,1200,39,1320
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::average_points#28
+  Object type=Field key=37 LabelKey=0 flags=8320 bounds=21,1320,39,1440
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::average_grade#29
+  Object type=Field key=38 LabelKey=0 flags=8320 bounds=21,1440,39,1560
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::total_credits#30
+  Object type=Field key=39 LabelKey=0 flags=8320 bounds=21,1560,39,1680
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::total_hours#31
+  Object type=Field key=40 LabelKey=0 flags=8320 bounds=21,1680,39,1800
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::constant1#32
+  Object type=Field key=41 LabelKey=0 flags=8320 bounds=21,1800,39,1920
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::completed_stored#33
+  Object type=Field key=42 LabelKey=0 flags=8320 bounds=21,1920,39,2040
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::total_stored#35
+  Object type=Field key=43 LabelKey=0 flags=8320 bounds=21,2040,39,2160
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::left_stored#36
+  Object type=Field key=44 LabelKey=0 flags=8320 bounds=21,2160,39,2280
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::course_uuids_left#37
+  Object type=Field key=45 LabelKey=0 flags=8320 bounds=21,2280,39,2400
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::courses_left#38
+  Object type=Field key=46 LabelKey=0 flags=8320 bounds=21,2400,39,2520
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::other_requirements#39
+  Object type=Field key=47 LabelKey=0 flags=8320 bounds=21,2520,39,2640
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: student_certifications::count_records#40
+  Object type=Field key=48 LabelKey=0 flags=8320 bounds=21,2640,39,2760
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::nota#41
+  Object type=Field key=49 LabelKey=0 flags=8320 bounds=21,2760,39,2880
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: student_certifications::graduation_year#42

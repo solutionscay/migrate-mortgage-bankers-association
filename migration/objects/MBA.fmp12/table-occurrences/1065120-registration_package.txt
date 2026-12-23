@@ -1,0 +1,20 @@
+# table occurrence 1065120: registration_package
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065120]
+# base table: MBA.fmp12/tables/136-packages.txt
+
+Table id=1065120 color=#787878 baseTableId=136 baseTable=packages name=registration_package
+
+relationships: 1
+
+Relationship id=29
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_package to=1065120 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=30 name=package_uuid
+      RightField
+        Field table=registration_package id=1 name=uuid

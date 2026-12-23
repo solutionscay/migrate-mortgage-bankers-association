@@ -1,0 +1,11 @@
+# custom menu 20: [Text Color]
+# file: MBS_SendMail.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=20]
+
+CustomMenu id=20 name="[Text Color]"
+  Options previewMode=True findMode=True browseMode=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name="Text Color" value=181

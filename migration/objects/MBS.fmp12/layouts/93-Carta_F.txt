@@ -1,0 +1,46 @@
+# layout 93: Carta F
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=93]
+# objects: 7
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=93 name="Carta F"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=GroupButton key=1 LabelKey=0 bounds=191,66,647,499
+    GroupButtonObj numOfObjs=6
+      Object type=Field key=2 LabelKey=0 bounds=269,68,287,321
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: students::COMPAÑIA#12
+          Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+      Object type=Field key=3 LabelKey=0 bounds=253,68,271,323
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: students::NOMBRE#17
+          Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+      Object type=Text key=4 LabelKey=0 bounds=191,68,209,172
+        Text: "17 de junio de 2011"
+      Object type=Text key=5 LabelKey=0 bounds=303,66,565,499
+        Text flags=10 tableViewVisibility=0
+          | Estimado estudiante:
+          | 
+          | Luego de revisar el registro  final  del  curso de <<courses::course>>                                                                           
+          | le informamos que obtuvo un <<Promedio Final>> por ausencias, por lo que no se emitirá certificado ni se podrá convalidar el curso para el Programa de Certificaciones.
+          | 
+          | Le exhortamos a que continúe tratando de superarse profesionalmente y le deseamos éxito en sus proyectos futuros.
+          | 
+          | Cualquier duda, favor comunicarse con nosotros al <phone>.
+          FieldList quickFind=True
+            Field table=courses id=13 name=course
+            Field table=course_enrollments id=124 name="Promedio Final"
+      Object type=Text key=6 LabelKey=0 bounds=596,71,646,231
+        Text
+          | _________________________
+          | <person-2>
+          | Presidenta
+      Object type=Text key=7 LabelKey=0 bounds=597,326,647,486
+        Text
+          | _________________________
+          | Profesor

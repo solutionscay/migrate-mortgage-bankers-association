@@ -1,0 +1,11 @@
+# custom menu 6: [Save/Send Records As]
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=6]
+
+CustomMenu id=6 name="[Save/Send Records As]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name="Save/Send Records As" value=168

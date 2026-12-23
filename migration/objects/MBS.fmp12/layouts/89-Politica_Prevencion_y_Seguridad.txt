@@ -1,0 +1,73 @@
+# layout 89: Politica Prevencion y Seguridad
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=89]
+# objects: 2
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=89 name="Politica Prevencion y Seguridad"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=68,44,1267,524
+    Text flags=2
+      | Política Sobre Prevención y Seguridad Escolar
+      | Escuela de Banqueros Hipotecarios de Puerto Rico
+      | 
+      | La Escuela de Banqueros Hipotecarios de Puerto Rico, en inglés, la Mortgage Bankers School, en adelante la MBS, reconoce y protege el derecho de sus estudiantes de laborar en un ambiente libre de acoso y abuso, ya sea físico o mental. Es la política de la MBS el no tolerar conducta hostil entre los estudiantes y mantener un ambiente de tranquilidad, física y mental que fomente la educación y evitar el acoso en todas sus formas. Esta política aplicará a todo estudiante, profesor y visitantes.
+      | 
+      | PROCEDIMIENTOS DE PREVENCION Y SEGURIDAD ESCOLAR
+      | 
+      | La Ley Núm. 149 del 15 de julio de1999, según enmendada y la Ley 37 del 10 de abril de 2008, según enmendada, establece la política pública del Estado Libre Asociado de Puerto Rico en el área educativa. Reconocemos que el facilitador es el recurso principal del proceso educativo. Su función "primordial' consiste en ayudar a los alumnos a descubrir sus capacidades, a realizarlos y a desarrollar actitudes y formas de comportamiento que les permitan desarrollarse como miembros de la comunidad. El estudiante es la razón de ser de nuestra escuela. El MBS concertará el esfuerzo de sus componentes y lo encausará para alcanzar lo que la Declaración de Propósitos de estas Leyes establecen como propósitos del Sistema de Educación de Puerto Rico. Ante esta responsabilidad de cumplimiento de ley, no está permitido:
+      | 
+      | •  Estudiantes en pasillos en horario de clase. 
+      | •  Tardanzas y ausentismo de estudiantes. Siendo esta escuela dirigida a adultos, se aplicará la
+      |    política de ausentismo y tardanza de la MBS.
+      | •  Manejo inadecuado de disciplina en el salón de clases.
+      | •  Acoso Escolar "Bullying" Ley núm. 49 (2008).
+      | •  Incumplimiento de las normas disciplinarias de la escuela.
+      | 
+      | Comportamiento Inaceptable Para la MBS
+      | 
+      | 	* Comportamiento agresivo en el ciberespacio (en Ingles: "Cyber Bullying "): A través de
+      |               correos electrónicos, mensajes instantáneos, salas de charla por Internet, y objetos
+      |               electrónicos como teléfonos móviles con cámara, los agresores en el ciberespacio envían y
+      | 	  distribuyen imágenes y mensajes ofensivos.
+      | 
+      | 
+      | 	
+      | 	* Comportamiento agresivo emocional puede ser más sutil y puede comprender el aislar o
+      | 	 excluir a un estudiante de ciertas actividades.
+      | 
+      | 	* Comportamiento agresivo físico puede acompañar al comportamiento agresivo verbal y
+      | 	 comprende comportamientos como dar patadas, golpear, morder, pellizcar, halar el cabello
+      | 	 o amenazas de daño físico.
+      | 
+      | 	* Comportamiento agresivo basado en racismo agrede a los estudiantes a base de
+      | 	 comentarios racistas, gestos ofensivos o mediante chistes con burlas a las tradiciones
+      | 	 culturales de otros estudiantes.
+      | 
+      | 		* Comportamiento agresivo sexual involucra contacto físico involuntario o comentarios
+      | 		 sexuales abusivos o inapropiados.
+      | 
+      | 		* Comportamiento agresivo verbal generalmente comprende sobrenombres ofensivos
+      | 		 burlas constantes y reírse a costa de otros estudiantes.
+      | 
+      | 
+      | Como medidas de prevención y seguridad escolar:
+      | 
+      | • Portones cerrados durante horario escolar: 6:30 p.m. a 9:00 p.m.
+      | 
+      | • Habrá un guardia de seguridad durante el horario de clases para velar por la seguridad del  estudiante y la planta física.
+      | 
+      | • Notificar inmediatamente a las autoridades pertinentes cuando ocurra una situación.
+      | 
+      | • Trabajo en equipo con personal de apoyo: Policía de Puerto Rico y otras entidades concernidas.
+      | 
+      | • Cualquier desviación de estas normas y conducta de acoso hacia estudiantes y/o profesores, conllevará desde una amonestación hasta expulsión permanente de la escuela.
+      | 
+      | • La necesidad que se adopte un compromiso colectivo, genuino y de acción proactiva tanto en actitudes como prácticas profesionales evitará que la violencia acampe en su salón de clases y afecte el aprovechamiento académico de los estudiantes.
+  Object type=Field key=2 LabelKey=0 bounds=0,155,68,413
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1

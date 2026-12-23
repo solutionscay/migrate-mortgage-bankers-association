@@ -1,0 +1,40 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/18-sase.storeCalcs.txt,b3f00fc189f9f409f1f814a118865145cefb30517ce618156576e2e5b37765d3,scripts,MBS.fmp12,18,sase.storeCalcs,data-change,background-job,tier2,"Finds the students flagged need_update = 1, sets update = 1 on the related student certification of each one, then clears need_update on the same found set. The flag makes stored certification totals recalculate.",students::need_update#81 (find criterion step 4),"student_certifications::update#44 (Replace Field Contents step 8, found set from step 5, related via student_certifications)
+students::need_update#81 (Replace Field Contents step 9, found set from step 5)",none,none found (name suggests server schedule),none,"No caller: does a server schedule run it? Step 8 shows a dialog, and through the relationship it changes only the first related certification of each student."
+MBS.fmp12/scripts/20-sase.updateStudentFoundset.txt,64f07bf78e8276b20a2f2439df5959a27db62a418856928a49398b119290fd4c,scripts,MBS.fmp12,20,sase.updateStudentFoundset,orchestration,background-job,tier2,Runs sase.updateStudentRecord (script 21) for each record from the current record to the end of the found set.,none,none,MBS.fmp12/scripts/21 (step 3),objects/MBS.fmp12/scripts/167-sase.storeCalcs_timestamp_-0.1.txt,none,none
+MBS.fmp12/scripts/21-sase.updateStudentRecord.txt,dbdd5b98f0494fbcb7841dae5ab7b8a9e42ead19b9ef53986f202bacff2c8767,scripts,MBS.fmp12,21,sase.updateStudentRecord,data-change,background-job,tier1,"Counts the course enrollments of the student with course_status ""Confirmado"". With at least one, sets is_active = 1 and status ""ACTIVO""; with none, clears is_active and sets status ""INACTIVO"". Commits, logs through sase.log and returns the error number.","students::uuid#2 (step 1)
+course_enrollments::id (ExecuteSQL step 1)
+course_enrollments::student_uuid (ExecuteSQL step 1)
+course_enrollments::course_status (ExecuteSQL step 1)
+course_calendar_enrollment_student::display_name#34 (steps 10, 22)
+course_calendar_enrollment_student::uuid#2 (steps 10, 22)","course_calendar_enrollment_student::is_active#45 (step 7, related via course_calendar_enrollment_student)
+course_calendar_enrollment_student::status#44 (step 8, related via course_calendar_enrollment_student)
+course_calendar_enrollment_student::is_active#45 (step 19, related via course_calendar_enrollment_student)
+course_calendar_enrollment_student::status#44 (step 20, related via course_calendar_enrollment_student)","MBS.fmp12/scripts/30 (step 11)
+MBS.fmp12/scripts/30 (step 23)",objects/MBS.fmp12/scripts/20-sase.updateStudentFoundset.txt,ExecuteSQL (step 1),"The count reads students::uuid, but the writes go to course_calendar_enrollment_student. In the run of script 167 the open layout is on course_calendar_enrollments, where the two occurrences are reached by different paths. Do both give the same student?"
+MBS.fmp12/scripts/22-student.viewCourseEnrollment.txt,61b0e02aa195d404a59bb0c2d57cb6cbd271e0b2ff2c66d31748ae86201566e5,scripts,MBS.fmp12,22,student.viewCourseEnrollment,navigation,client-ui,tier3,Opens the course enrollments related to the current record on Matricula de Curso in a new window.,none,none,none,objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt,none,none
+MBS.fmp12/scripts/24-sase.updateCalendarCourseEnrollmentsFoundset.txt,81893d08abe96c724484bc5fd9b8d15bb85852b933b2b313e705ded6e4555bfb,scripts,MBS.fmp12,24,sase.updateCalendarCourseEnrollmentsFoundset,orchestration,background-job,tier2,Runs sase.updateCourseCalendarEnrollmentsRecord (script 25) for each course calendar enrollment from the current record to the end of the found set.,none,none,MBS.fmp12/scripts/25 (step 3),objects/MBS.fmp12/scripts/167-sase.storeCalcs_timestamp_-0.1.txt,none,none
+MBS.fmp12/scripts/25-sase.updateCourseCalendarEnrollmentsRecord.txt,b4f4e4a227f076e01576b7a50e7c9f7b398cdc1ab41259758e98d62cebf665bb,scripts,MBS.fmp12,25,sase.updateCourseCalendarEnrollmentsRecord,data-change,background-job,tier2,"Sets sase_update = 1 on the current course calendar enrollment, commits, logs its uuid through sase.log and returns the error number.",course_calendar_enrollments::uuid#60 (step 3),"course_calendar_enrollments::sase_update#101 (step 1, current record)",MBS.fmp12/scripts/30 (step 4),objects/MBS.fmp12/scripts/24-sase.updateCalendarCourseEnrollmentsFoundset.txt,none,none
+MBS.fmp12/scripts/27-sase.updateCourseCalendarFoundset.txt,97b1f69147473c1505d056f6e47cd104759cd0d34a51c2b8c8e02d8aa7457ca3,scripts,MBS.fmp12,27,sase.updateCourseCalendarFoundset,orchestration,background-job,tier2,Runs sase.updateCourseCalendarRecord (script 28) for each course date from the current record to the end of the found set.,none,none,MBS.fmp12/scripts/28 (step 3),objects/MBS.fmp12/scripts/167-sase.storeCalcs_timestamp_-0.1.txt,none,none
+MBS.fmp12/scripts/28-sase.updateCourseCalendarRecord.txt,4f05fe5549f3a194760bcfd868f0f46f952bfe13e3947c739a5b14ecf6caf4d6,scripts,MBS.fmp12,28,sase.updateCourseCalendarRecord,data-change,background-job,tier2,"Sets sase_update = 1 on the current course date, commits, logs its uuid through sase.log and returns the error number.",course_calendar::uuid#2 (step 3),"course_calendar::sase_update#40 (step 1, current record)",MBS.fmp12/scripts/30 (step 4),objects/MBS.fmp12/scripts/27-sase.updateCourseCalendarFoundset.txt,none,none
+MBS.fmp12/scripts/30-sase.log_message.txt,acb20b3927794ec70f90477f942de31b38be313f755b0f1d0780f82b2086b6aa,scripts,MBS.fmp12,30,sase.log( message ),integration,external-adapter,tier3,"Passes its parameter (a log message) to a script in another FileMaker file, data source mbs_sase (sci_admin).",none,none,"unresolved: scripts/30 (step 1, data source mbs_sase, ref=external)","objects/MBS.fmp12/scripts/21-sase.updateStudentRecord.txt
+objects/MBS.fmp12/scripts/25-sase.updateCourseCalendarEnrollmentsRecord.txt
+objects/MBS.fmp12/scripts/28-sase.updateCourseCalendarRecord.txt
+objects/MBS.fmp12/scripts/148-sase.find_modified_courses_timestamp_-0.1.txt
+objects/MBS.fmp12/scripts/149-sase.course_gtrrCourseCalendar-0.1.txt
+objects/MBS.fmp12/scripts/150-sase.course_gtrrCourseCalendarEnrollments-0.1.txt
+objects/MBS.fmp12/scripts/152-sase.courseCalendarEnrollmentsFind_timestamp_find_or_extend.txt
+objects/MBS.fmp12/scripts/153-sase.courseCalendarEnrollments_gtrrStudents-0.1.txt
+objects/MBS.fmp12/scripts/156-sase.reportLog-write-0.1.txt
+objects/MBS.fmp12/scripts/167-sase.storeCalcs_timestamp_-0.1.txt",none,The file sci_admin is not in the DDR set and FileMaker shows the called script as <unknown>. What did it do with the message?
+MBS.fmp12/scripts/167-sase.storeCalcs_timestamp_-0.1.txt,e8cc3c7c8268e44a600603c1bef643f1bb2ebf9c0790ab6b3d849d38abea9075,scripts,MBS.fmp12,167,sase.storeCalcs ( timestamp )-0.1,orchestration,background-job,tier1,"Recalculation job with a fixed start time of 1/1/2013 8:00AM: finds courses and course dates modified since then, goes to their course dates and enrollments, adds or finds the enrollments modified since then, and stops if there are none. Then it flags the enrollments, updates the student status and flags the course dates, with log messages through sase.log.",none,none,"MBS.fmp12/scripts/148 (step 7)
+MBS.fmp12/scripts/30 (step 11)
+MBS.fmp12/scripts/149 (step 17)
+MBS.fmp12/scripts/30 (step 20)
+MBS.fmp12/scripts/150 (step 26)
+MBS.fmp12/scripts/30 (step 31)
+MBS.fmp12/scripts/152 (step 36)
+MBS.fmp12/scripts/30 (step 41)
+MBS.fmp12/scripts/24 (step 50)
+MBS.fmp12/scripts/20 (step 64)
+MBS.fmp12/scripts/27 (step 69)",none found (name suggests server schedule),none,"No caller: does a server schedule run it? The step that goes to the students is disabled (step 53), so the student loop (step 64) runs on course_calendar_enrollments and starts on the last record, where the loop of step 50 stopped. Is only that one student updated?"

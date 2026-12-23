@@ -1,0 +1,11 @@
+# custom menu 17: [Size]
+# file: MBS_SendMail.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=17]
+
+CustomMenu id=17 name=[Size]
+  Options previewMode=True findMode=True browseMode=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Size value=20

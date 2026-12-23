@@ -1,0 +1,18 @@
+# custom function 7: trimtrim
+# file: MBA.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=7]
+
+CustomFunction id=7 functionArity=1 visible=True parameters=text name=trimtrim
+  Calculation:
+    | Let([
+    | ct = "  	¶" ;
+    | tl? = PatternCount ( ct ; Left ( text; 1 ));
+    | tr? = PatternCount ( ct; Right ( text; 1 ));
+    | sh = tl? + tr? 
+    | ];
+    | 
+    | If ( sh;
+    | trimtrim( Middle ( text; 1 + tl? ; Length ( text ) - sh ) ) ;
+    | Text )
+    | )
+    refs: fn:Let, fn:PatternCount, fn:Left, fn:Right, fn:If, cf:trimtrim, fn:Middle, fn:Length

@@ -1,0 +1,78 @@
+# table occurrence 1065093: batches
+# file: MBS_SendMail.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065093]
+# base table: MBS_SendMail.fmp12/tables/132-batches.txt
+
+Table id=1065093 color=#787878 baseTableId=132 baseTable=batches name=batches
+
+relationships: 5
+
+Relationship id=4
+  LeftTable cascadeCreate=False cascadeDelete=True name=emails to=1065090 base=MBS_SendMail.fmp12/tables/130-emails.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=emails id=15 name=batch_id
+      RightField
+        Field table=batches id=1 name=uuid
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=templates to=1065089 base=MBS_SendMail.fmp12/tables/129-templates.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=5 name=template_id
+      RightField
+        Field table=templates id=2 name=uuid
+
+Relationship id=6
+  LeftTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=sent_emails to=1065094 base=MBS_SendMail.fmp12/tables/130-emails.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=1 name=uuid
+      RightField
+        Field table=sent_emails id=15 name=batch_id
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=20 name=constant1
+      RightField
+        Field table=sent_emails id=9 name=sent
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=error_emails to=1065095 base=MBS_SendMail.fmp12/tables/130-emails.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=1 name=uuid
+      RightField
+        Field table=error_emails id=15 name=batch_id
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=20 name=constant1
+      RightField
+        Field table=error_emails id=17 name=error
+
+Relationship id=8
+  LeftTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=profiles to=1065096 base=MBS_SendMail.fmp12/tables/133-profiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=24 name=from
+      RightField
+        Field table=profiles id=1 name=email

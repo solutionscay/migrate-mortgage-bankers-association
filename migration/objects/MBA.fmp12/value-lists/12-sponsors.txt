@@ -1,0 +1,9 @@
+# value list 12: sponsors
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=12]
+
+ValueList id=12 name=sponsors
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=sponsor id=1 name=sponsor_name
+  ShowRelated value=False

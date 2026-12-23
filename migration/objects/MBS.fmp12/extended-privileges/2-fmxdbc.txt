@@ -1,0 +1,5 @@
+# extended privilege 2: fmxdbc
+# file: MBS.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=2]
+
+ExtendedPrivilege id=2 comment="Access via ODBC/JDBC" name=fmxdbc

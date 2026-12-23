@@ -1,0 +1,93 @@
+# script 8: email.send
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=8]
+# steps: 24 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $result; Value:<Function Missing>( emails::from ; emails::to ; emails::subject ) &
+        | <Function Missing>( emails::cc ) &
+        | <Function Missing>( emails::bcc ) &
+        | <Function Missing>( emails::body ; "html" ) &
+        | 
+        | If ( not IsEmpty( batches::attachment ) ; <Function Missing>( batches::attachment ) ; "" ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: emails::from#6, emails::to#5, emails::subject#3, emails::cc#7, emails::bcc#8, emails::body#4, fn:If, fn:not, fn:IsEmpty, batches::attachment#26
+        Repetition
+          Calculation:
+            | 1
+        Name: $result
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    If [ not $result ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not
+   4    Set Field [ emails::error; 1 ]
+        DisableStepCollapsed state=False
+        Field table=emails id=17 name=error
+   5    Set Field [ emails::error_log; If ( not IsEmpty ( emails::error_log ) ; "Create: " & <Function Missing> & ¶ & emails::error_log ;  "Create: " & <Function Missing> ) ]
+        DisableStepCollapsed state=False
+        refs: fn:If, fn:not, fn:IsEmpty, emails::error_log#18
+        Field table=emails id=18 name=error_log
+   6    Perform Script [ “batch.updateCounts” ]
+        DisableStepCollapsed state=False
+        Script id=6 name=batch.updateCounts
+   7    Exit Script [  ]
+        DisableStepCollapsed state=False
+   8    End If
+        DisableStepCollapsed state=False
+   9    #-----------------------------------------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #Send the finished message
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    #-----------------------------------------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Set Variable [ $result; Value:<Function Missing> ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $result
+  13    If [ not $result ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not
+  14    Set Field [ emails::error; 1 ]
+        DisableStepCollapsed state=False
+        Field table=emails id=17 name=error
+  15    Set Field [ emails::error_log; If ( not IsEmpty ( emails::error_log ) ; "Send: " & <Function Missing> & ¶ & emails::error_log ;  "Send: " & <Function Missing> ) ]
+        DisableStepCollapsed state=False
+        refs: fn:If, fn:not, fn:IsEmpty, emails::error_log#18
+        Field table=emails id=18 name=error_log
+  16    Perform Script [ “batch.updateCounts” ]
+        DisableStepCollapsed state=False
+        Script id=6 name=batch.updateCounts
+  17    Exit Script [  ]
+        DisableStepCollapsed state=False
+  18    End If
+        DisableStepCollapsed state=False
+  19    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  20    #The email was sent successfully
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Set Field [ emails::sent; 1 ]
+        DisableStepCollapsed state=False
+        Field table=emails id=9 name=sent
+  23    Set Field [ emails::sent_on; Get ( CurrentTimestamp ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:CurrentTimestamp
+        Field table=emails id=10 name=sent_on
+  24    Perform Script [ “batch.updateCounts” ]
+        DisableStepCollapsed state=False
+        Script id=6 name=batch.updateCounts

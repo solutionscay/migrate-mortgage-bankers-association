@@ -1,0 +1,8 @@
+# table occurrence 1065094: progress
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065094]
+# base table: MBS.fmp12/tables/134-progress.txt
+
+Table id=1065094 color=#787878 baseTableId=134 baseTable=progress name=progress
+
+relationships: 0

@@ -1,0 +1,33 @@
+# script 42: registrations.selectEvent-select
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=42]
+# steps: 6 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $event_id; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_id
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Go to Layout [ “Registro” (registration) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=29 name=Registro
+   6    Set Field [ registration::event_uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=registration id=21 name=event_uuid

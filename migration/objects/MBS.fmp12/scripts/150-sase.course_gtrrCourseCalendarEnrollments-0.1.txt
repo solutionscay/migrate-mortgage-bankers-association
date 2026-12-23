@@ -1,0 +1,58 @@
+# script 150: sase.course_gtrrCourseCalendarEnrollments-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=150]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Related Record [ From table: “course_calendar_enrollments”; Using layout: “util.Course Calendar Enrollments” (course_calendar_enrollments) ]
+        | [ Show only related records; Match found set ]
+        Option state=False
+        MatchAllRecords state=True
+        ShowInNewWindow state=False
+        DisableStepCollapsed state=False
+        Restore state=True
+        LayoutDestination value=SelectedLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+        Table id=1065122 name=course_calendar_enrollments
+        Layout id=131 name="util.Course Calendar Enrollments"
+   2    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Perform Find[]" ;
+        | 
+        | x = "; " ;
+        | 
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+   3    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+   4    Exit Script [ Result: $foundcount ]
+        DisableStepCollapsed state=False

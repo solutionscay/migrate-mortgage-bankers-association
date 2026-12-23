@@ -1,0 +1,5 @@
+# data source 1: mbs
+# file: MBS_SendMail.fmp12
+# source: ExternalDataSourcesCatalog/FileReference[@id=1]
+
+FileReference link=MBS_fmp12.xml id=1 pathList=file:MBS name=mbs

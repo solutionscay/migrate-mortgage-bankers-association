@@ -1,0 +1,29 @@
+# layout 78: Labels Cajas
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=78]
+# objects: 5
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=78 name="Labels Cajas"
+  Table id=1065099 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=24,11,264,291
+    Text flags=10 tableViewVisibility=0
+      FieldList quickFind=False
+  Object type=Graphic key=2 LabelKey=0 bounds=64,50,165,129
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=3 LabelKey=0 bounds=71,131,169,267
+    Text
+      | MORTGAGE
+      | BANKERS
+      | ASSOCIATION
+      | OF P. R.
+  Object type=Field key=4 LabelKey=0 bounds=170,164,208,261
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: globals::numero#4
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=5 LabelKey=0 bounds=171,47,209,174
+    Text: "CAJA #:"

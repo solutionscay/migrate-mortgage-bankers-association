@@ -1,0 +1,41 @@
+# script 115: enroll_course_print_hoja_de_asistencia
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=115]
+# steps: 6 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   2    Go to Layout [ “Hoja de Asistencia” (course_enrollments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=90 name="Hoja de Asistencia"
+   3    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+   4    Sort Records [ Keep records in sorted order; Specified Sort Order: students::NOMBRE; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=students id=17 name=NOMBRE
+   5    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+   6    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

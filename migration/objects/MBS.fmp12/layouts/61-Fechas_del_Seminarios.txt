@@ -1,0 +1,33 @@
+# layout 61: Fechas del Seminarios
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=61]
+# objects: 7
+# theme: Sophisticated
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=552 quickFind=True includeInMenu=False id=61 name="Fechas del Seminarios"
+  Table id=1065127 name=seminar_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=32,31,75,422
+    Text flags=10 tableViewVisibility=0
+      | Fechas del Seminario
+      | <<seminars::seminar>>
+      FieldList quickFind=True
+        Field table=seminars id=30 name=seminar
+  Object type=Field key=2 LabelKey=0 bounds=126,32,149,136
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_calendar::date#13
+  Object type=Text key=3 LabelKey=0 bounds=108,32,125,69
+    Text: Fecha
+  Object type=Field key=4 LabelKey=0 bounds=126,135,149,291
+    FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_calendar::professor#23
+  Object type=Text key=5 LabelKey=0 bounds=108,135,125,184
+    Text: Profesor
+  Object type=Field key=6 LabelKey=0 bounds=126,290,149,422
+    FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_calendar::status#12
+  Object type=Text key=7 LabelKey=0 bounds=108,290,125,334
+    Text: Estatus

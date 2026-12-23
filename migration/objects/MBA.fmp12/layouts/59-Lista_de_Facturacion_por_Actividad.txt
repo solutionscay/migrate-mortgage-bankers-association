@@ -1,0 +1,86 @@
+# layout 59: Lista de Facturacion por Actividad
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=59]
+# objects: 23
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=59 name="Lista de Facturacion por Actividad"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=47 LabelKey=0 bounds=62,62,75,113
+    Text: COMPAÑIA
+  Object type=Text key=48 LabelKey=0 bounds=62,242,75,284
+    Text: NOMBRE
+  Object type=Text key=49 LabelKey=0 bounds=61,420,74,455
+    Text: COSTO
+  Object type=Text key=50 LabelKey=0 bounds=61,462,74,490
+    Text: QTY.
+  Object type=Text key=51 LabelKey=0 bounds=61,530,74,565
+    Text: TOTAL
+  Object type=Text key=52 LabelKey=0 bounds=2,131,53,444
+    Text flags=8 tableViewVisibility=0
+      | MORTGAGE BANKERS ASSOCIATION OF P.R.
+      | <<event_item_name>>
+      | Lista de Facturación
+      FieldList quickFind=True
+        Field table=registration_items id=48 name=event_item_name
+  Object type=Field key=53 LabelKey=0 bounds=76,62,91,236
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=54 LabelKey=0 bounds=76,239,91,338
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=55 LabelKey=0 bounds=76,396,91,455
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::price_display#41
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=56 LabelKey=0 bounds=76,462,91,490
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::ticket_qty#13
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=57 LabelKey=0 bounds=76,499,91,565
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::total_display#42
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=58 LabelKey=0 bounds=93,499,108,565
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_total_display#43
+      Display: number flags=2054 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=59 LabelKey=0 bounds=93,455,108,496
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_ticket_qty#32
+      Display: number flags=262 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Line key=60 LabelKey=0 flags=12288 bounds=112,5,112,570
+  Object type=Field key=61 LabelKey=0 bounds=119,499,133,565
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_total_display#43
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=62 LabelKey=0 bounds=119,455,133,496
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_ticket_qty#32
+      Display: number flags=262 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=63 LabelKey=0 bounds=120,370,133,451
+    Text flags=2: TOTAL
+  Object type=Text key=64 LabelKey=0 bounds=146,0,162,575
+    Text flags=8 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=65 LabelKey=0 bounds=164,0,180,575
+    Text flags=10 tableViewVisibility=0: "{{CurrentDate}} • {{CurrentTime}} • {{UserName}}"
+      FieldList quickFind=False
+  Object type=Field key=66 LabelKey=0 bounds=76,346,91,388
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::package#33
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=67 LabelKey=0 bounds=59,346,74,379
+    Text: PLAN
+  Object type=Field key=68 LabelKey=0 bounds=76,0,91,59
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::registration_number#28
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=69 LabelKey=0 bounds=61,4,74,55
+    Text flags=2: #

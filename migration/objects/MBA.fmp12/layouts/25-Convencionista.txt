@@ -1,0 +1,200 @@
+# layout 25: Convencionista
+# file: MBA.fmp12
+# folder: Convencionistas
+# source: LayoutCatalog/Layout[@id=25]
+# objects: 52
+# theme: Sophisticated
+# folder group: id=13 groupCollapsed=False includeInMenu=True
+
+Layout width=1275 quickFind=True includeInMenu=True id=25 name=Convencionista
+  Table id=1065090 name=people
+  CustomMenuSet id=2 name=people
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Portal key=60 LabelKey=0 bounds=310,0,534,1279
+    PortalObj portalFlags=17 numOfRows=8 initialRow=1
+      TableAliasKey: registration
+      FieldList
+        Field table=registration id=13 name=event_start_date
+        Field table=registration id=45 name=event_end_date
+        Field table=registration id=40 name=event_name
+        Field table=registration id=46 name=event_location
+        Field table=registration id=16 name=status
+        Field table=registration id=14 name=total
+      Object type=GroupButton key=69 LabelKey=0 flags=65536 bounds=312,0,338,1186
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=74 name="Go to Related Record"
+            StepText
+              | Go to Related Record [ From table: “registration”; Using layout: “Registro” (registration) ]
+              | [ Show only related records; New window ]
+            Option state=False
+            MatchAllRecords state=False
+            ShowInNewWindow state=True
+            DisableStepCollapsed state=False
+            Restore state=True
+            LayoutDestination value=SelectedLayout
+            NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+            Table id=1065093 name=registration
+            Layout id=29 name=Registro
+          Object type=Rect key=70 LabelKey=0 bounds=312,0,338,1186
+      Object type=Field key=63 LabelKey=0 bounds=311,685,338,789
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::event_start_date#13
+          Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      Object type=Field key=64 LabelKey=0 bounds=311,789,338,893
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::event_end_date#45
+          Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      Object type=Field key=65 LabelKey=0 bounds=311,28,338,356
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::event_name#40
+      Object type=Field key=66 LabelKey=0 bounds=311,358,338,685
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::event_location#46
+      Object type=Button key=112 LabelKey=0 flags=1342242816 bounds=310,1232,338,1260
+        Text flags=2 style="Accent Button 3": x
+        ButtonObj buttonFlags=0 iconSize=8 displayType=0
+          Step enable=True id=104 name="Delete Portal Row"
+            StepText: Delete Portal Row
+            NoInteract state=False
+            DisableStepCollapsed state=False
+      Object type=Field key=67 LabelKey=0 bounds=310,894,337,1013
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::status#16
+      Object type=Field key=68 LabelKey=0 bounds=310,1013,337,1117
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: registration::total#14
+          Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=GroupButton key=110 LabelKey=0 flags=1073741824 bounds=36,0,90,1279
+    GroupButtonObj numOfObjs=1
+      Object type=Rect key=111 LabelKey=0 flags=1073741824 bounds=36,0,90,1279
+  Object type=Field key=55 LabelKey=56 bounds=122,112,144,365
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_first#8
+  Object type=Text key=56 LabelKey=0 bounds=125,61,142,107
+    Text: Nombre
+  Object type=Field key=57 LabelKey=0 bounds=143,112,165,365
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_last#9
+  Object type=Text key=58 LabelKey=0 bounds=146,61,163,107
+    Text: Apellido
+  Object type=Text key=59 LabelKey=0 bounds=48,32,79,928
+    Text flags=14 tableViewVisibility=0: "Convencionista · <<name_first>> <<name_last>>"
+      FieldList quickFind=False
+        Field table=people id=8 name=name_first
+        Field table=people id=9 name=name_last
+  Object type=Text key=71 LabelKey=0 bounds=167,49,184,107
+    Text: Compañia
+  Object type=Field key=72 LabelKey=71 bounds=164,112,186,365
+    FieldObj numOfReps=1 flags=33 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+      ValueList: people.company#14
+  Object type=Text key=73 LabelKey=0 bounds=253,28,276,1307
+    Text flags=2: Registros
+  Object type=Field key=74 LabelKey=75 bounds=185,112,207,365
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone1#17
+  Object type=Text key=75 LabelKey=0 bounds=188,57,205,107
+    Text: Teléfono
+  Object type=Field key=76 LabelKey=0 bounds=122,487,144,755
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone2#18
+  Object type=Text key=77 LabelKey=0 bounds=125,382,142,482
+    Text: "Teléfono personal"
+  Object type=Field key=78 LabelKey=79 bounds=143,487,165,755
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::address#16
+  Object type=Text key=79 LabelKey=0 bounds=146,428,163,482
+    Text: Dirección
+  Object type=Field key=80 LabelKey=81 bounds=164,487,186,619
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::city#19
+  Object type=Text key=81 LabelKey=0 bounds=188,444,205,482
+    Text: E-mail
+  Object type=Field key=82 LabelKey=0 bounds=164,618,186,668
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::state#20
+  Object type=Field key=83 LabelKey=0 bounds=164,667,186,755
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::zip#21
+  Object type=Field key=84 LabelKey=0 bounds=185,487,207,755
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::email#22
+  Object type=Text key=85 LabelKey=0 bounds=540,941,556,1024
+    Text flags=6: Pago
+  Object type=Button key=86 LabelKey=0 name="Añadir reservacion" bounds=540,1137,575,1256
+    Text flags=2 style="Accent Button 1": "Añadir Registro"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “people_create_registration” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=21 name=people_create_registration
+  Object type=Text key=87 LabelKey=0 bounds=294,1035,310,1118
+    Text flags=2: Total
+  Object type=Text key=88 LabelKey=0 bounds=568,941,584,1024
+    Text flags=6: Balance
+  Object type=Field key=89 LabelKey=0 bounds=536,1024,564,1128
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration::payment_total#19
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=90 LabelKey=0 bounds=564,1024,592,1128
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration::balance#29
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=91 LabelKey=0 bounds=294,18,310,122
+    Text flags=2: Evento
+  Object type=Text key=92 LabelKey=0 bounds=294,688,311,792
+    Text flags=2: "C o m i e n z a"
+  Object type=Text key=93 LabelKey=0 bounds=294,797,311,901
+    Text flags=2: "T e r m i n a"
+  Object type=Text key=94 LabelKey=0 bounds=294,893,310,1012
+    Text flags=2: Estatus
+  Object type=Text key=95 LabelKey=0 bounds=294,354,310,458
+    Text flags=2: Lugar
+  Object type=GroupButton key=97 LabelKey=0 flags=65536 bounds=9,29,28,145
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "people" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "people"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=98 LabelKey=0 bounds=9,29,28,145
+        Text: Convencionistas
+  Object type=Rect key=99 LabelKey=0 bounds=0,28,4,144
+  Object type=GroupButton key=100 LabelKey=0 flags=65536 bounds=9,183,28,246
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "registrations" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "registrations"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=101 LabelKey=0 bounds=9,183,28,246
+        Text: Registros
+  Object type=GroupButton key=104 LabelKey=0 flags=65536 bounds=9,290,28,382
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "events" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "events"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=105 LabelKey=0 bounds=9,290,28,382
+        Text: Convenciones
+  Object type=GroupButton key=106 LabelKey=0 flags=65536 bounds=9,432,28,478
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "packages" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "packages"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=107 LabelKey=0 bounds=9,432,28,478
+        Text: Planes
+  Object type=Text key=108 LabelKey=0 bounds=167,380,184,482
+    Text: Ciudad/Estado/Zip

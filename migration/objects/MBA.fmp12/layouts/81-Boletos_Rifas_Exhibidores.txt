@@ -1,0 +1,26 @@
+# layout 81: Boletos Rifas Exhibidores
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=81]
+# objects: 3
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=81 name="Boletos Rifas Exhibidores"
+  Table id=1065099 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=4 LabelKey=0 flags=16777216 bounds=0,5,159,287
+    Text flags=2
+      | TICKET     
+      |                           Sunday Raffle 
+      |                
+      | 
+      |  Name: _______________________________
+      | 
+      |  Company:_____________________________
+      | 
+      |  Tel # :  ______________________________
+  Object type=Rect key=5 LabelKey=0 bounds=2,5,134,280
+  Object type=Graphic key=6 LabelKey=0 bounds=10,16,37,43
+    GraphicObj pictFormat=27 mixColor=#0

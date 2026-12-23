@@ -1,0 +1,9 @@
+# value list 14: people.company
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=14]
+
+ValueList id=14 name=people.company
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=people id=23 name=company
+  ShowRelated value=False

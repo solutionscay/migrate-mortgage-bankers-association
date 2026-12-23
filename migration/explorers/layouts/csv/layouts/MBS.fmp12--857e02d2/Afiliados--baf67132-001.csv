@@ -1,0 +1,28 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBS.fmp12/layouts/48-Afiliado.txt,633936bc81782089a6bdb3ff68f86626d303839dcb23bbf3db682d0a42fc9ad9,layouts,MBS.fmp12,48,Afiliado,form,"affiliates (base affiliates, MBS.fmp12)",none,none,none,"key 16 (icon) | Send Mail | to the affiliate e-mail address (affiliates::Customer E-mail), through the e-mail client
+key 26 (icon) | Open URL | a Google Maps search for the address, city, state and zip of the affiliate
+key 37 Estudiantes | script 10 global.loadStudents | no parameter: opens the students layout that matches the current view
+key 40 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 42 Afiliados | script 11 global.loadAfiliates | no parameter: opens the affiliates layout that matches the current view
+key 44 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 46 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 48 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,none,"affiliates
+activo_inactivo
+affiliates_membresia",page,none
+MBS.fmp12/layouts/49-Lista_de_Afiliados.txt,5c44f7d85ffbf0b2352ea3bf1c98c33ca7ebb33b70e126b1ea13b56a0689c6fb,layouts,MBS.fmp12,49,Lista de Afiliados,list,"affiliates (base affiliates, MBS.fmp12)",none,none,none,"key 19 Estudiantes | script 10 global.loadStudents | no parameter: opens the students layout that matches the current view
+key 22 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 24 Afiliados | script 11 global.loadAfiliates | no parameter: opens the affiliates layout that matches the current view
+key 26 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 28 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 30 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,none,activo_inactivo,page,none
+MBS.fmp12/layouts/50-Tabla_de_Afiliados.txt,2c85394fdc8aea36f3cc8e7c27d38f6aa8ee03510cf4e45cd7a68fe22f9a21b7,layouts,MBS.fmp12,50,Tabla de Afiliados,list,"affiliates (base affiliates, MBS.fmp12)",none,none,none,"key 4 Estudiantes | script 10 global.loadStudents | no parameter: opens the students layout that matches the current view
+key 7 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 9 Afiliados | script 11 global.loadAfiliates | no parameter: opens the affiliates layout that matches the current view
+key 11 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 13 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 15 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,none,none,merge,The layout has only the navigation buttons and no fields; which columns does the table show?
+MBS.fmp12/layouts/51-Imprimir_Lista_de_Afiliados.txt,efb7e504cf5763ca2aa996fe3cb29c50e2e1dfccc83b1b582e6ec2f02f004d6e,layouts,MBS.fmp12,51,Imprimir Lista de Afiliados,report-print,"affiliates (base affiliates, MBS.fmp12)",none,none,none,none,none,none,none,print,"Fixed text on the page: the date ""28 de FEBRERO de 2014"". Must it come from the record or from settings?"
+MBS.fmp12/layouts/52-Directorio_de_Afiliados.txt,724cf4b060a084780d2dc47fc2887d19c80c74de6db9bb25cb2c73368f20a4e0,layouts,MBS.fmp12,52,Directorio de Afiliados,report-print,"affiliates (base affiliates, MBS.fmp12)",none,none,none,none,none,none,none,print,none
+MBS.fmp12/layouts/53-Afiliados_por_Membresia.txt,ff00bcccf5f2de4d6b3958b7628a75c90bea808e4aa24aa8a71fe98d61e854d4,layouts,MBS.fmp12,53,Afiliados por Membresia,report-print,"affiliates (base affiliates, MBS.fmp12)",none,none,none,none,none,none,none,print,none
+MBS.fmp12/layouts/55-Lista_de_E-mail_de_Afiliados.txt,d1c212c0d9e827264ada668baacb4030f360aa500d1c3f7c75083810f51918cb,layouts,MBS.fmp12,55,Lista de E-mail de Afiliados,report-print,"affiliates (base affiliates, MBS.fmp12)",none,none,none,none,none,none,none,print,The page prints affiliates::E-mail; the affiliate form and list use affiliates::Customer E-mail. Which address is current?
+MBS.fmp12/layouts/56-Labels_para_Afiliados.txt,a568875d1cf16c98d81870cfa656a20779792f5a7ea450ced281478092777f5e,layouts,MBS.fmp12,56,Labels para Afiliados,report-print,"affiliates (base affiliates, MBS.fmp12)",none,none,none,none,none,none,none,print,none

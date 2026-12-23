@@ -1,0 +1,6 @@
+# table 129: MBA
+# file: MBA.fmp12
+# source: BaseTableCatalog/BaseTable[@id=129]
+# fields: 0
+# records: 0
+

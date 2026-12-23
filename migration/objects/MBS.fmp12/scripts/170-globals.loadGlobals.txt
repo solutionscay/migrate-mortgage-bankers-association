@@ -1,0 +1,44 @@
+# script 170: globals.loadGlobals
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=170]
+# steps: 10 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $y; Value:Year ( Get ( CurrentDate ) ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Year, fn:Get, fn:CurrentDate
+        Repetition
+          Calculation:
+            | 1
+        Name: $y
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Field [ globals::g_report_years; $y ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 name=g_report_years
+   4    Set Field [ globals::g_report_years[2]; $y ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=2 name=g_report_years
+   5    Set Field [ globals::g_report_years[3]; $y - 1 ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=3 name=g_report_years
+   6    Set Field [ globals::g_report_years[4]; $y ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=4 name=g_report_years
+   7    Set Field [ globals::g_report_years[5]; $y - 1 ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=5 name=g_report_years
+   8    Set Field [ globals::g_report_years[6]; $y ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=6 name=g_report_years
+   9    Set Field [ globals::g_report_years[7]; $y - 1 ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=7 name=g_report_years
+  10    Set Field [ globals::g_report_years[8]; $y ]
+        DisableStepCollapsed state=False
+        Field table=globals id=13 repetition=8 name=g_report_years

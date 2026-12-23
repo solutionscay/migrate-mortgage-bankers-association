@@ -1,0 +1,146 @@
+# layout 75: Línea - Matrículas Cursos Especializados por Año
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=75]
+# objects: 10
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=75 name="Línea - Matrículas Cursos Especializados por Año"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=ExternalObject key=3 LabelKey=0 bounds=56,0,523,733
+    ExternalObj typeID=CHRT typeIndex=0 externalFlagSet=19
+      SeriesSource source="Current Found Set"
+        ShowRecordGroupDataWhenSorted: True
+      ChartSeries
+        XSeriesList
+          Series
+            Value
+              Calculation:
+                | course_enrollments::course_year
+                refs: course_enrollments::course_year#97
+            DataSymbol: 1
+        YSeriesList
+          Series
+            Value
+              Calculation:
+                | course_enrollments::count_records
+                refs: course_enrollments::count_records#88
+            Title
+              Text
+                Calculation:
+                  | course_enrollments::course
+                  refs: course_enrollments::course#96
+            DataSymbol: 1
+        WSeriesList
+          Series
+            DataSymbol: 1
+        ZSeriesList
+          Series
+            DataSymbol: 1
+      Visual
+        Type: Line
+        Style: Poly-line
+        Appearance: Flat
+        Scheme: Earth
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        ShowDataPoints pieShowPercent=False pieShowActual=False value=True
+      VisualExtension
+        MajorGridLines value=False
+          Color: #666666FF
+        MinorGridLines value=False
+          Color: #AAAAAAFF
+        SeriesColor
+          Color: #3879A3FF
+          Color: #D89241FF
+        SchemeColorTransparency value=""
+        DataLabel
+          font-family fontID=4 postscript=Helvetica codeset=Roman: Helvetica
+          Font-size: 12
+          Face: 0
+          Color: #333333FF
+      Legend style=Normal
+        Border
+          Style: No Border
+          Width: 1
+          Color: #333333FF
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        LegendPosition: Top
+      ChartAxis
+        XAxisList
+          Axis
+            Title
+              Text
+                Calculation:
+                  | "Año"
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          XAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          XAxisFormat
+            FormatType value=NoFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+        YAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          YAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          YAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+      DataLabelFormat
+        FormatType value=NoFormat
+          Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+  Object type=Field key=4 LabelKey=5 bounds=21,829,35,1082
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::is_passed#82
+  Object type=Text key=5 LabelKey=0 bounds=22,757,37,820
+    Text: is_passed
+  Object type=Field key=6 LabelKey=7 bounds=6,829,20,1082
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_year#97
+  Object type=Text key=7 LabelKey=0 bounds=5,743,20,818
+    Text: course_year
+  Object type=Text key=8 LabelKey=0 bounds=20,142,40,733
+    Text flags=10 tableViewVisibility=0: "Matrículas por Año - <<course>>"
+      FieldList quickFind=True
+        Field table=course_enrollments id=96 name=course
+  Object type=Field key=9 LabelKey=0 bounds=0,0,56,134
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Field key=10 LabelKey=11 bounds=37,829,51,1082
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::STATUS#35
+  Object type=Text key=11 LabelKey=0 bounds=36,762,51,818
+    Text: STATUS
+  Object type=Text key=12 LabelKey=0 bounds=533,0,548,733
+    Text flags=10 tableViewVisibility=0: "Matrículas por Año - <<course>>"
+      FieldList quickFind=True
+        Field table=course_enrollments id=96 name=course

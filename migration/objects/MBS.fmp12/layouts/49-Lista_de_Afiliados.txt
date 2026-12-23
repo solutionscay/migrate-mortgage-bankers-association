@@ -1,0 +1,108 @@
+# layout 49: Lista de Afiliados
+# file: MBS.fmp12
+# folder: Afiliados
+# source: LayoutCatalog/Layout[@id=49]
+# objects: 31
+# theme: Sophisticated
+# folder group: id=28 groupCollapsed=False includeInMenu=True
+
+Layout width=1203 quickFind=True includeInMenu=True id=49 name="Lista de Afiliados"
+  Table id=1065090 name=affiliates
+  CustomMenuSet id=4 name=affiliates
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Rect key=32 LabelKey=0 flags=1073741824 bounds=36,0,108,1205
+  Object type=Text key=1 LabelKey=0 bounds=45,44,75,547
+    Text flags=2 style=h1.black: "Lista de Afiliados"
+  Object type=Text key=2 LabelKey=0 bounds=92,209,109,266
+    Text style=label.normal: "Account #"
+  Object type=Text key=3 LabelKey=0 bounds=92,313,108,368
+    Text style=label.normal: Customer
+  Object type=Text key=4 LabelKey=0 bounds=92,497,108,583
+    Text style=label.normal: "Bill To Contact"
+  Object type=Text key=5 LabelKey=0 bounds=92,708,108,781
+    Text style=label.normal: "Telephone 1"
+  Object type=Text key=6 LabelKey=0 bounds=92,809,108,908
+    Text style=label.normal: "Customer E-mail"
+  Object type=Text key=7 LabelKey=0 bounds=92,1066,108,1127
+    Text style=label.normal: "Cust Type"
+  Object type=Field key=8 LabelKey=0 bounds=109,197,142,303
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Account ##1
+  Object type=Field key=9 LabelKey=0 bounds=109,302,142,491
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Socio#2
+  Object type=Field key=10 LabelKey=0 bounds=109,491,142,702
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Other Name#3
+  Object type=Field key=11 LabelKey=0 bounds=109,701,142,807
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Telephone 1#44
+  Object type=Field key=12 LabelKey=0 bounds=109,806,142,1059
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Customer E-mail#45
+  Object type=Field key=13 LabelKey=0 bounds=109,1058,142,1164
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Cust Type#46
+      ValueList: activo_inactivo#17
+  Object type=Text key=14 LabelKey=0 bounds=92,44,109,74
+    Text style=label.normal: Type
+  Object type=Field key=15 LabelKey=0 bounds=109,30,142,199
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Tipo de negocio#12
+  Object type=Line key=16 LabelKey=0 flags=12288 bounds=0,3,0,317
+  Object type=Line key=17 LabelKey=0 flags=12288 bounds=0,3,0,317
+  Object type=GroupButton key=19 LabelKey=0 flags=65536 bounds=9,33,27,109
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=20 LabelKey=0 bounds=9,33,27,109
+        Text: Estudiantes
+  Object type=Rect key=21 LabelKey=0 bounds=0,146,4,229
+  Object type=GroupButton key=22 LabelKey=0 flags=65536 bounds=9,438,28,512
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=23 LabelKey=0 bounds=9,438,28,512
+        Text: Seminarios
+  Object type=GroupButton key=24 LabelKey=0 flags=65536 bounds=10,156,28,218
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=25 LabelKey=0 bounds=10,156,28,218
+        Text: Afiliados
+  Object type=GroupButton key=26 LabelKey=0 flags=65536 bounds=10,257,29,402
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=27 LabelKey=0 bounds=10,257,29,402
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=28 LabelKey=0 flags=65536 bounds=10,551,29,644
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=29 LabelKey=0 bounds=10,551,29,644
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=30 LabelKey=0 flags=65536 bounds=10,683,29,743
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=31 LabelKey=0 bounds=10,683,29,743
+        Text: Reportes

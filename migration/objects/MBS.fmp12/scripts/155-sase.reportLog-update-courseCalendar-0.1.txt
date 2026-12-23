@@ -1,0 +1,32 @@
+# script 155: sase.reportLog-update-courseCalendar-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=155]
+# steps: 7 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Perform Script [ “sase.reportLog-write-0.1” ]
+        DisableStepCollapsed state=False
+        Script id=156 name=sase.reportLog-write-0.1
+   5    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+   6    End Loop
+        DisableStepCollapsed state=False
+   7    #
+        DisableStepCollapsed state=False
+        Restore state=False

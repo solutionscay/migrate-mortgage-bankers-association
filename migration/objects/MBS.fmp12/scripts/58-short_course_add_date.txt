@@ -1,0 +1,39 @@
+# script 58: short_course_add_date
+# file: MBS.fmp12
+# folder: short_courses
+# source: ScriptCatalog/Script[@id=58]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=56 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $uuid; Value:short_courses::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: short_courses::uuid#20
+        Repetition
+          Calculation:
+            | 1
+        Name: $uuid
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Go to Layout [ “util.Short Course Calendar” (short_course_calendar) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=125 name="util.Short Course Calendar"
+   4    New Record/Request
+        DisableStepCollapsed state=False
+   5    Set Field [ short_course_calendar::short_course_uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=short_course_calendar id=14 name=short_course_uuid
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+   8    Go to Field [ short_course_calendar::date ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=short_course_calendar id=13 name=date

@@ -1,0 +1,122 @@
+# layout 30: Lista de Registro
+# file: MBA.fmp12
+# folder: Registro
+# source: LayoutCatalog/Layout[@id=30]
+# objects: 32
+# theme: Enlightened
+# folder group: id=15 groupCollapsed=False includeInMenu=True
+
+Layout width=1244 quickFind=True includeInMenu=False id=30 name="Lista de Registro"
+  Table id=1065093 name=registration
+  CustomMenuSet id=3 name=registrations
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=45,45,76,1052
+    Text flags=2: "Lista de Registros"
+  Object type=Field key=2 LabelKey=0 bounds=112,32,134,123
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::event_start_date#13
+      Display: date format=7 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=3 LabelKey=0 bounds=112,218,134,423
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::event_name#40
+  Object type=Field key=4 LabelKey=0 bounds=112,843,134,962
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::status#16
+  Object type=Field key=5 LabelKey=0 bounds=112,1014,134,1117
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::total#14
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=6 LabelKey=0 bounds=112,962,134,1015
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::guests_count#17
+  Object type=Text key=7 LabelKey=0 bounds=90,32,106,136
+    Text flags=2: Fechas
+  Object type=Text key=8 LabelKey=0 bounds=90,214,106,318
+    Text flags=2: Evento
+  Object type=Text key=9 LabelKey=0 bounds=90,953,106,1025
+    Text flags=2: Invitados
+  Object type=Text key=10 LabelKey=0 bounds=90,1030,106,1113
+    Text flags=2: Total
+  Object type=Text key=11 LabelKey=0 bounds=90,839,106,943
+    Text flags=2: Estatus
+  Object type=Field key=12 LabelKey=0 bounds=112,124,134,215
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::event_end_date#45
+      Display: date format=7 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=13 LabelKey=0 bounds=112,413,134,577
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Text key=14 LabelKey=0 bounds=90,411,106,515
+    Text flags=2: Nombre
+  Object type=Field key=15 LabelKey=0 bounds=112,620,134,834
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Text key=16 LabelKey=0 bounds=90,616,106,720
+    Text flags=2: Compañía
+  Object type=Field key=17 LabelKey=0 bounds=112,579,134,620
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::registration_type_cp#51
+  Object type=Text key=18 LabelKey=0 bounds=90,575,106,616
+    Text flags=2: Tipo
+  Object type=Rect key=19 LabelKey=0 flags=1073741824 bounds=0,0,34,1244
+  Object type=GroupButton key=20 LabelKey=0 flags=65536 bounds=9,29,27,135
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "people" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "people"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=21 LabelKey=0 bounds=9,29,27,135
+        Text: Convencionistas
+  Object type=GroupButton key=22 LabelKey=0 flags=65536 bounds=9,183,28,251
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "registrations" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "registrations"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=23 LabelKey=0 bounds=9,183,28,251
+        Text: Registros
+  Object type=GroupButton key=24 LabelKey=0 flags=1342242816 bounds=0,1150,34,1182
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “<unknown>”; Parameter: "settings" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "settings"
+        Script id=0 name=<unknown> ref=none
+      Object type=RRect key=25 LabelKey=0 flags=1342177280 bounds=0,1150,34,1182
+  Object type=GroupButton key=26 LabelKey=0 flags=65536 bounds=9,290,28,382
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "events" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "events"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=27 LabelKey=0 bounds=9,290,28,382
+        Text: Convenciones
+  Object type=GroupButton key=28 LabelKey=0 flags=65536 bounds=9,432,28,478
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "packages" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "packages"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=29 LabelKey=0 bounds=9,432,28,478
+        Text: Planes
+  Object type=Rect key=30 LabelKey=0 bounds=0,157,4,273
+  Object type=Field key=31 LabelKey=0 bounds=112,1122,134,1238
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration::costeado_por#56
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=32 LabelKey=0 bounds=90,1122,106,1238
+    Text flags=2: "Costeado por"

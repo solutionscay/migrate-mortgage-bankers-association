@@ -1,0 +1,30 @@
+# table occurrence 1065135: student_certification_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065135]
+# base table: MBS.fmp12/tables/139-enrollments_course.txt
+
+Table id=1065135 color=#787878 baseTableId=139 baseTable=enrollments_course name=student_certification_enrollments
+
+relationships: 1
+
+Relationship id=27
+  LeftTable cascadeCreate=False cascadeDelete=False name=student_certifications to=1065106 base=MBS.fmp12/tables/146-student_certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=student_certification_enrollments to=1065135 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=12 name=student_uuid
+      RightField
+        Field table=student_certification_enrollments id=71 name=student_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=13 name=certification_uuid
+      RightField
+        Field table=student_certification_enrollments id=85 name=applicable_certifications
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=32 name=constant1
+      RightField
+        Field table=student_certification_enrollments id=82 name=is_passed

@@ -1,0 +1,72 @@
+# script 33: student_new_record
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=33]
+# steps: 12 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $certifications; Value:ExecuteSQL (
+        | 
+        | "SELECT \"uuid\"
+        | 
+        | FROM certifications" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL
+        Repetition
+          Calculation:
+            | 1
+        Name: $certifications
+   4    Set Variable [ $count; Value:ValueCount ( $certifications ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+   5    Go to Layout [ “Estudiante” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=43 name=Estudiante
+   6    New Record/Request
+        DisableStepCollapsed state=False
+   7    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   8    Set Variable [ $student_uuid; Value:students::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: students::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $student_uuid
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Perform Script [ “student_create_certification_records ( student_uuid )”; Parameter: $student_uuid ]
+        DisableStepCollapsed state=False
+        Script id=34 name="student_create_certification_records ( student_uuid )"
+  11    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Go to Field [ students::NOMBRE ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=students id=17 name=NOMBRE

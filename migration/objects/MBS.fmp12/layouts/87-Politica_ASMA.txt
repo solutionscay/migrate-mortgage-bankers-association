@@ -1,0 +1,55 @@
+# layout 87: Politica ASMA
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=87]
+# objects: 2
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=87 name="Politica ASMA"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=71,48,1013,530
+    Text flags=2
+      | POLÍTICA SOBRE ESTUDIANTES QUE PADECEN ASMA
+      | ESCUELA DE BANQUEROS HIPOTECARIOS (MBS)
+      | 
+      | 
+      | La Escuela de Banqueros Hipotecarios de Puerto Rico, en inglés, la Mortgage Bankers School, en adelante la MBS, reconoce y protege el derecho de los estudiantes que padecen de asma. Es la política de la MBS cumplir con la "Public Law 108-377-Oct. 30, 2004", conocida como Asthmatic School ChildrenTreatment and Health Management Act of 2004". En Puerto Rico será conocida como "Ley de Tratamiento de Estudiantes que Padecen Asma", Ley Núm. 56 de 1 de febrero de 2006. 
+      | 
+      | Normas a Seguir: 
+      | 
+      | Estudiante asmático que necesite auto-medicarse, deberá traer a la Institución los siguientes documentos: 
+      | 
+      | 1. Una certificación médica en la que se diagnostique la condición de asma, para poder administrarse el medicamento por cuenta propia. 
+      | 
+      | 2. Un certificado o una carta donde se indique que recibió el adiestramiento adecuado por parte de un profesional de la salud cualificado, sobre el uso correcto y responsable del medicamento que incluya: tipo de medicamento, rutas y procedimientos a seguir para su auto-administración, dosis que se auto administrará, momento y frecuencia de la auto-administración, instrucciones para manejar y formas seguras de almacenar el medicamento. 
+      | 
+      | 3. El Plan de Acción para manejo del asma preparado por el médico primario y para el uso del medicamento en horario escolar. 
+      |  
+      | 
+      | Procedimiento A Seguir En Situaciones Especiales 
+      | 
+      | Unidos por el respeto, la honradez, la justicia y la responsabilidad compartida detallamos los pasos a seguir: 
+      | 
+      | 1. La persona que pase por la situación debe pedir cita a la (el) Asistente Administrativa(o) de la oficina para que ella le ponga en comunicación con la persona correspondiente: profesor, etc., según el caso. 
+      | 
+      | 2. Si se trata de alguna situación de enfermedad debe presentarse evidencia médica. 
+      | 
+      | 3. Si no se encuentra satisfecho/a con lo dialogado con la persona indicada puede escribir una carta a la Junta de Directores de la MBS exponiendo su situación. 
+      | 
+      | 4.  La Junta de Directores le dará su respuesta después de evaluar su caso. Lo hará por escrito. La decisión será inapelable. 
+      | 
+      | 
+      | Situaciones especiales son: 
+      | 
+      | 	*   Ausencias de Estudiantes en los exámenes de período por enfermedad.
+      | 	*   Recomendaciones de evaluaciones psicométricas y médicas.
+      | 
+      | Disposición Final:
+      | 
+      | La dirección y/o administración de la MBS se reserva el derecho a establecer normas y reglamentos para cualquier situación que surja y que no esté contemplada.
+  Object type=Field key=2 LabelKey=0 bounds=0,160,68,418
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1

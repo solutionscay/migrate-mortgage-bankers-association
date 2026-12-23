@@ -1,0 +1,24 @@
+# table 131: globals
+# file: MBS_SendMail.fmp12
+# source: BaseTableCatalog/BaseTable[@id=131]
+# fields: 3
+# records: 1
+
+Field id=1 dataType=Text fieldType=Normal name=contact_ids
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Binary fieldType=Normal name=plugin_win
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Binary fieldType=Normal name=plugin_mac
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+

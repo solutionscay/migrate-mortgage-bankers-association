@@ -9,7 +9,7 @@ Labels: **fact** = read from an object file or `index.tsv`; **inference** = draw
 | Item | Value |
 |---|---|
 | DDR export (folder, date, FileMaker version) | `filemaker-source/DDR` (MBA_fmp12.xml, MBS_fmp12.xml, MBS_SendMail_fmp12.xml, Summary.xml); DDR created 11/13/2026 by FileMaker 26.0.3 (fact, `objects/MBA.fmp12/file/0-options.txt` header) |
-| Object files (`objects/index.tsv` rows) | 806 object files, 47,314 object lines (fact) |
+| Object files (`objects/index.tsv` rows) | 806 object files, 47,529 object lines (fact) |
 | Separators skipped (`-` layouts and scripts, no object file) | separators-skipped: 59 (fact; Summary.xml has 200 layouts and 252 scripts, `index.tsv` has 181 and 212) |
 | Extraction errors | none. All calculations shown (MBA 1019/1019, MBS 1237/1237, MBS_SendMail 93/93). `objects/unresolved.tsv` has 60 rows: none 39, marker 18, external 1, folder 1, missing 1. 6 markers in commented-out code skipped. |
 
@@ -43,11 +43,11 @@ Labels: **fact** = read from an object file or `index.tsv`; **inference** = draw
 | layouts | 64 | 109 | 8 | 181 | 14,603 |
 | privilege-sets | 3 | 3 | 3 | 9 | 81 |
 | relationships | 23 | 28 | 6 | 57 | 913 |
-| scripts | 69 | 126 | 17 | 212 | 12,810 |
+| scripts | 69 | 126 | 17 | 212 | 13,025 |
 | table-occurrences | 26 | 41 | 8 | 75 | 2,085 |
 | tables | 14 | 24 | 5 | 43 | 8,867 |
 | value-lists | 15 | 19 | 2 | 36 | 395 |
-| **Total** | **283** | **434** | **89** | **806** | **47,314** |
+| **Total** | **282** | **434** | **90** | **806** | **47,529** |
 
 Separators per file (Summary.xml minus `index.tsv`): MBA 8 layouts + 12 scripts, MBS 11 layouts + 25 scripts, MBS_SendMail 0 layouts + 3 scripts.
 
@@ -75,7 +75,7 @@ MBS and MBS_SendMail reference each other. MBA stands alone. `sci_admin` is a fo
 | Menus | custom-menus, custom-menu-sets | 126 | pending (Step 3) |
 | File | file, data-sources, auth-files, base-directories | 15 | pending (Step 3) |
 
-Every kind in `objects/index.tsv` appears in one row. The solution has no kinds beyond these 16. Catalogs: `explorers/<name>/catalog.json`. Assignments: `explorers/assignments/agent-0[1-5]-*.tsv`.
+Every kind in `objects/index.tsv` appears in one row. The solution has no kinds beyond these 16. Catalogs: `explorers/<name>/catalog.json`. Assignments: `explorers/assignments/agent-01-scripts.tsv` to `agent-12-file.tsv` (01-02 scripts, 03 functions, 04-05 tables, 06-07 layouts, 08 graph, 09 security, 10 value-lists, 11 menus, 12 file).
 
 ## Data model
 

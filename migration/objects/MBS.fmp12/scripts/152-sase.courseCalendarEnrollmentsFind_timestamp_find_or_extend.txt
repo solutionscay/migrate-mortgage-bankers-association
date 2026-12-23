@@ -1,0 +1,219 @@
+# script 152: sase.courseCalendarEnrollmentsFind ( timestamp ; find or extend )-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=152]
+# steps: 34 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Set variables
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $vars; Value:Let ([
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $sp = Get ( ScriptParameter ) ;
+        | 
+        | $timestamp = GetValue ( $sp ; 1 ) ;
+        | 
+        | $date = GetAsDate ( $timestamp ) ;
+        | 
+        | $time = GetAsTime ( $timestamp ) ;
+        | 
+        | $command = GetValue ( $sp ; 2 ) 
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:ScriptParameter, fn:GetValue, fn:GetAsDate, fn:GetAsTime
+        Name: $vars
+   6    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    #Check parameters
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    If [ IsEmpty ( $command ) or IsEmpty ( $timestamp ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:IsEmpty, fn:or
+  10    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Perform Find[]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $log = "missing parameter $command or $timestamp" ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "log: " & $ log & x & 
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  11    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  12    Exit Script [  ]
+        DisableStepCollapsed state=False
+  13    End If
+        DisableStepCollapsed state=False
+  14    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    #Find criteria
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  18    Set Field [ course_calendar_enrollments::log_date_modified; " ≥ " & $date ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollments id=66 name=log_date_modified
+  19    Set Field [ course_calendar_enrollments::log_time_modified; " ≥ " & $time ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar_enrollments id=67 name=log_time_modified
+  20    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    #Find or Extend
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  23    If [ $command = "find" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  25    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Perform Find[]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  26    Else If [ $command = "extend" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  27    Extend Found Set [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  28    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Extend Found Set[]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  29    End If
+        DisableStepCollapsed state=False
+  30    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  31    #Load object
+        DisableStepCollapsed state=False
+        Restore state=False
+  32    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  33    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  34    Exit Script [ Result: $foundcount ]
+        DisableStepCollapsed state=False

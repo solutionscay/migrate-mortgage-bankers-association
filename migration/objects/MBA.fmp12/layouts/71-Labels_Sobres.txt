@@ -1,0 +1,21 @@
+# layout 71: Labels Sobres
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=71]
+# objects: 3
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=71 name="Labels Sobres"
+  Table id=1065093 name=registration
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=42,3,55,192
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Field key=2 LabelKey=0 bounds=29,3,42,192
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Field key=3 LabelKey=0 bounds=55,3,85,192
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::address_block#25

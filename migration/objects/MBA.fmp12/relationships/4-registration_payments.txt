@@ -1,0 +1,15 @@
+# relationship 4: registration = payments
+# file: MBA.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=4]
+
+Relationship id=4
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=True name=payments to=1065098 base=MBA.fmp12/tables/138-payments.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=payments id=14 name=registration_uuid

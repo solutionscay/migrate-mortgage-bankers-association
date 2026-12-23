@@ -1,0 +1,51 @@
+# script 164: g.deletePortalRow ( access )
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=164]
+# steps: 10 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1 // Set Variable [ $vars; Value:Let ([ $sp = Get ( ScriptParameter ) ; $access = GetValue ( $sp ; 1 ) ; $message = GetValue ( $sp ; 2 ) ]; "" ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptParameter, fn:GetValue
+        Name: $vars
+   2    Set Variable [ $access; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $access
+   3    If [ $access = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Show Custom Dialog [ Title: "Borrar"; Message: "Esta acción no puede ser revertida."; Default Button: “Borrar”, Commit: “Yes”; Button 2: “Cancelar”, Commit: “No” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "Borrar"
+          Button 2 CommitState=False: "Cancelar"
+          Button 3 CommitState=False
+   5    If [ Get ( LastMessageChoice ) = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastMessageChoice
+   6    Delete Portal Row
+        NoInteract state=False
+        DisableStepCollapsed state=False
+   7    End If
+        DisableStepCollapsed state=False
+   8    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Show Custom Dialog [ Title: "Borrar"; Message: "No tiene acceso para borrar."; Default Button: “Ok”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "Ok"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+  10    End If
+        DisableStepCollapsed state=False

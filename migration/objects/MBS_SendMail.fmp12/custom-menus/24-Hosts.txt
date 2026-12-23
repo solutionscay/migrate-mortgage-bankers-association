@@ -1,0 +1,11 @@
+# custom menu 24: [Hosts]
+# file: MBS_SendMail.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=24]
+
+CustomMenu id=24 name=[Hosts]
+  Options previewMode=True findMode=True browseMode=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Hosts value=73

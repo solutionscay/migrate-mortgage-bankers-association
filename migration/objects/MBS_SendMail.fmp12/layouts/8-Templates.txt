@@ -1,0 +1,24 @@
+# layout 8: Templates
+# file: MBS_SendMail.fmp12
+# source: LayoutCatalog/Layout[@id=8]
+# objects: 4
+# theme: Enlightened Touch
+
+Layout width=1024 quickFind=False includeInMenu=True id=8 name=Templates
+  Table id=1065089 name=templates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=6 LabelKey=0 bounds=15,39,60,784
+    Text flags=2: Templates
+  Object type=Field key=9 LabelKey=0 bounds=106,39,603,951
+    FieldObj numOfReps=1 flags=33040 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: templates::html_template#12
+  Object type=GroupButton key=54 LabelKey=0 flags=65536 bounds=15,838,70,951
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Template Preview” (templates) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=9 name="Template Preview"
+      Object type=Text key=46 LabelKey=0 bounds=15,838,70,951
+        Text flags=2: Preview

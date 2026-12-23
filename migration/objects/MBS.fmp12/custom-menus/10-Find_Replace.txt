@@ -1,0 +1,11 @@
+# custom menu 10: [Find/Replace]
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=10]
+
+CustomMenu id=10 name=[Find/Replace]
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Find/Replace value=149

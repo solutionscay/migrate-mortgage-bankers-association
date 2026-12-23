@@ -1,0 +1,74 @@
+source_id,source_hash,kind,file,id,name,menus,installed_by,target,open_question
+MBA.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt,80aa76c6d5ab5f2318f16844aa697f35d32ae135a1befea014b69b94f68a42e9,custom-menu-sets,MBA.fmp12,1,[Standard FileMaker Menus],"none (no menu list, FileMaker standard menus)",objects/MBA.fmp12/file/0-options.txt,drop-candidate,
+MBA.fmp12/custom-menu-sets/2-people.txt,d7f3749361c5e875c0b33db5a08b316d2f3efff2f6b07b5cf52d9005f0415712,custom-menu-sets,MBA.fmp12,2,people,"people.file (id 35)
+Edit Copy (id 26)
+people.view (id 37)
+Insert Copy (id 27)
+[Format] (id 1)
+people.records (id 36)
+Requests Copy (id 29)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)","objects/MBA.fmp12/layouts/25-Convencionista.txt
+objects/MBA.fmp12/layouts/27-Lista_de_Convencionistas_PRINT.txt
+objects/MBA.fmp12/layouts/28-Tabla_de_Convencionistas.txt",ui-actions,
+MBA.fmp12/custom-menu-sets/3-registrations.txt,ff0b4787b5e37a192e68e4cd3dd7fed35d0d8c26a6da1c5298940265a28d38fa,custom-menu-sets,MBA.fmp12,3,registrations,"File Copy (id 25)
+Edit Copy (id 26)
+registrations.view (id 41)
+Insert Copy (id 27)
+[Format] (id 1)
+registrations.records (id 40)
+Requests Copy (id 29)
+registration.reports (id 42)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)","objects/MBA.fmp12/layouts/29-Registro.txt
+objects/MBA.fmp12/layouts/30-Lista_de_Registro.txt
+objects/MBA.fmp12/layouts/31-Tabla_de_Registro.txt",ui-actions,
+MBA.fmp12/custom-menu-sets/4-events.txt,439081144169801228c48de4c83d79d81b442c72bab3bdedc88084dff5e58c25,custom-menu-sets,MBA.fmp12,4,events,"File Copy (id 25)
+Edit Copy (id 26)
+events.view (id 39)
+Insert Copy (id 27)
+[Format] (id 1)
+event.records (id 38)
+Requests Copy (id 29)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)","objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/36-Detalle_de_Evento.txt
+objects/MBA.fmp12/layouts/37-Lista_de_Eventos.txt
+objects/MBA.fmp12/layouts/38-Tabla_de_Eventos.txt
+objects/MBA.fmp12/layouts/97-Convencion_Print.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",ui-actions,
+MBA.fmp12/custom-menu-sets/5-packages.txt,50093a87239385b855a5afe855dcc3714748a782a792dc9909a5d2083430e698,custom-menu-sets,MBA.fmp12,5,packages,"File Copy (id 25)
+Edit Copy (id 26)
+packages.view (id 34)
+Insert Copy (id 27)
+[Format] (id 1)
+Records Copy (id 28)
+Requests Copy (id 29)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)","objects/MBA.fmp12/layouts/40-Planes.txt
+objects/MBA.fmp12/layouts/41-Lista_de_Planes.txt
+objects/MBA.fmp12/layouts/44-Tabla_de_Planes.txt",ui-actions,
+MBA.fmp12/custom-menu-sets/6-sponsors.txt,09280d565be3a36c0b0a1750bb10aa46619a52cee99f155184fb7cedc10d102e,custom-menu-sets,MBA.fmp12,6,sponsors,"File Copy (id 25)
+Edit Copy (id 26)
+Insert Copy (id 27)
+Records Copy (id 28)
+Requests Copy (id 29)
+View Copy (id 47)
+sponsor_documents (id 43)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)",none found,drop-candidate,"No layout, script or file option installs this set. Can it be dropped, with its sponsor documents moved to the event screen (D-35)? The set also has no [Format] menu."
+MBA.fmp12/custom-menu-sets/7-convencionistas.txt,ccf3752df1dcb2d0b6ab29c63436a39f6420426925583b48c3d10f206c255842,custom-menu-sets,MBA.fmp12,7,convencionistas,"people.file (id 35)
+Edit Copy (id 26)
+people.view (id 37)
+Insert Copy (id 27)
+[Format] (id 1)
+people.records (id 36)
+Requests Copy (id 29)
+[Scripts] (id 2)
+[Window] (id 3)
+Help Copy (id 46)",objects/MBA.fmp12/layouts/26-Lista_de_Convencionistas.txt,ui-actions,

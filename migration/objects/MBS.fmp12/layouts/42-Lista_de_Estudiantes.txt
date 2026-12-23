@@ -1,0 +1,109 @@
+# layout 42: Lista de Estudiantes
+# file: MBS.fmp12
+# folder: Estudiantes
+# source: LayoutCatalog/Layout[@id=42]
+# objects: 31
+# theme: Sophisticated
+# folder group: id=26 groupCollapsed=False includeInMenu=True
+
+Layout width=1202 quickFind=True includeInMenu=True id=42 name="Lista de Estudiantes"
+  Table id=1065091 name=students
+  CustomMenuSet id=3 name=students
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Rect key=98 LabelKey=0 flags=1073741824 bounds=36,0,108,1205
+  Object type=Text key=33 LabelKey=0 bounds=88,49,105,108
+    Text style=label.normal: NOMBRE
+  Object type=Text key=34 LabelKey=0 bounds=88,229,105,300
+    Text style=label.normal: COMPAÑIA
+  Object type=Text key=35 LabelKey=0 bounds=88,833,105,919
+    Text style=label.normal: "TELEFONO R."
+  Object type=Text key=36 LabelKey=0 bounds=88,547,104,630
+    Text style=label.normal: "TELEFONO T."
+  Object type=Text key=37 LabelKey=0 bounds=88,940,105,983
+    Text style=label.normal: EMAIL
+  Object type=Text key=38 LabelKey=0 bounds=88,659,105,773
+    Text style=label.normal: "DIR. RESIDENCIAL"
+  Object type=Text key=39 LabelKey=0 bounds=88,365,105,456
+    Text style=label.normal: "DIR. TRABAJO"
+  Object type=Field key=40 LabelKey=0 bounds=111,44,156,230
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Field key=41 LabelKey=0 bounds=111,221,156,362
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+      ValueList: affiliates#1
+  Object type=Field key=42 LabelKey=0 bounds=111,826,156,940
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO R.#20
+  Object type=Field key=43 LabelKey=0 bounds=111,533,156,647
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO T.#21
+  Object type=Field key=44 LabelKey=0 flags=1073741824 bounds=111,940,156,1183
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::EMAIL#15
+  Object type=Field key=45 LabelKey=0 bounds=111,647,156,827
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::DIR. RESIDENCIAL#13
+  Object type=Field key=46 LabelKey=0 bounds=111,357,156,537
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::DIR. TRABAJO#14
+  Object type=Line key=48 LabelKey=0 flags=12288 bounds=85,647,156,647
+  Object type=GroupButton key=99 LabelKey=0 bounds=0,33,29,743
+    GroupButtonObj numOfObjs=7
+      Object type=GroupButton key=52 LabelKey=0 flags=65536 bounds=9,33,28,116
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadStudents” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=10 name=global.loadStudents
+          Object type=Text key=53 LabelKey=0 bounds=9,33,28,116
+            Text: Estudiantes
+      Object type=Rect key=54 LabelKey=0 bounds=0,33,4,116
+      Object type=GroupButton key=55 LabelKey=0 flags=65536 bounds=9,438,28,512
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadSeminars” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=13 name=global.loadSeminars
+          Object type=Text key=56 LabelKey=0 bounds=9,438,28,512
+            Text: Seminarios
+      Object type=GroupButton key=57 LabelKey=0 flags=65536 bounds=10,156,29,212
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadAfiliates” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=11 name=global.loadAfiliates
+          Object type=Text key=58 LabelKey=0 bounds=10,156,29,212
+            Text: Afiliados
+      Object type=GroupButton key=59 LabelKey=0 flags=65536 bounds=10,257,29,402
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadCourses” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=12 name=global.loadCourses
+          Object type=Text key=60 LabelKey=0 bounds=10,257,29,402
+            Text: "Cursos Especializados"
+      Object type=GroupButton key=61 LabelKey=0 flags=65536 bounds=10,551,29,644
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadShortCoutses” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=14 name=global.loadShortCoutses
+          Object type=Text key=62 LabelKey=0 bounds=10,551,29,644
+            Text: "Cursos Cortos"
+      Object type=GroupButton key=63 LabelKey=0 flags=65536 bounds=10,683,29,743
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “global.loadReports” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=15 name=global.loadReports
+          Object type=Text key=64 LabelKey=0 bounds=10,683,29,743
+            Text: Reportes
+  Object type=Text key=97 LabelKey=0 bounds=48,44,80,547
+    Text flags=2 style=h1.black: "Lista de Estudiantes"

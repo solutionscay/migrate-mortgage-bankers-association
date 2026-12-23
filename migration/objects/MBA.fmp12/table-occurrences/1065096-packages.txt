@@ -1,0 +1,44 @@
+# table occurrence 1065096: packages
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065096]
+# base table: MBA.fmp12/tables/136-packages.txt
+
+Table id=1065096 color=#787878 baseTableId=136 baseTable=packages name=packages
+
+relationships: 3
+
+Relationship id=14
+  LeftTable cascadeCreate=False cascadeDelete=True name=package_items to=1065097 base=MBA.fmp12/tables/137-package_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=packages to=1065096 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=package_items id=12 name=package_uuid
+      RightField
+        Field table=packages id=1 name=uuid
+
+Relationship id=15
+  LeftTable cascadeCreate=False cascadeDelete=False name=packages to=1065096 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=package_select_event_items to=1065108 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=packages id=16 name=event_uuid
+      RightField
+        Field table=package_select_event_items id=12 name=event_uuid
+
+Relationship id=16
+  LeftTable cascadeCreate=False cascadeDelete=False name=packages to=1065096 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=package_active_events to=1065109 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=packages id=17 name=constant1
+      RightField
+        Field table=package_active_events id=18 name=is_active

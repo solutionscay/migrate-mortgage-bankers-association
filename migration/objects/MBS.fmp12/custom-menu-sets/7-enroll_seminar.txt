@@ -1,0 +1,17 @@
+# custom menu set 7: enroll_seminar
+# file: MBS.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=7]
+
+CustomMenuSet id=7 name=enroll_seminar
+  CustomMenuList
+    CustomMenu id=47 name=File_Seminar
+    CustomMenu id=31 name="Edit Copy"
+    CustomMenu id=45 name=View_Enroll_Seminar
+    CustomMenu id=26 name="Insert Copy"
+    CustomMenu id=1 name=[Format]
+    CustomMenu id=38 name=Reports_Seminar_Enrollments
+    CustomMenu id=46 name="Requests Copy"
+    CustomMenu id=27 name="Records Copy"
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=29 name="Help Copy"

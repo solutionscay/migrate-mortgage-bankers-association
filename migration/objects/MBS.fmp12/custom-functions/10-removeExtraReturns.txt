@@ -1,0 +1,17 @@
+# custom function 10: removeExtraReturns
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=10]
+
+CustomFunction id=10 functionArity=1 visible=True parameters=text name=removeExtraReturns
+  Calculation:
+    | Case (
+    | PatternCount (text ; "¶¶" ) > 0; removeExtraReturns ( Substitute ( Text ; "¶¶" ; "¶" ) ) ;
+    | Case (
+    | Left ( text ; 1 ) = "¶" ; Replace ( 
+    | Case ( Right ( Text ; 1 ) = "¶" ; Left (Text ; Length ( Text ) - 1 ) ; Text ) ;
+    | 1 ; 1 ; "" ) ; 
+    | Case (
+    | Right ( Text ; 1) = "¶" ; Left (Text ; Length ( Text ) - 1 ) ; Text ) 
+    | )
+    | )
+    refs: fn:Case, fn:PatternCount, cf:removeExtraReturns, fn:Substitute, fn:Left, fn:Replace, fn:Right, fn:Length

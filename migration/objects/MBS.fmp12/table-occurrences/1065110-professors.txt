@@ -1,0 +1,8 @@
+# table occurrence 1065110: professors
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065110]
+# base table: MBS.fmp12/tables/150-professors.txt
+
+Table id=1065110 color=#787878 baseTableId=150 baseTable=professors name=professors
+
+relationships: 0

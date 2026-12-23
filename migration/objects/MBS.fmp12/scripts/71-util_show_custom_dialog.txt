@@ -1,0 +1,15 @@
+# script 71: util_show_custom_dialog
+# file: MBS.fmp12
+# folder: util
+# source: ScriptCatalog/Script[@id=71]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=67 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show

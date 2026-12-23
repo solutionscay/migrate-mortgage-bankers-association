@@ -1,0 +1,45 @@
+# layout 115: Lista de Asistencia - CC
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=115]
+# objects: 15
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=115 name="Lista de Asistencia - CC"
+  Table id=1065130 name=short_course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=185,16,199,65
+    Text: NOMBRE
+  Object type=Field key=2 LabelKey=0 bounds=82,190,126,540
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_courses::short_course#30
+  Object type=Field key=3 LabelKey=0 bounds=216,16,232,261
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Line key=4 LabelKey=0 flags=4096 bounds=230,270,230,509
+  Object type=Field key=5 LabelKey=0 bounds=3,238,71,496
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=6 LabelKey=0 bounds=280,0,303,784
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=7 LabelKey=0 bounds=185,271,199,306
+    Text: FIRMA
+  Object type=Text key=8 LabelKey=0 bounds=140,385,167,667
+    Text flags=2: FECHA:_____________________________________
+  Object type=Field key=9 LabelKey=0 bounds=257,55,272,110
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Reservaciones#75
+  Object type=Text key=10 LabelKey=0 bounds=258,16,270,54
+    Text: TOTAL:
+  Object type=Text key=11 LabelKey=0 bounds=140,95,167,377
+    Text flags=2: PROFESORES:_________________________________
+  Object type=Text key=12 LabelKey=0 bounds=138,177,231,360
+    Text flags=2: "Lcdo. <person-4>"
+  Object type=Text key=13 LabelKey=0 bounds=138,426,171,651
+    Text flags=2: "Miércoles, 5 de marzo de 2014"
+  Object type=Line key=14 LabelKey=0 flags=4096 bounds=230,518,230,757
+  Object type=Text key=15 LabelKey=0 bounds=185,519,199,554
+    Text: FIRMA

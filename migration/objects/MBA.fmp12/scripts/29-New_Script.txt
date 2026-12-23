@@ -1,0 +1,9 @@
+# script 29: New Script
+# file: MBA.fmp12
+# folder: events
+# source: ScriptCatalog/Script[@id=29]
+# steps: 0 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=24 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+

@@ -1,0 +1,20 @@
+# layout 13: globals
+# file: MBS_SendMail.fmp12
+# source: LayoutCatalog/Layout[@id=13]
+# objects: 4
+# theme: Enlightened Touch
+
+Layout width=1024 quickFind=True includeInMenu=True id=13 name=globals
+  Table id=1065097 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=5 LabelKey=6 bounds=146,153,271,406
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::plugin_win#2
+  Object type=Text key=6 LabelKey=0 bounds=160,64,181,142
+    Text: plugin_win
+  Object type=Field key=7 LabelKey=8 bounds=275,153,400,406
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::plugin_mac#3
+  Object type=Text key=8 LabelKey=0 bounds=289,57,310,142
+    Text: plugin_mac

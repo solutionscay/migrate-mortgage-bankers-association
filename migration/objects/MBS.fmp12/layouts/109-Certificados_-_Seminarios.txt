@@ -1,0 +1,33 @@
+# layout 109: Certificados - Seminarios
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=109]
+# objects: 7
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=109 name="Certificados - Seminarios"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=GroupButton key=7 LabelKey=0 bounds=12,15,578,744
+    GroupButtonObj numOfObjs=6
+      Object type=Graphic key=1 LabelKey=0 bounds=12,15,578,744
+        GraphicObj pictFormat=21 mixColor=#0
+      Object type=Graphic key=2 LabelKey=0 bounds=401,232,486,498
+        GraphicObj pictFormat=3 mixColor=#0
+      Object type=Text key=3 LabelKey=0 bounds=299,131,437,629
+        Text flags=10 tableViewVisibility=0
+          | Ha completado 3 horas créditos del seminario                           Foro: "<<seminars::seminar>>", ofrecido el martes, 
+          | 25 de febrero de 2014, en Guaynabo, Puerto Rico.
+          FieldList quickFind=True
+            Field table=seminars id=30 name=seminar
+      Object type=Rect key=4 LabelKey=0 bounds=230,117,289,628
+      Object type=Text key=5 LabelKey=0 bounds=453,266,495,476
+        Text
+          | <person-1>
+          | Directora Ejecutiva
+      Object type=Field key=6 LabelKey=0 bounds=235,132,283,619
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: students::NOMBRE#17
+          Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No

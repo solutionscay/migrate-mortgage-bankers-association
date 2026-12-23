@@ -1,0 +1,8 @@
+# table occurrence 1065113: serverLog
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065113]
+# base table: MBS.fmp12/tables/153-serverLog.txt
+
+Table id=1065113 color=#787878 baseTableId=153 baseTable=serverLog name=serverLog
+
+relationships: 0

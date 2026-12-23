@@ -1,0 +1,89 @@
+# custom menu 39: Reports_Short_Course_Enrollments
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=39]
+
+CustomMenu id=39 name=Reports_Short_Course_Enrollments
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Reportes"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Hoja de Asistencia"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_short_course_print_lista_asistencia” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=136 name=enroll_short_course_print_lista_asistencia
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Matricula"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “lista_matricula_cc_print” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=57 name=lista_matricula_cc_print
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Matricula x Compañía"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_short_course_x_compania” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=139 name=enroll_short_course_x_compania
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Reporte: Facturacion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_short_course_print_facturacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=137 name=enroll_short_course_print_facturacion
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Certificados"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_short_course_print_certificates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=135 name=enroll_short_course_print_certificates

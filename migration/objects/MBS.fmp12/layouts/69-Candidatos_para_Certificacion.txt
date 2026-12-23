@@ -1,0 +1,65 @@
+# layout 69: Candidatos para Certificacion
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=69]
+# objects: 12
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=69 name="Candidatos para Certificacion"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=80,0,98,510
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::title#15
+  Object type=Field key=2 LabelKey=0 bounds=134,384,164,510
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::other_requirements#39
+  Object type=Text key=3 LabelKey=0 bounds=43,0,78,510
+    Text flags=10 tableViewVisibility=0: "A <<count_records>> estudiantes  le faltan <<globals::g_courses_left>> cursos para certificarse en"
+      FieldList quickFind=False
+        Field table=student_certifications id=40 name=count_records
+        Field table=globals id=5 name=g_courses_left
+  Object type=Field key=4 LabelKey=0 bounds=134,3,164,385
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::courses_left#38
+  Object type=Text key=5 LabelKey=0 bounds=102,3,117,168
+    Text flags=10 tableViewVisibility=0: <<students::NOMBRE>>
+      FieldList quickFind=True
+        Field table=students id=17 name=NOMBRE
+  Object type=Text key=6 LabelKey=0 bounds=102,171,135,364
+    Text flags=10 tableViewVisibility=0
+      | <<students::DIR. RESIDENCIAL>> <<students::Residencial 2>>
+      | <<students::home_city>>, <<students::home_state>> <<students::home_zip>>
+      FieldList quickFind=True
+        Field table=students id=13 name="DIR. RESIDENCIAL"
+        Field table=students id=18 name="Residencial 2"
+        Field table=students id=30 name=home_city
+        Field table=students id=31 name=home_state
+        Field table=students id=32 name=home_zip
+  Object type=Text key=7 LabelKey=0 bounds=116,3,131,168
+    Text flags=10 tableViewVisibility=0: <<students::COMPAÑIA>>
+      FieldList quickFind=True
+        Field table=students id=12 name=COMPAÑIA
+  Object type=Text key=8 LabelKey=0 bounds=103,363,125,510
+    Text flags=10 tableViewVisibility=0: "R. <<students::TELEFONO R.>>"
+      FieldList quickFind=True
+        Field table=students id=20 name="TELEFONO R."
+  Object type=Text key=9 LabelKey=0 bounds=117,363,132,510
+    Text flags=10 tableViewVisibility=0: "T. <<students::TELEFONO T.>>"
+      FieldList quickFind=True
+        Field table=students id=21 name="TELEFONO T."
+  Object type=Text key=10 LabelKey=0 bounds=9,0,40,511
+    Text flags=2
+      | Mortgage Bankers School of P.R
+      | Candidatos para certificación
+  Object type=Field key=11 LabelKey=0 bounds=80,392,98,510
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: student_certifications::count_records#40
+  Object type=Text key=12 LabelKey=0 bounds=171,144,210,366
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

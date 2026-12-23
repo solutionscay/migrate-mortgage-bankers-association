@@ -1,0 +1,85 @@
+# script 34: student_create_certification_records ( student_uuid )
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=34]
+# steps: 17 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $student_uuid; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $student_uuid
+   4    Set Variable [ $certifications; Value:ExecuteSQL (
+        | 
+        | "SELECT \"uuid\"
+        | 
+        | FROM certifications" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL
+        Repetition
+          Calculation:
+            | 1
+        Name: $certifications
+   5    Set Variable [ $count; Value:ValueCount ( $certifications ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Layout [ “util.Student Certfications” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=123 name="util.Student Certfications"
+   8    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  10    New Record/Request
+        DisableStepCollapsed state=False
+  11    Set Field [ student_certifications::student_uuid; $student_uuid ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=12 name=student_uuid
+  12    Set Field [ student_certifications::certification_uuid; GetValue ( $certifications ; $counter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:GetValue
+        Field table=student_certifications id=13 name=certification_uuid
+  13    Exit Loop If [ $counter  ≥ $count ]
+        DisableStepCollapsed state=False
+  14    End Loop
+        DisableStepCollapsed state=False
+  15    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  16    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

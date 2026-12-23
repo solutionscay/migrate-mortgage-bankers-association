@@ -1,0 +1,71 @@
+# script 127: enroll_course_export_registro_de_notas
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=127]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $path; Value:Get ( DocumentsPath ) & "Registro de Notas - " & courses::course & ".xlsx" ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:DocumentsPath, courses::course#13
+        Repetition
+          Calculation:
+            | 1
+        Name: $path
+   2    Export Records [ File Name: “$path”; Create email; Use field names as column names; Worksheet: "Registro de Notas"; Create folders:No; Character Set: “Unicode (UTF-16)”; Field Order: course_enrollments::id
+        | course_enrollments::NOMBRE
+        | course_enrollments::Examen
+        | course_enrollments::Primera
+        | course_enrollments::Segunda
+        | course_enrollments::Tercera
+        | course_enrollments::Cuarta
+        | course_enrollments::Quinta
+        | course_enrollments::Sexta
+        | course_enrollments::Septima
+        | course_enrollments::Octava
+        | course_enrollments::Promedio Asignaciones
+        | course_enrollments::Asistencia y Puntualidad
+        | course_enrollments::Promedio Final ]
+        | [ No dialog ]
+        NoInteract state=True
+        CreateDirectories state=False
+        DisableStepCollapsed state=False
+        Restore state=True
+        AutoOpen state=False
+        CreateEmail state=True
+        Profile FieldDelimiter=" " IsPredefined=-1 FieldNameRow=-1 DataType=XLXE
+        UniversalPathList: $path
+        UseFieldNames state=False
+        ExportOptions FormatUsingCurrentLayout=False CharacterSet=Unicode
+        ExportEntries
+          ExportEntry
+            Field table=course_enrollments id=61 name=id
+          ExportEntry
+            Field table=course_enrollments id=1 name=NOMBRE
+          ExportEntry
+            Field table=course_enrollments id=113 name=Examen
+          ExportEntry
+            Field table=course_enrollments id=114 name=Primera
+          ExportEntry
+            Field table=course_enrollments id=115 name=Segunda
+          ExportEntry
+            Field table=course_enrollments id=116 name=Tercera
+          ExportEntry
+            Field table=course_enrollments id=117 name=Cuarta
+          ExportEntry
+            Field table=course_enrollments id=118 name=Quinta
+          ExportEntry
+            Field table=course_enrollments id=119 name=Sexta
+          ExportEntry
+            Field table=course_enrollments id=120 name=Septima
+          ExportEntry
+            Field table=course_enrollments id=121 name=Octava
+          ExportEntry
+            Field table=course_enrollments id=122 name="Promedio Asignaciones"
+          ExportEntry
+            Field table=course_enrollments id=123 name="Asistencia y Puntualidad"
+          ExportEntry
+            Field table=course_enrollments id=124 name="Promedio Final"

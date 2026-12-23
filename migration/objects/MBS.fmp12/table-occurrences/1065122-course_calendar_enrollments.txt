@@ -1,0 +1,32 @@
+# table occurrence 1065122: course_calendar_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065122]
+# base table: MBS.fmp12/tables/139-enrollments_course.txt
+
+Table id=1065122 color=#DA77FE baseTableId=139 baseTable=enrollments_course name=course_calendar_enrollments
+
+relationships: 2
+
+Relationship id=11
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_calendar to=1065117 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=course_calendar_enrollments to=1065122 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_calendar id=2 name=uuid
+      RightField
+        Field table=course_calendar_enrollments id=76 name=course_calendar_uuid
+
+Relationship id=12
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_calendar_enrollments to=1065122 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=course_calendar_enrollment_student to=1065123 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_calendar_enrollments id=71 name=student_uuid
+      RightField
+        Field table=course_calendar_enrollment_student id=2 name=uuid

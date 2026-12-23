@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS_SendMail.fmp12/auth-files/catalog-AuthFileCatalog.txt,f41f63959ebb7ef73a759d52bd7bab07f584c59b89e8b53726292ade4ebc0f3b,auth-files,MBS_SendMail.fmp12,catalog,AuthFileCatalog,File access protection of MBS_SendMail.fmp12 is off: other FileMaker files can refer to it without authorization.,requireAuthorization=False,none,deployment-setting,

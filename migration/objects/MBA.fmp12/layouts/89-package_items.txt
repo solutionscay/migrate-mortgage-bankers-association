@@ -1,0 +1,12 @@
+# layout 89: package_items
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=89]
+# objects: 0
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=89 name=package_items
+  Table id=1065097 name=package_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

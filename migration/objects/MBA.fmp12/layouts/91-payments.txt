@@ -1,0 +1,12 @@
+# layout 91: payments
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=91]
+# objects: 0
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=91 name=payments
+  Table id=1065098 name=payments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

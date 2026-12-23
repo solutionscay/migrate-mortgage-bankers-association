@@ -1,0 +1,19 @@
+# Reviewed findings of leak_scan.py (2026-12-22). None is real personal data.
+# Demo and test e-mail addresses. All are at the Spanish example domain "ejemplo.com",
+# which the scan does not know as an example domain.
+app/server/src/convention/registries.rs email
+app/server/src/db.rs email
+app/server/src/mail/mod.rs email
+app/server/src/school/registries.rs email
+app/server/src/school/routes/students_affiliates.rs email
+app/server/src/seed.rs email
+app/server/src/seed_school.rs email
+app/server/src/sys/jobs.rs email
+app/server/templates/mail/admin.html email
+app/server/tests/i2_people_plans.rs email
+app/server/tests/i3_students.rs email
+app/server/tests/i4_mail.rs email
+# Static design pages with the same demo addresses.
+design/*.html email
+# The web route of the user administration page, which the scan reads as a home folder.
+app/server/tests/auth.rs home-path

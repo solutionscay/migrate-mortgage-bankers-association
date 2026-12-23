@@ -1,0 +1,99 @@
+# layout 49: Carta Auspicio (ingles)
+# file: MBA.fmp12
+# folder: Auspiciadores
+# source: LayoutCatalog/Layout[@id=49]
+# objects: 15
+# theme: Classic
+# folder group: id=19 groupCollapsed=False includeInMenu=False
+
+Layout width=568 quickFind=True includeInMenu=False id=49 name="Carta Auspicio (ingles)"
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=8 LabelKey=0 bounds=256,44,686,509
+    Text flags=14 tableViewVisibility=0
+      | The Mortgage Bankers Association of Puerto Rico (MBA) will hold its 38th annual convention at the Ritz Carlton Hotel in San Juan, from June 7th to June 9th, 2012.
+      | 
+      | As beneficiaries of the mortgage industry in Puerto Rico, we must be grateful to the MBA which group the mortgage businesses to make rapid and fair representation at different forums in the island. As a primary concern, MBA is always looking for the wellbeing of the industry and the satisfaction of our customers and general public. This event brings together the mortgage industry leaders and their associates to discuss business issues as well as to interact and improve the business relationship and harmony needed to achieve the objectives of each entity.
+      | 
+      | Due to the frequent changes in the mortgage market, the MBA of Puerto Rico keeps stressing its efforts to promote and support educational activities during its annual convention. 
+      | 
+      | The convention program on Thursday, June 7th, includes a complete day of educational sessions covering important issues affecting the industry; on Friday, June 8th, from 9:00 a.m. to 12:00 n., representatives of the mortgage industry from the U.S. and local economists are going to be the speakers at the Business Forum. 
+      | 
+      | Following the Business Forum, the convention program will have a Business Lunch where the candidates to governors of Puerto Rico, will have the opportunity to present their election program related to the Mortgage Industry.
+      | 
+      | This year, at the Convention Dinner on Friday, June 8th, the MBA of P.R. will recognize the late Mr. <person-6>, one of the Pioneers of the Mortgage industry in Puerto Rico, for his trajectory and contribution to of community services..
+      | 
+      | In order to achieve our objectives, we need the support of our sponsors. For this occasion, we are recommending a Platinum sponsorship of <<sponsor::requested_amount>>. Thank you for your continuous support to the Mortgage Bankers Association of P.R.
+      | 
+      | Cordially,
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | <person-5>
+      | President
+      FieldList quickFind=False
+        Field table=sponsor id=2 name=requested_amount
+  Object type=Text key=9 LabelKey=0 bounds=88,44,106,156
+    Text: "16 de marzo de 2012"
+  Object type=Graphic key=10 LabelKey=0 bounds=0,67,54,117
+    GraphicObj pictFormat=27 mixColor=#0
+      Image name="MBA COLOR.png"
+  Object type=Text key=11 LabelKey=0 bounds=41,106,63,457
+    Text: "Mortgage Bankers Association of Puerto Rico"
+  Object type=Text key=12 LabelKey=0 bounds=678,149,721,404
+    Text
+      | “La Voz del Financiamiento Hipotecario de Puerto Rico”
+      | <postal-box>
+      | <postal-city>
+      | Tel. <phone>, Fax <fax>
+  Object type=Graphic key=13 LabelKey=0 bounds=633,44,678,191
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=14 LabelKey=0 bounds=150,44,256,349
+    Text flags=14 tableViewVisibility=0
+      | <<sponsor::contact_name>>
+      | <<sponsor::sponsor_name>>
+      | <<sponsor::address>>
+      | <<sponsor::city>> <<sponsor::state>>, <<sponsor::zip>>
+      | 
+      | 
+      | 
+      | <<sponsor::greeting>>
+      FieldList quickFind=False
+        Field table=sponsor id=9 name=contact_name
+        Field table=sponsor id=1 name=sponsor_name
+        Field table=sponsor id=5 name=address
+        Field table=sponsor id=11 name=city
+        Field table=sponsor id=13 name=state
+        Field table=sponsor id=12 name=zip
+        Field table=sponsor id=7 name=greeting
+  Object type=Field key=11 LabelKey=0 flags=128 bounds=18,0,32,120
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::sponsor_name#1
+  Object type=Field key=12 LabelKey=0 flags=128 bounds=18,120,32,195
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::requested_amount#2
+  Object type=Field key=13 LabelKey=0 flags=128 bounds=18,195,32,315
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::address#5
+  Object type=Field key=14 LabelKey=0 flags=128 bounds=18,315,32,435
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::greeting#7
+  Object type=Field key=15 LabelKey=0 flags=128 bounds=18,435,32,555
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::contact_name#9
+  Object type=Field key=16 LabelKey=0 flags=128 bounds=18,555,32,675
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::city#11
+  Object type=Field key=17 LabelKey=0 flags=128 bounds=18,675,32,795
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::zip#12
+  Object type=Field key=18 LabelKey=0 flags=128 bounds=18,795,32,915
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::state#13

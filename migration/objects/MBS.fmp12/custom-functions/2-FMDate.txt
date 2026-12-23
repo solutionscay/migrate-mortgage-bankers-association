@@ -1,0 +1,8 @@
+# custom function 2: FMDate
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=2]
+
+CustomFunction id=2 functionArity=1 visible=True parameters=@sql_date name=FMDate
+  Calculation:
+    | GetAsDate ( Middle ( @sql_date ; 6 ; 2 ) & "/" & Right ( @sql_date ; 2 ) & "/" & Left ( @sql_date ; 4 ) )
+    refs: fn:GetAsDate, fn:Middle, fn:Right, fn:Left

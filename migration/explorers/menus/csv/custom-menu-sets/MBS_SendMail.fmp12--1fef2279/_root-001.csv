@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,menus,installed_by,target,open_question
+MBS_SendMail.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt,7b81cf569dcf3585a0f9239486080e1ffdf4bd7f0f79ecc0b81f763e11d89124,custom-menu-sets,MBS_SendMail.fmp12,1,[Standard FileMaker Menus],"none (no menu list, FileMaker standard menus)",objects/MBS_SendMail.fmp12/file/0-options.txt,drop-candidate,

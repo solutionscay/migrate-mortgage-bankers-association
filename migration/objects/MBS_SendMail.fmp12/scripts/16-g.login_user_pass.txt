@@ -1,0 +1,31 @@
+# script 16: g.login ( user ; pass )
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=16]
+# steps: 3 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $sp; Value:Let ([
+        | 
+        | $sp = Get ( ScriptParameter ) ;
+        | 
+        | $user = GetValue  ( $sp ; 1 ) ;
+        | 
+        | $pass = GetValue ( $sp ; 2 )
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptParameter, fn:GetValue
+        Name: $sp
+   2    Re-Login [ Account Name: $user; Password: $pass; Current File ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+   3    Exit Script [ Result: Get ( LastError ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:LastError

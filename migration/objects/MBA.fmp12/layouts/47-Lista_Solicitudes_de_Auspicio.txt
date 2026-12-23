@@ -1,0 +1,74 @@
+# layout 47: Lista Solicitudes de Auspicio
+# file: MBA.fmp12
+# folder: Auspiciadores
+# source: LayoutCatalog/Layout[@id=47]
+# objects: 18
+# theme: Classic
+# folder group: id=19 groupCollapsed=False includeInMenu=False
+
+Layout width=609 quickFind=True includeInMenu=False id=47 name="Lista Solicitudes de Auspicio"
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=0,6,105,581
+    Text flags=10 tableViewVisibility=0
+      | Mortgage Bankers Association of PR
+      | <<events::name>>
+      | <<event_items::date_start>> - <<event_items::date_end>>
+      | Lista Solicitudes de Auspicio
+      FieldList quickFind=True
+        Field table=events id=12 name=name
+        Field table=event_items id=14 name=date_start
+        Field table=event_items id=15 name=date_end
+  Object type=Text key=2 LabelKey=0 bounds=195,6,211,581
+    Text flags=8 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=3 LabelKey=0 bounds=217,6,233,581
+    Text flags=10 tableViewVisibility=0: "{{CurrentDate}} • {{CurrentTime}} • {{UserName}}"
+      FieldList quickFind=False
+  Object type=Text key=4 LabelKey=0 bounds=111,6,124,97
+    Text flags=2: Auspiciadores:
+  Object type=Field key=5 LabelKey=4 bounds=131,6,150,220
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::sponsor_name#1
+  Object type=Text key=6 LabelKey=0 bounds=111,241,124,296
+    Text flags=2: Pedido
+  Object type=Field key=7 LabelKey=6 bounds=131,220,150,297
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::requested_amount#2
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=8 LabelKey=0 bounds=111,318,124,373
+    Text flags=2: Recibido
+  Object type=Field key=9 LabelKey=8 bounds=131,297,150,374
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::amount_received#3
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=10 LabelKey=0 bounds=111,395,124,450
+    Text flags=2: Prometido
+  Object type=Field key=11 LabelKey=10 bounds=131,373,150,450
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::promised#4
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=12 LabelKey=0 bounds=111,490,128,568
+    Text flags=2: Teléfono
+  Object type=Field key=13 LabelKey=12 bounds=131,450,150,565
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::phone#6
+  Object type=Field key=15 LabelKey=0 bounds=169,297,188,374
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::total_recibido#15
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=16 LabelKey=0 bounds=169,373,188,450
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::total_prometido#16
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=17 LabelKey=0 bounds=169,120,185,218
+    Text flags=2: Totales:
+  Object type=Text key=18 LabelKey=0 bounds=169,6,183,152
+    Text flags=8 tableViewVisibility=0: "Total: <<total_sponsors>>"
+      FieldList quickFind=False
+        Field table=sponsor id=18 name=total_sponsors
+  Object type=Field key=19 LabelKey=0 bounds=170,219,189,296
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::total_pedido#23
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No

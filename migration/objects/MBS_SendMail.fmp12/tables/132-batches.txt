@@ -1,0 +1,305 @@
+# table 132: batches
+# file: MBS_SendMail.fmp12
+# source: BaseTableCatalog/BaseTable[@id=132]
+# fields: 22
+# records: 6
+
+Field id=1 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=contact_ids
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=TimeStamp fieldType=Normal name=timestamp
+  AutoEnter allowEditing=True value=CreationTimeStamp
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Text fieldType=Normal name=template_id
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | "4DE9775E-4399-4505-A76A-29A690671CE5"
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=subject
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=batches:
+      | templates::subject
+      refs: templates::subject#11
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name=body
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=batches:
+      | templates::html_template
+      refs: templates::html_template#12
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Text fieldType=Normal name=body_entry
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=TimeStamp fieldType=Normal name=sent_on
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Number fieldType=Normal name=is_sent
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Text fieldType=Normal name=status
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Draft
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Number fieldType=Normal name=count
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | If (
+      | 
+      | update_counts = 1 ; 
+      | 
+      | Let ([
+      | 
+      | x = batches::uuid 
+      | 
+      | ];
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT count ( uuid )
+      | 
+      | FROM emails
+      | 
+      | WHERE batch_id = '" & x & "'" ;
+      | 
+      | "" ; ""
+      | 
+      | )
+      | 
+      | )
+      | 
+      | ;
+      | 
+      | count
+      | 
+      | )
+      refs: fn:If, batches::update_counts#21, fn:Let, batches::uuid#1, fn:ExecuteSQL, batches::count#14
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Normal name=count_sent
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | If (
+      | 
+      | update_counts = 1 ; 
+      | 
+      | Let ([
+      | 
+      | x = batches::uuid 
+      | 
+      | ];
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT count ( uuid )
+      | 
+      | FROM emails
+      | 
+      | WHERE batch_id = '" & x & "'
+      | 
+      | AND sent = 1" ;
+      | 
+      | "" ; ""
+      | 
+      | )
+      | 
+      | )
+      | 
+      | ;
+      | 
+      | count
+      | 
+      | )
+      refs: fn:If, batches::update_counts#21, fn:Let, batches::uuid#1, fn:ExecuteSQL, batches::count#14
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Normal name=count_errors
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | If (
+      | 
+      | update_counts = 1 ; 
+      | 
+      | Let ([
+      | 
+      | x = batches::uuid 
+      | 
+      | ];
+      | 
+      | ExecuteSQL (
+      | 
+      | "SELECT count ( uuid )
+      | 
+      | FROM emails
+      | 
+      | WHERE batch_id = '" & x & "'
+      | 
+      | AND error = 1" ;
+      | 
+      | "" ; ""
+      | 
+      | )
+      | 
+      | )
+      | 
+      | ;
+      | 
+      | count
+      | 
+      | )
+      refs: fn:If, batches::update_counts#21, fn:Let, batches::uuid#1, fn:ExecuteSQL, batches::count#14
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Date fieldType=Normal name=date
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Number fieldType=Normal name=serial
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=50 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Number fieldType=Calculated name=constant1
+  Calculation table=batches:
+    | 1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Normal name=update_counts
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Normal name=sent_display
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | 
+      | 
+      | Let ([
+      | 
+      | b = batches::count_sent ;
+      | 
+      | y = If ( b = 1 ; "enviado" ; "enviados" ) ;
+      | 
+      | c = batches::count_errors ;
+      | 
+      | z = If ( c = 1 ; "error" ; "errores" ) 
+      | 
+      | ];
+      | 
+      | 
+      | If ( b > 0 ;  b & " " & y & If ( c > 0 ; " " & c & " " & z ; "" ) ; "Nuevo" )
+      | 
+      | )
+      | 
+      | 
+      | 
+      | /*Let ([
+      | 
+      | a = batches::count ;
+      | 
+      | x = If ( a = 1 ; "paciente" ; "pacientes" ) ;
+      | 
+      | b = batches::count_sent ;
+      | 
+      | y = If ( b = 1 ; "enviado" ; "enviados" ) ;
+      | 
+      | c = batches::count_errors ;
+      | 
+      | z = If ( c = 1 ; "error" ; "errores" ) 
+      | 
+      | ];
+      | 
+      | 
+      | a & " " & x & " " & b & " " & y & If ( c > 0 ; " " & c & " " & z ; "" )
+      | 
+      | )*/
+      refs: fn:Let, batches::count_sent#16, fn:If, batches::count_errors#17
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name=title
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | "Sin título"
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Text fieldType=Normal name=from
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=batches:
+      | ExecuteSQL (
+      | 
+      | "SELECT email FROM profiles WHERE \"default\" = 1" ; "" ; ""
+      | 
+      | )
+      refs: fn:ExecuteSQL
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Binary fieldType=Normal name=attachment
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+    Remote type=Open relativeToPath="Files/Send Emails/" relativeTo=0
+      Location
+        Calculation table=batches:
+          | "batches/attachment/"
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=attachment_name
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

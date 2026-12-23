@@ -1,0 +1,54 @@
+# script 60: short_course_view_enrollments
+# file: MBS.fmp12
+# folder: short_courses
+# source: ScriptCatalog/Script[@id=60]
+# steps: 12 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=56 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    If [ short_course_calendar::enrollments = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: short_course_calendar::enrollments#17
+   2    Show Custom Dialog [ Title: "Ver Matrículas"; Message: "No hay matrículas para esta fecha."; Default Button: “OK”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+   3    Halt Script
+        DisableStepCollapsed state=False
+   4    End If
+        DisableStepCollapsed state=False
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   7    Set Variable [ $short_course_calendar_uuid; Value:short_course_calendar::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: short_course_calendar::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $short_course_calendar_uuid
+   8    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   9    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  10    Go to Layout [ “Lista de Matrículas de Cursos Cortos” (short_course_enrollments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=111 name="Lista de Matrículas de Cursos Cortos"
+  11    Set Field [ short_course_enrollments::short_course_calendar_uuid; $short_course_calendar_uuid ]
+        DisableStepCollapsed state=False
+        Field table=short_course_enrollments id=92 name=short_course_calendar_uuid
+  12    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

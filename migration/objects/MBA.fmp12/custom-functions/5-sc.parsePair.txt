@@ -1,0 +1,27 @@
+# custom function 5: sc.parsePair
+# file: MBA.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=5]
+
+CustomFunction id=5 functionArity=3 visible=True parameters=pair;value;separator name=sc.parsePair
+  Calculation:
+    | Let ([
+    |  
+    | 	lp = Length ( pair ) ;
+    | 	ls = Length ( separator ) ;
+    | 
+    | 	p1 = Position ( pair ; separator ; 1 ; 1 ) ;
+    | 
+    | 	v1 = Trim ( Left ( pair ; p1 - 1 ) );
+    | 	v2 = Trim ( Middle ( pair ; p1 + 1 ; lp - p1 ))
+    | 	
+    | 	];
+    | 
+    | Case (
+    | 	
+    | 	value = 1 ; v1 ;
+    | 	value = 2 ; v2 ;
+    | 	"error: value is missing, or set to 0 or greater than 2"
+    | 	)
+    | 
+    | )
+    refs: fn:Let, fn:Length, fn:Position, fn:Trim, fn:Left, fn:Middle, fn:Case

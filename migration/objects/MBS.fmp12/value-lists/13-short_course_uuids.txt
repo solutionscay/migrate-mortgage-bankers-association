@@ -1,0 +1,11 @@
+# value list 13: short_course_uuids
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=13]
+
+ValueList id=13 name=short_course_uuids
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=short_courses id=20 name=uuid
+  SecondaryField show=True sort=True
+    Field table=short_courses id=30 name=short_course
+  ShowRelated value=False

@@ -1,0 +1,17 @@
+# script 7: emails.previewTemplate
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=7]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Related Record [ From table: “templates”; Using layout: “Template Preview” (templates) ]
+        Option state=False
+        MatchAllRecords state=False
+        ShowInNewWindow state=False
+        DisableStepCollapsed state=False
+        Restore state=False
+        LayoutDestination value=SelectedLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=3606018
+        Table id=1065089 name=templates
+        Layout id=9 name="Template Preview"

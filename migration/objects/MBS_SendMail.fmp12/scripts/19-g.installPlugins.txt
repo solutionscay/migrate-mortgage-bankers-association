@@ -1,0 +1,59 @@
+# script 19: g.installPlugins
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=19]
+# steps: 17 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Allow User Abort [ Off ]
+        Set state=False
+        DisableStepCollapsed state=False
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    If [ PatternCount ( Get ( InstalledFMPlugins ) ; "360Works Email" ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:PatternCount, fn:Get, fn:InstalledFMPlugins
+   6    Exit Script [  ]
+        DisableStepCollapsed state=False
+   7    End If
+        DisableStepCollapsed state=False
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Go to Layout [ “globals” (globals) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=13 name=globals
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    If [ Get ( SystemPlatform ) = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:SystemPlatform
+  12    Install Plug-In File [ globals::plugin_mac ]
+        DisableStepCollapsed state=False
+        Field table=globals id=3 name=plugin_mac
+  13    Else If [ Get ( SystemPlatform ) -2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:SystemPlatform
+  14    Install Plug-In File [ globals::plugin_win ]
+        DisableStepCollapsed state=False
+        Field table=globals id=2 name=plugin_win
+  15    End If
+        DisableStepCollapsed state=False
+  16    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

@@ -1,0 +1,39 @@
+# script 64: seminar_add_date
+# file: MBS.fmp12
+# folder: seminars
+# source: ScriptCatalog/Script[@id=64]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=62 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $uuid; Value:seminars::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: seminars::uuid#20
+        Repetition
+          Calculation:
+            | 1
+        Name: $uuid
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Go to Layout [ “util.Seminar Calendar” (seminar_calendar) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=128 name="util.Seminar Calendar"
+   4    New Record/Request
+        DisableStepCollapsed state=False
+   5    Set Field [ seminar_calendar::seminar_uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=seminar_calendar id=14 name=seminar_uuid
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+   8    Go to Field [ seminar_calendar::date ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=seminar_calendar id=13 name=date

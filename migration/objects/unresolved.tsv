@@ -1,0 +1,61 @@
+path	tag	id	name	status
+MBA.fmp12/layouts/26-Lista_de_Convencionistas.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/28-Tabla_de_Convencionistas.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/98-Convencion_View.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/99-Convencion_Edit.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/30-Lista_de_Registro.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/31-Tabla_de_Registro.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/32-Planes_Activos.txt	Layout	15	Registro	folder
+MBA.fmp12/layouts/36-Detalle_de_Evento.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/37-Lista_de_Eventos.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/38-Tabla_de_Eventos.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/40-Planes.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/41-Lista_de_Planes.txt	Script	0	<unknown>	none
+MBA.fmp12/layouts/44-Tabla_de_Planes.txt	Script	0	<unknown>	none
+MBA.fmp12/scripts/37-registration_items_edit_attributes.txt	Field	0		none
+MBA.fmp12/scripts/37-registration_items_edit_attributes.txt	Field	0		none
+MBA.fmp12/scripts/37-registration_items_edit_attributes.txt	Field	0		none
+MBA.fmp12/scripts/77-print_labels_almuerzo-0.1.txt	Layout	0		none
+MBA.fmp12/scripts/77-print_labels_almuerzo-0.1.txt	StepText		<unknown>	marker
+MBA.fmp12/scripts/81-events.print_labels_botellas.txt	Field	0		none
+MBA.fmp12/scripts/81-events.print_labels_botellas.txt	Field	0		none
+MBA.fmp12/scripts/82-events.print_label_cajas.txt	Field	0		none
+MBA.fmp12/scripts/82-events.print_label_cajas.txt	Field	0		none
+MBA.fmp12/scripts/85-print_boletos_rifa_exhibidores.txt	Field	0		none
+MBA.fmp12/scripts/85-print_boletos_rifa_exhibidores.txt	Field	0		none
+MBS_SendMail.fmp12/scripts/9-g.pluginRegister.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/10-g.smtpConnect.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/12-g.smtpDisconnect.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS_SendMail.fmp12/scripts/8-email.send.txt	Calculation		<Function Missing>	marker
+MBS.fmp12/table-occurrences/1065089-MBS.txt	BaseTable	129		missing
+MBS.fmp12/scripts/30-sase.log_message.txt	Script	30		external
+MBS.fmp12/scripts/30-sase.log_message.txt	StepText		<unknown>	marker
+MBS.fmp12/scripts/77-enroll_year_bar_2.txt	Field	0		none
+MBS.fmp12/scripts/77-enroll_year_bar_2.txt	Field	0		none
+MBS.fmp12/scripts/78-enroll_matriculas_year_line_2.txt	Field	0		none
+MBS.fmp12/scripts/78-enroll_matriculas_year_line_2.txt	Field	0		none
+MBS.fmp12/scripts/95-students_graduate_history.txt	Field	0		none
+MBS.fmp12/scripts/95-students_graduate_history.txt	Field	0		none
+MBS.fmp12/scripts/95-students_graduate_history.txt	Layout	0		none
+MBS.fmp12/scripts/95-students_graduate_history.txt	StepText		<unknown>	marker
+MBS.fmp12/scripts/120-enroll_course_print_matricula_x_curso.txt	Layout	0		none
+MBS.fmp12/scripts/120-enroll_course_print_matricula_x_curso.txt	StepText		<unknown>	marker
+MBS.fmp12/scripts/125-enroll_matriculas_year_line.txt	Field	0		none
+MBS.fmp12/scripts/125-enroll_matriculas_year_line.txt	Field	0		none
+MBS.fmp12/scripts/169-enroll_matriculas_year_line_Copy.txt	Field	0		none
+MBS.fmp12/scripts/169-enroll_matriculas_year_line_Copy.txt	Field	0		none
+MBS.fmp12/scripts/144-graduates_total_cost_by_year_and_affiliate-0.1.txt	Field	0		none
+MBS.fmp12/scripts/144-graduates_total_cost_by_year_and_affiliate-0.1.txt	Field	0		none
+MBS.fmp12/scripts/145-graduates_total_students_by_year_and_affiliate-0.1.txt	Field	0		none
+MBS.fmp12/scripts/145-graduates_total_students_by_year_and_affiliate-0.1.txt	Field	0		none
+MBS.fmp12/scripts/148-sase.find_modified_courses_timestamp_-0.1.txt	Layout	0		none
+MBS.fmp12/scripts/148-sase.find_modified_courses_timestamp_-0.1.txt	StepText		<unknown>	marker

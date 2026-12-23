@@ -1,0 +1,12 @@
+# value list 11: registrationSelectEventItems
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=11]
+
+ValueList id=11 name=registrationSelectEventItems
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=registration_select_event_items id=1 name=uuid
+  SecondaryField show=True sort=True
+    Field table=registration_select_event_items id=28 name=event_typeNameDate
+  ShowRelated value=True
+    Table id=1065093 name=registration

@@ -1,0 +1,16 @@
+# script 6: batch.updateCounts
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=6]
+# steps: 2 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Field [ batches::update_counts; 1 ]
+        DisableStepCollapsed state=False
+        Field table=batches id=21 name=update_counts
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False

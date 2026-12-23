@@ -1,0 +1,26 @@
+# script 99: students_open_reporte_de_candidatos-0.1
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=99]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   2    Go to Layout [ “Reporte de Candidatos para Certificacion” (globals) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=68 name="Reporte de Candidatos para Certificacion"
+   3    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+   4    Show/Hide Toolbars
+        | [ Lock; Hide ]
+        IncludeEditRecordToolbar state=False
+        Lock state=True
+        DisableStepCollapsed state=False
+        ShowHide value=Hide

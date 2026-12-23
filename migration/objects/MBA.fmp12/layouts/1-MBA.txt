@@ -1,0 +1,10 @@
+# layout 1: MBA
+# file: MBA.fmp12
+# source: LayoutCatalog/Layout[@id=1]
+# objects: 0
+# theme: Enlightened
+
+Layout width=1024 quickFind=True includeInMenu=False id=1 name=MBA
+  Table id=1065089 name=MBA
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

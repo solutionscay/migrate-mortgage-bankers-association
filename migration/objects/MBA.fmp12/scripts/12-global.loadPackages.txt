@@ -1,0 +1,53 @@
+# script 12: global.loadPackages
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=12]
+# steps: 12 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $view; Value:Get ( LayoutViewState ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LayoutViewState
+        Repetition
+          Calculation:
+            | 1
+        Name: $view
+   2 // Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   3    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #Go to layout
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    If [ $view = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Layout [ “Planes” (packages) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=40 name=Planes
+   8    Else If [ $view = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Go to Layout [ “Lista de Planes” (packages) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=41 name="Lista de Planes"
+  10    Else If [ $view = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Go to Layout [ “Tabla de Planes” (packages) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=44 name="Tabla de Planes"
+  12    End If
+        DisableStepCollapsed state=False

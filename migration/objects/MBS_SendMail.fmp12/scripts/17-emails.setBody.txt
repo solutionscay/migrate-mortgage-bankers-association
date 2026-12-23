@@ -1,0 +1,17 @@
+# script 17: emails.setBody
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=17]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Field [ emails::body;  Substitute ( 
+        | 	batches::body ; 
+        | 	["<SCI_NAME>" ; emails::name] ;
+        | 	["<SCI_BODY>" ; GetAsCSS(batches::body_entry)] ;
+        | 	["<SCI_USER>" ; profiles::name];
+        | 	["<SCI_TITLE" ; profiles::title]
+        | 	) ]
+        DisableStepCollapsed state=False
+        refs: fn:Substitute, batches::body#11, emails::name#13, fn:GetAsCSS, batches::body_entry#25, profiles::name#2, profiles::title#3
+        Field table=emails id=4 name=body

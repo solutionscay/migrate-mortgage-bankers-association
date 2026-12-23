@@ -1,0 +1,33 @@
+# script 51: lista_matricula_ce_print
+# file: MBS.fmp12
+# folder: courses
+# source: ScriptCatalog/Script[@id=51]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=50 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    New Window [ Style: Document; Name: "Imprimir Lista de Matricual - Curso Especializado"; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+   2    Go to Layout [ “Lista de Matrículas CE - PRINT” (course_enrollments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=95 name="Lista de Matrículas CE - PRINT"
+   3    Sort Records [ Keep records in sorted order; Specified Sort Order: students::NOMBRE; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=students id=17 name=NOMBRE
+   4    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+   5    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

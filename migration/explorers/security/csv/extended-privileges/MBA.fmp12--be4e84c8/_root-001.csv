@@ -1,0 +1,9 @@
+source_id,source_hash,kind,file,id,name,channel,privilege_sets,target,open_question
+MBA.fmp12/extended-privileges/1-fmwebdirect.txt,bb8dde28e0d365f1088e206fc44de7b5be5bff5abbf20ca59973e6cc7823cb51,extended-privileges,MBA.fmp12,1,fmwebdirect,web,none,retire,
+MBA.fmp12/extended-privileges/2-fmxdbc.txt,93ac7b927f8b8e7d711e2152a59f9a34e1e911c0619f6d02c7ac9fb6812bb4d1,extended-privileges,MBA.fmp12,2,fmxdbc,odbc,none,retire,
+MBA.fmp12/extended-privileges/3-fmapp.txt,5f249a566fda65b3ef390afe4798e60ac44adfeca0eff5c0861d9754e81132be,extended-privileges,MBA.fmp12,3,fmapp,desktop,[Full Access],replace,"[Data Entry Only] does not hold fmapp in this file, so such an account could not open MBA.fmp12 over the network. No account of this file uses that set."
+MBA.fmp12/extended-privileges/4-fmreauthenticate10.txt,7486708eb8b6384344fa22895a7f34b31459b8779aa083b2e3c72953d1239bc1,extended-privileges,MBA.fmp12,4,fmreauthenticate10,session-rule,"[Full Access]
+[Data Entry Only]
+[Read-Only Access]",keep,"FileMaker counts the 10 minutes in sleep or in the background; the target ends a session after 10 minutes without a request (D-40, OD-08-04). Is that the wanted limit?"
+MBA.fmp12/extended-privileges/5-fmxml.txt,a7170c21783a44c0325e307cd6e02579180e8d48446fac388bc781a778ef2b05,extended-privileges,MBA.fmp12,5,fmxml,xml-api,none,retire,
+MBA.fmp12/extended-privileges/6-fmphp.txt,35b89b7a6e837a5959788da3e5387f7caf0b3498521c87f432da6186c7079ac5,extended-privileges,MBA.fmp12,6,fmphp,php-api,none,retire,

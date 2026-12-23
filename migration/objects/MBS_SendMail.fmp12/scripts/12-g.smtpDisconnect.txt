@@ -1,0 +1,13 @@
+# script 12: g.smtpDisconnect
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=12]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $x; Value:<Function Missing> ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $x

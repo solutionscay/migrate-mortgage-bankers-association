@@ -1,0 +1,42 @@
+# script 35: registration_add_payment
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=35]
+# steps: 9 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $registration_uuid; Value:registration::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: registration::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $registration_uuid
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Go to Layout [ “payments” (payments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=91 name=payments
+   5    New Record/Request
+        DisableStepCollapsed state=False
+   6    Set Field [ payments::registration_uuid; $registration_uuid ]
+        DisableStepCollapsed state=False
+        Field table=payments id=14 name=registration_uuid
+   7    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+   9    Go to Field [ payments::payment_type ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=payments id=12 name=payment_type

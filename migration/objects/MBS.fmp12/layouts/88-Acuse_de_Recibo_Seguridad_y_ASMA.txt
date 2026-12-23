@@ -1,0 +1,25 @@
+# layout 88: Acuse de Recibo Seguridad y ASMA
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=88]
+# objects: 2
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=88 name="Acuse de Recibo Seguridad y ASMA"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=153,43,619,524
+    Text flags=2
+      | ACUSE DE RECIBO
+      | 
+      | 
+      | Yo, _______________________________, estudiante de la MBS, certifico que he recibido una copia y he leído la “Política Sobre Estudiantes que Padecen Asma” y la “Política Sobre Prevención y Seguridad Escolar” de la Escuela de Banqueros Hipotecarios de Puerto Rico, Mortgage Bankers School.
+      | 
+      | 
+      | ______________________________              ___________________________
+      |  (Firma del estudiante)			  		 (Fecha)
+  Object type=Field key=2 LabelKey=0 bounds=0,158,68,416
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1

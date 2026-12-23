@@ -1,0 +1,17 @@
+# layout 66: Tabla de Profesores
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=66]
+# objects: 2
+# theme: Enlightened
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=66 name="Tabla de Profesores"
+  Table id=1065110 name=professors
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=72,24,89,59
+    Text: name
+  Object type=Field key=2 LabelKey=1 bounds=70,70,92,323
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: professors::name#1

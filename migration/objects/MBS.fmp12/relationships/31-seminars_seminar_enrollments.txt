@@ -1,0 +1,15 @@
+# relationship 31: seminars = seminar_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=31]
+
+Relationship id=31
+  LeftTable cascadeCreate=False cascadeDelete=False name=seminars to=1065093 base=MBS.fmp12/tables/133-seminars.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=seminar_enrollments to=1065098 base=MBS.fmp12/tables/138-enrollments_seminars.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=seminars id=20 name=uuid
+      RightField
+        Field table=seminar_enrollments id=72 name=seminar_uuid

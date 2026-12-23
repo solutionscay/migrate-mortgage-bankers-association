@@ -1,0 +1,12 @@
+# layout 120: util.Export Students
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=120]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=120 name="util.Export Students"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

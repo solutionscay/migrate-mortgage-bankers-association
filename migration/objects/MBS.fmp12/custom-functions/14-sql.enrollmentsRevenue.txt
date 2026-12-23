@@ -1,0 +1,59 @@
+# custom function 14: sql.enrollmentsRevenue
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=14]
+
+CustomFunction id=14 functionArity=3 visible=True parameters=this;type;calendar_uuid name=sql.enrollmentsRevenue
+  Calculation:
+    | /*Let ([
+    | 
+    | this = "course_enrollments" ;
+    | 
+    | calendar_uuid = course_enrollments::course_calendar_uuid ;
+    | 
+    | type  = "INDIVIDUAL" 
+    | 
+    | ];*/
+    | 
+    | 
+    | ExecuteSQL (
+    | 
+    | 		"SELECT sum ( \"PAGO\" )
+    | 
+    | 		FROM " & this & " 
+    | 
+    | 		WHERE " &
+    | 
+    | 			If (
+    | 
+    | 				not IsEmpty ( type ) ; 
+    | 
+    | 				"\"COSTEADO POR\" ='" & type & "'" ;
+    | 
+    | 				"\"uuid\" IS NOT NULL" 
+    | 
+    | 			)
+    | 
+    | 		&
+    | 
+    | 			If ( 
+    | 
+    | 				not IsEmpty (calendar_uuid ) ; " AND " &
+    | 
+    | 					Case (
+    | 
+    | 						this = "course_enrollments" ; " course_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						this = "short_course_enrollments" ; " short_course_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						this = "seminar_course_enrollments" ; " seminar_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						""
+    | 
+    | 					)
+    | 
+    | 				; ""
+    | 
+    | 			)
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | //)
+    refs: fn:ExecuteSQL, fn:If, fn:not, fn:IsEmpty, fn:Case

@@ -1,0 +1,8 @@
+# value list 18: 1
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=18]
+
+ValueList id=18 name=1
+  Source value=Custom
+  CustomValues
+    Text: 1

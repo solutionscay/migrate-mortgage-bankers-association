@@ -1,0 +1,11 @@
+# custom menu 3: [Window]
+# file: MBS_SendMail.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=3]
+
+CustomMenu id=3 name=[Window]
+  Options previewMode=True findMode=True browseMode=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Window value=9

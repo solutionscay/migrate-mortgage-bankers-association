@@ -1,0 +1,53 @@
+# script 162: students_print_record
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=162]
+# steps: 12 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Variable [ $uuid; Value:students::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: students::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $uuid
+   5    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Print Estudiante” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=172 name="Print Estudiante"
+   8    Set Field [ students::uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=students id=2 name=uuid
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+  12    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False

@@ -1,0 +1,164 @@
+# script 50: package_select_event
+# file: MBA.fmp12
+# folder: packages
+# source: ScriptCatalog/Script[@id=50]
+# steps: 40 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=47 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Allow User Abort [ Off ]
+        Set state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    If [ not IsValid ( packages::event_uuid ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not, fn:IsValid, packages::event_uuid#16
+   6    Show Custom Dialog [ Title: "Crear Plan"; Message: "Favor de seleccionar el evento."; Default Button: “OK”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+   7    Exit Script [  ]
+        DisableStepCollapsed state=False
+   8    End If
+        DisableStepCollapsed state=False
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Set Variable [ $package_uuid; Value:packages::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: packages::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $package_uuid
+  11    Set Variable [ $event_items; Value:ExecuteSQL (
+        | 
+        | "SELECT \"uuid\"
+        | 
+        | FROM event_items
+        | 
+        | WHERE event_uuid = '" & packages::event_uuid & "'
+        | 
+        | ORDER by \"order\" ASC" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ExecuteSQL, packages::event_uuid#16
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_items
+  12    Set Variable [ $count; Value:ValueCount ( $event_items ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    If [ $count = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Show Custom Dialog [ Title: "Crear Plan"; Message: "El Evento seleccionado no tiene detalles. Favor de configurar los detalles del Evento."; Default Button: “OK”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+  16    Exit Script [  ]
+        DisableStepCollapsed state=False
+  17    End If
+        DisableStepCollapsed state=False
+  18    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  20    Go to Layout [ “package_items” (package_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=89 name=package_items
+  21    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  23    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  24    Set Variable [ $uuid; Value:GetValue ( $event_items ; $counter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:GetValue
+        Repetition
+          Calculation:
+            | 1
+        Name: $uuid
+  25    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  26    Set Field [ package_items::package_uuid; $package_uuid ]
+        DisableStepCollapsed state=False
+        Field table=package_items id=12 name=package_uuid
+  27    Set Field [ package_items::event_item_uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=package_items id=13 name=event_item_uuid
+  28    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  29    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  30    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  31    New Record/Request
+        DisableStepCollapsed state=False
+  32    Set Field [ package_items::package_uuid; $package_uuid ]
+        DisableStepCollapsed state=False
+        Field table=package_items id=12 name=package_uuid
+  33    Set Field [ package_items::event_item_uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=package_items id=13 name=event_item_uuid
+  34    End If
+        DisableStepCollapsed state=False
+  35    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  36    Exit Loop If [ $counter  ≥ $count ]
+        DisableStepCollapsed state=False
+  37    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  38    End Loop
+        DisableStepCollapsed state=False
+  39    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  40    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

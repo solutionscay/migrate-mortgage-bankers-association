@@ -1,0 +1,13 @@
+# value list 7: tipo_de_pago
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=7]
+
+ValueList id=7 name=tipo_de_pago
+  Source value=Custom
+  CustomValues
+    Text
+      | VISA
+      | MC
+      | AMEX
+      | Efectivo
+      | Cheque

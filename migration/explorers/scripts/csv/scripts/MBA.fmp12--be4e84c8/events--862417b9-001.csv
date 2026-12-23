@@ -1,0 +1,9 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBA.fmp12/scripts/25-event_create_event_item.txt,c5a501776f3260147df0e9844880bd171eed5d9c8405ba6722353aae2debac77,scripts,MBA.fmp12,25,event_create_event_item,data-change,server-domain,tier2,"Creates an event item for the current event, returns to the original layout, selects the last portal row and puts the cursor in the item type.",events::uuid#1 (step 5),"new record: event_items (New Record/Request step 10)
+event_items::event_uuid#12 (step 11, new record)",none,"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",none,none
+MBA.fmp12/scripts/26-event_newRecord.txt,860d0756fe1bd41c13cde4a43ab9d1e92965fac8c377920b48f6822f6e6a91c6,scripts,MBA.fmp12,26,event_newRecord,data-change,server-domain,tier2,Goes to the Convencion layout and creates an empty event record. Auto-enter options fill its defaults.,none,new record: events (New Record/Request step 2),none,objects/MBA.fmp12/custom-menus/38-event.records.txt,none,none
+MBA.fmp12/scripts/28-event_view_registrations.txt,4c874fbaacb3b7a5c67736c8839bab8f50a8182c0e518d32b6b58366a8240707,scripts,MBA.fmp12,28,event_view_registrations,find-query,client-ui,tier3,"Finds the registrations of the current event and shows them on Lista de Registro in the same window. The check for an event with no registrations is disabled, so an empty result shows no message.","events::uuid#1 (step 7)
+registration::event_uuid#21 (find criterion step 11)",none,MBA.fmp12/scripts/4 (step 1),"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/98-Convencion_View.txt",none,none
+MBA.fmp12/scripts/29-New_Script.txt,99f886b51834813cbc5c85665fe5546116924a877c087ca1d2a29f961cec6a3d,scripts,MBA.fmp12,29,New Script,empty,drop-candidate,tier3,"Empty script with no steps. No effect to keep, so no effect owner.",none,none,none,none found,none,none

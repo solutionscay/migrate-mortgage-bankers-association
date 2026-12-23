@@ -1,0 +1,168 @@
+# table 130: emails
+# file: MBS_SendMail.fmp12
+# source: BaseTableCatalog/BaseTable[@id=130]
+# fields: 18
+# records: 72
+
+Field id=1 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=emails:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=template_id
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=emails:
+      | batches::template_id
+      refs: batches::template_id#5
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=batch_id
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Number fieldType=Normal name=contact_id
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Text fieldType=Normal name=name
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=emails:
+      | students::NOMBRE
+      refs: students::NOMBRE#17
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Text fieldType=Normal name=to
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=emails:
+      | Substitute (
+      | 
+      | TrimReturnsAndSpaces (
+      | 
+      | If ( not IsEmpty ( students::email_work ) ; students::email_work ; "" ) & "¶" & If ( not IsEmpty ( students::EMAIL ) ; students::EMAIL ; "" ) 
+      | 
+      | ) ;
+      | 
+      | "¶" ; ", "
+      | 
+      | )
+      refs: fn:Substitute, cf:TrimReturnsAndSpaces, fn:If, fn:not, fn:IsEmpty, students::email_work#26, students::EMAIL#15
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Text fieldType=Calculated name=from
+  Calculation table=emails:
+    | batches::from
+    refs: batches::from#24
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Normal name=bcc
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=cc
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Text fieldType=Calculated name=subject
+  Calculation table=emails:
+    | batches::title
+    refs: batches::title#23
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Calculated name=body
+  Calculation table=emails:
+    |  Substitute ( 
+    | 	batches::body ; 
+    | 	["<SCI_NAME>" ; emails::name] ;
+    | 	["<SCI_BODY>" ; GetAsCSS(batches::body_entry)] ;
+    | 	["<SCI_USER>" ; profiles::name];
+    | 	["<SCI_TITLE>" ; profiles::title]
+    | 	)
+    refs: fn:Substitute, batches::body#11, emails::name#13, fn:GetAsCSS, batches::body_entry#25, profiles::name#2, profiles::title#3
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Number fieldType=Normal name=sent
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=TimeStamp fieldType=Normal name=sent_on
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=TimeStamp fieldType=Normal name=created_on
+  AutoEnter allowEditing=True value=CreationTimeStamp
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Normal name=error
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Text fieldType=Normal name=error_log
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=status
+  AutoEnter allowEditing=True overwriteExistingValue=True alwaysEvaluate=True constant=False calculation=True
+    (inactive) ConstantData: Draft
+    Calculation table=emails:
+      | Case (
+      | 
+      | sent = 1 ; "Sent" ;
+      | 
+      | error = 1 ; "Error" ;
+      | 
+      | "Draft"
+      | 
+      | )
+      refs: fn:Case, emails::sent#9, emails::error#17
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Text fieldType=Normal name=status_display
+  AutoEnter allowEditing=True overwriteExistingValue=True alwaysEvaluate=True calculation=True
+    Calculation table=emails:
+      | Case (
+      | 
+      | sent = 1 ; "Enviado en " & sent_on ;
+      | 
+      | error = 1 ; GetValue ( error_log ; 1 ) ;
+      | 
+      | ""
+      | 
+      | )
+      refs: fn:Case, emails::sent#9, emails::sent_on#10, emails::error#17, fn:GetValue, emails::error_log#18
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

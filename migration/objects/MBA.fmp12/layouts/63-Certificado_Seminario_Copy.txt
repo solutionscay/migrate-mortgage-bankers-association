@@ -1,0 +1,32 @@
+# layout 63: Certificado Seminario Copy
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=63]
+# objects: 7
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=63 name="Certificado Seminario Copy"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Graphic key=1 LabelKey=0 bounds=21,19,554,731
+    GraphicObj pictFormat=31 mixColor=#0
+  Object type=Rect key=2 LabelKey=0 bounds=242,113,292,618
+  Object type=Text key=3 LabelKey=0 bounds=463,256,516,466
+    Text
+      | <person-1>
+      | Directora Ejecutiva
+  Object type=Text key=4 LabelKey=0 bounds=322,111,450,621
+    Text flags=2: "Ha completado 6 horas crédito del                                           "Seminario sobre Una Nueva Industria Hipotecaria", ofrecido por la Mortgage Bankers Association of Puerto Rico,                             el jueves, 7 de junio de 2012, en San Juan, Puerto Rico."
+  Object type=Field key=5 LabelKey=0 bounds=249,113,300,618
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Graphic key=6 LabelKey=0 bounds=410,240,464,482
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=7 LabelKey=0 bounds=147,197,232,599
+    Text flags=2
+      | Mortgage Bankers Association of Puerto Rico
+      |                      
+      |                       certifica que

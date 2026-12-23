@@ -1,0 +1,11 @@
+# value list 19: affiliates_membresia
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=19]
+
+ValueList id=19 name=affiliates_membresia
+  Source value=Custom
+  CustomValues
+    Text
+      | REGULAR
+      | ASOCIADO
+      | CORRESPONSAL

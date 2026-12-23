@@ -1,0 +1,85 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBA.fmp12/scripts/2-Re-Login.txt,2f47ec0415342dea97c20d9dd9a9f50b63c9d5f8b55b9c4b0b61560afe34cd34,scripts,MBA.fmp12,2,Re-Login,security,client-ui,tier3,Shows the FileMaker sign-in dialog so that another account can sign in to this file.,none,"account: Re-Login (step 1, entered in the dialog)",none,none found (in Scripts menu),none,none
+MBA.fmp12/scripts/3-global_start.txt,42ae08ec6aaacb91b69d3e7029bbbc1d0732b574e29977a27c200699398c4e4f,scripts,MBA.fmp12,3,global_start,session-setup,client-ui,tier3,Runs when the file opens: goes to the convention (events) form and fits the window.,none,none,none,objects/MBA.fmp12/file/0-options.txt,none,none
+MBA.fmp12/scripts/4-global_script_header.txt,9ace242ca158bb655eda5d3dcc4a1aac0366cb18d88b358edcefedf6efa7b975,scripts,MBA.fmp12,4,global_script_header,utility,client-ui,tier3,Common header that other scripts call first: turns error capture on and user abort off for the rest of the run.,none,none,none,"objects/MBA.fmp12/scripts/28-event_view_registrations.txt
+objects/MBA.fmp12/scripts/37-registration_items_edit_attributes.txt
+objects/MBA.fmp12/scripts/38-registration_update_guests.txt
+objects/MBA.fmp12/scripts/59-registrations.print_Registro_de_Convencionista.txt
+objects/MBA.fmp12/scripts/60-events.print_Registro_Individuos.txt
+objects/MBA.fmp12/scripts/61-events.print_Registro_Afiliados.txt
+objects/MBA.fmp12/scripts/62-registrations.print_Lista_de_Convencionistas.txt
+objects/MBA.fmp12/scripts/63-convencionistas.print_Lista_de_Convencionistas.txt
+objects/MBA.fmp12/scripts/64-registrations.print_Lista_de_Facturacion.txt
+objects/MBA.fmp12/scripts/65-eventItems.print_List_de_Facturacion.txt
+objects/MBA.fmp12/scripts/66-events.print_Carta_de_Confirmacion.txt
+objects/MBA.fmp12/scripts/67-print_registro_asistencia.txt
+objects/MBA.fmp12/scripts/68-print_registro_puerta.txt
+objects/MBA.fmp12/scripts/69-print_certificado_seminario.txt
+objects/MBA.fmp12/scripts/71-registrations.print_Name_Badge_p-_only_for_hotel.txt
+objects/MBA.fmp12/scripts/72-print_acompanante_badge.txt
+objects/MBA.fmp12/scripts/74-print_labels_de_mesa.txt
+objects/MBA.fmp12/scripts/75-print_reporte_de_mesa.txt
+objects/MBA.fmp12/scripts/76-print_labels_cena-0.1.txt
+objects/MBA.fmp12/scripts/77-print_labels_almuerzo-0.1.txt
+objects/MBA.fmp12/scripts/79-events.print_label_paquete_convencion.txt
+objects/MBA.fmp12/scripts/80-events.print_labels_sobres.txt
+objects/MBA.fmp12/scripts/81-events.print_labels_botellas.txt
+objects/MBA.fmp12/scripts/82-events.print_label_cajas.txt
+objects/MBA.fmp12/scripts/84-print_boletos_convencion.txt
+objects/MBA.fmp12/scripts/85-print_boletos_rifa_exhibidores.txt
+objects/MBA.fmp12/scripts/94-events.facturacion_por_plan.txt",none,none
+MBA.fmp12/scripts/5-global_center_window_caller.txt,e8f8d61939d8f7fde257fa21f6c632f2b125917179c1085a785e22f419b15999,scripts,MBA.fmp12,5,global_center_window_caller,utility,drop-candidate,tier3,Stores the position and size of the current window in four $$window variables. Would be client-ui.,none,none,none,none found,none,"Nothing calls it, and no other MBA script reads the variables except script 6, which clears them."
+MBA.fmp12/scripts/6-global_center_window_destroyer.txt,1e31772682b18eb9fdc84cb5d821f6be03fa33e606e1577d50aa155cf6d52a85,scripts,MBA.fmp12,6,global_center_window_destroyer,utility,drop-candidate,tier3,Clears the four $$window variables that script 5 sets. Would be client-ui.,none,none,none,none found,none,Nothing calls it.
+MBA.fmp12/scripts/8-global.navigation_module.txt,cb06ab389e3f300f6813054b7ef3c2ee54fd138a97940a63330446cd61832556,scripts,MBA.fmp12,8,global.navigation ( module ),navigation,client-ui,tier3,"Router for the navigation bar: takes the module name (people, events, packages or registrations) from the parameter and runs the load script of that module. Any other value does nothing.",none,none,"MBA.fmp12/scripts/9 (step 4)
+MBA.fmp12/scripts/11 (step 9)
+MBA.fmp12/scripts/12 (step 14)
+MBA.fmp12/scripts/10 (step 19)","objects/MBA.fmp12/layouts/25-Convencionista.txt
+objects/MBA.fmp12/layouts/26-Lista_de_Convencionistas.txt
+objects/MBA.fmp12/layouts/28-Tabla_de_Convencionistas.txt
+objects/MBA.fmp12/layouts/29-Registro.txt
+objects/MBA.fmp12/layouts/30-Lista_de_Registro.txt
+objects/MBA.fmp12/layouts/31-Tabla_de_Registro.txt
+objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/37-Lista_de_Eventos.txt
+objects/MBA.fmp12/layouts/38-Tabla_de_Eventos.txt
+objects/MBA.fmp12/layouts/40-Planes.txt
+objects/MBA.fmp12/layouts/41-Lista_de_Planes.txt
+objects/MBA.fmp12/layouts/44-Tabla_de_Planes.txt
+objects/MBA.fmp12/layouts/98-Convencion_View.txt",none,none
+MBA.fmp12/scripts/9-global.loadPeople.txt,70c1b28b0e5144e708463f58a830c7ac423b4fa1a807837ea6b2c22522d749d6,scripts,MBA.fmp12,9,global.loadPeople,navigation,client-ui,tier3,"Goes to the people layout that matches the current view (form, list or table): Convencionista, Lista de Convencionistas or Tabla de Convencionistas.",none,none,none,objects/MBA.fmp12/scripts/8-global.navigation_module.txt,none,none
+MBA.fmp12/scripts/10-global.loadRegistrations.txt,cd4cb53abff70b5e29820548061108237a090b22653c603ec000f3136c50de8e,scripts,MBA.fmp12,10,global.loadRegistrations,navigation,client-ui,tier3,"Goes to the registration layout that matches the current view (form, list or table): Registro, Lista de Registro or Tabla de Registro.",none,none,none,objects/MBA.fmp12/scripts/8-global.navigation_module.txt,none,none
+MBA.fmp12/scripts/11-global.loadEvents.txt,41d59539b577281878f59c3ad0d90ede6abdbde5485f1262cdffdd7040ffc9b1,scripts,MBA.fmp12,11,global.loadEvents,navigation,client-ui,tier3,"Goes to the event layout that matches the current view (form, list or table): Convencion, Lista de Eventos or Tabla de Eventos.",none,none,none,objects/MBA.fmp12/scripts/8-global.navigation_module.txt,none,none
+MBA.fmp12/scripts/12-global.loadPackages.txt,ad7097b70147fd20f50bae571a5abdc2e827b2d4bddbf01c8e95a2b8aabf39bd,scripts,MBA.fmp12,12,global.loadPackages,navigation,client-ui,tier3,"Goes to the plan layout that matches the current view (form, list or table): Planes, Lista de Planes or Tabla de Planes.",none,none,none,objects/MBA.fmp12/scripts/8-global.navigation_module.txt,none,none
+MBA.fmp12/scripts/13-event.deletePDF.txt,1235a3024a27339cb1f9aa023cfc25bed7c9c65d1ef3494a3ab5a5ed7a6391f6,scripts,MBA.fmp12,13,event.deletePDF,data-change,server-domain,tier2,Removes the PDF attached to the current event.,none,"events::pdf#28 (step 1, current record, cleared)",none,none found,none,"Nothing calls it, and it does not ask for confirmation."
+MBA.fmp12/scripts/14-event.edit.txt,d89d77924d55fc6beba75333907e27dfb0159f484dbc6a65ca55804afb5f7958,scripts,MBA.fmp12,14,event.edit,navigation,client-ui,tier3,Opens the current event for editing: finds it by uuid on the Convencion Edit layout and fits the window.,"events::uuid#1 (step 4)
+events::uuid#1 (find criterion step 8)",none,none,objects/MBA.fmp12/layouts/98-Convencion_View.txt,none,none
+MBA.fmp12/scripts/15-event.save.txt,80910e2fc3abc1f8ad742af7ccf37b76bacd85b6298ee85eead34edf38674be9,scripts,MBA.fmp12,15,event.save,data-change,server-domain,tier1,"Save button of the event edit form. When the record is not open for editing, it recalculates the event totals from its registrations and items (payments, totals, guests, number of registrations, item prices), then shows the event on the view layout.","events::uuid#1 (steps 8, 9, 10, 11, 14)
+event_items::price#17 (step 12)
+events::uuid#1 (find criterion step 18)
+registration::payment_total (ExecuteSQL step 8)
+registration::total (ExecuteSQL step 9)
+registration::guests_count (ExecuteSQL step 10)
+registration::uuid (ExecuteSQL step 11)
+registration::event_uuid (ExecuteSQL steps 8, 9, 10, 11)","events::balance#27 (step 8, current record)
+events::total#25 (step 9, current record)
+events::count_guests#22 (step 10, current record)
+events::count_registrations#21 (step 11, current record)
+events::price#13 (step 12, current record)",none,objects/MBA.fmp12/layouts/99-Convencion_Edit.txt,"ExecuteSQL (step 8)
+ExecuteSQL (step 9)
+ExecuteSQL (step 10)
+ExecuteSQL (step 11)","When the record is open (unsaved edits), steps 4-5 exit before any total or navigation. All five target fields are fieldType=Calculated in objects/MBA.fmp12/tables/131-events.txt, and Set Field cannot change a calculated field. Step 8 puts the sum of payment_total in balance; the formula of balance sums registration.balance."
+MBA.fmp12/scripts/17-global_registerPackage_registration_id_package_id.txt,1f8f07c21b9fbe84a90c1304a0c330e853ec374200681bbe186f514636e78e01,scripts,MBA.fmp12,17,global_registerPackage ( registration_id ; package_id ),data-change,drop-candidate,tier1,"Meant to register a plan: takes a registration id and a plan id and creates one record per plan item, with the plan item, event item and price. It never uses the registration id. Would be server-domain.","package_details::uuid (ExecuteSQL steps 6, 16, 17)
+package_details::package_uuid (ExecuteSQL step 6)
+package_details::price (ExecuteSQL step 16)
+package_details::event_item_uuid (ExecuteSQL step 17)","registration: new record per plan item (New Record/Request step 19)
+registration_items::package_item_uuid#17 (step 20, related via registration_items)
+registration_items::event_item_uuid#12 (step 21, related via registration_items)
+registration_items::price#15 (step 22, related via registration_items)",none,none found,"ExecuteSQL (step 6)
+ExecuteSQL (step 16)
+ExecuteSQL (step 17)","Nothing calls it. Script 45 does this job. Step 22 writes $price, which is never set; the price read in step 16 is in $package_item_price. Steps 6, 16 and 17 query package_details, and no table occurrence in the objects has that name. $registration_id is read from the parameter and never used; step 19 creates a registration record on each pass."
+MBA.fmp12/scripts/18-global_registerEvent_registration_id_event_id.txt,8bd3016df5802f08970707dcc5b66975aba1179e89975e60e6ba7c947560e5b4,scripts,MBA.fmp12,18,global_registerEvent ( registration_id ; event_id ),data-change,drop-candidate,tier1,"Meant to register all items of an event: takes a registration id and an event id and creates one record per event item, with the item and its price. It never uses the registration id. Would be server-domain.","event_items::uuid (ExecuteSQL steps 6, 16)
+event_items::event_uuid (ExecuteSQL step 6)
+event_items::price (ExecuteSQL step 16)","registration: new record per event item (New Record/Request step 18)
+registration_items::event_item_uuid#12 (step 19, related via registration_items)
+registration_items::price#15 (step 20, related via registration_items)",none,none found,"ExecuteSQL (step 6)
+ExecuteSQL (step 16)",Nothing calls it. $registration_id is read from the parameter and never used; step 18 creates a registration record on each pass.

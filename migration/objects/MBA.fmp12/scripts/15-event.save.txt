@@ -1,0 +1,146 @@
+# script 15: event.save
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=15]
+# steps: 27 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Allow User Abort [ Off ]
+        Set state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    If [ Get ( RecordOpenState )   ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:RecordOpenState
+   5    Exit Script [  ]
+        DisableStepCollapsed state=False
+   6    End If
+        DisableStepCollapsed state=False
+   7    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Set Field [ events::balance; ExecuteSQL (
+        | 
+        | "SELECT SUM ( \"payment_total\" )
+        | 
+        | FROM registration
+        | 
+        | WHERE event_uuid ='" & events::uuid & "'" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        refs: fn:ExecuteSQL, events::uuid#1
+        Field table=events id=27 name=balance
+   9    Set Field [ events::total; ExecuteSQL (
+        | 
+        | "SELECT SUM ( \"total\" )
+        | 
+        | FROM registration
+        | 
+        | WHERE event_uuid ='" & events::uuid & "'" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        refs: fn:ExecuteSQL, events::uuid#1
+        Field table=events id=25 name=total
+  10    Set Field [ events::count_guests; 
+        | ExecuteSQL (
+        | 
+        | "SELECT SUM ( \"guests_count\" )
+        | 
+        | FROM registration
+        | 
+        | WHERE event_uuid ='" & events::uuid & "'" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        refs: fn:ExecuteSQL, events::uuid#1
+        Field table=events id=22 name=count_guests
+  11    Set Field [ events::count_registrations; ExecuteSQL (
+        | 
+        | "SELECT COUNT ( \"uuid\" )
+        | 
+        | FROM registration
+        | 
+        | WHERE event_uuid ='" & events::uuid & "'" ;
+        | 
+        | "" ; ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        refs: fn:ExecuteSQL, events::uuid#1
+        Field table=events id=21 name=count_registrations
+  12    Set Field [ events::price; Sum ( event_items::price ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Sum, event_items::price#17
+        Field table=events id=13 name=price
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Set Variable [ $event_id; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_id
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  17    Go to Layout [ “Convencion View” (events) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=98 name="Convencion View"
+  18    Set Field [ events::uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=events id=1 name=uuid
+  19    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  20    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    Set Variable [ $error; Value:Get ( LastError ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastError
+        Repetition
+          Calculation:
+            | 1
+        Name: $error
+  22    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  23    If [ $error  ≠  0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    Exit Script [  ]
+        DisableStepCollapsed state=False
+  25    End If
+        DisableStepCollapsed state=False
+  26    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  27    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

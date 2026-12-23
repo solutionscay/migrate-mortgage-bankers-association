@@ -1,0 +1,11 @@
+# custom menu 21: [Product Documentation]
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=21]
+
+CustomMenu id=21 name="[Product Documentation]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu value=198

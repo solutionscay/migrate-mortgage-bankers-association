@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBA.fmp12/auth-files/catalog-AuthFileCatalog.txt,06cc37ad5a6d000ccc6a069deffa475ef71a5fb10243c55868f947de74258c19,auth-files,MBA.fmp12,catalog,AuthFileCatalog,File access protection of MBA.fmp12 is off: other FileMaker files can refer to it without authorization.,requireAuthorization=False,none,deployment-setting,

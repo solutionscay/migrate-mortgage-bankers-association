@@ -1,0 +1,175 @@
+# script 128: enroll_course_import_registro_de_notas
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=128]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Import Records [ Target: “course_enrollments”; Method: Update; Character Set: “Mac Roman”; Field Mapping: Source field 1 match with course_enrollments::id(Do Auto-Enter); 
+        | Source field 3 import to course_enrollments::Examen; 
+        | Source field 4 import to course_enrollments::Primera; 
+        | Source field 5 import to course_enrollments::Segunda; 
+        | Source field 6 import to course_enrollments::Tercera; 
+        | Source field 7 import to course_enrollments::Cuarta; 
+        | Source field 8 import to course_enrollments::Quinta; 
+        | Source field 9 import to course_enrollments::Sexta; 
+        | Source field 10 import to course_enrollments::Septima; 
+        | Source field 11 import to course_enrollments::Octava; 
+        | Source field 12 import to course_enrollments::Promedio Asignaciones; 
+        | Source field 13 import to course_enrollments::Asistencia y Puntualidad; 
+        | Source field 14 import to course_enrollments::Promedio Final; 
+        | course_enrollments::TITULO(Do Auto-Enter); 
+        | course_enrollments::NOTA(Do Auto-Enter); 
+        | course_enrollments::FECHA MODIFICACION(Do Auto-Enter); 
+        | course_enrollments::STATUS(Do Auto-Enter); 
+        | course_enrollments::ID #:(Do Auto-Enter); 
+        | course_enrollments::INVOICE #:(Do Auto-Enter); 
+        | course_enrollments::uuid(Do Auto-Enter); 
+        | course_enrollments::log_date_created(Do Auto-Enter); 
+        | course_enrollments::log_time_created(Do Auto-Enter); 
+        | course_enrollments::log_created_by(Do Auto-Enter); 
+        | course_enrollments::log_date_modified(Do Auto-Enter); 
+        | course_enrollments::log_time_modified(Do Auto-Enter); 
+        | course_enrollments::log_modified_by(Do Auto-Enter); 
+        | course_enrollments::credits(Do Auto-Enter); 
+        | course_enrollments::hours(Do Auto-Enter); 
+        | course_enrollments::is_passed(Do Auto-Enter); 
+        | course_enrollments::applicable_certifications(Do Auto-Enter); 
+        | course_enrollments::applicable_certification_type(Do Auto-Enter); 
+        | course_enrollments::semester(Do Auto-Enter); 
+        | course_enrollments::sase_update(Do Auto-Enter); 
+        | course_enrollments::sase_operation_date(Do Auto-Enter); 
+        | course_enrollments::sase_operation_status(Do Auto-Enter); 
+        | course_enrollments::sase_course_free_days(Do Auto-Enter); 
+        | course_enrollments::sase_course_first_day_spanish(Do Auto-Enter); 
+        | course_enrollments::sase_course_second_day_spanish(Do Auto-Enter); 
+        | course_enrollments::sase_course(Do Auto-Enter); 
+        | course_enrollments::sase_course_year(Do Auto-Enter); 
+        | course_enrollments::sase_course_month(Do Auto-Enter); 
+        | course_enrollments::Puntuacion(Do Auto-Enter); 
+        | course_enrollments::CURSO(Do Auto-Enter); 
+        | course_enrollments::COSTO(Do Auto-Enter); 
+        | course_enrollments::BALANCE(Do Auto-Enter); 
+        | course_enrollments::FECHA RECIBIDO(Do Auto-Enter);  ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        Restore state=True
+        VerifySSLCertificates state=False
+        ImportOptions CharacterSet=Macintosh AddRemainingRecords=False KeepOriginalData=False PreserveContainer=False MatchFieldNames=False AutoEnter=True SplitRepetitions=False method=UpdateOnMatch
+        Table id=1065099 name=course_enrollments
+        TargetFields
+          Field FieldOptions=2 map=Match id=61 name=id
+          Field FieldOptions=0 map=DoNotImport id=1 name=NOMBRE
+          Field FieldOptions=0 map=Import id=113 name=Examen
+          Field FieldOptions=0 map=Import id=114 name=Primera
+          Field FieldOptions=0 map=Import id=115 name=Segunda
+          Field FieldOptions=0 map=Import id=116 name=Tercera
+          Field FieldOptions=0 map=Import id=117 name=Cuarta
+          Field FieldOptions=0 map=Import id=118 name=Quinta
+          Field FieldOptions=0 map=Import id=119 name=Sexta
+          Field FieldOptions=0 map=Import id=120 name=Septima
+          Field FieldOptions=0 map=Import id=121 name=Octava
+          Field FieldOptions=0 map=Import id=122 name="Promedio Asignaciones"
+          Field FieldOptions=0 map=Import id=123 name="Asistencia y Puntualidad"
+          Field FieldOptions=0 map=Import id=124 name="Promedio Final"
+          Field FieldOptions=0 map=DoNotImport id=15 name="Total Balance"
+          Field FieldOptions=2 map=DoNotImport id=16 name=TITULO
+          Field FieldOptions=0 map=DoNotImport id=17 name=FECHA
+          Field FieldOptions=0 map=DoNotImport id=18 name="Total Costo"
+          Field FieldOptions=0 map=DoNotImport id=19 name=COMENTARIOS
+          Field FieldOptions=0 map=DoNotImport id=20 name="Total Pago"
+          Field FieldOptions=0 map=DoNotImport id=8 name="COSTEADO POR"
+          Field FieldOptions=0 map=DoNotImport id=23 name=9/2
+          Field FieldOptions=0 map=DoNotImport id=24 name=9/7
+          Field FieldOptions=0 map=DoNotImport id=25 name=9/9
+          Field FieldOptions=0 map=DoNotImport id=26 name=9/14
+          Field FieldOptions=0 map=DoNotImport id=27 name=TARDANZAS
+          Field FieldOptions=2 map=DoNotImport id=28 name=NOTA
+          Field FieldOptions=0 map=DoNotImport id=29 name="Copia Curso"
+          Field FieldOptions=0 map=DoNotImport id=30 name="Residencial 2"
+          Field FieldOptions=0 map=DoNotImport id=31 name="Trabajo 2"
+          Field FieldOptions=2 map=DoNotImport id=32 name="FECHA MODIFICACION"
+          Field FieldOptions=0 map=DoNotImport id=33 name="Falta Requisito"
+          Field FieldOptions=2 map=DoNotImport id=35 name=STATUS
+          Field FieldOptions=0 map=DoNotImport id=36 name=SECCION
+          Field FieldOptions=0 map=DoNotImport id=37 name="Total por Sección"
+          Field FieldOptions=2 map=DoNotImport id=38 name="ID #:"
+          Field FieldOptions=2 map=DoNotImport id=39 name="INVOICE #:"
+          Field FieldOptions=0 map=DoNotImport id=40 name="Indicar Cambios"
+          Field FieldOptions=0 map=DoNotImport id=41 name=Honor
+          Field FieldOptions=0 map=DoNotImport id=42 name=Nomail
+          Field FieldOptions=0 map=DoNotImport id=43 name="Cursos anteriores tomados"
+          Field FieldOptions=0 map=DoNotImport id=44 name="Ck #"
+          Field FieldOptions=0 map=DoNotImport id=45 name="Fecha de Pago"
+          Field FieldOptions=0 map=DoNotImport id=46 name="Nota Ex. Diag."
+          Field FieldOptions=0 map=DoNotImport id=47 name=HONORES
+          Field FieldOptions=0 map=DoNotImport id=49 name=Fax
+          Field FieldOptions=0 map=DoNotImport id=50 name="Conf. Enviada"
+          Field FieldOptions=0 map=DoNotImport id=51 name=EMAIL
+          Field FieldOptions=0 map=DoNotImport id=52 name="Autorizado por:"
+          Field FieldOptions=0 map=DoNotImport id=54 name="Recibo Política S.S."
+          Field FieldOptions=0 map=DoNotImport id=55 name=Autoriza
+          Field FieldOptions=0 map=DoNotImport id=56 name="No Autoriza"
+          Field FieldOptions=0 map=DoNotImport id=5 name="TELEFONO R."
+          Field FieldOptions=0 map=DoNotImport id=58 name=TRIMESTRE
+          Field FieldOptions=0 map=DoNotImport id=59 name====keys===
+          Field FieldOptions=2 map=DoNotImport id=60 name=uuid
+          Field FieldOptions=0 map=DoNotImport id=6 name="TELEFONO T."
+          Field FieldOptions=0 map=DoNotImport id=62 name====log===
+          Field FieldOptions=2 map=DoNotImport id=63 name=log_date_created
+          Field FieldOptions=2 map=DoNotImport id=64 name=log_time_created
+          Field FieldOptions=2 map=DoNotImport id=65 name=log_created_by
+          Field FieldOptions=2 map=DoNotImport id=66 name=log_date_modified
+          Field FieldOptions=2 map=DoNotImport id=67 name=log_time_modified
+          Field FieldOptions=2 map=DoNotImport id=68 name=log_modified_by
+          Field FieldOptions=0 map=DoNotImport id=69 name====data===
+          Field FieldOptions=0 map=DoNotImport id=70 name====system===
+          Field FieldOptions=0 map=DoNotImport id=71 name=student_uuid
+          Field FieldOptions=0 map=DoNotImport id=72 name=course_uuid
+          Field FieldOptions=0 map=DoNotImport id=74 name=course_status
+          Field FieldOptions=0 map=DoNotImport id=75 name=expectations
+          Field FieldOptions=0 map=DoNotImport id=76 name=course_calendar_uuid
+          Field FieldOptions=0 map=DoNotImport id=77 name=constant1
+          Field FieldOptions=0 map=DoNotImport id=78 name=course_date
+          Field FieldOptions=2 map=DoNotImport id=79 name=credits
+          Field FieldOptions=2 map=DoNotImport id=80 name=hours
+          Field FieldOptions=2 map=DoNotImport id=82 name=is_passed
+          Field FieldOptions=0 map=DoNotImport id=83 name=required
+          Field FieldOptions=0 map=DoNotImport id=84 name=elective
+          Field FieldOptions=2 map=DoNotImport id=85 name=applicable_certifications
+          Field FieldOptions=2 map=DoNotImport id=86 name=applicable_certification_type
+          Field FieldOptions=0 map=DoNotImport id=88 name=count_records
+          Field FieldOptions=2 map=DoNotImport id=89 name=semester
+          Field FieldOptions=0 map=DoNotImport id=90 name=course_free_days
+          Field FieldOptions=0 map=DoNotImport id=91 name=course_first_day_spanish
+          Field FieldOptions=0 map=DoNotImport id=92 name=course_second_day_spanish
+          Field FieldOptions=0 map=DoNotImport id=2 name=COMPAÑIA
+          Field FieldOptions=0 map=DoNotImport id=3 name="DIR. RESIDENCIAL"
+          Field FieldOptions=0 map=DoNotImport id=4 name="DIR. TRABAJO"
+          Field FieldOptions=0 map=DoNotImport id=96 name=course
+          Field FieldOptions=0 map=DoNotImport id=97 name=course_year
+          Field FieldOptions=2 map=DoNotImport id=101 name=sase_update
+          Field FieldOptions=0 map=DoNotImport id=102 name====sase===
+          Field FieldOptions=2 map=DoNotImport id=103 name=sase_operation_date
+          Field FieldOptions=2 map=DoNotImport id=104 name=sase_operation_status
+          Field FieldOptions=2 map=DoNotImport id=105 name=sase_course_free_days
+          Field FieldOptions=2 map=DoNotImport id=106 name=sase_course_first_day_spanish
+          Field FieldOptions=2 map=DoNotImport id=107 name=sase_course_second_day_spanish
+          Field FieldOptions=2 map=DoNotImport id=108 name=sase_course
+          Field FieldOptions=2 map=DoNotImport id=109 name=sase_course_year
+          Field FieldOptions=2 map=DoNotImport id=111 name=sase_course_month
+          Field FieldOptions=0 map=DoNotImport id=112 name====notas===
+          Field FieldOptions=0 map=DoNotImport id=93 name="Primer Examen"
+          Field FieldOptions=0 map=DoNotImport id=94 name="Segundo Examen"
+          Field FieldOptions=0 map=DoNotImport id=95 name="Tercer Examen"
+          Field FieldOptions=0 map=DoNotImport id=22 name=AUSENCIAS
+          Field FieldOptions=2 map=DoNotImport id=57 name=Puntuacion
+          Field FieldOptions=0 map=DoNotImport id=7 name=S.S.
+          Field FieldOptions=2 map=DoNotImport id=9 name=CURSO
+          Field FieldOptions=2 map=DoNotImport id=10 name=COSTO
+          Field FieldOptions=2 map=DoNotImport id=11 name=BALANCE
+          Field FieldOptions=0 map=DoNotImport id=12 name=PAGO
+          Field FieldOptions=2 map=DoNotImport id=13 name="FECHA RECIBIDO"
+          Field FieldOptions=0 map=DoNotImport id=14 name="Total Matrícula"

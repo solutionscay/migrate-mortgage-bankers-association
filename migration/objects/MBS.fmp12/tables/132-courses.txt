@@ -1,0 +1,353 @@
+# table 132: courses
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=132]
+# fields: 33
+# records: 16
+
+Field id=1 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=courses:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=20 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name====system===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=student_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Text fieldType=Normal name=course
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name=course_description
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=course_requirements
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Normal name=cost_member
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Normal name=cost_individual
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Normal name=credits
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Normal name=hours
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name="===credit transcription==="
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Number fieldType=Normal name=quorom
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Number fieldType=Normal name=nmls_fee
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Text fieldType=Calculated name=transcript_grade
+  Calculation table=courses:
+    | GetValue (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT NOTA
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & courses::student_uuid & "'
+    | 
+    | AND course_uuid = '" & courses::uuid & "' 
+    | 
+    | ORDER BY \"id\" DESC
+    | 
+    | "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | ; 1
+    | 
+    | )
+    refs: fn:GetValue, fn:ExecuteSQL, courses::student_uuid#27, courses::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Number fieldType=Calculated name=transcript_credits
+  Calculation table=courses:
+    | GetValue (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT credits
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & courses::student_uuid & "'
+    | 
+    | AND course_uuid = '" & courses::uuid & "' 
+    | 
+    | ORDER BY \"id\" DESC
+    | 
+    | "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | ; 1
+    | 
+    | )
+    refs: fn:GetValue, fn:ExecuteSQL, courses::student_uuid#27, courses::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Number fieldType=Calculated name=transcript_hours
+  Calculation table=courses:
+    | GetValue (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT hours
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & courses::student_uuid & "'
+    | 
+    | AND course_uuid = '" & courses::uuid & "' 
+    | 
+    | ORDER BY \"id\" DESC
+    | 
+    | "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | ; 1
+    | 
+    | )
+    refs: fn:GetValue, fn:ExecuteSQL, courses::student_uuid#27, courses::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Calculated name=transcript_student_name
+  Calculation table=courses:
+    | 
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT NOMBRE
+    | 
+    | FROM students
+    | 
+    | WHERE \"uuid\" = '" & courses::student_uuid & "'"
+    | 
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Calculated name=transcript_semester
+  Calculation table=courses:
+    | ExecuteSQL (
+    | 
+    | "SELECT semester 
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & courses::student_uuid & "'
+    | 
+    | AND course_uuid = '" & courses::uuid & "' 
+    | 
+    | 
+    | "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27, courses::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Number fieldType=Calculated name=transcript_student_average
+  Calculation table=courses:
+    | ExecuteSQL (
+    | 
+    | "SELECT \"average_grade\"
+    | 
+    | FROM students
+    | 
+    | WHERE \"uuid\" = '" & courses::student_uuid & "'"
+    | 
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Text fieldType=Calculated name=transcript_student_credits
+  Calculation table=courses:
+    | ExecuteSQL (
+    | 
+    | "SELECT total_credits
+    | 
+    | FROM students
+    | 
+    | WHERE \"uuid\" = '" & courses::student_uuid & "'"
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Calculated name=transcript_student_id
+  Calculation table=courses:
+    | ExecuteSQL (
+    | 
+    | "SELECT student_id
+    | 
+    | FROM students
+    | 
+    | WHERE uuid = '" & courses::student_uuid & "'"
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Text fieldType=Calculated name=transcript_student_certifications
+  Calculation table=courses:
+    | ExecuteSQL (
+    | 
+    | "SELECT certifications_completed
+    | 
+    | FROM students
+    | 
+    | WHERE \"uuid\" = '" & courses::student_uuid & "'"
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, courses::student_uuid#27
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=39 dataType=Text fieldType=Calculated name=transcript_get_current_date
+  Calculation table=courses:
+    | solFM_fechaPalabras ( Get ( CurrentDate ) )
+    refs: cf:solFM_fechaPalabras, fn:Get, fn:CurrentDate
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

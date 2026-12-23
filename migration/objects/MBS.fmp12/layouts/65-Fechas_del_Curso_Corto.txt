@@ -1,0 +1,43 @@
+# layout 65: Fechas del Curso Corto
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=65]
+# objects: 8
+# theme: Sophisticated
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=490 quickFind=True includeInMenu=False id=65 name="Fechas del Curso Corto"
+  Table id=1065132 name=short_course_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=7,19,53,410
+    Text flags=10 tableViewVisibility=0 style=h2.white
+      | Fechas del Curso Curto
+      | <<short_courses::short_course>>
+      FieldList quickFind=True
+        Field table=short_courses id=30 name=short_course
+  Object type=Field key=2 LabelKey=0 bounds=106,20,259,124
+    FieldObj numOfReps=7 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_calendar::date#13 rep=1/15
+  Object type=Text key=3 LabelKey=0 bounds=88,20,105,57
+    Text: Fecha
+  Object type=Field key=4 LabelKey=0 bounds=106,123,259,279
+    FieldObj numOfReps=7 flags=32800 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_calendar::professor#23 rep=1/15
+      ValueList: Professors#16
+  Object type=Text key=5 LabelKey=0 bounds=88,123,105,172
+    Text: Profesor
+  Object type=Field key=6 LabelKey=0 bounds=106,278,259,410
+    FieldObj numOfReps=7 flags=32800 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_calendar::date_status#26 rep=1/15
+      ValueList: course_calendar_day_type#8
+  Object type=Text key=7 LabelKey=0 bounds=88,278,105,322
+    Text: Estatus
+  Object type=Button key=9 LabelKey=0 bounds=275,306,321,410
+    Text flags=2 style="Accent Button 1": Guardar
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=121 name="Close Window"
+        StepText: Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current

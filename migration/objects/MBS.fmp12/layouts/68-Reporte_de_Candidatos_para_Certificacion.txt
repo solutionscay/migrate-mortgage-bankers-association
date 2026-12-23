@@ -1,0 +1,38 @@
+# layout 68: Reporte de Candidatos para Certificacion
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=68]
+# objects: 8
+# theme: Sophisticated
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=68 name="Reporte de Candidatos para Certificacion"
+  Table id=1065105 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=25,19,57,574
+    Text: "Reporte de Candidatos para Certificación"
+  Object type=Field key=2 LabelKey=0 bounds=177,283,208,362
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::g_courses_left#5
+  Object type=Text key=3 LabelKey=0 bounds=184,68,201,269
+    Text: "Cantidad de cursos para certificación"
+  Object type=Button key=4 LabelKey=0 bounds=267,277,313,419
+    Text flags=2 style="Accent Button 1": Buscar
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “reports.STU.certificationCandidates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=92 name=reports.STU.certificationCandidates
+  Object type=Field key=5 LabelKey=0 bounds=177,495,208,596
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::g_date_range#3
+  Object type=Text key=6 LabelKey=0 bounds=184,393,201,482
+    Text: "Desde últ. clase"
+  Object type=Text key=7 LabelKey=0 bounds=100,74,117,156
+    Text: Certificaciones
+  Object type=Field key=8 LabelKey=7 bounds=124,74,142,621
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=4(radio-button-set) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::g_certification_uuids#6
+      ValueList: certifications#3

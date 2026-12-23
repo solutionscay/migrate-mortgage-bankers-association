@@ -1,0 +1,15 @@
+# relationship 14: package_items = packages
+# file: MBA.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=14]
+
+Relationship id=14
+  LeftTable cascadeCreate=False cascadeDelete=True name=package_items to=1065097 base=MBA.fmp12/tables/137-package_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=packages to=1065096 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=package_items id=12 name=package_uuid
+      RightField
+        Field table=packages id=1 name=uuid

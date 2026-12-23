@@ -1,0 +1,12 @@
+# layout 83: Matricula de Curso 0.2
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=83]
+# objects: 0
+# theme: Enlightened
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=83 name="Matricula de Curso 0.2"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=5 name=enroll_course
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

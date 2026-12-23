@@ -1,0 +1,1030 @@
+# table 139: enrollments_course
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=139]
+# fields: 113
+# records: 6449
+
+Field id=59 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=60 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=course_enrollments:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=61 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=5302 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=71 dataType=Text fieldType=Normal name=student_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=72 dataType=Text fieldType=Normal name=course_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=76 dataType=Text fieldType=Normal name=course_calendar_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=77 dataType=Number fieldType=Calculated name=constant1
+  Calculation table=course_enrollments:
+    | 1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=62 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=63 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=64 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=65 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=66 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=67 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=68 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=69 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Text fieldType=Normal name=9/14
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name=9/2
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Text fieldType=Normal name=9/7
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Text fieldType=Normal name=9/9
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Normal name=AUSENCIAS
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=COMENTARIOS
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=COMPAÑIA
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Normal name="Copia Curso"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Normal name="COSTEADO POR"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Number fieldType=Normal name=COSTO
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 or not IsEmpty ( course_calendar_uuid ) ;
+      | 
+      | If (
+      | students::is_affiliate = 1 ; get_course_date::cost_member ;
+      | get_course_date::cost_individual
+      | ) ;
+      | 
+      | COSTO
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:or, fn:not, fn:IsEmpty, course_enrollments::course_calendar_uuid#76, students::is_affiliate#63, get_course_date::cost_member#19, get_course_date::cost_individual#20, course_enrollments::COSTO#10
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Text fieldType=Normal name=CURSO
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | courses::course
+      refs: courses::course#13
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Text fieldType=Normal name="DIR. RESIDENCIAL"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name="DIR. TRABAJO"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Text fieldType=Normal name="Falta Requisito"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Date fieldType=Normal name=FECHA
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Date fieldType=Normal name="FECHA MODIFICACION"
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Date fieldType=Normal name="FECHA RECIBIDO"
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=1 dataType=Text fieldType=Calculated name=NOMBRE
+  Calculation table=course_enrollments:
+    | students::NOMBRE
+    refs: students::NOMBRE#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Number fieldType=Normal name=PAGO
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Normal name="Residencial 2"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=S.S.
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Number fieldType=Normal name=TARDANZAS
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Text fieldType=Normal name="TELEFONO R."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Text fieldType=Normal name="TELEFONO T."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Text fieldType=Normal name=TITULO
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Matrícula por Curso al
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Normal name="Trabajo 2"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Text fieldType=Normal name=SECCION
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Number fieldType=Normal name="ID #:"
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=5721 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+    NotEmpty value=True
+    Unique value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=39 dataType=Number fieldType=Normal name="INVOICE #:"
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=10010586 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Text fieldType=Normal name="Indicar Cambios"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Text fieldType=Normal name=Honor
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=42 dataType=Text fieldType=Normal name=Nomail
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Text fieldType=Normal name="Cursos anteriores tomados"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=Text fieldType=Normal name="Ck #"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Text fieldType=Normal name="Fecha de Pago"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Text fieldType=Normal name="Nota Ex. Diag."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=47 dataType=Text fieldType=Normal name=HONORES
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=49 dataType=Text fieldType=Normal name=Fax
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=50 dataType=Text fieldType=Normal name="Conf. Enviada"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=51 dataType=Text fieldType=Normal name=EMAIL
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=52 dataType=Text fieldType=Normal name="Autorizado por:"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=54 dataType=Text fieldType=Normal name="Recibo Política S.S."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=55 dataType=Text fieldType=Normal name=Autoriza
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=56 dataType=Text fieldType=Normal name="No Autoriza"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=57 dataType=Number fieldType=Normal name=Puntuacion
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | Promedio Final
+      refs: course_enrollments::Promedio Final#124
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+    Range to=100 from=0
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=58 dataType=Text fieldType=Normal name=TRIMESTRE
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=75 dataType=Text fieldType=Normal name=expectations
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=79 dataType=Number fieldType=Normal name=credits
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | courses::credits
+      refs: courses::credits#21
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=80 dataType=Number fieldType=Normal name=hours
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | courses::hours
+      refs: courses::hours#22
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=89 dataType=Text fieldType=Normal name=semester
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | get_course_date::semester_month
+      refs: get_course_date::semester_month#31
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=93 dataType=Number fieldType=Normal name="Primer Examen"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=94 dataType=Number fieldType=Normal name="Segundo Examen"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=95 dataType=Number fieldType=Normal name="Tercer Examen"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Normal name=STATUS
+  Comment: 20130305 <person-11>: rename to is_baja
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: ACTIVO
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=70 dataType=Text fieldType=Normal name====system===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Number fieldType=Normal name=BALANCE
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | COSTO - PAGO
+      refs: course_enrollments::COSTO#10, course_enrollments::PAGO#12
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Text fieldType=Normal name=NOTA
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | Case (
+      | 
+      | Puntuacion  ≥ 90;"A";
+      | Puntuacion  ≥  80; "B";
+      | Puntuacion  ≥ 70; "C";
+      | Puntuacion  ≥ 60; "D"; 
+      | "F"
+      | 
+      | )
+      refs: fn:Case, course_enrollments::Puntuacion#57
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=82 dataType=Number fieldType=Normal name=is_passed
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If (
+      | 
+      | Puntuacion > 69 ; 1 ; ""
+      | 
+      | )
+      refs: fn:If, course_enrollments::Puntuacion#57
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=83 dataType=Number fieldType=Normal name=required
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=84 dataType=Number fieldType=Normal name=elective
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=85 dataType=Text fieldType=Normal name=applicable_certifications
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | ExecuteSQL (
+      | 
+      | "SELECT \"certification_uuid\" 
+      | 
+      | FROM certification_requirements 
+      | 
+      | WHERE course_uuid = '"  & course_enrollments::course_uuid & "' 
+      | 
+      | AND required = 1 "
+      | 
+      | ; "" ; ""
+      | 
+      | )
+      refs: fn:ExecuteSQL, course_enrollments::course_uuid#72
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=86 dataType=Text fieldType=Normal name=applicable_certification_type
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | ExecuteSQL (
+      | 
+      | "SELECT \"type\" FROM certification_requirements WHERE course_uuid = '"  &course_enrollments::course_uuid & "'" ; "" ; ""
+      | 
+      | )
+      refs: fn:ExecuteSQL, course_enrollments::course_uuid#72
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=78 dataType=Date fieldType=Calculated name=course_date
+  Calculation table=course_enrollments:
+    | 
+    | 
+    | 	If (
+    | 
+    | 		// Fix for old records (not related to an operation)
+    | 		not IsEmpty ( course_enrollments::FECHA ) ; course_enrollments::FECHA ;
+    | 
+    | 		FMDate ( ExecuteSQL (
+    | 
+    | 			"SELECT \"date\" 
+    | 			FROM course_calendar 
+    | 			WHERE \"uuid\" = '" & course_enrollments::course_calendar_uuid & "'" 
+    | 
+    | 		; "" ; ""
+    | 
+    | 		) )
+    | 
+    | 	)
+    refs: fn:If, fn:not, fn:IsEmpty, course_enrollments::FECHA#17, cf:FMDate, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=74 dataType=Text fieldType=Calculated name=course_status
+  Calculation table=course_enrollments:
+    | 
+    | 	If (
+    | 
+    | 		// Fix for old records (not related to an operation)
+    | 		not IsEmpty ( FECHA ) ; "Completado" ;
+    | 
+    | 		ExecuteSQL (
+    | 
+    | 			"SELECT \"status\" 
+    | 			FROM course_calendar 
+    | 			WHERE \"uuid\" = '" & course_calendar_uuid & "'" 
+    | 
+    | 		; "" ; ""
+    | 
+    | 		) 
+    | 
+    | 	)
+    refs: fn:If, fn:not, fn:IsEmpty, course_enrollments::FECHA#17, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=90 dataType=Text fieldType=Calculated name=course_free_days
+  Calculation table=course_enrollments:
+    | Let ([
+    | 
+    | @free_days = ExecuteSQL ( 
+    | 
+    | "SELECT display_date
+    | 
+    | FROM calendar_course_dates
+    | 
+    | WHERE calendar_course_uuid ='" & course_enrollments::course_calendar_uuid & "'
+    | 
+    | AND
+    | 
+    | status = 'Día de Fiesta'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | ];
+    | 
+    | 
+    | 
+    | 
+    | If ( not IsEmpty ( @free_days ) ; " No habrá clases el " & fromListToSentence(@free_days) & "." ; "" )
+    | 
+    | 
+    | )
+    refs: fn:Let, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76, fn:If, fn:not, fn:IsEmpty, cf:fromListToSentence
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=91 dataType=Text fieldType=Calculated name=course_first_day_spanish
+  Calculation table=course_enrollments:
+    | solFM_fechaPalabras ( course_date )
+    refs: cf:solFM_fechaPalabras, course_enrollments::course_date#78
+  Comment: first day of class
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=92 dataType=Text fieldType=Calculated name=course_second_day_spanish
+  Calculation table=course_enrollments:
+    | // Second day of class
+    | 
+    | solFM_fechaPalabras ( 
+    | 
+    | 	FMDate (
+    | 
+    | 		GetValue ( 
+    | 
+    | 			ExecuteSQL (
+    | 
+    | 				"SELECT \"date\" 
+    | 
+    | 				FROM calendar_course_dates
+    | 				
+    | 				WHERE \"calendar_course_uuid\" ='" &  course_enrollments::course_calendar_uuid & "'
+    | 
+    | 				AND
+    | 
+    | 				status = 'Día de Clase'"
+    | 
+    | 			; "" ; ""
+    | 
+    | 			)
+    | 		
+    | 	;2	)
+    | 
+    | 	)	
+    | 
+    | )
+    refs: cf:solFM_fechaPalabras, cf:FMDate, fn:GetValue, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Comment: second day of class
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=96 dataType=Text fieldType=Calculated name=course
+  Calculation table=course_enrollments:
+    | courses::course
+    refs: courses::course#13
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=97 dataType=Number fieldType=Calculated name=course_year
+  Calculation table=course_enrollments:
+    | Year ( course_date )
+    refs: fn:Year, course_enrollments::course_date#78
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=88 dataType=Number fieldType=Summary name=count_records
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=60 name=uuid
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=15 dataType=Number fieldType=Summary name="Total Balance"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=11 name=BALANCE
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Summary name="Total Costo"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=10 name=COSTO
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=14 dataType=Number fieldType=Summary name="Total Matrícula"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=60 name=uuid
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=20 dataType=Number fieldType=Summary name="Total Pago"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=12 name=PAGO
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=37 dataType=Number fieldType=Summary name="Total por Sección"
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=36 name=SECCION
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=102 dataType=Text fieldType=Normal name====sase===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=101 dataType=Number fieldType=Normal name=sase_update
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=103 dataType=Date fieldType=Normal name=sase_operation_date
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 
+      | 
+      | 	If (
+      | 
+      | 		// Fix for old records (not related to an operation)
+      | 		not IsEmpty ( course_enrollments::FECHA ) ; course_enrollments::FECHA ;
+      | 
+      | 		FMDate ( ExecuteSQL (
+      | 
+      | 			"SELECT \"date\" 
+      | 			FROM course_calendar 
+      | 			WHERE \"uuid\" = '" & course_enrollments::course_calendar_uuid & "'" 
+      | 
+      | 		; "" ; ""
+      | 
+      | 		) )
+      | 
+      | 	)
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:not, fn:IsEmpty, course_enrollments::FECHA#17, cf:FMDate, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=104 dataType=Text fieldType=Normal name=sase_operation_status
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	If (
+      | 
+      | 		// Fix for old records (not related to an operation)
+      | 		not IsEmpty ( FECHA ) ; "Completado" ;
+      | 
+      | 		ExecuteSQL (
+      | 
+      | 			"SELECT \"status\" 
+      | 			FROM course_calendar 
+      | 			WHERE \"uuid\" = '" & course_calendar_uuid & "'" 
+      | 
+      | 		; "" ; ""
+      | 
+      | 		) 
+      | 
+      | 	)
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:not, fn:IsEmpty, course_enrollments::FECHA#17, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=105 dataType=Text fieldType=Normal name=sase_course_free_days
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	Let ([
+      | 
+      | 		@free_days = 
+      | 
+      | 		ExecuteSQL ( 
+      | 
+      | 			"SELECT display_date
+      | 
+      | 			FROM calendar_course_dates
+      | 
+      | 			WHERE calendar_course_uuid ='" & course_enrollments::course_calendar_uuid & "'
+      | 
+      | 			AND
+      | 
+      | 			status = 'Día de Fiesta'" ;
+      | 
+      | 			"" ; ""
+      | 
+      | 		)
+      | 
+      | 		];
+      | 
+      | 			If ( 
+      | 
+      | 				not IsEmpty ( @free_days ) ; 
+      | 
+      | 				" No habrá clases el " & fromListToSentence(@free_days) & "." 
+      | 
+      | 				; "" 
+      | 
+      | 			)
+      | 
+      | 	)
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:Let, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76, fn:not, fn:IsEmpty, cf:fromListToSentence
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=106 dataType=Text fieldType=Normal name=sase_course_first_day_spanish
+  Comment: first day of class
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	solFM_fechaPalabras ( sase_operation_date )
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, cf:solFM_fechaPalabras, course_enrollments::sase_operation_date#103
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=107 dataType=Text fieldType=Normal name=sase_course_second_day_spanish
+  Comment: second day of class
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | // Second day of class
+      | 
+      | 	solFM_fechaPalabras ( 
+      | 
+      | 		FMDate (
+      | 
+      | 			GetValue ( 
+      | 
+      | 				ExecuteSQL (
+      | 
+      | 					"SELECT \"date\" 
+      | 
+      | 					FROM calendar_course_dates
+      | 				
+      | 					WHERE \"calendar_course_uuid\" ='" &  course_enrollments::course_calendar_uuid & "'
+      | 
+      | 					AND
+      | 
+      | 					status = 'Día de Clase'"
+      | 
+      | 				; "" ; ""
+      | 
+      | 				)
+      | 		
+      | 			; 2	
+      | 
+      | 			)
+      | 
+      | 		)	
+      | 
+      | 	)
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, cf:solFM_fechaPalabras, cf:FMDate, fn:GetValue, fn:ExecuteSQL, course_enrollments::course_calendar_uuid#76
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=108 dataType=Text fieldType=Normal name=sase_course
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	courses::course
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, courses::course#13
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=109 dataType=Number fieldType=Normal name=sase_course_year
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	Year ( sase_operation_date )
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:Year, course_enrollments::sase_operation_date#103
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=111 dataType=Number fieldType=Normal name=sase_course_month
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_enrollments:
+      | If ( sase_update = 1 ;
+      | 
+      | 	Month ( sase_operation_date )
+      | 
+      | )
+      refs: fn:If, course_enrollments::sase_update#101, fn:Month, course_enrollments::sase_operation_date#103
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=112 dataType=Text fieldType=Normal name====notas===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=113 dataType=Number fieldType=Normal name=Examen
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=114 dataType=Number fieldType=Normal name=Primera
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=115 dataType=Number fieldType=Normal name=Segunda
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=116 dataType=Number fieldType=Normal name=Tercera
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=117 dataType=Number fieldType=Normal name=Cuarta
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=118 dataType=Number fieldType=Normal name=Quinta
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=119 dataType=Number fieldType=Normal name=Sexta
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=120 dataType=Number fieldType=Normal name=Septima
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=121 dataType=Number fieldType=Normal name=Octava
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=122 dataType=Number fieldType=Normal name="Promedio Asignaciones"
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=course_enrollments (inactive):
+      | ( Primera + Segunda + Tercera + Cuarta + Quinta + Sexta + Septima + Octava )  / 8
+      refs: course_enrollments::Primera#114, course_enrollments::Segunda#115, course_enrollments::Tercera#116, course_enrollments::Cuarta#117, course_enrollments::Quinta#118, course_enrollments::Sexta#119, course_enrollments::Septima#120, course_enrollments::Octava#121
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=123 dataType=Number fieldType=Normal name="Asistencia y Puntualidad"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=124 dataType=Number fieldType=Normal name="Promedio Final"
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=course_enrollments (inactive):
+      | ( Examen + Promedio Asignaciones + Asistencia y Puntualidad ) / 3
+      refs: course_enrollments::Examen#113, course_enrollments::Promedio Asignaciones#122, course_enrollments::Asistencia y Puntualidad#123
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

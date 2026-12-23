@@ -1,0 +1,27 @@
+# custom function 1: DifferenceValues
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=1]
+
+CustomFunction id=1 functionArity=2 visible=True parameters=ListA;ListB name=DifferenceValues
+  Calculation:
+    | If 
+    | ( 
+    | IsEmpty ( ListA & ListB ) 
+    | ; 
+    | "" 
+    | ; 
+    | 
+    | Let ( [ 
+    | Item = LeftValues ( ListA; 1 ); 
+    | CountItems = ValueCount(ListA); 
+    | newListA = RightValues(ListA; CountItems-1); 
+    | Valuecheck = FilterValues(ListB; Item); 
+    | Addvalue = If (IsEmpty(Valuecheck) ; Item  ; "") 
+    | ] 
+    | ; 
+    | Addvalue 
+    | & 
+    | If ( CountItems = 0; "" ; DifferenceValues(newListA; ListB) ) 
+    | ) 
+    | )
+    refs: fn:If, fn:IsEmpty, fn:Let, fn:LeftValues, fn:ValueCount, fn:RightValues, fn:FilterValues, cf:DifferenceValues

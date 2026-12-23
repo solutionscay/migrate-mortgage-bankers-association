@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS_SendMail.fmp12/base-directories/0-BaseDirectory.txt,e6ab3cab2d67eaff0a17cc048877b75060a7a3d85ecb1a066093f5cf08617370,base-directories,MBS_SendMail.fmp12,0,BaseDirectory,"Base folder for external container storage in MBS_SendMail.fmp12. Field batches::attachment stores its files there, under batches/attachment/ (open storage).",base directory id=0 -> Files/Send Emails/,objects/MBS_SendMail.fmp12/tables/132-batches.txt,container-storage,

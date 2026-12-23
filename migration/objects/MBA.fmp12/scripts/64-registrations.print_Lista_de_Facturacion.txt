@@ -1,0 +1,89 @@
+# script 64: registrations.print( Lista de Facturacion )
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=64]
+# steps: 19 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $event_uuid; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_uuid
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Lista de Facturacion” (registration_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=57 name="Lista de Facturacion"
+   8    Set Field [ registration::event_uuid; $event_uuid ]
+        DisableStepCollapsed state=False
+        Field table=registration id=21 name=event_uuid
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    If [ Get ( LastError )   ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  12    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  13    Exit Script [  ]
+        DisableStepCollapsed state=False
+  14    End If
+        DisableStepCollapsed state=False
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Sort Records [ Keep records in sorted order; Specified Sort Order: registration::registration_number; ascending
+        | registration_item_event_item::date_start; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=registration id=28 name=registration_number
+          Sort type=Ascending
+            PrimaryField
+              Field table=registration_item_event_item id=14 name=date_start
+  17    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=768 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=W_PM: (7428 bytes of printer settings, not shown)
+          PlatformData PlatformType=WMod: (29 bytes of printer settings, not shown)
+  18    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  19    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

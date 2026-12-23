@@ -1,0 +1,7 @@
+# custom function 15: squo
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=15]
+
+CustomFunction id=15 functionArity=1 visible=True parameters=x name=squo
+  Calculation:
+    | "'" & x & "'"

@@ -1,0 +1,58 @@
+# script 28: sase.updateCourseCalendarRecord
+# file: MBS.fmp12
+# folder: sase
+# source: ScriptCatalog/Script[@id=28]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=17 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Field [ course_calendar::sase_update; 1 ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar id=40 name=sase_update
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Commit Records [Skip data entry validation; No dialog]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $log = "updated course_calendar; " & x & " uuid: " & course_calendar::uuid ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "log: " & $log & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, course_calendar::uuid#2, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+   4    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+   5    Exit Script [ Result: $error ]
+        DisableStepCollapsed state=False

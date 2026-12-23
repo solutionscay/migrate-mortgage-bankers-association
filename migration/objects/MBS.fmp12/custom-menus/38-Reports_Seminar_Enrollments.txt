@@ -1,0 +1,150 @@
+# custom menu 38: Reports_Seminar_Enrollments
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=38]
+
+CustomMenu id=38 name=Reports_Seminar_Enrollments
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Reportes"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Hoja de Registro"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_seminar_print_registro” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=130 name=enroll_seminar_print_registro
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Hoja de Asistencia"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “seminar_print_hoja_de_asistencia” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=116 name=seminar_print_hoja_de_asistencia
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Matricula"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “lista_matricula_seminarios_print” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=63 name=lista_matricula_seminarios_print
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Matricula por Compañia"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_seminar_print_matricula_x_compania” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=133 name=enroll_seminar_print_matricula_x_compania
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Asistentes (Emails)"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_seminar_print_lista_de_asistentes” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=168 name=enroll_seminar_print_lista_de_asistentes
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Certificados"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_seminars_print_certificates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=132 name=enroll_seminars_print_certificates
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “seminar_enrollments_print_labels” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=88 name=seminar_enrollments_print_labels
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels NOMBRE"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “seminar_enrollments_print_labels NOMBRE” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=89 name="seminar_enrollments_print_labels NOMBRE"
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Reporte: Facturacion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_seminar_print_facturacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=131 name=enroll_seminar_print_facturacion

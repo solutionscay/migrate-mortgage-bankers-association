@@ -1,0 +1,36 @@
+# layout 126: utill.Course Enrollments
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=126]
+# objects: 8
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=126 name="utill.Course Enrollments"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=39 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::applicable_certifications#85
+  Object type=Field key=40 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::applicable_certification_type#86
+  Object type=Field key=45 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_uuid#72
+  Object type=Field key=50 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::COSTO#10
+  Object type=Field key=53 LabelKey=0 flags=8320 bounds=21,480,39,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::log_date_created#63
+  Object type=Field key=58 LabelKey=0 flags=8320 bounds=21,600,39,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_calendar_uuid#76
+  Object type=Field key=67 LabelKey=0 flags=8320 bounds=21,720,39,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::PAGO#12
+  Object type=Field key=80 LabelKey=0 flags=8320 bounds=21,840,39,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_status#74

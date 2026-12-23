@@ -1,0 +1,179 @@
+# table 151: stat_daily
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=151]
+# fields: 21
+# records: 1
+
+Field id=42 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=4 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=TimeStamp fieldType=Normal name=timestamp
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=stat_daily:
+      | Get ( CurrentHostTimestamp )
+      refs: fn:Get, fn:CurrentHostTimestamp
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Date fieldType=Normal name=date
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | GetAsDate ( timestamp )
+      refs: fn:GetAsDate, stat_daily::timestamp#3
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Time fieldType=Normal name=time
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | GetAsTime ( timestamp )
+      refs: fn:GetAsTime, stat_daily::timestamp#3
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Number fieldType=Normal name=year
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | Year ( date )
+      refs: fn:Year, stat_daily::date#11
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=Number fieldType=Normal name=month
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | Month ( date )
+      refs: fn:Month, stat_daily::date#11
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Number fieldType=Normal name====students===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Normal name=count_students_active
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( js_statDaily_butler ; "active_students" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Number fieldType=Normal name====courses===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Number fieldType=Normal name=count_course_enrollments_confirmado
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "course_enrollments_confirmado" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Normal name=count_course_enrollments_pendiente
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "course_enrollments_pendiente" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Text fieldType=Normal name====short_courses===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Number fieldType=Normal name=count_short_course_enrollments_confirmado
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "short_course_enrollments_confirmado" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Number fieldType=Normal name=count_short_course_enrollments_pendiente
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "short_course_enrollments_pendiente" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Text fieldType=Normal name====serminars===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Number fieldType=Normal name=count_seminar_enrollments_confirmado
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "seminar_enrollments_confirmado" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Number fieldType=Normal name=count_seminar_enrollments_pendiente
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | JSON.this ( stat_daily::js_statDaily_butler ; "seminar_enrollments_pendiente" )
+      refs: cf:JSON.this, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Text fieldType=Normal name====JS===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=48 dataType=Number fieldType=Normal name=sase_update
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=47 dataType=Text fieldType=Normal name=js_statDaily_butler
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=stat_daily:
+      | If (
+      | 
+      | sase_update = 1 ; object.dailyStat ( "object" ) ;
+      | 
+      | js_statDaily_butler
+      | 
+      | )
+      refs: fn:If, stat_daily::sase_update#48, cf:object.dailyStat, stat_daily::js_statDaily_butler#47
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

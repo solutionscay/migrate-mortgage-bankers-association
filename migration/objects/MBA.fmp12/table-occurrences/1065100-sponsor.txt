@@ -1,0 +1,20 @@
+# table occurrence 1065100: sponsor
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065100]
+# base table: MBA.fmp12/tables/140-sponsor.txt
+
+Table id=1065100 color=#787878 baseTableId=140 baseTable=sponsor name=sponsor
+
+relationships: 1
+
+Relationship id=21
+  LeftTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=sponsor to=1065100 base=MBA.fmp12/tables/140-sponsor.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=events id=1 name=uuid
+      RightField
+        Field table=sponsor id=17 name=event_key

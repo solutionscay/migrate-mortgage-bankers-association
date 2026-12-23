@@ -1,0 +1,25 @@
+# custom function 6: JSON.this
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=6]
+
+CustomFunction id=6 functionArity=2 visible=True parameters=object;this name=JSON.this
+  Calculation:
+    | Let (
+    | [
+    | 
+    | x = object.getGetPair ( object ; this ; json.code ( "next" ) ) ;
+    | 
+    | l = Length ( x ) ; 
+    | 
+    | p1 = Position ( x ; "'" ; 1 ; 1 ) ;
+    | 
+    | p2 = Position ( x ; "'" ; 1 ; 2 ) 
+    | 
+    | ];
+    | 
+    | 
+    | Middle ( x ; p1 +1 ; ( p2 -1 ) - p1 )
+    | 
+    | 
+    | )
+    refs: fn:Let, cf:object.getGetPair, cf:json.code, fn:Length, fn:Position, fn:Middle

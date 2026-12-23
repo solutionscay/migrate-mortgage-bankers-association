@@ -1,0 +1,80 @@
+# layout 85: Politica para utilizacion del SS
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=85]
+# objects: 2
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=85 name="Politica para utilizacion del SS"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=66,40,1462,521
+    Text flags=2
+      | POLÍTICA PARA UTILIZACIÓN DEL NÚMERO DE SEGURO SOCIAL
+      |  ESTUDIANTES DE LA MORTGAGE BANKERS SCHOOL
+      | 
+      | La Escuela de Banqueros Hipotecarios de Puerto Rico, en inglés, la Mortgage Bankers School, en adelante la MBS, reconoce y protege el derecho a la privacidad de los expedientes de sus estudiantes. Es la política de la MBS el no divulgar el número de Seguro Social del estudiante y la información que posee sobre el mismo en sus expedientes.
+      | 
+      | Procedimiento General:
+      | 
+      | 		1.  MBS mantendrá la información que contiene el número de Seguro Social y el 
+      | 		     expediente en forma segura y que no sea de fácil acceso.
+      | 		2.  MBS limitará el acceso a dicha información de parte de sus empleados.
+      | 		3.  Todo empleado que tenga acceso al número de Seguro Social de un estudiante y a su
+      | 		     expediente, guardará el mismo en confidencialidad.
+      | 		4.  Violación a estas normas será motivo de cesantía de empleo.
+      | 		5. Todo documento que contenga el número de Seguro Social y/o expediente del estudiante
+      | 		    y deba ser destruido, será triturado y desechado. Si por medios electrónicos se hará de
+      | 		    forma tal que no permita su posterior acceso.
+      | 		6. Sólo podrán tener acceso las personas que más abajo se mencionan como personal
+      | 		    autorizado. 
+      | 
+      | MBS solicitara el número de Seguro Social del estudiante y su expediente sólo se utilizará para asuntos internos sujeto a las siguientes reglas y condiciones:
+      | 
+      | 		1.  Publicar el número salvo los últimos cuatro dígitos del mismo y sólo cuando necesario;
+      | 		2.  Todos los documentos y expedientes de los alumnos están protegidos y guardados en
+      | 		     sitio seguro dentro de la MBS;
+      | 		3.  Sólo personal autorizado y debidamente adiestrado podrá acceder el número y sólo para
+      | 		     uso interno;
+      | 		4.  Cuando sea necesario la información del estudiante será triturada o de manera
+      | 		     electrónica que imposibilite su posterior acceso;
+      | 
+      | Por personal autorizado se refiere a los empleados y Director(a) Ejecutivo(a) de la Mortgage Bankers Association (MBA) y Junta de Directores de la MBS.  También incluye los auditores externos de la MBS y la MBA. Incluye además cualquier representación legal y/o gestión de cobro de dinero que la MBA/MBS contrate y que como parte de su representación deba ver el expediente del estudiante. 
+      | 
+      | 
+      | 
+      | 
+      | Los empleados, profesores y demás personal docente están obligados a recibir adiestramiento sobre esta política y procedimiento anualmente.
+      | 
+      | Al comienzo de cada trimestre la MBS solicitará por escrito una autorización del estudiante. No se podrá ofrecer información al estudiante o al patrono por teléfono o por cualquier otro medio electrónico sin que medie la autorización por escrito del estudiante. 
+      | 
+      | 		- Antes de dar cualquier información por teléfono sobre el estudiante, el empleado deberá 		cerciorarse de la siguiente forma;
+      | 
+      | 			*   Nombre completo del estudiante.
+      | 			*   Últimos cuatro dígitos de su Seguro Social.
+      | 			*   Fecha de nacimiento.
+      | 			*   Última dirección.
+      | 			*   Patrono informado.
+      | 
+      | La MBS sólo divulgará esta información bajo las siguientes condiciones:
+      | 
+      | 		1.  Permiso escrito del estudiante
+      | 		2.  Al personal debidamente autorizado en esta política.
+      | 		3.  A cualquier agencia del gobierno federal, estatal y/o municipal que esté debidamente
+      | 		     autorizada por ley.
+      | 		4.  Cuando medie una orden válida de cualquier tribunal o agencia federal, estatal y/o
+      | 		     municipal con facultad para emitir dicha orden.
+      | 		5. Cuando un patrono sea el que pague el curso del estudiante, la MBS le dará la
+      | 		    información sólo sobre la asistencia, nota y el curso al patrono. Cuando sea pagado por el
+      | 		    estudiante, la MBS sólo dará esa información al estudiante.
+      | 
+      | Los estudiantes de la MBS son profesionales de la industria hipotecaria y por la naturaleza de la escuela, la misma sólo acepta personas consideradas adultas bajo las leyes del Estado Libre Asociado de Puerto Rico. Todo estudiante recibirá copia de esta política además recibirá una declaración sobre la utilización de su número de Seguro Social y de su expediente. También, al momento de matricularse, el estudiante deberá firmar una autorización para divulgación de su número de Seguro Social y expediente. El no autorizar dicha divulgación no constituye una condición de matrícula, graduación, transcripción de créditos o prestación de servicios.
+      | 
+      | El (la) Director(a) Ejecutivo(a) de la MBA preparará un listado de los empleados que tienen acceso al número de Seguro Social y a los expedientes y el por qué tiene dichos accesos. Esto se añadirá como el Anejo A de esta política, una vez que la Junta de Directores de la MBS la haya aprobado.
+      | 
+      | Cualquier estudiante que entienda que sus derechos han sido violados deberá de hacer el correspondiente planteamiento al Director(a) Ejecutivo(a) de la MBA. Si el mismo no he contestado a los treinta (30) días calendarios, puede apelar a la Junta de Directores de la MBS para la acción final.
+  Object type=Field key=2 LabelKey=0 bounds=0,158,68,416
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1

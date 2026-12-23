@@ -1,0 +1,13 @@
+# value list 5: course_statuses
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=5]
+
+ValueList id=5 name=course_statuses
+  Source value=Custom
+  CustomValues
+    Text
+      | Pendiente
+      | Confirmado
+      | Completado
+      | -
+      | Cancelado

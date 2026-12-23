@@ -1,0 +1,107 @@
+# script 156: sase.reportLog-write-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=156]
+# steps: 16 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $sp = Get ( ScriptParameter ) ;
+        | 
+        | $id = GetValue ( $sp ; 1 ) ;
+        | 
+        | $name = GetValue ( $sp ; 2  ) ;
+        | 
+        | $property = GetValue ( $sp ; 3 ) ;
+        | 
+        | $text = GetValue ( $sp ; 4 ) 
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:LastError, fn:ScriptName, fn:ScriptParameter, fn:GetValue
+        Name: $vars
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Go to Layout [ “util.Stat Daily” (stat_daily) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=130 name="util.Stat Daily"
+   4    New Record/Request
+        DisableStepCollapsed state=False
+   5    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Commit Records [ Skip data entry validation; No dialog]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp )
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    If [ $error  = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  11    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Revert Record/Request
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+  13    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  14    End If
+        DisableStepCollapsed state=False
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Exit Script [ Result: $error ]
+        DisableStepCollapsed state=False

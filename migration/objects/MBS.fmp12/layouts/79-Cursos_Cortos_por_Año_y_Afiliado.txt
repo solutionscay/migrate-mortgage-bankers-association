@@ -1,0 +1,76 @@
+# layout 79: Cursos Cortos por Año y Afiliado
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=79]
+# objects: 17
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=79 name="Cursos Cortos por Año y Afiliado"
+  Table id=1065130 name=short_course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=35 LabelKey=0 bounds=11,0,42,511
+    Text flags=2
+      | Mortgage Bankers School of P.R.
+      | REPORTE DE cursos por año y afiliado
+  Object type=Text key=36 LabelKey=0 bounds=48,0,70,511
+    Text flags=10 tableViewVisibility=0: "<<count_records>> matriculas"
+      Display: number flags=2 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      FieldList quickFind=False
+        Field table=short_course_enrollments id=126 name=count_records
+  Object type=Field key=37 LabelKey=0 bounds=112,5,128,361
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::affiliate_display#70
+  Object type=Field key=38 LabelKey=0 bounds=165,413,185,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Cargo#87
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=39 LabelKey=0 bounds=112,413,128,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Cargo#87
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=40 LabelKey=0 bounds=168,104,190,361
+    Text flags=10 tableViewVisibility=0: "Total para el año <<course_year>>:"
+      FieldList quickFind=True
+        Field table=short_course_enrollments id=121 name=course_year
+  Object type=Field key=41 LabelKey=0 bounds=132,5,158,361
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::CURSO#124
+  Object type=Field key=42 LabelKey=0 bounds=132,413,147,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Cargo#87
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=43 LabelKey=0 bounds=78,5,109,278
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::course_year#121
+  Object type=Field key=44 LabelKey=0 bounds=210,413,236,509
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Cargo#87
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=45 LabelKey=0 bounds=214,223,236,354
+    Text flags=2: "Gran Total:"
+  Object type=Field key=46 LabelKey=0 bounds=165,361,185,413
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::count_records#126
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=47 LabelKey=0 bounds=112,361,128,413
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::count_records#126
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=48 LabelKey=0 bounds=132,361,147,413
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::count_records#126
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=49 LabelKey=0 bounds=210,354,236,413
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::count_records#126
+      Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=50 LabelKey=0 bounds=87,361,104,439
+    Text: "# de Matriculas"
+  Object type=Text key=51 LabelKey=0 bounds=244,145,283,367
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

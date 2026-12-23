@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/169-enroll_matriculas_year_line_Copy.txt,5b797458887a3d1f38abb4e4e622cb37b140192be86ba819860d7b90e6afa45f,scripts,MBS.fmp12,169,enroll_matriculas_year_line Copy,print-export,drop-candidate,tier1,"Copy of script 125 with the same steps: asks for a year and previews the enrollments per year chart. Counts only enrollments that have a course date and a course name, with STATUS activo or baja. Would be server-query.","globals::g_number#2 (step 20)
+course_enrollments::course_date#78 (find criterion step 17)
+course_enrollments::CURSO#9 (find criterion step 18)
+course_enrollments::STATUS#35 (find criterion step 19)
+course_enrollments::course_year#97 (find criterion step 20)
+course_enrollments::STATUS#35 (find criterion step 22)
+course_enrollments::constant1#77 (sort key step 31)
+course_enrollments::course_year#97 (sort key step 31)","globals::g_number#2 (step 4, global, cleared)
+globals::g_number#2 (Show Custom Dialog step 5, global)",MBS.fmp12/scripts/4 (step 1),none found,none,Same steps as objects/MBS.fmp12/scripts/125-enroll_matriculas_year_line.txt. Nothing calls it.

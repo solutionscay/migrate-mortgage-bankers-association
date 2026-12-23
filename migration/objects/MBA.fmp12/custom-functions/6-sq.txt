@@ -1,0 +1,8 @@
+# custom function 6: sq
+# file: MBA.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=6]
+
+CustomFunction id=6 functionArity=1 visible=True parameters=x name=sq
+  Calculation:
+    | "'" & Substitute (  x ; ["¶" ; "\n" ] )  & "'"
+    refs: fn:Substitute

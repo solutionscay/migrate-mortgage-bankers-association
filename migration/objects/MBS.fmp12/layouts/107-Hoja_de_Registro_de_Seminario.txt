@@ -1,0 +1,44 @@
+# layout 107: Hoja de Registro de Seminario
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=107]
+# objects: 13
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=107 name="Hoja de Registro de Seminario"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=164,3,179,191
+    Text flags=2: Nombre
+  Object type=Field key=2 LabelKey=0 bounds=200,0,235,194
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=3 LabelKey=0 bounds=266,0,291,691
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=4 LabelKey=0 bounds=103,0,132,691
+    Text flags=10 tableViewVisibility=0: "Seminario FORO: <<seminars::seminar>>"
+      FieldList quickFind=True
+        Field table=seminars id=30 name=seminar
+  Object type=Text key=5 LabelKey=0 bounds=84,0,100,691
+    Text flags=2: "Hoja de REGISTRO"
+  Object type=Text key=6 LabelKey=0 bounds=164,444,176,525
+    Text flags=2: Firma
+  Object type=Line key=7 LabelKey=0 flags=12288 bounds=230,444,230,684
+  Object type=Text key=8 LabelKey=0 bounds=164,194,176,275
+    Text flags=2: Compañía
+  Object type=Field key=9 LabelKey=0 bounds=200,194,235,442
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=10 LabelKey=0 bounds=243,93,256,212
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Reservaciones#75
+  Object type=Text key=11 LabelKey=0 bounds=244,30,259,91
+    Text flags=2: Total:
+  Object type=Graphic key=12 LabelKey=0 bounds=11,249,84,443
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="logo MBA (jpg) 2.jpg"
+  Object type=Text key=13 LabelKey=0 bounds=121,251,139,418
+    Text: "Martes, 25 de febrero de 2014"

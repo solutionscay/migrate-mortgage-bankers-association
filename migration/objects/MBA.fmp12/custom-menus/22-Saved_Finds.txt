@@ -1,0 +1,11 @@
+# custom menu 22: [Saved Finds]
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=22]
+
+CustomMenu id=22 name="[Saved Finds]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name="Saved Finds" value=199

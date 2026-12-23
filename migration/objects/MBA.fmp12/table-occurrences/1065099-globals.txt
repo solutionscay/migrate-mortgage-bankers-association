@@ -1,0 +1,8 @@
+# table occurrence 1065099: globals
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065099]
+# base table: MBA.fmp12/tables/139-globals.txt
+
+Table id=1065099 color=#787878 baseTableId=139 baseTable=globals name=globals
+
+relationships: 0

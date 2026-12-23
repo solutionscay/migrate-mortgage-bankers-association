@@ -1,0 +1,26 @@
+# script 24: sase.updateCalendarCourseEnrollmentsFoundset
+# file: MBS.fmp12
+# folder: sase
+# source: ScriptCatalog/Script[@id=24]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=17 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   2    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Perform Script [ “sase.updateCourseCalendarEnrollmentsRecord” ]
+        DisableStepCollapsed state=False
+        Script id=25 name=sase.updateCourseCalendarEnrollmentsRecord
+   4    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+   5    End Loop
+        DisableStepCollapsed state=False

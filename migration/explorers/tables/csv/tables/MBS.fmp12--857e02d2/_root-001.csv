@@ -1,0 +1,409 @@
+source_id,source_hash,kind,file,id,name,role,fields,regular,calculated,summary,global,container,repeating,keys,logic,logic_count,target,open_question
+MBS.fmp12/tables/130-affiliates.txt,a1471030624dfdeea48f674d2313274852a6ebf9a6f4c5207c93dd1700024479,tables,MBS.fmp12,130,affiliates,entity,44,43,0,1,0,0,0,"uuid (id 31): Get ( UUID ) auto-enter; parent side of relationship 1 (students::member_uuid)
+id (id 32): serial auto-enter, next value 944
+Socio (id 2): parent side of relationship 17 (students::COMPAÑIA, name match); no unique validation","31 uuid | auto-calc | Record UUID at creation
+32 id | auto-serial | Serial number at creation
+22 log_date_created | auto-created | Creation date
+23 log_time_created | auto-created | Creation time
+24 log_created_by | auto-created | Account name that created the record
+25 log_date_modified | auto-modified | Modification date
+26 log_time_modified | auto-modified | Modification time
+27 log_modified_by | auto-modified | Account name that modified the record last
+9 Registrado | auto-created | Creation date
+10 Actualizado | auto-modified | Modification date
+13 TOTAL | summary | Count of records with a Socio value (affiliates in the found set)",11,table,none
+MBS.fmp12/tables/131-students.txt,8cda79f9aab911a210ab8fc5219f6c68bfef56ade4fa6c3b63518c96453790d2,tables,MBS.fmp12,131,students,entity,61,52,9,0,0,0,2,"uuid (id 2): Get ( UUID ) auto-enter; parent side of relationships 2, 12, 18, 25, 26, 30 and of MBS_SendMail.fmp12 relationship 3
+id (id 3): serial auto-enter, next value 4061
+member_uuid (id 35) FK -> affiliates::uuid
+COMPAÑIA (id 12) FK -> affiliates::Socio (name match, relationship 17)","2 uuid | auto-calc | Record UUID at creation
+35 member_uuid | auto-calc | Copies the uuid of the affiliate whose Socio equals COMPAÑIA (relationship 17); replaces the existing value
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+12 COMPAÑIA | auto-calc | formula not in DDR; the auto-enter calculation replaces the existing value
+24 certifications_of_date | auto-calc | Per repetition (6): today's date when the same repetition of certifications_of_interest has a value, else empty; replaces the existing value
+34 display_name | auto-calc | NOMBRE, plus "" (COMPAÑIA)"" when COMPAÑIA is not empty; replaces the existing value
+49 average_points | calc-unstored | Average Puntuacion of the student's course enrollments with is_passed = 1, rounded to a whole number (ExecuteSQL)
+65 average_grade | calc-unstored | Letter grade from average_points: 90 or more A, 80 B, 70 C, 60 D, else F
+50 total_credits | calc-unstored | Sum of credits of the student's course enrollments with is_passed = 1 (ExecuteSQL)
+51 total_hours | calc-unstored | Sum of hours of the student's course enrollments with is_passed = 1 (ExecuteSQL)
+63 is_affiliate | calc-unstored | 1 when the related affiliate has Cust Type = ""ACTIVO"", else empty; the enrollment prices read it
+66 certifications_completed | calc-unstored | Titles of the student's certifications with left = 0, joined as a Spanish sentence (cf fromListToSentence)
+67 last_course_date | calc-stored | FMDate over the list of all course_date values of the student, newest first: with one row, that date; with more rows, year and month come from the first line (newest) and the day from the last line (oldest), because FMDate reads the left and right ends of the whole text
+68 last_course | calc-stored | Course name of the student's course enrollment with the newest course_date (first line of the SQL result)
+70 affiliate_display | calc-unstored | Affiliate name (affiliates::Socio) when member_uuid is set, else ""No Afiliado""
+71 update | auto-data | Constant 1 at creation (recalculation flag)",22,table,"What is the auto-enter formula of COMPAÑIA (id 12)? The DDR does not hold it. For a student with more than one enrollment, last_course_date (id 67) takes the day from the last (oldest) line of the SQL result: is that date used as it is?"
+MBS.fmp12/tables/132-courses.txt,928aa3c1d51e6b6cca89a78143ada7bf3e6842c3d8b3a91228771b49194c7286,tables,MBS.fmp12,132,courses,entity,33,22,10,0,1,0,0,"uuid (id 2): Get ( UUID ) auto-enter; parent side of relationships 4, 7, 8
+id (id 3): serial auto-enter, next value 20","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+24 transcript_grade | calc-unstored | Transcript: NOTA of the newest enrollment (highest id) of this course for the student in the global student_uuid
+25 transcript_credits | calc-unstored | Transcript: credits of the newest enrollment (highest id) of this course for the student in the global student_uuid
+28 transcript_hours | calc-unstored | Transcript: hours of the newest enrollment (highest id) of this course for the student in the global student_uuid
+29 transcript_student_name | calc-unstored | Transcript: NOMBRE of the student in the global student_uuid
+31 transcript_semester | calc-unstored | Transcript: semester of every enrollment of this course for the student in the global student_uuid (all rows, not only the newest)
+33 transcript_student_average | calc-unstored | Transcript: students.average_grade (the letter grade) of the student in the global student_uuid; the result type is Number
+34 transcript_student_credits | calc-unstored | Transcript: students.total_credits of the student in the global student_uuid
+35 transcript_student_id | calc-unstored | Transcript: students.student_id of the student in the global student_uuid
+37 transcript_student_certifications | calc-unstored | Transcript: students.certifications_completed of the student in the global student_uuid
+39 transcript_get_current_date | calc-unstored | Today's date in Spanish words (cf solFM_fechaPalabras)",18,table,none
+MBS.fmp12/tables/133-seminars.txt,80aba39c12cf561d15c74831142b627b343d31188250ae55bafd5ff36a3660ae,tables,MBS.fmp12,133,seminars,entity,16,16,0,0,0,0,0,"uuid (id 20): Get ( UUID ) auto-enter; parent side of relationships 16, 31
+id (id 21): serial auto-enter, next value 13","20 uuid | auto-calc | Record UUID at creation
+21 id | auto-serial | Serial number at creation
+23 log_date_created | auto-created | Creation date
+24 log_time_created | auto-created | Creation time
+25 log_created_by | auto-created | Account name that created the record
+26 log_date_modified | auto-modified | Modification date
+27 log_time_modified | auto-modified | Modification time
+28 log_modified_by | auto-modified | Account name that modified the record last",8,table,none
+MBS.fmp12/tables/134-progress.txt,da2f8f909dcb43bc7d704760215ef8a34b904b9c98a4181258a82458adc62b74,tables,MBS.fmp12,134,progress,entity,64,63,0,1,0,0,0,"uuid (id 59): Get ( UUID ) auto-enter; no relationship uses it
+id (id 60): serial auto-enter, next value 1 with 4395 records","59 uuid | auto-calc | Record UUID at creation
+60 id | auto-serial | Serial number at creation
+62 log_date_created | auto-created | Creation date
+63 log_time_created | auto-created | Creation time
+64 log_created_by | auto-created | Account name that created the record
+65 log_date_modified | auto-modified | Modification date
+66 log_time_modified | auto-modified | Modification time
+67 log_modified_by | auto-modified | Account name that modified the record last
+8 Certificación | validate-rule | The value must be in a value list during data entry; the DDR does not name the list
+9 Modificado en | auto-modified | Modification date, kept in a Text field
+57 Total Estudiantes | summary | Count of records with a Nombre value (students in the found set)",11,drop-candidate,Which value list validates Certificación (id 8)? The DDR does not name it.
+MBS.fmp12/tables/135-short_courses.txt,b5eaa5cd6e3bf61851fa44ae2e6e137ee69dafde67003ee24dae4b5f11df44c0,tables,MBS.fmp12,135,short_courses,entity,19,19,0,0,0,0,0,"uuid (id 20): Get ( UUID ) auto-enter; parent side of relationships 19, 21
+id (id 21): serial auto-enter, next value 9; relationship 22 compares it with a calendar uuid","20 uuid | auto-calc | Record UUID at creation
+21 id | auto-serial | Serial number at creation
+23 log_date_created | auto-created | Creation date
+24 log_time_created | auto-created | Creation time
+25 log_created_by | auto-created | Account name that created the record
+26 log_date_modified | auto-modified | Modification date
+27 log_time_modified | auto-modified | Modification time
+28 log_modified_by | auto-modified | Account name that modified the record last
+36 nmls_cost_x_hour | auto-data | Constant 1.50 at creation (NMLS cost per hour)
+37 nmls_total | auto-calc | hours x nmls_cost_x_hour when nmls_fee = 1, else empty; replaces the existing value",10,table,none
+MBS.fmp12/tables/136-certifications.txt,c1467df3027dc30aa84be9ddb01ee4ceb2596216ee003e9fbd244a18e144e3ff,tables,MBS.fmp12,136,certifications,entity,17,16,1,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; parent side of relationships 9, 29
+id (id 3): serial auto-enter, next value 6","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+16 display | auto-calc | description & "" ("" & certification & "")""; replaces the existing value
+17 count_required_courses | calc-unstored | Sum of certification_requirements::required (number of required courses)",10,table,none
+MBS.fmp12/tables/137-certification_requirements.txt,186c2518f32ebf2cf538b3603618b7ea719babd12e4826e322967f61d6041ea5,tables,MBS.fmp12,137,certification_requirements,join,21,19,2,0,0,0,1,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+id (id 3): serial auto-enter, next value 48
+certification_uuid (id 14) FK -> certifications::uuid
+course_uuid (id 15) FK -> courses::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+24 certification_uuid_SQL | auto-calc | certification_uuid inside single quotes, for use in SQL text; replaces the existing value
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+16 required | auto-calc | 1 when type = ""Requisito"", else empty; replaces the existing value
+18 elective | auto-calc | 1 when type = ""Electiva"", else empty; replaces the existing value
+21 course | calc-unstored | Course name (courses::course); the result type is Number
+22 certification | calc-unstored | Certification code (certifications::certification)",13,table,none
+MBS.fmp12/tables/138-enrollments_seminars.txt,b22d2f3cfbda29f51c6b7f6f01b3276928830e4bacb6a8fc7d7d99b5852ad08b,tables,MBS.fmp12,138,enrollments_seminars,join,49,40,3,6,0,0,0,"uuid (id 60): Get ( UUID ) auto-enter; no relationship uses it
+id (id 61): serial auto-enter, next value 632
+invoice_number (id 98): serial auto-enter, next value 631
+student_uuid (id 71) FK -> students::uuid
+seminar_uuid (id 72) FK -> seminars::uuid
+seminar_calendar_uuid (id 92) FK -> calendar_seminar::uuid (read by ExecuteSQL, no relationship)","60 uuid | auto-calc | Record UUID at creation
+61 id | auto-serial | Serial number at creation
+91 constant1 | calc-stored | Constant 1 for relationship 32 (match with is_active of the calendar row)
+63 log_date_created | auto-created | Creation date
+64 log_time_created | auto-created | Creation time
+65 log_created_by | auto-created | Account name that created the record
+66 log_date_modified | auto-modified | Modification date
+67 log_time_modified | auto-modified | Modification time
+68 log_modified_by | auto-modified | Account name that modified the record last
+102 seminar_date | calc-unstored | Date of the calendar row in seminar_calendar_uuid (ExecuteSQL and FMDate); the result type is Text
+103 seminar_status | calc-unstored | Status of the calendar row in seminar_calendar_uuid (ExecuteSQL)
+77 TOTAL ASISTIO | summary | Count of records with any Status value, not only ""Asistió""
+85 Sesión | validate-rule | The value must be in a value list during data entry; the DDR does not name the list
+86 Cargo | auto-calc | Price: cost_member when students::is_affiliate = 1, else cost_individual, from the first active calendar row of the seminar (relationship 32 matches seminar_uuid and is_active only); replaces the existing value
+93 hours | auto-calc | Copies seminars::hours; replaces the existing value
+96 BALANCE | auto-calc | Cargo - PAGO; replaces the existing value
+98 invoice_number | auto-serial | Invoice number, serial at creation
+87 Total Cargo | summary | Total of Cargo
+75 Total Reservaciones | summary | Count of uuid (reservations in the found set)
+80 TOTAL NO CHARGE | summary | Count of records with a NO CHARGE value
+104 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+105 sase_operation_date | auto-calc | The formula is only a comment; the result is empty
+106 sase_operation_status | auto-calc | Status of the calendar row in seminar_calendar_uuid when sase_update = 1, else empty; replaces the existing value
+107 Total Pago | summary | Total of PAGO
+108 Total Balance | summary | Total of BALANCE",25,table,"Cargo (id 86) reads the first active calendar row of the seminar, not the row in seminar_calendar_uuid: is that intended when a seminar has more than one active date? Which value list validates Sesión (id 85)?"
+MBS.fmp12/tables/139-enrollments_course.txt,89b2d0ce52df100fa87f6d3fec484dd0a647ab7a50cd90bfdf22067387565f9e,tables,MBS.fmp12,139,enrollments_course,join,113,98,9,6,0,0,0,"uuid (id 60): Get ( UUID ) auto-enter; no relationship uses it
+id (id 61): serial auto-enter, next value 5302; match field of the grades import (objects/MBS.fmp12/scripts/128-enroll_course_import_registro_de_notas.txt)
+ID #: (id 38): serial auto-enter, next value 5721; unique and not empty validation
+INVOICE #: (id 39): serial auto-enter, next value 10010586
+student_uuid (id 71) FK -> students::uuid
+course_uuid (id 72) FK -> courses::uuid
+course_calendar_uuid (id 76) FK -> calendar_course::uuid
+NOMBRE (id 1) FK -> students::NOMBRE (name match, relationship 3)
+CURSO (id 9) FK -> calendar_course::course (name match, relationship 6)","60 uuid | auto-calc | Record UUID at creation
+61 id | auto-serial | Serial number at creation
+77 constant1 | calc-stored | Constant 1 for relationship 5 (match with is_active of the calendar row)
+63 log_date_created | auto-created | Creation date
+64 log_time_created | auto-created | Creation time
+65 log_created_by | auto-created | Account name that created the record
+66 log_date_modified | auto-modified | Modification date
+67 log_time_modified | auto-modified | Modification time
+68 log_modified_by | auto-modified | Account name that modified the record last
+22 AUSENCIAS | validate-rule | Numbers only, during data entry
+10 COSTO | auto-calc | When sase_update = 1 or course_calendar_uuid is set: cost_member when students::is_affiliate = 1, else cost_individual, from the first active calendar row of the course (relationship 5 matches course_uuid and is_active only); otherwise keeps COSTO; replaces the existing value
+9 CURSO | auto-calc | Copies courses::course; replaces the existing value
+32 FECHA MODIFICACION | auto-modified | Modification date
+13 FECHA RECIBIDO | auto-created | Creation date
+1 NOMBRE | calc-unstored | Student name (students::NOMBRE)
+27 TARDANZAS | validate-rule | Numbers only, during data entry
+16 TITULO | auto-data | Constant ""Matrícula por Curso al"" at creation
+38 ID #: | auto-serial, validate-rule | Enrollment number, serial at creation; must be numeric, not empty and unique during data entry
+39 INVOICE #: | auto-serial | Invoice number, serial at creation
+57 Puntuacion | auto-calc, validate-rule | Copies Promedio Final and replaces the existing value; must be numeric and from 0 to 100 during data entry
+79 credits | auto-calc | Copies courses::credits; replaces the existing value
+80 hours | auto-calc | Copies courses::hours; replaces the existing value
+89 semester | auto-calc | Copies semester_month (""Febrero"" or ""Septiembre"") of the first active calendar row of the course (relationship 5); replaces the existing value
+35 STATUS | auto-data | Constant ""ACTIVO"" at creation; the field comment says to rename the field to is_baja
+11 BALANCE | auto-calc | COSTO - PAGO; replaces the existing value
+28 NOTA | auto-calc | Letter grade from Puntuacion: 90 or more A, 80 B, 70 C, 60 D, else F; replaces the existing value
+82 is_passed | auto-calc | 1 when Puntuacion > 69, else empty; replaces the existing value
+85 applicable_certifications | auto-calc | List of the certification_uuid values that have this course as a required course (certification_requirements.required = 1); replaces the existing value
+86 applicable_certification_type | auto-calc | List of the requirement types of this course in all certifications; replaces the existing value
+78 course_date | calc-unstored | FECHA when set (old records with no calendar row), else the date of the calendar row in course_calendar_uuid
+74 course_status | calc-unstored | ""Completado"" when FECHA is set (old records), else the status of the calendar row in course_calendar_uuid
+90 course_free_days | calc-unstored | "" No habrá clases el <dates>."" with the display_date of each ""Día de Fiesta"" of the calendar row; empty when there is none
+91 course_first_day_spanish | calc-unstored | course_date in Spanish words (first day of class)
+92 course_second_day_spanish | calc-unstored | Second ""Día de Clase"" of the calendar row, in Spanish words; the SQL has no ORDER BY
+96 course | calc-unstored | Course name (courses::course)
+97 course_year | calc-unstored | Year of course_date
+88 count_records | summary | Count of uuid
+15 Total Balance | summary | Total of BALANCE
+18 Total Costo | summary | Total of COSTO
+14 Total Matrícula | summary | Count of uuid (enrollments in the found set)
+20 Total Pago | summary | Total of PAGO
+37 Total por Sección | summary | Count of records with a SECCION value
+101 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+103 sase_operation_date | auto-calc | When sase_update = 1: stored copy of the course_date logic (FECHA, else the calendar date), else empty
+104 sase_operation_status | auto-calc | When sase_update = 1: stored copy of the course_status logic (""Completado"" when FECHA is set, else the calendar status), else empty; cf sql.enrollmentsCount filters on it
+105 sase_course_free_days | auto-calc | When sase_update = 1: stored copy of the course_free_days sentence, else empty
+106 sase_course_first_day_spanish | auto-calc | When sase_update = 1: sase_operation_date in Spanish words, else empty
+107 sase_course_second_day_spanish | auto-calc | When sase_update = 1: second ""Día de Clase"" of the calendar row in Spanish words, else empty
+108 sase_course | auto-calc | When sase_update = 1: course name (courses::course), else empty
+109 sase_course_year | auto-calc | When sase_update = 1: year of sase_operation_date, else empty
+111 sase_course_month | auto-calc | When sase_update = 1: month of sase_operation_date, else empty",51,table,"COSTO (id 10) and semester (id 89) read the first active calendar row of the course, not the row in course_calendar_uuid: is that intended when a course has more than one active date?"
+MBS.fmp12/tables/140-enrollments_short_course.txt,da0df911549043a560231657fe375095d14b7468ecdb2e89ca6d0a2226cda802,tables,MBS.fmp12,140,enrollments_short_course,join,69,48,14,7,0,0,0,"uuid (id 60): Get ( UUID ) auto-enter; no relationship uses it
+id (id 61): serial auto-enter, next value 700 with 1574 records
+invoice_number (id 97): serial auto-enter, next value 699
+student_uuid (id 71) FK -> students::uuid
+short_course_uuid (id 72) FK -> short_courses::uuid
+short_course_calendar_uuid (id 92) FK -> calendar_short_course::uuid (read by ExecuteSQL; relationship 22 compares it with short_courses::id)","60 uuid | auto-calc | Record UUID at creation
+61 id | auto-serial | Serial number at creation
+91 constant1 | calc-stored | Constant 1 for relationship 20 (match with is_active of the calendar row)
+63 log_date_created | auto-created | Creation date
+64 log_time_created | auto-created | Creation time
+65 log_created_by | auto-created | Account name that created the record
+66 log_date_modified | auto-modified | Modification date
+67 log_time_modified | auto-modified | Modification time
+68 log_modified_by | auto-modified | Account name that modified the record last
+97 invoice_number | auto-serial | Invoice number, serial at creation
+85 Sesión | validate-rule | The value must be in a value list during data entry; the DDR does not name the list
+86 Cargo | auto-calc | Price: cost_member when students::is_affiliate = 1, else cost_individual, from the first active calendar row of the short course (relationship 20 matches short_course_uuid and is_active only); replaces the existing value
+124 CURSO | auto-calc | Copies short_courses::short_course; replaces the existing value
+96 BALANCE | auto-calc | Cargo - PAGO; replaces the existing value
+103 short_course_date | calc-unstored | Date of the calendar row in short_course_calendar_uuid when it is set (first repetition of the date field), else FECHA
+104 short_course_status | calc-unstored | Status of the calendar row in short_course_calendar_uuid when it is set, else the Status field
+93 short_course_hours | auto-calc | Copies short_courses::hours; replaces the existing value
+118 Last Name | calc-stored | Last word of NOMBRE
+119 Total Pago | summary | Total of PAGO
+131 Total Balance | summary | Total of BALANCE
+87 Total Cargo | summary | Total of Cargo
+121 course_year | calc-unstored | Year of short_course_date
+75 Total Reservaciones | summary | Count of uuid (reservations in the found set)
+77 TOTAL ASISTIO | summary | Count of records with any Status value, not only ""Asistió""
+80 TOTAL NO CHARGE | summary | Count of records with a NO CHARGE value
+125 short_course | calc-unstored | Short-course name (short_courses::short_course) when short_course_uuid is set, else CURSO
+106 State Abbr | calc-stored | Constant ""CS"" (CSBS CE export)
+107 Provider ID | calc-stored | Constant 1400047 (CSBS CE export)
+108 Course ID | calc-stored | Constant 2967 (CSBS CE export)
+109 Course Offering End Date | calc-unstored | Same value as short_course_date (CSBS CE export); the result type is Text
+110 Course Offering Begin Date | calc-unstored | Same value as short_course_date (CSBS CE export); the result type is Text
+111 Course Offering Begin Time | calc-unstored | Constant ""8:00 AM"" (CSBS CE export)
+112 Postal Code of Course Offering | calc-stored | Constant 918 (CSBS CE export)
+116 NMLS ID | calc-unstored | NMLS number of the student (students::nmls)
+126 count_records | summary | Count of uuid
+128 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+129 sase_operation_date | auto-calc | The formula is only a comment; the result is empty
+130 sase_operation_status | auto-calc | The formula is only a comment; the result is empty",38,table,"Cargo (id 86) reads the first active calendar row of the short course, not the row in short_course_calendar_uuid: is that intended when a short course has more than one active date? Which value list validates Sesión (id 85)?"
+MBS.fmp12/tables/141-calendar_course.txt,cddf2fa72c7153a4bb62b2560498ea1aa7d7472720a1232e82ee0b314a290499,tables,MBS.fmp12,141,calendar_course,entity,43,34,6,3,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; parent side of relationships 10, 11
+id (id 3): serial auto-enter, next value 104
+course_uuid (id 14) FK -> courses::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+12 status | auto-data | Constant ""Pendiente"" at creation
+19 cost_member | auto-calc | Copies courses::cost_member at creation; does not replace a value
+20 cost_individual | auto-calc | Copies courses::cost_individual at creation; does not replace a value
+21 credits | auto-calc | Copies courses::credits; replaces the existing value
+22 hours | auto-calc | Copies courses::hours; replaces the existing value
+24 is_active | auto-calc | 1 when status is ""Pendiente"" or ""Confirmado"", else 0 (cf isCourse_valid); replaces the existing value
+25 display | auto-calc | date & "" ("" & status & "")""; replaces the existing value
+13 date | calc-unstored | Date of the first related calendar_course_dates record (relationship 10, not sorted); both branches of the If give the same value
+31 semester_month | calc-unstored | ""Febrero"" when the month of date is 1 to 8, ""Septiembre"" when it is 9 to 12; the result type is Number
+16 quorum | calc-unstored | Quorum of the course (courses::quorom)
+17 enrollments | calc-unstored | When sase_update = 1: number of course enrollments of this calendar row (any status), else empty
+18 needed | calc-unstored | quorum - enrollments
+41 count_baja | calc-stored | When sase_update = 1: number of course enrollments of this calendar row with STATUS = 'baja', else empty
+59 course | auto-calc | Copies courses::course; replaces the existing value
+49 sase_date | auto-calc | Stored copy of the first related class date; replaces the existing value
+40 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+55 sase_enrollments_all | auto-calc | Number of enrollments of this calendar row, read from js_calendar_butler (course_calendar_all)
+54 sase_baja | auto-calc | Number of enrollments whose sase_operation_status is ""Baja"", read from js_calendar_butler (course_calendar_baja)
+56 sase_enrollments_active | auto-calc | All enrollments minus the ""Baja"" and ""Cancelado"" counts, read from js_calendar_butler (course_calendar_activo)
+57 sase_cancelado | auto-calc | Number of enrollments whose sase_operation_status is ""Cancelado"", read from js_calendar_butler (course_calendar_cancelado)
+58 js_calendar_butler | auto-calc | When sase_update = 1: text of name and value pairs with the enrollment counts and the PAGO sums of this calendar row (cf object.calendar); otherwise keeps its value
+60 sase_revenue_individual | auto-calc | Sum of PAGO of enrollments paid by ""INDIVIDUAL"", read from js_calendar_butler
+61 sase_revenue_member | auto-calc | Sum of PAGO of enrollments paid by ""COMPAÑIA"", read from js_calendar_butler
+62 sase_revenue_total | auto-calc | INDIVIDUAL sum + COMPAÑIA sum, read from js_calendar_butler; enrollments with no payer are not in it
+63 sum_revenue_individual | summary | Total of sase_revenue_individual
+64 sum_revenue_afiliado | summary | Total of sase_revenue_member
+65 sum_revenue_total | summary | Total of sase_revenue_total",35,table,"cf object.calendar counts ""Baja"" and ""Cancelado"" in sase_operation_status, which holds the calendar status and not the enrollment STATUS: should sase_baja (id 54) count enrollments with STATUS ""baja"", as count_baja (id 41) does?"
+MBS.fmp12/tables/142-calendar_course_dates.txt,28e5bbce2961a81a8014aa2053218deb1c59339d92af4416c8611998cb230309,tables,MBS.fmp12,142,calendar_course_dates,entity,18,18,0,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+id (id 3): serial auto-enter, next value 123
+calendar_course_uuid (id 4) FK -> calendar_course::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+6 log_date_created | auto-created | Creation date
+7 log_time_created | auto-created | Creation time
+8 log_created_by | auto-created | Account name that created the record
+9 log_date_modified | auto-modified | Modification date
+10 log_time_modified | auto-modified | Modification time
+11 log_modified_by | auto-modified | Account name that modified the record last
+17 spanish_date | auto-calc | date in Spanish words (cf solFM_fechaPalabras); replaces the existing value
+18 display_date | auto-calc | spanish_date & "" ("" & note & "")""; replaces the existing value",10,table,none
+MBS.fmp12/tables/143-calendar_short_course.txt,98b90bca670a4139c1f04cd15e24d5ab8d3f65cca73137e953db11dd01dded1d,tables,MBS.fmp12,143,calendar_short_course,entity,30,28,2,0,0,0,3,"uuid (id 2): Get ( UUID ) auto-enter; short_course_enrollments::short_course_calendar_uuid holds it (ExecuteSQL, no relationship)
+id (id 3): serial auto-enter, next value 56
+short_course_uuid (id 14) FK -> short_courses::uuid","2 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+12 status | auto-data | Constant ""Pendiente"" at creation
+17 enrollments | calc-unstored | Number of short-course enrollments of this calendar row (ExecuteSQL)
+18 needed | calc-unstored | quorum - enrollments
+19 cost_member | auto-calc | Copies short_courses::cost_affiliate at creation; does not replace a value
+20 cost_individual | auto-calc | Copies short_courses::cost_individual at creation; does not replace a value
+22 hours | auto-calc | Copies short_courses::hours at creation; does not replace a value
+24 is_active | auto-calc | 1 when status is ""Pendiente"" or ""Confirmado"", else 0; replaces the existing value
+25 display | auto-calc | date & "" ("" & status & "")"" with the first repetition of date; replaces the existing value
+27 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+28 sase_enrollments_all | auto-calc | Reads short_course_calendar_all from js_calendar_butler, whose formula gives no value
+29 sase_baja | auto-calc | Reads short_course_calendar_baja from js_calendar_butler, whose formula gives no value
+30 sase_enrollments_active | auto-calc | Reads short_course_calendar_activo from js_calendar_butler, whose formula gives no value
+31 sase_cancelado | auto-calc | Reads short_course_calendar_cancelado from js_calendar_butler, whose formula gives no value
+32 js_calendar_butler | auto-calc | The formula is only a comment; the result is empty",22,table,none
+MBS.fmp12/tables/144-calendar_seminar.txt,38a114f6625ab00d47ee81e8991dd483f4428bf2cd56667a6302cca3a7652267,tables,MBS.fmp12,144,calendar_seminar,entity,23,21,2,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; seminar_enrollments::seminar_calendar_uuid holds it (ExecuteSQL, no relationship)
+id (id 3): serial auto-enter, next value 38
+seminar_uuid (id 14) FK -> seminars::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+12 status | auto-data | Constant ""Pendiente"" at creation
+17 enrollments | calc-unstored | Number of seminar enrollments of this calendar row (ExecuteSQL)
+18 needed | calc-unstored | quorum - enrollments
+19 cost_member | auto-calc | Copies seminars::cost_affiliate at creation; does not replace a value
+20 cost_individual | auto-calc | Copies seminars::cost_individual at creation; does not replace a value
+22 hours | auto-calc | Copies seminars::hours; replaces the existing value
+24 is_active | auto-calc | 1 when status is ""Pendiente"" or ""Confirmado"", else 0; replaces the existing value
+25 display | auto-calc | date & "" ("" & status & "")""; replaces the existing value",16,table,none
+MBS.fmp12/tables/145-globals.txt,d008bae34da9a09c109527a5a1b21d0c4c6f8b7d20c7fe3f7739ad6b5902d661,tables,MBS.fmp12,145,globals,settings-globals,13,2,0,0,11,2,2,none,none,0,session-state,none
+MBS.fmp12/tables/146-student_certifications.txt,e4a6ce20f68ddf130931feb554d0ca243763467cbd6706e3c9aa9f6d8e92487b,tables,MBS.fmp12,146,student_certifications,join,35,33,1,1,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+id (id 3): serial auto-enter, next value 32277
+student_uuid (id 12) FK -> students::uuid
+certification_uuid (id 13) FK -> certifications::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+32 constant1 | calc-stored | Constant 1 for relationships 27 (is_passed) and 28 (required)
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last
+15 title | auto-calc | Certification description & "" ("" & certification code & "")"" (ExecuteSQL); replaces the existing value
+22 total | auto-calc | When update = 1: number of required courses + number of required electives of the certification; otherwise keeps its value
+25 is_graduated | auto-calc | 1 when graduation_date is set, else empty; replaces the existing value
+42 graduation_year | auto-calc | When update = 1: year of graduation_date; otherwise keeps its value
+24 left | auto-calc | When update = 1: total - completed, not below 0; otherwise keeps its value
+21 completed | auto-calc | When update = 1: number of passed course enrollments of the student that list this certification in applicable_certifications (required courses only; a course passed twice counts twice); otherwise keeps its value
+28 average_points | auto-calc | When update = 1: average Puntuacion of the passed enrollments for this certification (relationship 27), rounded to a whole number; otherwise keeps its value
+29 average_grade | auto-calc | When update = 1: letter grade from average_points (90 or more A, 80 B, 70 C, 60 D, else F); otherwise keeps its value; the field type is Number
+30 total_credits | auto-calc | When update = 1: sum of credits of the passed enrollments for this certification (relationship 27); otherwise keeps its value
+31 total_hours | auto-calc | When update = 1: sum of hours of the passed enrollments for this certification (relationship 27); otherwise keeps its value
+37 course_uuids_left | auto-calc | When update = 1: course_uuid of every requirement of the certification (required and elective) minus the courses in relationship 27 (cf DifferenceValues); otherwise keeps its value; the field type is Number
+38 courses_left | auto-calc | When update = 1: names of the required courses in course_uuids_left as a Spanish sentence (relationship 28 keeps required = 1); otherwise keeps its value; the field type is Number
+39 other_requirements | auto-calc | When update = 1: "" # de Electivas: "" & number of required electives, empty when the certification has none; otherwise keeps its value; the field type is Number
+40 count_records | summary | Count of id",23,table,"total (id 22) adds the required electives, but completed (id 21) counts only required courses: how does a certification with electives reach left = 0?"
+MBS.fmp12/tables/147-emails.txt,5b16b61da58cfbb937c7a7c2cfe36f3e64d55a0ea428e8a837e3ef77b294cf88,tables,MBS.fmp12,147,emails,join,19,19,0,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; no relationship uses it
+id (id 3): serial auto-enter, next value 61
+student_uuid (id 12) FK -> students::uuid
+email_template_uuid (id 19) FK -> email_templates::uuid","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last",8,drop-candidate,none
+MBS.fmp12/tables/148-email_templates.txt,5749f3b3f0d5d3f81c9f9eb2d55f29bfa70f8f08e9de1c1d2a02eac51d01831a,tables,MBS.fmp12,148,email_templates,interface-resources,13,13,0,0,0,0,0,"uuid (id 2): Get ( UUID ) auto-enter; parent side of relationship 24
+id (id 3): serial auto-enter, next value 60","2 uuid | auto-calc | Record UUID at creation
+3 id | auto-serial | Serial number at creation
+5 log_date_created | auto-created | Creation date
+6 log_time_created | auto-created | Creation time
+7 log_created_by | auto-created | Account name that created the record
+8 log_date_modified | auto-modified | Modification date
+9 log_time_modified | auto-modified | Modification time
+10 log_modified_by | auto-modified | Account name that modified the record last",8,drop-candidate,none
+MBS.fmp12/tables/149-virtual_table.txt,ec83418c57faec63a32fa691826df93ed067407110e7c67c95727aa194959496,tables,MBS.fmp12,149,virtual_table,staging,7,6,0,1,0,0,0,none,"5 count_students | summary | Count of records with a student_uuid value
+6 certification_uuid | auto-calc | The formula is only a comment with <Table Missing>::<Field Missing>; the result is empty
+7 course_uuid | auto-calc | The formula is only a comment with <Table Missing>::<Field Missing>; the result is empty",3,drop-candidate,none
+MBS.fmp12/tables/150-professors.txt,411cf46fad2cdba79c426d4317f8e8f1981dd27cae9c1a1f0a0bb4d342916d78,tables,MBS.fmp12,150,professors,lookup,1,1,0,0,0,0,0,none,none,0,table,none
+MBS.fmp12/tables/151-stat_daily.txt,87adcef0364842382f5bb34335ea124bec873429ec3229faa730f2fb7bf385c9,tables,MBS.fmp12,151,stat_daily,log-audit,21,21,0,0,0,0,0,"id (id 17): serial auto-enter, next value 4","17 id | auto-serial | Serial number at creation
+3 timestamp | auto-calc | Host date and time at creation
+11 date | auto-calc | Date part of timestamp; replaces the existing value
+12 time | auto-calc | Time part of timestamp; replaces the existing value
+43 year | auto-calc | Year of date; replaces the existing value
+44 month | auto-calc | Month of date; replaces the existing value
+22 count_students_active | auto-calc | Number of students with is_active = 1, read from js_statDaily_butler (active_students)
+30 count_course_enrollments_confirmado | auto-calc | Number of course enrollments whose sase_operation_status is ""Confirmado"", read from js_statDaily_butler
+18 count_course_enrollments_pendiente | auto-calc | Number of course enrollments whose sase_operation_status is ""Pendiente"", read from js_statDaily_butler
+31 count_short_course_enrollments_confirmado | auto-calc | Number of short-course enrollments whose sase_operation_status is ""Confirmado"", read from js_statDaily_butler
+26 count_short_course_enrollments_pendiente | auto-calc | Number of short-course enrollments whose sase_operation_status is ""Pendiente"", read from js_statDaily_butler
+32 count_seminar_enrollments_confirmado | auto-calc | Number of seminar enrollments whose sase_operation_status is ""Confirmado"", read from js_statDaily_butler
+33 count_seminar_enrollments_pendiente | auto-calc | Number of seminar enrollments whose sase_operation_status is ""Pendiente"", read from js_statDaily_butler
+48 sase_update | auto-data | Constant 1 at creation (recalculation flag)
+47 js_statDaily_butler | auto-calc | When sase_update = 1: text of name and value pairs with the active-student count and the Confirmado and Pendiente enrollment counts (cf object.dailyStat); otherwise keeps its value",15,view-or-query,none
+MBS.fmp12/tables/152-serverSettings.txt,67f2c8b7716ca291062668921cee388596c63c6e7edac2d9a154292b8e7000cd,tables,MBS.fmp12,152,serverSettings,settings-globals,3,3,0,0,0,0,0,"id (id 3): serial auto-enter, next value 250",3 id | auto-serial | Serial number at creation,1,drop-candidate,none
+MBS.fmp12/tables/153-serverLog.txt,685cd19f3fc27a350150487c1a355d7b5511fb08721ab9c2f739fc6aa8b3acef,tables,MBS.fmp12,153,serverLog,log-audit,3,3,0,0,0,0,0,"id (id 3): serial auto-enter, next value 13515","1 last_timestamp | auto-created | Creation date and time
+3 id | auto-serial | Serial number at creation",2,drop-candidate,none

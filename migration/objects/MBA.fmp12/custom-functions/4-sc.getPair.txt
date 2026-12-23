@@ -1,0 +1,72 @@
+# custom function 4: sc.getPair
+# file: MBA.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=4]
+
+CustomFunction id=4 functionArity=3 visible=True parameters=object;this;separator name=sc.getPair
+  Calculation:
+    | Let ([
+    | 	
+    |  value_position = Position ( object ; this ; 1 ; 1 ) ;
+    | 
+    | s1 = json.code ( "value" ) ;
+    | 
+    | s2 = json.code ( "next" ) ;
+    | 
+    | s3 = json.code ( "quo" ) ;
+    | 
+    |       x =
+    | 
+    | 	
+    | 
+    | If (
+    | 
+    | 		value_position = 0 ; 
+    | 
+    | 			Let ([
+    | 
+    | 				newObject =
+    | 					"this position: '" & value_position & separator &
+    |   					",' error: 'the specified property does not exist'"
+    |   				];
+    | 
+    |   				newObject
+    | 
+    |   				);
+    | 
+    | 			Let ([
+    | 
+    |   		  								value_starts = value_position ;
+    | 
+    | 				value_ends = Position ( object ; "'"  ; value_starts  ; 2 ) ;
+    | 
+    | 				value_length = ( value_ends + 1 ) - ( value_starts )  ;
+    | 
+    | 				slice = Middle ( object ; 1 ; value_starts - 1 )   ;
+    | 
+    | 				value_number =  PatternCount ( slice ; s2 )  + 1   ;
+    | 
+    | 				value = Middle ( object ; value_starts ;  value_length )  ;
+    | 
+    | 				newObject =
+    |                                         "this" &s1 & sq ( this ) & s2 &
+    | 					"value_positon" & s1 & sq ( value_position) & s2 &
+    |   					"value_starts" & s1 & sq (value_starts )& s2 &
+    |   					"value_ends" & s1 & sq (value_ends )& s2 &
+    |   					
+    | 					"value_number" & s1 & sq ( value_number )
+    |   			
+    | 	
+    | 
+    |                 ];
+    | 
+    |              value
+    | 
+    |                 ) 
+    |   	
+    | 
+    | ) ];
+    | 
+    | x
+    | 
+    | )
+    refs: fn:Let, fn:Position, cf:json.code, fn:If, fn:Middle, fn:PatternCount, cf:sq

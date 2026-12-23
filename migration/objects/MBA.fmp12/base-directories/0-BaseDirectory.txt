@@ -1,0 +1,6 @@
+# base directory 0: BaseDirectory
+# file: MBA.fmp12
+# folder: BaseDirectoryList
+# source: BaseDirectoryCatalog/BaseDirectory[@id=0]
+
+BaseDirectory id=0: MBA/

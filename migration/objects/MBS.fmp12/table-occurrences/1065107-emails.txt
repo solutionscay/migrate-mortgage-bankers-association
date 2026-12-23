@@ -1,0 +1,32 @@
+# table occurrence 1065107: emails
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065107]
+# base table: MBS.fmp12/tables/147-emails.txt
+
+Table id=1065107 color=#787878 baseTableId=147 baseTable=emails name=emails
+
+relationships: 2
+
+Relationship id=24
+  LeftTable cascadeCreate=False cascadeDelete=False name=emails to=1065107 base=MBS.fmp12/tables/147-emails.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=email_templates to=1065108 base=MBS.fmp12/tables/148-email_templates.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=emails id=19 name=email_template_uuid
+      RightField
+        Field table=email_templates id=2 name=uuid
+
+Relationship id=26
+  LeftTable cascadeCreate=False cascadeDelete=False name=emails to=1065107 base=MBS.fmp12/tables/147-emails.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=students to=1065091 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=emails id=12 name=student_uuid
+      RightField
+        Field table=students id=2 name=uuid

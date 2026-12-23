@@ -1,0 +1,25 @@
+# layout 50: Labels Carta Auspiciadores
+# file: MBA.fmp12
+# folder: Auspiciadores
+# source: LayoutCatalog/Layout[@id=50]
+# objects: 1
+# theme: Classic
+# folder group: id=19 groupCollapsed=False includeInMenu=False
+
+Layout width=773 quickFind=True includeInMenu=False id=50 name="Labels Carta Auspiciadores"
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=2 LabelKey=0 bounds=18,25,90,202
+    Text flags=10 tableViewVisibility=0
+      | <<sponsor_name>>
+      | <<contact_name>>
+      | <<address>>
+      | <<city>>, <<state>> <<zip>>
+      FieldList quickFind=True
+        Field table=sponsor id=1 name=sponsor_name
+        Field table=sponsor id=9 name=contact_name
+        Field table=sponsor id=5 name=address
+        Field table=sponsor id=11 name=city
+        Field table=sponsor id=13 name=state
+        Field table=sponsor id=12 name=zip

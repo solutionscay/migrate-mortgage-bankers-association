@@ -1,0 +1,40 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/33-student_new_record.txt,f070b5d5d61edd4aeb91dfd67aba3c6554e45a3f948e5675bfce4f607cd1fb60,scripts,MBS.fmp12,33,student_new_record,data-change,server-domain,tier1,"Creates and commits a student on the Estudiante layout, then creates one student certification per certification for that student (script 34) and puts the cursor in NOMBRE.","certifications::uuid (ExecuteSQL step 3)
+students::uuid#2 (step 8)",new record: students (New Record/Request step 6),"MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/34 (step 10)",objects/MBS.fmp12/custom-menus/41-Records_Students.txt,ExecuteSQL (step 3),The certification list and count of steps 3-4 are not used here; script 34 reads its own.
+MBS.fmp12/scripts/34-student_create_certification_records_student_uuid.txt,20f1f543e56251c19617df726c71ec96b3933772d2b85b537622066c0134e6f7,scripts,MBS.fmp12,34,student_create_certification_records ( student_uuid ),data-change,server-domain,tier1,"Creates one student certification for each row in certifications, with the student from the parameter and the certification, commits, and returns to the original layout. It does not check whether the pair already exists.",certifications::uuid (ExecuteSQL step 4),"new record: student_certifications (New Record/Request step 10)
+student_certifications::student_uuid#12 (step 11, new record)
+student_certifications::certification_uuid#13 (step 12, new record)",MBS.fmp12/scripts/4 (step 1),"objects/MBS.fmp12/scripts/33-student_new_record.txt
+objects/MBS.fmp12/scripts/35-student_duplicate_record.txt
+objects/MBS.fmp12/scripts/73-loop_create_student_cert_records.txt",ExecuteSQL (step 4),"The loop tests the count after the first record, so with no certifications it still creates one record with an empty certification."
+MBS.fmp12/scripts/35-student_duplicate_record.txt,cc0989d65fa47e24ec9c72c942535510983340131f4e653c25a57d18afff1a52,scripts,MBS.fmp12,35,student_duplicate_record,data-change,server-domain,tier1,"Duplicates the current student, gives the copy a new uuid, commits, and creates its student certifications (script 34). The script copies no other related records.",students::uuid#2 (step 4),"new record: students (Duplicate Record/Request step 1)
+students::uuid#2 (step 2, new record)",MBS.fmp12/scripts/34 (step 4),objects/MBS.fmp12/custom-menus/41-Records_Students.txt,none,none
+MBS.fmp12/scripts/37-student_new_course_enrollment.txt,10dc006219bca05428636584278cb5c3e0bae1aaf8bdd914333b676b62415070,scripts,MBS.fmp12,37,student_new_course_enrollment,data-change,server-domain,tier2,"Creates a course_enrollments record for the current student on Matricula de Curso, in a centred window with a locked, hidden toolbar, commits it and puts the cursor in course_uuid.",students::uuid#2 (step 4),"new record: course_enrollments (New Record/Request step 12)
+course_enrollments::student_uuid#71 (step 13, new record)","MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)
+MBS.fmp12/scripts/6 (step 10)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/38-student_new_seminar_enrollment.txt,17b44b65de2b7187d345c7a1db37ae49a4e2c6c970cbce58f7195efb2c3cfa56,scripts,MBS.fmp12,38,student_new_seminar_enrollment,data-change,server-domain,tier2,"Creates a seminar_enrollments record for the current student on Matricula de Seminario, in a centred window with a locked, hidden toolbar, commits it and puts the cursor in seminar_uuid.",students::uuid#2 (step 4),"new record: seminar_enrollments (New Record/Request step 12)
+seminar_enrollments::student_uuid#71 (step 13, new record)","MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)
+MBS.fmp12/scripts/6 (step 10)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/39-student_new_short_course_enrollment.txt,5bf598292f76fbbc5d1b50927b8f0fc6cf9711ee0e8640e87449f0811638a08a,scripts,MBS.fmp12,39,student_new_short_course_enrollment,data-change,server-domain,tier2,"Creates a short_course_enrollments record for the current student on Matricula de Curso Corto, in a centred window with a locked, hidden toolbar, commits it and puts the cursor in short_course_uuid.",students::uuid#2 (step 4),"new record: short_course_enrollments (New Record/Request step 12)
+short_course_enrollments::student_uuid#71 (step 13, new record)","MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)
+MBS.fmp12/scripts/6 (step 10)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/41-student_open_course_enrollment.txt,82b9088577933edcce3f10b78d07f87452f8e1937fd45214acc11430757ae635,scripts,MBS.fmp12,41,student_open_course_enrollment,navigation,client-ui,tier3,"If the portal row has a course enrollment, opens it on Matricula de Curso in a new window with a locked, hidden toolbar.",course_enrollments::uuid#60 (step 4),none,"MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/42-student_open_seminar_enrollment.txt,dfe004cfe7151da98134d3de3482a6e0877a18af772250caef1da7eb9cb77f5b,scripts,MBS.fmp12,42,student_open_seminar_enrollment,navigation,client-ui,tier3,"Opens the related seminar enrollment on Matricula de Seminario in a centred new window with a locked, hidden toolbar. It does not test whether the row has an enrollment.",none,none,"MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)
+MBS.fmp12/scripts/6 (step 7)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/43-student_open_short_course_enrollment.txt,7c9ab95929dbb5e76c7e6849e09d0e4bc73bda42cbbf2f3b0eb4389ab731ada0,scripts,MBS.fmp12,43,student_open_short_course_enrollment,navigation,client-ui,tier3,"Opens the related short course enrollment on Matricula de Curso Corto in a centred new window with a locked, hidden toolbar. It does not test whether the row has an enrollment.",none,none,"MBS.fmp12/scripts/4 (step 1)
+MBS.fmp12/scripts/5 (step 2)
+MBS.fmp12/scripts/6 (step 7)",objects/MBS.fmp12/layouts/43-Estudiante.txt,none,none
+MBS.fmp12/scripts/45-student_quick_find.txt,3ea5865e3b0ba683377f0f650c27e144fb6cbef30b064ad37022997ad4262952,scripts,MBS.fmp12,45,student_quick_find,find-query,client-ui,tier3,"Runs a quick find with the quick-find text on Tabla de Estudiantes. No hits: returns to the original layout and shows ""No se encontraron estudiantes.""; one hit: opens Estudiante; more: opens Lista de Estudiantes.",none,none,MBS.fmp12/scripts/4 (step 1),objects/MBS.fmp12/custom-menus/41-Records_Students.txt,none,none
+MBS.fmp12/scripts/47-student_table_sort.txt,0c78c1efa89153288b359299f76cc8009fd877d6a28cd917342c455326a1fab1,scripts,MBS.fmp12,47,student_table_sort,utility,client-ui,tier3,"Sorts the found students by NOMBRE, ascending.",students::NOMBRE#17 (sort step 1),none,none,none found,none,No caller. Is it still used?
+MBS.fmp12/scripts/48-students_print_certification.txt,19f03b3dd24676c408723855b1ecd79ffa35e8847f56916f3b646865dcd88ace,scripts,MBS.fmp12,48,students_print_certification,print-export,server-query,tier1,"Opens the graduation certificate (Certificado Graduacion) of the current student certification in a new window. If it is not graduated (is_graduated is not 1), the script stops without a message. It does not enter preview or print.","student_certifications::is_graduated#25 (step 3)
+student_certifications::uuid#2 (step 7)
+student_certifications::uuid#2 (find criterion step 11)",none,none,"objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt",none,none
+MBS.fmp12/scripts/162-students_print_record.txt,e52521b34b6a071ddab4a248e0566694af6520f05443d942be4f71834ba08efc,scripts,MBS.fmp12,162,students_print_record,print-export,server-query,tier3,Finds the current student by uuid on Print Estudiante in a new window and shows the preview.,"students::uuid#2 (step 4)
+students::uuid#2 (find criterion step 8)",none,none,objects/MBS.fmp12/custom-menus/48-File_Students.txt,none,none

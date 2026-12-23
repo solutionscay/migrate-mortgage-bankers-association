@@ -1,0 +1,80 @@
+# script 85: print_boletos_rifa_exhibidores
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=85]
+# steps: 19 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Field [ globals::qty; "" ]
+        DisableStepCollapsed state=False
+        Field table=globals id=3 name=qty
+   4    Show Custom Dialog [ Title: "Cantidad"; Message: "Total de boletos a imprimir:"; Default Button: “OK”, Commit: “Yes”; Button 2: “Cancel”, Commit: “No”; Input #1: globals::qty, "Cantidad" ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False: "Cancel"
+          Button 3 CommitState=False
+        InputFields
+          InputField UsePasswordCharacter=False
+            Field table=globals id=3 name=qty
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    If [ Get ( LastMessageChoice ) = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastMessageChoice
+   7    Exit Script [  ]
+        DisableStepCollapsed state=False
+   8    End If
+        DisableStepCollapsed state=False
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    New Window [ Style: Document; Name: "Boletos de Rifa"; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+  11    Go to Layout [ “Boletos Rifas Exhibidores” (globals) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=81 name="Boletos Rifas Exhibidores"
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  14    Set Field [ globals::numero; globals::qty ]
+        DisableStepCollapsed state=False
+        refs: globals::qty#3
+        Field table=globals id=4 name=numero
+  15    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  18    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+  19    #
+        DisableStepCollapsed state=False
+        Restore state=False

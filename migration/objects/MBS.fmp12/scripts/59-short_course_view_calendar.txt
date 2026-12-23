@@ -1,0 +1,39 @@
+# script 59: short_course_view_calendar
+# file: MBS.fmp12
+# folder: short_courses
+# source: ScriptCatalog/Script[@id=59]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=56 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Go to Related Record [ From table: “short_course_calendar”; Using layout: “Fechas del Curso Corto” (short_course_calendar) ]
+        | [ Show only related records; New window ]
+        Option state=False
+        MatchAllRecords state=False
+        ShowInNewWindow state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        LayoutDestination value=SelectedLayout
+        Name
+          Calculation:
+            | "Calendario del Curso Corto"
+        NewWndStyles Style=Dialog Close=Yes Minimize=No Maximize=No Resize=No Styles=2147549188
+        Table id=1065132 name=short_course_calendar
+        Layout id=65 name="Fechas del Curso Corto"
+   4    Show/Hide Toolbars
+        | [ Hide ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Hide
+   5    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

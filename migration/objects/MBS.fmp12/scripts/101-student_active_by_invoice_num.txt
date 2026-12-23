@@ -1,0 +1,46 @@
+# script 101: student_active_by_invoice_num
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=101]
+# steps: 11 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   2    New Window [ Style: Document; Name: "Lista de Estudiantes Activos"; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+   3    Go to Layout [ “Lista de Estudiantes Activos” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=46 name="Lista de Estudiantes Activos"
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    Set Field [ students::is_active; 1 ]
+        DisableStepCollapsed state=False
+        Field table=students id=45 name=is_active
+   7    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Sort Records by Field [ Ascending; course_enrollments::INVOICE #: ]
+        DisableStepCollapsed state=False
+        SortRecordsByField value=SortAscending
+        Field table=course_enrollments id=39 name="INVOICE #:"
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    #
+        DisableStepCollapsed state=False
+        Restore state=False

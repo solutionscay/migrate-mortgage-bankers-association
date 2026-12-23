@@ -1,0 +1,36 @@
+source_id,source_hash,kind,file,id,name,role,fields,regular,calculated,summary,global,container,repeating,keys,logic,logic_count,target,open_question
+MBS_SendMail.fmp12/tables/129-templates.txt,0ccaa598de6bc4789ab0aa1615128f3b35b7670a346ca2b945dc77b34a7a45bf,tables,MBS_SendMail.fmp12,129,templates,interface-resources,4,3,1,0,0,0,0,uuid (id 2): Get ( UUID ) auto-enter; parent side of relationship 5; the field type is Number,"2 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference); the field type is Number
+22 html_template_calc | calc-unstored | ""<html><body>"" & html_template as HTML (GetAsCSS) & ""</body></html>""; evaluates also when html_template is empty",2,table,Does relationship 5 match? templates::uuid (id 2) is a Number field and batches::template_id is Text.
+MBS_SendMail.fmp12/tables/130-emails.txt,8cdec05445f6f6d023751256c250ee64b5e4d0d3f8394b74a944366aa3e6141c,tables,MBS_SendMail.fmp12,130,emails,join,18,15,3,0,0,0,0,"uuid (id 1): Get ( UUID ) auto-enter; no relationship uses it
+batch_id (id 15) FK -> batches::uuid
+contact_id (id 2) FK -> students::uuid (MBS.fmp12); the field type is Number","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+12 template_id | auto-calc | Copies batches::template_id; replaces the existing value
+13 name | auto-calc | Copies students::NOMBRE; replaces the existing value
+5 to | auto-calc | students::email_work and students::EMAIL, empty ones left out, joined with "", ""; replaces the existing value
+6 from | calc-unstored | Sender of the batch (batches::from)
+3 subject | calc-unstored | Title of the batch (batches::title), not batches::subject
+4 body | calc-unstored | batches::body with <SCI_NAME> replaced by the recipient name, <SCI_BODY> by batches::body_entry as HTML, <SCI_USER> by profiles::name and <SCI_TITLE> by profiles::title
+11 created_on | auto-created | Creation date and time
+19 status | auto-calc | ""Sent"" when sent = 1, ""Error"" when error = 1, else ""Draft""; recalculates on each change and evaluates also when both are empty; the constant ""Draft"" is inactive
+20 status_display | auto-calc | ""Enviado en "" & sent_on when sent = 1; first line of error_log when error = 1; else empty; evaluates also when the fields are empty",10,table,Does relationship 3 match? emails::contact_id (id 2) is a Number field and students::uuid is Text.
+MBS_SendMail.fmp12/tables/131-globals.txt,5fa3aa273f71979c39a08a40e3a06e2c5de67dc7acf4b924ccae03ac1b3080af,tables,MBS_SendMail.fmp12,131,globals,settings-globals,3,2,0,0,1,2,0,none,none,0,drop-candidate,none
+MBS_SendMail.fmp12/tables/132-batches.txt,6a48826244ae3e39b268543a1abdbd35f2ee6c8bc20f96ecbaa7ec1c9de73990,tables,MBS_SendMail.fmp12,132,batches,entity,22,21,1,0,0,1,0,"uuid (id 1): Get ( UUID ) auto-enter; parent side of relationships 4, 6, 7
+serial (id 19): serial auto-enter, next value 50
+template_id (id 5) FK -> templates::uuid
+from (id 24) FK -> profiles::email","1 uuid | auto-calc | Record UUID at creation (replace existing value is on; the formula has no field reference)
+4 timestamp | auto-created | Creation date and time
+5 template_id | auto-calc | Constant ""4DE9775E-4399-4505-A76A-29A690671CE5"" (the uuid of one fixed template)
+10 subject | auto-calc | Copies templates::subject at creation; does not replace a value
+11 body | auto-calc | Copies templates::html_template at creation; does not replace a value
+13 status | auto-data | Constant ""Draft"" at creation
+14 count | auto-calc | When update_counts = 1: number of e-mails of the batch (ExecuteSQL); otherwise keeps count
+16 count_sent | auto-calc | When update_counts = 1: number of e-mails of the batch with sent = 1 (ExecuteSQL); otherwise takes the value of count
+17 count_errors | auto-calc | When update_counts = 1: number of e-mails of the batch with error = 1 (ExecuteSQL); otherwise takes the value of count
+18 date | auto-created | Creation date
+19 serial | auto-serial | Batch number, serial at creation
+20 constant1 | calc-stored | Constant 1 for relationships 6 (sent) and 7 (error)
+21 update_counts | auto-data | Constant 1 at creation (recalculation flag)
+22 sent_display | auto-calc | ""<n> enviado(s)"" when count_sent > 0, plus "" <m> error(es)"" when count_errors > 0; else ""Nuevo"", also when there are only errors; an old formula stays in a comment
+23 title | auto-calc | Constant ""Sin título"" (replace existing value is on)
+24 from | auto-calc | E-mail of the sender profile with default = 1 (ExecuteSQL)",16,table,"count_sent (id 16) and count_errors (id 17) take the value of count when update_counts is not 1: is that intended, or should each keep its own value?"
+MBS_SendMail.fmp12/tables/133-profiles.txt,7395a4ac3bd1c0e02699307101723af37f108420bb3091e9d908186e1a65e746,tables,MBS_SendMail.fmp12,133,profiles,lookup,4,4,0,0,0,0,0,email (id 1): unique validation; parent side of relationship 8,1 email | validate-rule | Must be unique during data entry,1,table,none

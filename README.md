@@ -55,7 +55,7 @@ The screens (UI-01 to UI-35) mapped from the 181 FileMaker layouts, with the lay
 
 ### 07 Business logic
 
-79 business rules and 62 operations recovered from the scripts and fields, each citing its object files and the tests it needs.
+88 business rules and 62 operations recovered from the objects, each citing its object files. 9 of the rules come from the printed student regulations; they wait for a decision and have no tests yet.
 [migration/07_business_logic.md](migration/07_business_logic.md) · [appendix](migration/07_business_logic_appendix.md)
 
 ### 08 Auth and roles
@@ -65,12 +65,12 @@ Local sign-in with argon2id passwords, two roles (admin and staff), and 14 acces
 
 ### 09 Audit
 
-A second reader re-checked 75 rules against the objects (10 were wrong, all fixed) and listed what the plan still does not understand.
+A second reader checked the 84 rules that cite an object against the object files on 2026-12-22. 7 were wrong (8.3%) and are fixed. The audit also lists 119 gaps, by the part of the plan that they affect, and 27 corrections that other documents still need. It replaces the audit of 2026-11-21.
 [migration/09_audit.md](migration/09_audit.md)
 
-### Not in this repo
+### Object files and explorer tables
 
-The plan cites object files and explorer catalogs. They come from the client's DDR, so they are not published here.
+[migration/objects/](migration/objects/) has one text file per FileMaker object, and [migration/explorers/](migration/explorers/) has tables that describe those objects. The explorer tables were made again on 2026-12-22, so the plan was not written from these versions; the business logic (07) and the audit (09) were checked against the object files after that. The plan cites both folders. They are published redacted: placeholders such as `<person-1>` and `user_1` replace people's names, the account name, the mail login, the licence key and contact details. The raw DDR is not in this repo.
 
 ## Build plan
 

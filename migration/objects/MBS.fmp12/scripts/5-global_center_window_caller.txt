@@ -1,0 +1,40 @@
+# script 5: global_center_window_caller
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=5]
+# steps: 8 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1 // Freeze Window
+        DisableStepCollapsed state=False
+   2    #---------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Get current window position
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #---------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $$windowLeft1; Value:Get(WindowLeft) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:WindowLeft
+        Name: $$windowLeft1
+   6    Set Variable [ $$windowWidth1; Value:Get(WindowWidth) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:WindowWidth
+        Name: $$windowWidth1
+   7    Set Variable [ $$windowTop1; Value:Get(WindowTop) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:WindowTop
+        Name: $$windowTop1
+   8    Set Variable [ $$windowHeight1; Value:Get(WindowHeight) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:WindowHeight
+        Name: $$windowHeight1

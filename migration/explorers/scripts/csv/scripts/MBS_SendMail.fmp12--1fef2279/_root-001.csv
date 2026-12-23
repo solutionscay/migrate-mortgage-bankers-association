@@ -1,0 +1,55 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS_SendMail.fmp12/scripts/1-g.createEmails_contact_ids.txt,9838d006ab10c84461b558fd71e7fd10ad1cd5738fa35958626b166654c659c9,scripts,MBS_SendMail.fmp12,1,g.createEmails ( contact_ids ),data-change,server-domain,tier1,"Creates an e-mail batch from a list of contact ids (one per line in the parameter): one batch record, then one e-mail per id linked to it. Then it shows the e-mails of the batch and refreshes the batch counts. The auto-enter fields fill the sender, template, subject, recipient and body.","batches::uuid#1 (step 11)
+emails::batch_id#15 (find criterion step 22)","batches: new record (New Record/Request step 9)
+emails: new record per contact id (New Record/Request step 16)
+emails::contact_id#2 (step 17, new record)
+emails::batch_id#15 (step 18, new record)","MBS_SendMail.fmp12/scripts/2 (step 3)
+MBS_SendMail.fmp12/scripts/6 (step 24)",objects/MBS.fmp12/scripts/173-sciSendMai.caller_module.txt,none,"The loop tests at the end, so an empty list still creates a batch with one e-mail with no contact. The caller (MBS script 173) stops on an empty list. emails::contact_id is a Number field, but the caller passes student uuids (text)."
+MBS_SendMail.fmp12/scripts/2-g.adjustWindow_resize.txt,a14244a91c24d5c89a8c87209cf2c21113265bf9e66eb14f982b5483f672f445,scripts,MBS_SendMail.fmp12,2,g.adjustWindow ( resize ),utility,client-ui,tier3,Fits the current window to its layout.,none,none,none,"objects/MBS_SendMail.fmp12/scripts/1-g.createEmails_contact_ids.txt
+objects/MBS_SendMail.fmp12/scripts/3-g.start.txt",none,none
+MBS_SendMail.fmp12/scripts/3-g.start.txt,22bfcc9b5ea29a91016869b316c1e48baf6a0d089caefc4bc5b069b509ac045c,scripts,MBS_SendMail.fmp12,3,g.start,session-setup,client-ui,tier3,"Runs when the file opens: fits the window, installs the e-mail plug-in when it is missing, and registers it.",none,none,"MBS_SendMail.fmp12/scripts/2 (step 1)
+MBS_SendMail.fmp12/scripts/19 (step 2)
+MBS_SendMail.fmp12/scripts/9 (step 3)",objects/MBS_SendMail.fmp12/file/0-options.txt,none,none
+MBS_SendMail.fmp12/scripts/5-g.refresh.txt,9c0cfd4a1210ab0ae319353c2f125d8771396b6fcb25ada6364799be99411797,scripts,MBS_SendMail.fmp12,5,g.refresh,utility,client-ui,tier3,Refreshes the current window without flushing cached data.,none,none,none,none found (in Scripts menu),none,none
+MBS_SendMail.fmp12/scripts/6-batch.updateCounts.txt,39c1c9bda5b2b98417eaf9d50d2c859567ec81497f2d09c06b35a7e04879a750,scripts,MBS_SendMail.fmp12,6,batch.updateCounts,data-change,server-domain,tier2,"Sets update_counts to 1 in the batch and saves, which makes the auto-enter fields of the batch count its e-mails, sent and failed again.",none,"batches::update_counts#21 (step 1, current record, or related via batches from the Emails layout)",none,"objects/MBS_SendMail.fmp12/scripts/1-g.createEmails_contact_ids.txt
+objects/MBS_SendMail.fmp12/scripts/8-email.send.txt",none,none
+MBS_SendMail.fmp12/scripts/7-emails.previewTemplate.txt,4d4ec4243b211b61570dc03cb12cce290d1a0575badc4ee8b3fc328bcbd056b2,scripts,MBS_SendMail.fmp12,7,emails.previewTemplate,navigation,client-ui,tier3,Opens the template related to the current record on the Template Preview layout.,none,none,none,none found (in Scripts menu),none,"It shows the template, not the e-mail with its values filled in."
+MBS_SendMail.fmp12/scripts/8-email.send.txt,8222613e02555628ebb593e0484df94ec48beaf47c4bf578727cd68af9a7f5ba,scripts,MBS_SendMail.fmp12,8,email.send,integration,external-adapter,tier1,"Sends the current e-mail through the e-mail plug-in: builds the message (from, to, subject, cc, bcc, HTML body and the batch attachment, if any) and sends it. When a step fails it sets the error flag, puts ""Create: "" or ""Send: "" and the plug-in message on top of the error log, and stops. When it works it sets sent and the time. The batch counts are refreshed in every case.","emails::from#6 (step 1)
+emails::to#5 (step 1)
+emails::subject#3 (step 1)
+emails::cc#7 (step 1)
+emails::bcc#8 (step 1)
+emails::body#4 (step 1)
+batches::attachment#26 (step 1)
+emails::error_log#18 (steps 5, 15)","emails::error#17 (steps 4, 14, current record)
+emails::error_log#18 (steps 5, 15, current record)
+emails::sent#9 (step 22, current record)
+emails::sent_on#10 (step 23, current record)","MBS_SendMail.fmp12/scripts/6 (step 6)
+MBS_SendMail.fmp12/scripts/6 (step 16)
+MBS_SendMail.fmp12/scripts/6 (step 24)","objects/MBS_SendMail.fmp12/scripts/11-email.buttonSend.txt
+objects/MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt","<Function Missing> (step 1)
+<Function Missing> (step 5)
+<Function Missing> (step 12)
+<Function Missing> (step 15)",The plug-in functions show as <Function Missing>; the plug-in name comes from script 19 (360Works Email). A later success does not clear the error flag of an earlier failure. It does not check whether the e-mail was already sent.
+MBS_SendMail.fmp12/scripts/9-g.pluginRegister.txt,9163aa692d4e349a4b87e54330d53bcef919c348c162b0b00b7a579e653b0b4f,scripts,MBS_SendMail.fmp12,9,g.pluginRegister,integration,external-adapter,tier3,Registers the e-mail plug-in with its licence key and licence holder.,none,none,none,objects/MBS_SendMail.fmp12/scripts/3-g.start.txt,<Function Missing> (step 1),secret: the licence key and holder are typed into step 1 (redacted in the object as <licence-key> and <licence-holder>).
+MBS_SendMail.fmp12/scripts/10-g.smtpConnect.txt,159f8a57500dd734468f8a8c056bee0b23041350742ab07c8b51cd36a63e3089,scripts,MBS_SendMail.fmp12,10,g.smtpConnect,integration,external-adapter,tier2,"Opens the SMTP connection of the e-mail plug-in on port 587, with a login and password typed into the step. The result is not checked.",none,none,none,"objects/MBS_SendMail.fmp12/scripts/11-email.buttonSend.txt
+objects/MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt",<Function Missing> (step 1),"secret: the SMTP host, login and password are typed into step 1 (redacted in the object as <smtp-host>, <smtp-login> and <password>)."
+MBS_SendMail.fmp12/scripts/11-email.buttonSend.txt,22220b0837c03de924e57786b495a17f54d13dad38b0fb30170ae4a034ac453d,scripts,MBS_SendMail.fmp12,11,email.buttonSend,orchestration,external-adapter,tier2,"Send button of the Emails layout: connects to SMTP, sends the current e-mail and disconnects.",none,none,"MBS_SendMail.fmp12/scripts/10 (step 1)
+MBS_SendMail.fmp12/scripts/8 (step 2)
+MBS_SendMail.fmp12/scripts/12 (step 3)",objects/MBS_SendMail.fmp12/layouts/4-Emails.txt,none,none
+MBS_SendMail.fmp12/scripts/12-g.smtpDisconnect.txt,90c321efbf7f7e186914de7b045e2471f005ee474e5f587e09e4d76a86b90bb4,scripts,MBS_SendMail.fmp12,12,g.smtpDisconnect,integration,external-adapter,tier3,Closes the SMTP connection of the e-mail plug-in.,none,none,none,"objects/MBS_SendMail.fmp12/scripts/11-email.buttonSend.txt
+objects/MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt",<Function Missing> (step 1),The plug-in function shows as <Function Missing>; the disconnect comes from the script name.
+MBS_SendMail.fmp12/scripts/16-g.login_user_pass.txt,f2422d8add43ad739367fa6da0c0cb1eab0c79786ddd65177c90f433d2d6b987,scripts,MBS_SendMail.fmp12,16,g.login ( user ; pass ),security,client-ui,tier3,"Signs in to this file with the account name and password in lines 1 and 2 of the script parameter, with no dialog, and returns the error code.",none,"account: Re-Login (step 2, $user)",none,none found (in Scripts menu),none,"secret: step 2 signs in with a password passed as a script parameter. No caller is found, so the source of the credentials is not shown."
+MBS_SendMail.fmp12/scripts/17-emails.setBody.txt,8d784d2539f0919664df119223d14ed58d7e86e5e04377bb7b25e792efa7a174,scripts,MBS_SendMail.fmp12,17,emails.setBody,data-change,drop-candidate,tier1,"Fills the e-mail body from the batch HTML by replacing the tokens for the recipient name, the message, the sender name and the sender title. The calculated field emails::body does the same. Would be server-domain.","batches::body#11 (step 1)
+emails::name#13 (step 1)
+batches::body_entry#25 (step 1)
+profiles::name#2 (step 1)
+profiles::title#3 (step 1)","emails::body#4 (step 1, current record)",none,none found (in Scripts menu),none,"emails::body is fieldType=Calculated in objects/MBS_SendMail.fmp12/tables/130-emails.txt, and Set Field cannot change a calculated field. The title token is written <SCI_TITLE without >, so a > would stay in the text; the field formula has the full token."
+MBS_SendMail.fmp12/scripts/18-email.buttonAll.txt,a250f9a4c4e226daf4b6849ba6e54bf3b0be3eca3c03ffa26db87328d6cc6f53,scripts,MBS_SendMail.fmp12,18,email.buttonAll,orchestration,external-adapter,tier2,"Send all button of the Emails layout: connects to SMTP, sends every e-mail in the found set one by one, and disconnects. A failed e-mail does not stop the rest.",none,none,"MBS_SendMail.fmp12/scripts/10 (step 1)
+MBS_SendMail.fmp12/scripts/8 (step 4)
+MBS_SendMail.fmp12/scripts/12 (step 7)",objects/MBS_SendMail.fmp12/layouts/4-Emails.txt,none,"It sends e-mails that were already sent again: no step checks emails::sent. No confirmation before sending. It uses the found set on entry, which can differ from the batch when the user changes the find."
+MBS_SendMail.fmp12/scripts/19-g.installPlugins.txt,c2eb8bd2b2e71feac8401f9e572c75bff52b35a562c726d492a485bc980dc290,scripts,MBS_SendMail.fmp12,19,g.installPlugins,session-setup,external-adapter,tier3,Installs the 360Works Email plug-in from a container field (Mac or Windows file) when it is not installed yet.,"globals::plugin_mac#3 (plug-in file step 12)
+globals::plugin_win#2 (plug-in file step 14)",none,none,objects/MBS_SendMail.fmp12/scripts/3-g.start.txt,"Install Plug-In File (step 12)
+Install Plug-In File (step 14)","Step 13 tests Get ( SystemPlatform ) -2, a subtraction, so it is true for every platform value except 2 and not only for -2. Any platform that is not a Mac gets the Windows file."
+MBS_SendMail.fmp12/scripts/20-Re-Login.txt,8cc6e61c7e6ae098f92ffddcb6fc439908423230700d35868255417b6711f35e,scripts,MBS_SendMail.fmp12,20,Re-Login,security,client-ui,tier3,Shows the FileMaker sign-in dialog so that another account can sign in to this file.,none,"account: Re-Login (step 1, entered in the dialog)",none,none found (in Scripts menu),none,none
+MBS_SendMail.fmp12/scripts/21-email.attachment.txt,2f7e1b36ffd3fd2e21d25d345134192a37e60ab37497788de8cf842ccc4dd032,scripts,MBS_SendMail.fmp12,21,email.attachment,data-change,server-domain,tier2,Lets the user choose a file and stores it in the attachment field of the batch.,none,"batches::attachment#26 (Insert File step 1, current record, or related via batches from the Emails layout)",none,objects/MBS_SendMail.fmp12/layouts/4-Emails.txt,Insert File (step 1),none

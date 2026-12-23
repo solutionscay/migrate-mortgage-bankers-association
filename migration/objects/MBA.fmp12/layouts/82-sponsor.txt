@@ -1,0 +1,66 @@
+# layout 82: sponsor
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=82]
+# objects: 18
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=82 name=sponsor
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::event_key#17
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::sponsor_name#1
+  Object type=Field key=8 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::requested_amount#2
+  Object type=Field key=9 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::amount_received#3
+  Object type=Field key=10 LabelKey=0 flags=8320 bounds=21,480,39,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::promised#4
+  Object type=Field key=11 LabelKey=0 flags=8320 bounds=21,600,39,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::address#5
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=21,720,39,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::phone#6
+  Object type=Field key=13 LabelKey=0 flags=8320 bounds=21,840,39,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::greeting#7
+  Object type=Field key=14 LabelKey=0 flags=8320 bounds=21,960,39,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::title#8
+  Object type=Field key=15 LabelKey=0 flags=8320 bounds=21,1080,39,1200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::contact_name#9
+  Object type=Field key=16 LabelKey=0 flags=8320 bounds=21,1200,39,1320
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::type#10
+  Object type=Field key=17 LabelKey=0 flags=8320 bounds=21,1320,39,1440
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::city#11
+  Object type=Field key=18 LabelKey=0 flags=8320 bounds=21,1440,39,1560
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::zip#12
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=21,1560,39,1680
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: sponsor::state#13
+  Object type=Field key=21 LabelKey=0 flags=8320 bounds=21,1680,39,1800
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: sponsor::total_recibido#15
+  Object type=Field key=22 LabelKey=0 flags=8320 bounds=21,1800,39,1920
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: sponsor::total_prometido#16
+  Object type=Field key=23 LabelKey=0 flags=8320 bounds=21,1920,39,2040
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: sponsor::total_sponsors#18
+  Object type=Field key=24 LabelKey=0 flags=8320 bounds=21,2040,39,2160
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: sponsor::logo#21

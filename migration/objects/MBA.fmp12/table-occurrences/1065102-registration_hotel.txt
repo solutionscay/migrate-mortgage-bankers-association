@@ -1,0 +1,37 @@
+# table occurrence 1065102: registration_hotel
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065102]
+# base table: MBA.fmp12/tables/135-registration_items.txt
+
+Table id=1065102 color=#777777 baseTableId=135 baseTable=registration_items name=registration_hotel
+
+relationships: 2
+
+Relationship id=6
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_hotel to=1065102 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_hotel id=5 name=registration_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=59 name=constant1
+      RightField
+        Field table=registration_hotel id=28 name=is_hotel
+
+Relationship id=9
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_hotel to=1065102 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_item_hotel_event_item to=1065105 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_hotel id=12 name=event_item_uuid
+      RightField
+        Field table=registration_item_hotel_event_item id=22 name=uuid

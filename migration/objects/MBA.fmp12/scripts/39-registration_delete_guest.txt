@@ -1,0 +1,21 @@
+# script 39: registration_delete_guest
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=39]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Delete Portal Row
+        NoInteract state=False
+        DisableStepCollapsed state=False
+   2    If [ Get ( LastError ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+   3    Perform Script [ “registration_update_guests” ]
+        DisableStepCollapsed state=False
+        Script id=38 name=registration_update_guests
+   4    End If
+        DisableStepCollapsed state=False

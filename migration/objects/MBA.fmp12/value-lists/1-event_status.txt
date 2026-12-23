@@ -1,0 +1,10 @@
+# value list 1: event_status
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=1]
+
+ValueList id=1 name=event_status
+  Source value=Custom
+  CustomValues
+    Text
+      | Activo
+      | Inactivo
