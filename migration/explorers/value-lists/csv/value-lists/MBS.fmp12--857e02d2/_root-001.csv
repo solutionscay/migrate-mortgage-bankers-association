@@ -1,0 +1,64 @@
+source_id,source_hash,kind,file,id,name,source,values,stored_display,related_to,used_by,target,open_question
+MBS.fmp12/value-lists/1-affiliates.txt,6271c3cabb2e15d936705e5aebe04bb6cf22ea1c34b5083e210534fe4bb60e33,value-lists,MBS.fmp12,1,affiliates,field,affiliates::uuid#31,"stored affiliates::uuid#31, displayed affiliates::Socio#2",,"objects/MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt
+objects/MBS.fmp12/layouts/48-Afiliado.txt",drop-candidate,"Both fields that keep this list are edit boxes, so users do not see it; affiliates_by_name does the work. Can it go?"
+MBS.fmp12/value-lists/2-affiliates_by_name.txt,baa29e5bd37f1131f9a777fe684a0222758d0a2bfd3ad1302820cf862eaeaa0a,value-lists,MBS.fmp12,2,affiliates_by_name,field,affiliates::Socio#2,same,,"objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt",lookup-query,
+MBS.fmp12/value-lists/3-certifications.txt,a057d7deec603a3c41800e648ff250063c4139fa845216ce38170c772398dd89,value-lists,MBS.fmp12,3,certifications,field,certifications::uuid#2,"stored certifications::uuid#2, displayed certifications::certification#13",,"objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt
+objects/MBS.fmp12/layouts/68-Reporte_de_Candidatos_para_Certificacion.txt",lookup-query,
+MBS.fmp12/value-lists/4-course_types.txt,113f4722a4ca5b279e043bfc920156ff3f18004becd64d7158ee5d34676f86f7,value-lists,MBS.fmp12,4,course_types,custom,"2 values: Requisito, Electiva",same,,"objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/59-Certificaciones.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt",enum,"Only certification_requirements::type (layout 59) shows this list. The calendar number fields on layouts 57, 60 and 64 are edit boxes that keep the setting without showing it."
+MBS.fmp12/value-lists/5-course_statuses.txt,de131d92e1032af2f3cad061a7c92102ca07b8bddc4d11022f9fccdf47442dde,value-lists,MBS.fmp12,5,course_statuses,custom,"4 values: Pendiente, Confirmado, Completado, Cancelado (plus 1 ""-"" separator)",same,,"objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt
+objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt",enum,"It also sits on course_enrollments::STATUS (layout 44), whose values elsewhere are ACTIVO and BAJA (OD-04-02)."
+MBS.fmp12/value-lists/6-course_uuids.txt,9238dfd4ab17e8a4e777048a119f27d11df496ce1490d9f883e88d432b0dac2d,value-lists,MBS.fmp12,6,course_uuids,field,courses::uuid#2,"stored courses::uuid#2, displayed courses::course#13",,"objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt
+objects/MBS.fmp12/layouts/59-Certificaciones.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/81-Lista_de_Matrículas_de_Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt
+objects/MBS.fmp12/layouts/95-Lista_de_Matrículas_CE_-_PRINT.txt",lookup-query,"On layout 60 it also sits on seminar_calendar::date and seminar_calendar::professor, which hold no course (D-39)."
+MBS.fmp12/value-lists/7-course_get_calendar_date.txt,ef9b7f9c2387d2de2e1e58d4a23e5b66ec643ecec2cc0b9ec652f4b47f604cee,value-lists,MBS.fmp12,7,course_get_calendar_date,field,get_course_date::uuid#2,"stored get_course_date::uuid#2, displayed get_course_date::display#25",course_enrollments,"objects/MBS.fmp12/layouts/102-Lista_de_Matrículas_de_Seminarios.txt
+objects/MBS.fmp12/layouts/111-Lista_de_Matrículas_de_Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt",lookup-query,"Only course_enrollments::course_calendar_uuid (layout 82) shows this list. The fields on layouts 43, 102, 111 and 172 are edit boxes that keep the setting without showing it (D-39)."
+MBS.fmp12/value-lists/8-course_calendar_day_type.txt,ea25e62186315a7a41e4438aa271bd4a2a48afbc3599c4d0773cb0d3ef61a77b,value-lists,MBS.fmp12,8,course_calendar_day_type,custom,"2 values: Día de Clase, Día de Fiesta",same,,"objects/MBS.fmp12/layouts/58-Fechas_de_Curso.txt
+objects/MBS.fmp12/layouts/65-Fechas_del_Curso_Corto.txt",enum,
+MBS.fmp12/value-lists/9-course_enrollment_paid_by.txt,020bab6006ad9b53478473f4118606cd6cf0b1881452407b0171a558ae903152,value-lists,MBS.fmp12,9,course_enrollment_paid_by,custom,"2 values: COMPAÑIA, INDIVIDUAL",same,,"objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt
+objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt
+objects/MBS.fmp12/layouts/82-Matricula_de_Curso.txt",enum,
+MBS.fmp12/value-lists/10-seminar_uuids.txt,6595ac8b2ce69a0d9cf8c4bdda4f94b5760a82645a7f482effdcb5c0a9a1c4d0,value-lists,MBS.fmp12,10,seminar_uuids,field,seminars::uuid#20,"stored seminars::uuid#20, displayed seminars::seminar#30",,"objects/MBS.fmp12/layouts/102-Lista_de_Matrículas_de_Seminarios.txt
+objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt
+objects/MBS.fmp12/layouts/104-Lista_de_Matrículas_de_Seminarios_PRINT.txt
+objects/MBS.fmp12/layouts/116-Lista_de_Matrículas_CC_-_PRINT.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt
+objects/MBS.fmp12/layouts/95-Lista_de_Matrículas_CE_-_PRINT.txt",lookup-query,"It also sits on edit boxes for the student name and phone, which do not show it."
+MBS.fmp12/value-lists/11-seminar_get_calendar_date.txt,d537940c8085dfc4cb65714e5af9d90b7f34282091d15fd5ffca9d8ccb626765,value-lists,MBS.fmp12,11,seminar_get_calendar_date,field,get_seminar_date::uuid#2,"stored get_seminar_date::uuid#2, displayed get_seminar_date::display#25",seminar_enrollments,objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt,lookup-query,
+MBS.fmp12/value-lists/13-short_course_uuids.txt,b5c1ab11d79ca09f0303ae7ce55967d9fca41bf8c49984d57e099ed5116b48c0,value-lists,MBS.fmp12,13,short_course_uuids,field,short_courses::uuid#20,"stored short_courses::uuid#20, displayed short_courses::short_course#30",,"objects/MBS.fmp12/layouts/111-Lista_de_Matrículas_de_Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt
+objects/MBS.fmp12/layouts/116-Lista_de_Matrículas_CC_-_PRINT.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt",lookup-query,
+MBS.fmp12/value-lists/14-short_course_get_calendar_date.txt,b5e8b3006ab0ee8a1bc9a110fafe8597dec5cd81f65b1de1a66e340ee390d94b,value-lists,MBS.fmp12,14,short_course_get_calendar_date,field,get_short_course_date::uuid#2,"stored get_short_course_date::uuid#2, displayed get_short_course_date::display#25",short_course_enrollments,objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt,lookup-query,
+MBS.fmp12/value-lists/15-irregular_course_statuses.txt,ebed47f59675590bc1236660b36020e10e377a9aae6a0dde366b85a1649e8b99,value-lists,MBS.fmp12,15,irregular_course_statuses,custom,"3 values: Asistió, Canceló, No Canceló",same,,"objects/MBS.fmp12/layouts/102-Lista_de_Matrículas_de_Seminarios.txt
+objects/MBS.fmp12/layouts/103-Matricula_de_Seminario.txt
+objects/MBS.fmp12/layouts/111-Lista_de_Matrículas_de_Cursos_Cortos.txt
+objects/MBS.fmp12/layouts/113-Matricula_de_Curso_Corto.txt
+objects/MBS.fmp12/layouts/172-Print_Estudiante.txt
+objects/MBS.fmp12/layouts/43-Estudiante.txt",enum,
+MBS.fmp12/value-lists/16-Professors.txt,00d3efbe4c855071c6093fd225689fc2c0528063171f6ba874f5cb5ee0bcb33b,value-lists,MBS.fmp12,16,Professors,field,professors::name#1,same,,"objects/MBS.fmp12/layouts/58-Fechas_de_Curso.txt
+objects/MBS.fmp12/layouts/65-Fechas_del_Curso_Corto.txt",lookup-query,
+MBS.fmp12/value-lists/17-activo_inactivo.txt,b67a3408f342387f2ea6e17f1f620b95eb4bedbd827a523465671e655259ff13,value-lists,MBS.fmp12,17,activo_inactivo,custom,"3 values: ACTIVO, INACTIVO, No Afiliado (plus 1 ""-"" separator)",same,,"objects/MBS.fmp12/layouts/48-Afiliado.txt
+objects/MBS.fmp12/layouts/49-Lista_de_Afiliados.txt",enum,
+MBS.fmp12/value-lists/18-1.txt,1ef2a423cc3bb00a26c8df7c1b79f36621073a138580bff308be56cc03020a41,value-lists,MBS.fmp12,18,1,custom,1 value: 1,same,,none found,drop-candidate,No field uses this list. Can it go? (D-38)
+MBS.fmp12/value-lists/19-affiliates_membresia.txt,1745471eef9a686dafeee53234f88a9fb1cfa713af227e71f76a028a06cc7829,value-lists,MBS.fmp12,19,affiliates_membresia,custom,"3 values: REGULAR, ASOCIADO, CORRESPONSAL",same,,objects/MBS.fmp12/layouts/48-Afiliado.txt,enum,
+MBS.fmp12/value-lists/20-report.years.txt,968e3ec567da788014fe066577856a48a1aff890cad5240acd01c5e91d25075f,value-lists,MBS.fmp12,20,report.years,custom,"5 values: 2014, 2013, 2012, 2011, 2010",same,,objects/MBS.fmp12/layouts/137-Reportes_Administrativos.txt,lookup-query,"The list ends at 2014. The target takes the years from the data (D-33, BR-RPT-11)."

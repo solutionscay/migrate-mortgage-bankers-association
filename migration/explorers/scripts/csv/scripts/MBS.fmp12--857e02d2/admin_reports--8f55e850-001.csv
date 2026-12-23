@@ -1,0 +1,28 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/76-adminReports.enroll_course_bar_by_year.txt,59d5f8665031c97ec220800f83a06907bcc777ec15e606f4fbcdc7884aa40901,scripts,MBS.fmp12,76,adminReports.enroll_course_bar_by_year,print-export,server-query,tier1,"Finds the course enrollments in the date range of globals::date_range with a course name, for each course status in globals::status1, with STATUS ""activo"" or ""baja"", and shows the chart Bar - Cursos por Año in a new window in landscape preview, sorted by year and course. With no hits the window closes without a message.","globals::status1#9 (step 4)
+globals::date_range#8 (step 4)
+course_enrollments::course_status#74 (find criterion step 17)
+course_enrollments::course_date#78 (find criterion step 18)
+course_enrollments::CURSO#9 (find criterion step 19)
+course_enrollments::STATUS#35 (find criterion step 20)
+course_enrollments::STATUS#35 (find criterion step 22)
+course_enrollments::course_year#97 (sort step 35)
+course_enrollments::CURSO#9 (sort step 35)",none,MBS.fmp12/scripts/4 (step 1),none found,none,"No caller. The loop changes the duplicated ""baja"" request to the next status with ""activo"" (steps 17-22), so only the last status in the list keeps a ""baja"" request. Is that intended?"
+MBS.fmp12/scripts/77-enroll_year_bar_2.txt,f29ed8f0010765c9dd74e39abb12a5f495ff77e52772e96f6789ef697e469ef4,scripts,MBS.fmp12,77,enroll_year_bar 2,print-export,server-query,tier1,"Asks for a year, finds the course enrollments of that year with a course date and a course name and STATUS ""activo"" or ""baja"", and shows the chart Bar - Matrículas por Año in a new window in landscape preview, sorted by a constant and by year. Cancel stops; with no hits the window closes without a message.","globals::g_number#2 (step 20)
+course_enrollments::course_date#78 (find criterion step 17)
+course_enrollments::CURSO#9 (find criterion step 18)
+course_enrollments::STATUS#35 (find criterion step 19)
+course_enrollments::STATUS#35 (find criterion step 22)
+course_enrollments::course_year#97 (find criterion step 20)
+course_enrollments::constant1#77 (sort step 31)
+course_enrollments::course_year#97 (sort step 31)","globals::g_number#2 (step 4, global)
+globals::g_number#2 (Show Custom Dialog step 5, global)",MBS.fmp12/scripts/4 (step 1),none found,none,No caller. Same steps and layout as script 78. Is it still used?
+MBS.fmp12/scripts/78-enroll_matriculas_year_line_2.txt,2b118d900ca7b6c6cc6179b43150e4fe15f6916385f0ac492ea264fd4eb8a29d,scripts,MBS.fmp12,78,enroll_matriculas_year_line 2,print-export,server-query,tier1,"Asks for a year, finds the course enrollments of that year with a course date and a course name and STATUS ""activo"" or ""baja"", and shows the chart Bar - Matrículas por Año in a new window in landscape preview, sorted by a constant and by year. Cancel stops; with no hits the window closes without a message.","globals::g_number#2 (step 20)
+course_enrollments::course_date#78 (find criterion step 17)
+course_enrollments::CURSO#9 (find criterion step 18)
+course_enrollments::STATUS#35 (find criterion step 19)
+course_enrollments::STATUS#35 (find criterion step 22)
+course_enrollments::course_year#97 (find criterion step 20)
+course_enrollments::constant1#77 (sort step 31)
+course_enrollments::course_year#97 (sort step 31)","globals::g_number#2 (step 4, global)
+globals::g_number#2 (Show Custom Dialog step 5, global)",MBS.fmp12/scripts/4 (step 1),none found,none,No caller. Same steps and layout as script 77. Is it still used?

@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,channel,privilege_sets,target,open_question
+MBS_SendMail.fmp12/extended-privileges/1-fmiwp.txt,a08b31c674cc2b1e0b667e2ce072dd0207e89bf0791f6bbb3eef6c8df2342f25,extended-privileges,MBS_SendMail.fmp12,1,fmiwp,web,none,retire,
+MBS_SendMail.fmp12/extended-privileges/2-fmxdbc.txt,5164a8293a9024aa56578ada5117aaee588390a1781982b4759d275443c1716d,extended-privileges,MBS_SendMail.fmp12,2,fmxdbc,odbc,none,retire,
+MBS_SendMail.fmp12/extended-privileges/3-fmapp.txt,ac50b3c830fceb8f0ab39a53ff9439520bb8e6411c26b2f7fe8bb1861d340766,extended-privileges,MBS_SendMail.fmp12,3,fmapp,desktop,"[Full Access]
+[Data Entry Only]",replace,
+MBS_SendMail.fmp12/extended-privileges/4-fmreauthenticate10.txt,67d0394e7d5a0cf1829a4188c9485655055c1b31a7788b37c1482fef77c6daa7,extended-privileges,MBS_SendMail.fmp12,4,fmreauthenticate10,session-rule,"[Full Access]
+[Data Entry Only]
+[Read-Only Access]",keep,"FileMaker counts the 10 minutes in sleep or in the background; the target ends a session after 10 minutes without a request (D-40, OD-08-04). Is that the wanted limit?"
+MBS_SendMail.fmp12/extended-privileges/5-fmxml.txt,329c216068a01c4b2e4d2e87c74578b4549ad9c14b596bb80cd579d3ff8a14af,extended-privileges,MBS_SendMail.fmp12,5,fmxml,xml-api,none,retire,
+MBS_SendMail.fmp12/extended-privileges/6-fmphp.txt,1584f04367ae08cc7948a3a1e08fea9c5ee3db5a98792032da8599d51dce1785,extended-privileges,MBS_SendMail.fmp12,6,fmphp,php-api,none,retire,

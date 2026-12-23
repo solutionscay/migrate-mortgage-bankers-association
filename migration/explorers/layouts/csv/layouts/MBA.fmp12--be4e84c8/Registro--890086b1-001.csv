@@ -1,0 +1,33 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBA.fmp12/layouts/29-Registro.txt,f4c96e9d9439b569c5646de144693997c4c9c55ad1c31cceea3dadade0653dab,layouts,MBA.fmp12,29,Registro,form,"registration (base registration, MBA.fmp12)",none,none,key 56 field registration_guests::name_badge | OnObjectExit | script 38 registration_update_guests | sets the ticket quantity of every item to the number of guests + 1,"key 103 (header background shape) | no step
+key 11 (registration_items::display_attributes field) | script 37 registration_items_edit_attributes | no parameter: asks for the hotel reservation number and extra nights, or for the table number
+key 105 x | Delete Portal Row | deletes the registration_items row
+key 107 x | Delete Portal Row | deletes the payments row
+key 31 Agregar Pago | script 35 registration_add_payment | no parameter: adds a payment to this registration
+key 50 (registration::event_display field) | script 41 registrations.selectEvent-open | no parameter: opens the active event picker; stops when an event is already set
+key 106 x | Delete Portal Row | deletes the registration_guests row
+key 62 (registration::package_name field) | script 44 registrations.selectPackage-open | no parameter: warns when a plan is set, then opens the active plan picker
+key 91 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 93 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 97 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 99 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",key 85 | Comentarios apareceran en la Carta de Confirmacion,"key 2 | registration_items | unsorted | none
+key 17 | payments | sort log_date_created desc, log_time_created desc | none
+key 54 | registration_guests | unsorted | none","registrationSelectEventItems
+1
+people.company
+registration_status
+costeado_por",page,"The x on the guest portal (key 106) only deletes the row; it does not run script 39 registration_delete_guest, which also recomputes the ticket quantities. Must the quantities change when a guest is removed here?"
+MBA.fmp12/layouts/30-Lista_de_Registro.txt,6129ae507aa1728d16271bf090c9a80b80d468ce1fda090959a76fa86ff08cf1,layouts,MBA.fmp12,30,Lista de Registro,list,"registration (base registration, MBA.fmp12)",none,none,none,"key 20 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 22 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 24 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 26 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 28 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,page,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>."
+MBA.fmp12/layouts/31-Tabla_de_Registro.txt,c8dfc124788a56a4846154360a7a8b1c1b2295578e931dae6ef8be1371d69fcb,layouts,MBA.fmp12,31,Tabla de Registro,list,"registration (base registration, MBA.fmp12)",none,none,none,"key 8 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 10 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 12 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 14 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 16 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,merge,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>."
+MBA.fmp12/layouts/32-Planes_Activos.txt,4b0699209158a4f7f69cf4644c4382abaaac779486cea796d32cc72f56000e1a,layouts,MBA.fmp12,32,Planes Activos,dialog,"package_items (base package_items, MBA.fmp12)",none,none,none,"key 20 Seleccionar | script 45 registrations.selectPackage-select | no parameter: replaces the items of the registration with the active items of this plan
+key 21 Regresar | Go to Layout | goes to layout id=15 ""Registro"", a layout folder",none,none,none,modal,"Regresar (key 21) goes to layout id=15 ""Registro"", which is a layout folder. Must it go to the registration form (layout 29)?"
+MBA.fmp12/layouts/33-Eventos_Activos.txt,94b21a4ff3efe31f1ff2d4e13ae5e1ad8e4f5a1a4b7741a8abf98fa9a2483868,layouts,MBA.fmp12,33,Eventos Activos,dialog,"event_items (base event_items, MBA.fmp12)",none,none,none,"key 19 Seleccionar | script 42 registrations.selectEvent-select | no parameter: sets the event of the registration
+key 21 Regresar | Go to Layout | goes to layout Registro",none,none,none,modal,none

@@ -1,0 +1,19 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBS.fmp12/layouts/1-MBS.txt,3c66d8c65bee49c589b4d726b9f16737b0995291c28104c70d4e5f8579b8c90a,layouts,MBS.fmp12,1,MBS,developer,"MBS (base missing, base table id 129 ref=missing, MBS.fmp12)",none,none,none,none,none,none,none,drop-candidate,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show); its base table is missing (D-36)
+MBS.fmp12/layouts/165-Globals.txt,cba221b0a2e3346053d3f42ac90e602346ce2fe7d98a642567cf702f457af4f3,layouts,MBS.fmp12,165,Globals,developer,"globals (base globals, MBS.fmp12)",none,none,none,none,none,none,none,merge,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show)
+MBS.fmp12/layouts/172-Print_Estudiante.txt,f2cb1dd496b765882583c6fef056fda5e16637f75a7d5b382dc67017f2f2a2ee,layouts,MBS.fmp12,172,Print Estudiante,report-print,"students (base students, MBS.fmp12)",none,"keys 188,190,193,210,211,196 (×6) column labels of Cursos Especializados | when the student has no course enrollment | style (white text)
+keys 216,217,230,231,232,233 (×6) column labels of Seminarios | when the student has no seminar enrollment | style (white text)
+keys 249,250,251,252,255,256 (×6) column labels of Cursos Cortos | when the student has no short-course enrollment | style (white text)
+key 268 text ""No tiene matrículas de cursos especializados"" | when the student has a course enrollment | style (white text)
+key 269 text ""No tiene matrículas de seminarios"" | when the student has a seminar enrollment | style (white text)
+key 270 text ""No tiene matrículas de cursos cortos"" | when the student has a short-course enrollment | style (white text)",none,"key 4 field student_certifications::certification_uuid | script 48 students_print_certification | no parameter: opens the graduation certificate of the row, stops when the certification is not graduated",none,"key 197 | course_enrollments | course_enrollments::course_date desc | none
+key 218 | seminar_enrollments | seminar_enrollments::id desc | none
+key 237 | short_course_enrollments | short_course_enrollments::id desc | none
+key 3 | student_certifications | none | none","affiliates_by_name#2
+course_uuids#6
+course_get_calendar_date#7
+irregular_course_statuses#15
+seminar_uuids#10
+certifications#3
+short_course_uuids#13",print,"white text hides the labels or the ""No tiene matrículas"" note; assumes a white background. meaning of the high-bit object flags is unknown (D-27)"
+MBS.fmp12/layouts/173-Lista_de_Asistentes_email.txt,6c53cf53408f458afdcdaf13fcc05a6ed96dfd1519a01ad0efda8468743c9a42,layouts,MBS.fmp12,173,Lista de Asistentes (email),report-print,"seminar_enrollments (base enrollments_seminars, MBS.fmp12)",none,none,none,none,none,none,none,print,none

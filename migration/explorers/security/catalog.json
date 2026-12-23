@@ -1,0 +1,384 @@
+{
+  "format_version": 3,
+  "objects": "../../objects",
+  "kinds": [
+    "accounts",
+    "extended-privileges",
+    "privilege-sets"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 37,
+  "entries": [
+    {
+      "source_id": "MBA.fmp12/accounts/1-Guest.txt",
+      "source_hash": "baf1cbb997b7312aee403333ad82c571bd7005ea9f8108b33ea78dd48c0479f8",
+      "file": "MBA.fmp12",
+      "kind": "accounts",
+      "id": "1",
+      "name": "[Guest]",
+      "lines": 5,
+      "output_file": "accounts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/accounts/2-Admin.txt",
+      "source_hash": "8b65981ce2dba428d9d01f1777d1b72688cf3f5ef27e75b91104d5d35ef0cefd",
+      "file": "MBA.fmp12",
+      "kind": "accounts",
+      "id": "2",
+      "name": "Admin",
+      "lines": 5,
+      "output_file": "accounts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/accounts/3-user_1.txt",
+      "source_hash": "4558b60de3e2914427b6472e90888bfe927110b7a305ace899d67c33511b3d6a",
+      "file": "MBA.fmp12",
+      "kind": "accounts",
+      "id": "3",
+      "name": "user_1",
+      "lines": 5,
+      "output_file": "accounts/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/1-fmwebdirect.txt",
+      "source_hash": "bb8dde28e0d365f1088e206fc44de7b5be5bff5abbf20ca59973e6cc7823cb51",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "1",
+      "name": "fmwebdirect",
+      "lines": 5,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/2-fmxdbc.txt",
+      "source_hash": "93ac7b927f8b8e7d711e2152a59f9a34e1e911c0619f6d02c7ac9fb6812bb4d1",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "2",
+      "name": "fmxdbc",
+      "lines": 5,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/3-fmapp.txt",
+      "source_hash": "5f249a566fda65b3ef390afe4798e60ac44adfeca0eff5c0861d9754e81132be",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "3",
+      "name": "fmapp",
+      "lines": 7,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/4-fmreauthenticate10.txt",
+      "source_hash": "7486708eb8b6384344fa22895a7f34b31459b8779aa083b2e3c72953d1239bc1",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "4",
+      "name": "fmreauthenticate10",
+      "lines": 9,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/5-fmxml.txt",
+      "source_hash": "a7170c21783a44c0325e307cd6e02579180e8d48446fac388bc781a778ef2b05",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "5",
+      "name": "fmxml",
+      "lines": 5,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/extended-privileges/6-fmphp.txt",
+      "source_hash": "35b89b7a6e837a5959788da3e5387f7caf0b3498521c87f432da6186c7079ac5",
+      "file": "MBA.fmp12",
+      "kind": "extended-privileges",
+      "id": "6",
+      "name": "fmphp",
+      "lines": 5,
+      "output_file": "extended-privileges/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/privilege-sets/1-Full_Access.txt",
+      "source_hash": "4ef66283b40d53df82dd6dcefcb61892c7cbfb6f66b64796987baf4ccf5a01bb",
+      "file": "MBA.fmp12",
+      "kind": "privilege-sets",
+      "id": "1",
+      "name": "[Full Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/privilege-sets/2-Data_Entry_Only.txt",
+      "source_hash": "42dee5afdfb02e3ebeae21c3a47190e38445167d662601a1eff15e6abaf7f89e",
+      "file": "MBA.fmp12",
+      "kind": "privilege-sets",
+      "id": "2",
+      "name": "[Data Entry Only]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/privilege-sets/3-Read-Only_Access.txt",
+      "source_hash": "4cc05af0f3a3dcf0b1f821f1d14e90999bd1674b2f97138f1f3e7edfe7177055",
+      "file": "MBA.fmp12",
+      "kind": "privilege-sets",
+      "id": "3",
+      "name": "[Read-Only Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/accounts/1-Guest.txt",
+      "source_hash": "ca92bfc82dd55b28f38e5e01513390226c3b70eb61665235588aa16081205ae7",
+      "file": "MBS.fmp12",
+      "kind": "accounts",
+      "id": "1",
+      "name": "[Guest]",
+      "lines": 5,
+      "output_file": "accounts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/accounts/2-Admin.txt",
+      "source_hash": "ad2933154d6fccdc1c9560a633d05dc841f2621e72b0a51b9cd28f606981084a",
+      "file": "MBS.fmp12",
+      "kind": "accounts",
+      "id": "2",
+      "name": "Admin",
+      "lines": 5,
+      "output_file": "accounts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/accounts/3-user_1.txt",
+      "source_hash": "3121897a48e1451e7d6397d327e74add712634fa938ef44bb2dd9d96027754af",
+      "file": "MBS.fmp12",
+      "kind": "accounts",
+      "id": "3",
+      "name": "user_1",
+      "lines": 5,
+      "output_file": "accounts/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/1-fmwebdirect.txt",
+      "source_hash": "d8cea6cf06ccc596b60ba40cf665166b2e933eb74025106d29bcaaff54180e66",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "1",
+      "name": "fmwebdirect",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/2-fmxdbc.txt",
+      "source_hash": "f6497f0e120cfa3e2c2a12c0afe05d68bca3877315b9b7b1351bb775f67d97d6",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "2",
+      "name": "fmxdbc",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/3-fmapp.txt",
+      "source_hash": "6765536e3bff95d20cdaf3c2d6575818ef433f04f48d4d09f931e599661b837b",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "3",
+      "name": "fmapp",
+      "lines": 8,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/4-fmreauthenticate10.txt",
+      "source_hash": "4589cbaee3c118c729857c1acdbb3dd413f9fd2c969a7337c48990ba155a48ca",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "4",
+      "name": "fmreauthenticate10",
+      "lines": 9,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/5-fmxml.txt",
+      "source_hash": "c4bf12c0ebe3f22189c5ccea1647e2bed5c70d16f77b2b896b2a4f81171991ba",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "5",
+      "name": "fmxml",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/extended-privileges/6-fmphp.txt",
+      "source_hash": "168f1c9d1372bc9a9f4f6b3a1817b94589fc05f1f1d7cd3508e1ce3db3dac249",
+      "file": "MBS.fmp12",
+      "kind": "extended-privileges",
+      "id": "6",
+      "name": "fmphp",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/privilege-sets/1-Full_Access.txt",
+      "source_hash": "5e2a0b109bd4b01cddaaf1d10b8e5e6ec68e353b11d052e20082bdd3495d8c10",
+      "file": "MBS.fmp12",
+      "kind": "privilege-sets",
+      "id": "1",
+      "name": "[Full Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/privilege-sets/2-Data_Entry_Only.txt",
+      "source_hash": "6db044e0b9dbbe4673ec94472ba17499a811da4d5a078ef8e88dd1773255b310",
+      "file": "MBS.fmp12",
+      "kind": "privilege-sets",
+      "id": "2",
+      "name": "[Data Entry Only]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/privilege-sets/3-Read-Only_Access.txt",
+      "source_hash": "6a395952a5da9b1fcafcf1f3d0cbd1ea0ea4009a5b6c52ee5a924275cde8f5e7",
+      "file": "MBS.fmp12",
+      "kind": "privilege-sets",
+      "id": "3",
+      "name": "[Read-Only Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/accounts/1-Guest.txt",
+      "source_hash": "58d2d213bdab37b4bf63288fa416e9fe8643994cc81847c16fc0f9c868908048",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "accounts",
+      "id": "1",
+      "name": "[Guest]",
+      "lines": 5,
+      "output_file": "accounts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/accounts/2-Admin.txt",
+      "source_hash": "4c954a1b37b2a1ac359da3e0215c3d9a104d38e6508c3e16bc65f4f0b6318b80",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "accounts",
+      "id": "2",
+      "name": "Admin",
+      "lines": 5,
+      "output_file": "accounts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/accounts/4-user.txt",
+      "source_hash": "f188af9d48ee531e8026e98d8ced70a9afb7a535d8ac636d550d4fb8adaed40b",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "accounts",
+      "id": "4",
+      "name": "user",
+      "lines": 5,
+      "output_file": "accounts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/accounts/5-user_1.txt",
+      "source_hash": "eb1bb92b5bb4de185aca3e21d214cc1c2783bd7582903628dfc3e6931f7fd02b",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "accounts",
+      "id": "5",
+      "name": "user_1",
+      "lines": 5,
+      "output_file": "accounts/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/1-fmiwp.txt",
+      "source_hash": "a08b31c674cc2b1e0b667e2ce072dd0207e89bf0791f6bbb3eef6c8df2342f25",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "1",
+      "name": "fmiwp",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/2-fmxdbc.txt",
+      "source_hash": "5164a8293a9024aa56578ada5117aaee588390a1781982b4759d275443c1716d",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "2",
+      "name": "fmxdbc",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/3-fmapp.txt",
+      "source_hash": "ac50b3c830fceb8f0ab39a53ff9439520bb8e6411c26b2f7fe8bb1861d340766",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "3",
+      "name": "fmapp",
+      "lines": 8,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/4-fmreauthenticate10.txt",
+      "source_hash": "67d0394e7d5a0cf1829a4188c9485655055c1b31a7788b37c1482fef77c6daa7",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "4",
+      "name": "fmreauthenticate10",
+      "lines": 9,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/5-fmxml.txt",
+      "source_hash": "329c216068a01c4b2e4d2e87c74578b4549ad9c14b596bb80cd579d3ff8a14af",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "5",
+      "name": "fmxml",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/extended-privileges/6-fmphp.txt",
+      "source_hash": "1584f04367ae08cc7948a3a1e08fea9c5ee3db5a98792032da8599d51dce1785",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "extended-privileges",
+      "id": "6",
+      "name": "fmphp",
+      "lines": 5,
+      "output_file": "extended-privileges/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/privilege-sets/1-Full_Access.txt",
+      "source_hash": "eaca958a08fd835ddce7cced6579c31245ec25ae358a9bb7a241ad81f6f02db1",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "privilege-sets",
+      "id": "1",
+      "name": "[Full Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/privilege-sets/2-Data_Entry_Only.txt",
+      "source_hash": "e53a8163d9b3c1c33608259cdc1c645d287faa4722d1919374f8ce9892cc0127",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "privilege-sets",
+      "id": "2",
+      "name": "[Data Entry Only]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/privilege-sets/3-Read-Only_Access.txt",
+      "source_hash": "afd97387ff61f17c46c4226cec58e43e53f2abbe2f8e26fa84d979b611a5c7f2",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "privilege-sets",
+      "id": "3",
+      "name": "[Read-Only Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    }
+  ]
+}

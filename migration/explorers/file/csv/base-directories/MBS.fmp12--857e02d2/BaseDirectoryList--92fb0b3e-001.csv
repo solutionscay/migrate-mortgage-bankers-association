@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS.fmp12/base-directories/0-BaseDirectory.txt,a4e8b940d6411f706aa46f30aab13bd730926a468366e95b7d2d6bd6f57a4ff3,base-directories,MBS.fmp12,0,BaseDirectory,Base folder for external container storage in MBS.fmp12. No field of the file stores a container externally.,base directory id=0 -> MBS/,none,drop-candidate,No field of MBS.fmp12 uses external storage. Does the folder hold anything?

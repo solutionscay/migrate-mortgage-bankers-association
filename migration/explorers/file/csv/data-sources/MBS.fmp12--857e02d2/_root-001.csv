@@ -1,0 +1,7 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS.fmp12/data-sources/1-mbs_sase.txt,4c2f722075b4647a20b77656e5f097e6d118126b9e128419adfcf22f7e0b5e72,data-sources,MBS.fmp12,1,mbs_sase,"Link from MBS.fmp12 to the FileMaker file sci_admin, which receives the log text of the sase scripts.","pathList file:sci_admin
+used by script 30 (sase.log)","sci_admin (unresolved: no file of that name in the index)
+objects/MBS.fmp12/scripts/30-sase.log_message.txt",drop-candidate,sci_admin is not in the DDR set. D-04 puts it out of scope; is its log needed anywhere else?
+MBS.fmp12/data-sources/2-MBS_sendMail.txt,cee3e8996033b9ca4263dbe360bf6d0f2ead4d6b5522f88992c22c24bc64cd62,data-sources,MBS.fmp12,2,MBS_sendMail,Link from MBS.fmp12 to MBS_SendMail.fmp12. Script 173 passes student ids to it to create a batch of e-mails.,"pathList file:MBS_SendMail
+used by script 173","MBS_SendMail.fmp12
+objects/MBS.fmp12/scripts/173-sciSendMai.caller_module.txt",integration,

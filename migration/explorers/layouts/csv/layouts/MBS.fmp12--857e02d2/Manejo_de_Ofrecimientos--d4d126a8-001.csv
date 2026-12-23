@@ -1,0 +1,51 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBS.fmp12/layouts/57-Cursos_Especializados.txt,7dfa7e4041f8eef3ac6293d9a1c3ae44f6635fe856e94252db411ba43e6f34a2,layouts,MBS.fmp12,57,Cursos Especializados,form,"courses (base courses, MBS.fmp12)",none,none,none,"key 20 ""Clases comienzan"" (calendar icon) | script 53 course_view_calendar | no parameter: opens the row on the dialog Fechas de Curso
+key 11 field course_calendar::enrollments | script 54 course_view_enrollments | no parameter: opens the course enrollment list of the row, or a message when it has none
+key 66 Borrar | script 164 g.deletePortalRow ( access ) | param 0: access 0, so the script never deletes and shows ""No tiene acceso para borrar.""
+key 75 (mail icon) | script 173 sciSendMai.caller ( module ) | param ""ce"": module course: creates an e-mail batch in MBS_SendMail.fmp12 for the students of the row
+key 25 Abrir Curso | script 52 course_add_date | no parameter: creates a course calendar row for the course
+key 50 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 53 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 55 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 57 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 59 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 61 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos","key 20 | Fechas del Curso
+key 12 | Ver lista de matricula",key 8 | course_calendar | course_calendar::id desc | none,"course_statuses#5
+course_types#4",page,none
+MBS.fmp12/layouts/58-Fechas_de_Curso.txt,fc8dfda896f49eff93fd3d3486fa05d93d3a3e73997f8431c5f6d6301ff3ff9b,layouts,MBS.fmp12,58,Fechas de Curso,dialog,"course_calendar (base calendar_course, MBS.fmp12)",none,none,none,"key 16 Borrar | Delete Portal Row | with dialog; deletes the class date of the row, no access check
+key 15 Guardar | Close Window (current) | closes the dialog; no commit step or save script",none,key 1 | calendar_course_dates | calendar_course_dates::date asc | none,"Professors#16
+course_calendar_day_type#8",modal,none
+MBS.fmp12/layouts/59-Certificaciones.txt,644ff68f4796e20f31e37fecd75a2fc82bd10a34e394a118441e946a81e98927,layouts,MBS.fmp12,59,Certificaciones,form,"certifications (base certifications, MBS.fmp12)",none,none,none,key 9 x | Delete Portal Row | with dialog; deletes the course requirement of the row,none,"key 6 | certification_requirements | certification_requirements::elective asc, certification_requirements::required asc | none","course_uuids#6
+course_types#4",page,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show); shown in the Layout menu (includeInMenu=True)
+MBS.fmp12/layouts/60-Seminarios.txt,f911a029e5b45228444237ae78ce384f306ce94f204e60591456044028128b9e,layouts,MBS.fmp12,60,Seminarios,form,"seminars (base seminars, MBS.fmp12)",none,none,none,"key 11 field seminar_calendar::enrollments | script 65 seminar_view_enrollments | no parameter: opens the seminar enrollment list of the row, or a message when it has none
+key 58 (mail icon) | script 173 sciSendMai.caller ( module ) | param ""s"": module seminar: creates an e-mail batch in MBS_SendMail.fmp12 for the students of the row
+key 23 Añadir Fecha | script 64 seminar_add_date | no parameter: creates a seminar calendar row for the seminar
+key 14 Borrar | script 164 g.deletePortalRow ( access ) | param 0: access 0, so the script never deletes and shows ""No tiene acceso para borrar.""
+key 42 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 45 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 47 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 49 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 51 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 53 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,key 8 | seminar_calendar | seminar_calendar::id desc | none,"course_uuids#6
+course_statuses#5
+course_types#4",page,none
+MBS.fmp12/layouts/61-Fechas_del_Seminarios.txt,ab8ef6eeb04cf9c6062730e240ee484f47c85ae668b5f3eb97b35bfb65b6be0c,layouts,MBS.fmp12,61,Fechas del Seminarios,dialog,"seminar_calendar (base calendar_seminar, MBS.fmp12)",none,none,none,none,none,none,none,merge,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show)
+MBS.fmp12/layouts/62-Labels_-_Matricula_Seminario.txt,282b44b0cd4a73edba2f80c5cbb1256b36e55b5e87e853ee5012a63334d3321f,layouts,MBS.fmp12,62,Labels - Matricula Seminario,report-print,"seminar_enrollments (base enrollments_seminars, MBS.fmp12)",none,none,none,none,none,none,none,print,none
+MBS.fmp12/layouts/63-Labels_NOMBRE_-_SE.txt,ffc0ef055a2987bdbf1915d7608a08f2694a803e46cc904bd04c6d5b8c51e13b,layouts,MBS.fmp12,63,Labels NOMBRE - SE,report-print,"seminar_enrollments (base enrollments_seminars, MBS.fmp12)",none,none,none,none,none,none,none,print,none
+MBS.fmp12/layouts/64-Cursos_Cortos.txt,3ebc3559ea1dad2206c7c77ceaefc90278cbff8584c8c81bd3afaf0514bb9a44,layouts,MBS.fmp12,64,Cursos Cortos,form,"short_courses (base short_courses, MBS.fmp12)",none,none,none,"key 9 ""Clases comienzan"" (calendar icon) | script 59 short_course_view_calendar | no parameter: opens the row on the dialog Fechas del Curso Corto
+key 11 Borrar | script 164 g.deletePortalRow ( access ) | param 0: access 0, so the script never deletes and shows ""No tiene acceso para borrar.""
+key 19 field short_course_calendar::enrollments | script 60 short_course_view_enrollments | no parameter: opens the short-course enrollment list of the row, or a message when it has none
+key 57 (mail icon) | script 173 sciSendMai.caller ( module ) | param ""cc"": module short course: creates an e-mail batch in MBS_SendMail.fmp12 for the students of the row
+key 24 Añadir Fecha | script 58 short_course_add_date | no parameter: creates a short-course calendar row for the short course
+key 41 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 44 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 46 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 48 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 50 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 52 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos
+key 54 (header bar ""Cursos Cortos"") | no step",none,key 8 | short_course_calendar | short_course_calendar::id desc | none,"course_statuses#5
+course_types#4",page,none
+MBS.fmp12/layouts/65-Fechas_del_Curso_Corto.txt,fda69f75fb2d4c85fbda86b60374f1a8331955e3b41296a2d633d53db1bacebf,layouts,MBS.fmp12,65,Fechas del Curso Corto,dialog,"short_course_calendar (base calendar_short_course, MBS.fmp12)",none,none,none,key 9 Guardar | Close Window (current) | closes the dialog; no commit step or save script,none,none,"Professors#16
+course_calendar_day_type#8",modal,shows 7 of the 15 date repetitions; how do users enter dates 8 to 15?
+MBS.fmp12/layouts/66-Tabla_de_Profesores.txt,a5ca5a33f1d5deae5bb115f90677075144a315cf7ddf2edd69f36a377241bc39,layouts,MBS.fmp12,66,Tabla de Profesores,list,"professors (base professors, MBS.fmp12)",none,none,none,none,none,none,none,page,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show)
+MBS.fmp12/layouts/67-Transcripcion_de_Creditos.txt,077ec27c8a34e2120398e972886351e23c873e7d6a8a26b293e0bb5142e6264e,layouts,MBS.fmp12,67,Transcripcion de Creditos,report-print,"courses (base courses, MBS.fmp12)",none,none,none,key 5 (heading text group) | no step,none,none,none,print,"legal text on course length (9 sessions, 27 hours, 6 credits, effective January 2013) is fixed on the layout"

@@ -1,0 +1,4 @@
+source_id,source_hash,kind,file,id,name,privilege_set,status,auth,category,target_identity,open_question
+MBS.fmp12/accounts/1-Guest.txt,ca92bfc82dd55b28f38e5e01513390226c3b70eb61665235588aa16081205ae7,accounts,MBS.fmp12,1,[Guest],[Read-Only Access],inactive,filemaker,guest,"none: built-in guest account, inactive; dropped (08_auth_roles.md)",
+MBS.fmp12/accounts/2-Admin.txt,ad2933154d6fccdc1c9560a633d05dc841f2621e72b0a51b9cd28f606981084a,accounts,MBS.fmp12,2,Admin,[Full Access],active,filemaker,admin,"demo user with ROLE-ADMIN for account id 2 (08_auth_roles.md, Identity provisioning)",
+MBS.fmp12/accounts/3-user_1.txt,3121897a48e1451e7d6397d327e74add712634fa938ef44bb2dd9d96027754af,accounts,MBS.fmp12,3,user_1,[Full Access],active,filemaker,admin,"demo user with ROLE-ADMIN for account id 3 (08_auth_roles.md, Identity provisioning)",

@@ -1,0 +1,4 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS_SendMail.fmp12/data-sources/1-mbs.txt,36804f604fe8e0742aa0fa99b22d6e0cef5f2cc6bd60411a2f8ff00c87d11287,data-sources,MBS_SendMail.fmp12,1,mbs,Link from MBS_SendMail.fmp12 to MBS.fmp12. The occurrence students reads names and e-mail addresses through it.,"pathList file:MBS
+used by table occurrence students","MBS.fmp12
+objects/MBS_SendMail.fmp12/table-occurrences/1065092-students.txt",integration,

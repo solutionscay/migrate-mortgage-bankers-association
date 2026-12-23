@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,channel,privilege_sets,target,open_question
+MBS.fmp12/extended-privileges/1-fmwebdirect.txt,d8cea6cf06ccc596b60ba40cf665166b2e933eb74025106d29bcaaff54180e66,extended-privileges,MBS.fmp12,1,fmwebdirect,web,none,retire,
+MBS.fmp12/extended-privileges/2-fmxdbc.txt,f6497f0e120cfa3e2c2a12c0afe05d68bca3877315b9b7b1351bb775f67d97d6,extended-privileges,MBS.fmp12,2,fmxdbc,odbc,none,retire,
+MBS.fmp12/extended-privileges/3-fmapp.txt,6765536e3bff95d20cdaf3c2d6575818ef433f04f48d4d09f931e599661b837b,extended-privileges,MBS.fmp12,3,fmapp,desktop,"[Full Access]
+[Data Entry Only]",replace,
+MBS.fmp12/extended-privileges/4-fmreauthenticate10.txt,4589cbaee3c118c729857c1acdbb3dd413f9fd2c969a7337c48990ba155a48ca,extended-privileges,MBS.fmp12,4,fmreauthenticate10,session-rule,"[Full Access]
+[Data Entry Only]
+[Read-Only Access]",keep,"FileMaker counts the 10 minutes in sleep or in the background; the target ends a session after 10 minutes without a request (D-40, OD-08-04). Is that the wanted limit?"
+MBS.fmp12/extended-privileges/5-fmxml.txt,c4bf12c0ebe3f22189c5ccea1647e2bed5c70d16f77b2b896b2a4f81171991ba,extended-privileges,MBS.fmp12,5,fmxml,xml-api,none,retire,
+MBS.fmp12/extended-privileges/6-fmphp.txt,168f1c9d1372bc9a9f4f6b3a1817b94589fc05f1f1d7cd3508e1ce3db3dac249,extended-privileges,MBS.fmp12,6,fmphp,php-api,none,retire,

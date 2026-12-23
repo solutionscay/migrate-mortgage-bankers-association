@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt,4d0bc684cfa1ab864b7696f5292490ffedfcc58a62fdd729f06041cf518f9334,base-directories,MBS.fmp12,catalog,BaseDirectoryCatalog,Container thumbnail setting of MBS.fmp12: thumbnails are on and temporary.,thumbnails type=Temporary state=True,none,deployment-setting,

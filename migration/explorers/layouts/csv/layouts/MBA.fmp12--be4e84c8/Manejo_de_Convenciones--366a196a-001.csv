@@ -1,0 +1,62 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBA.fmp12/layouts/35-Convencion.txt,427ab533ff405af3782838482aabb374d1cc9eac31c2097342f106eac72961b1,layouts,MBA.fmp12,35,Convencion,form,"events (base events, MBA.fmp12)",none,none,none,"key 100 (header background shape) | no step
+key 18 Ver Registros | script 28 event_view_registrations | no parameter: finds the registrations of this event
+key 37 Ver detalla de Evento | Go to Related Record | goes to the related event_items record on layout Detalle de Evento
+key 98 x | Delete Portal Row | deletes the event_items row
+key 21 Añadir Evento | script 25 event_create_event_item | no parameter: creates an event item for this event
+key 79 Ver datos de Auspiciador | script 93 view_sponsor_detail | no parameter: goes to the sponsor on layout Auspiciadores
+key 99 x | Delete Portal Row | deletes the sponsor row
+key 73 Lista de Auspiciadores | script 86 print_sponsor_list | no parameter: prints the sponsor list
+key 74 Solicitudes de Auspicio (ES) | script 88 print_sponsor_solicitudes_ES | no parameter: prints the sponsor request letters in Spanish
+key 75 Labels Cartas | script 89 print_sponsor_labels | no parameter: prints the sponsor address labels
+key 76 Solicitudes de Auspicio (EN) | script 87 print_sponsor_solicitudes_EN | no parameter: prints the sponsor request letters in English
+key 80 Registros Individuos | script 60 events.print_Registro_Individuos | no parameter: prints the invoices of registrations paid by Individuo
+key 81 Lista de Facturación | script 64 registrations.print( Lista de Facturacion ) | no parameter: prints the billing list of the event
+key 82 Registros Afiliados | script 61 events.print_Registro_Afiliados | no parameter: prints the invoices of registrations paid by Afiliado
+key 84 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 86 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 90 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 92 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens","key 37 | Ver detalla de Evento
+key 79 | Ver datos de Auspiciador","key 24 | event_items | sort date_start asc, time_start asc | none
+key 52 | sponsor | sort sponsor_name asc | none
+key 128 | billing | unsorted | none","event_status
+event_item_types
+sponsors
+categoria_auspiciador",page,No button deletes a row of the billing portal (key 128). How does staff remove a billing file?
+MBA.fmp12/layouts/36-Detalle_de_Evento.txt,d742bc5811c3d51fdd2f46c48d4cd2da4078c8bc04ba1a284e0a24e502caadd6,layouts,MBA.fmp12,36,Detalle de Evento,form,"event_items (base event_items, MBA.fmp12)",none,none,none,"key 25 Boletos | script 84 print_boletos_convencion | no parameter: prints for this event item: tickets
+key 26 Lista de Facturación | script 65 eventItems.print_List_de_Facturacion | no parameter: prints for this event item: the billing list
+key 27 Registro de Asistencia | script 67 print_registro_asistencia | no parameter: prints for this event item: the attendance sheet
+key 28 Labels Mesa | script 74 print_labels_de_mesa | no parameter: prints for this event item: table labels
+key 29 Certificado Seminario | script 69 print_certificado_seminario | no parameter: prints for this event item: seminar certificates
+key 31 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 33 Convención | Go to Layout | goes to layout Convencion
+key 39 Registro Puerta | script 68 print_registro_puerta | no parameter: prints for this event item: the door list
+key 40 Reporte de Mesas | script 75 print_reporte_de_mesa | no parameter: prints for this event item: the table report",none,key 18 | event_item_registration_items | unsorted | none,event_item_types,page,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>."
+MBA.fmp12/layouts/37-Lista_de_Eventos.txt,d86f5abf0118bb436ca6a9a9ccf022f0f4624437fde647e371c0cca2f82e274e,layouts,MBA.fmp12,37,Lista de Eventos,list,"events (base events, MBA.fmp12)",none,none,none,"key 12 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 14 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 16 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 18 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 20 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,page,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>. The price column shows event_items::price, the first related item. Must it show the event total?"
+MBA.fmp12/layouts/38-Tabla_de_Eventos.txt,8e391b473f6eb56b33d28ca804d498745b9ceded03cec6a50ae3fef8041d9eaf,layouts,MBA.fmp12,38,Tabla de Eventos,list,"events (base events, MBA.fmp12)",none,none,none,"key 9 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 11 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 13 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 15 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 17 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,merge,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>. The dates, place, price and type come from event_items, the first related item, not from the event."
+MBA.fmp12/layouts/40-Planes.txt,cc57ee6654d1f7ea621938a530b8140f088da22b484b8bb6afe3e8d81cb25823,layouts,MBA.fmp12,40,Planes,form,"packages (base packages, MBA.fmp12)",none,key 5 field package_items::===Keys=== | when the plan item is active (package_items::active = 1) | style,key 21 field packages::event_key | OnObjectSave | script 50 package_select_event | creates the plan items that are missing from the items of the chosen event; shows a message when there is no event or no item,"key 13 (package_items::active checkbox) | script 49 package_active | no parameter: turns the plan item on or off
+key 18 - | Delete Portal Row | deletes the package_items row
+key 37 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 39 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 41 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 43 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 45 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",key 15 | Cantidad de taquillas,key 4 | package_items | sort order asc | none,"1
+package_active_events",page,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>."
+MBA.fmp12/layouts/41-Lista_de_Planes.txt,51a66c2d450d452087d105c2581091df04c80ad6790ee28c0f0fc2388227b305,layouts,MBA.fmp12,41,Lista de Planes,list,"packages (base packages, MBA.fmp12)",none,none,none,"key 7 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 9 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 11 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 13 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 15 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,page,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>. The price column shows package_items::price, the first related item, not the plan price."
+MBA.fmp12/layouts/44-Tabla_de_Planes.txt,90ce7984888c95adb3b42590141d8648b9e8f7a3e31baf01d01b5da713f43390,layouts,MBA.fmp12,44,Tabla de Planes,list,"packages (base packages, MBA.fmp12)",none,none,none,"key 5 Convencionistas | script 8 global.navigation ( module ) | module ""people"": opens the people screens
+key 7 Registros | script 8 global.navigation ( module ) | module ""registrations"": opens the registration screens
+key 9 (icon) | script 0 <unknown> | text ""settings""; the script is missing (id=0, <unknown>)
+key 11 Convenciones | script 8 global.navigation ( module ) | module ""events"": opens the event screens
+key 13 Planes | script 8 global.navigation ( module ) | module ""packages"": opens the plan screens",none,none,none,merge,"What did the missing script behind the (icon) button with parameter ""settings"" do? The object shows script id=0, name <unknown>. The price column shows package_items::price, the first related item, not the plan price."

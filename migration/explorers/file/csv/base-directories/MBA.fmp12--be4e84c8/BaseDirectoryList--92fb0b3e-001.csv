@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBA.fmp12/base-directories/0-BaseDirectory.txt,5fe39be0b1a5ac77dbb464def7b6435fd3863f3dda039753295298a4a1cab9ef,base-directories,MBA.fmp12,0,BaseDirectory,Base folder for external container storage in MBA.fmp12. Field events::pdf stores its files there (secure storage).,base directory id=0 -> MBA/,objects/MBA.fmp12/tables/131-events.txt,container-storage,

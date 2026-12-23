@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS.fmp12/file/0-options.txt,3221078c09f37d62ce4a304b2d28ab9601ca5299f853889835feef7f0cba651f,file,MBS.fmp12,0,options,"Startup options of MBS.fmp12. On first window open, script globals_start loads icons and globals, goes to Lista de Estudiantes, shows all records and fits the window.","OnFirstWindowOpen -> script 3 globals_start
+minimum version 12.0
+encryption type=0 (the legend does not decode this code)
+AllowKeychainAccessToSavePassword on
+RequireIOSPasscode off
+ShowSignInFields off
+HideAllToolbars off
+default menu set [Standard FileMaker Menus]","objects/MBS.fmp12/scripts/3-globals_start.txt
+objects/MBS.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt",startup-logic,

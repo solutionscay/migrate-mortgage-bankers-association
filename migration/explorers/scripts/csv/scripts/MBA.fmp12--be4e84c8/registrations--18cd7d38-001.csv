@@ -1,0 +1,51 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBA.fmp12/scripts/32-registration_create_item.txt,382f7319166020ef8d9f9aeb735326f84eb68dad635433c5afa8c452fd2ab567,scripts,MBA.fmp12,32,registration_create_item,data-change,drop-candidate,tier3,"Named and commented as creating a registration item, but it creates an event item and links it to $event_id, which is never set. Would be server-domain.",registration::uuid#1 (step 5),"event_items: new record (New Record/Request step 10)
+event_items::event_uuid#12 (step 11, new record)",none,none found,none,"Nothing calls it. $event_id is never set; the script only sets $registration, so the new event item has no event."
+MBA.fmp12/scripts/33-registration_newRecord.txt,95dfe790952532dfe7ea9caa75bf5df28486322f82737ad2e92241950f9e4571,scripts,MBA.fmp12,33,registration_newRecord,data-change,server-domain,tier2,Creates an empty registration on the Registro layout. The caller (script 21) then links it to the person.,none,registration: new record (New Record/Request step 2),none,objects/MBA.fmp12/scripts/21-people_create_registration.txt,none,none
+MBA.fmp12/scripts/35-registration_add_payment.txt,3f5f36e54bacc03ddb5eb94479d651c7f7c7c3dff67f6d02049492dc0d0f451c,scripts,MBA.fmp12,35,registration_add_payment,data-change,server-domain,tier2,Adds an empty payment to the current registration and puts the cursor in the payment type of the payment portal.,registration::uuid#1 (step 2),"payments: new record (New Record/Request step 5)
+payments::registration_uuid#14 (step 6, new record)",none,objects/MBA.fmp12/layouts/29-Registro.txt,none,No amount is required: the payment row exists before the user enters anything.
+MBA.fmp12/scripts/37-registration_items_edit_attributes.txt,7059d892f875248fffc37292e73083f63387ee570e4a49a655e34a4eb7b61c03,scripts,MBA.fmp12,37,registration_items_edit_attributes,data-change,server-domain,tier2,Edits the details of one registration item. For a hotel item it asks for the reservation number and extra nights; for a seating item it asks for the table number. The answers go back to the same portal row. Other items get no dialog.,"registration_items::is_hotel#28 (step 7)
+registration_items::hotel_reservation_num#19 (step 8)
+registration_items::adicional#18 (step 9)
+globals::g_text1#5 (steps 12, 23)
+globals::g_text2#7 (step 13)
+registration_items::is_seating#29 (step 18)
+registration_items::mesa#23 (step 19)
+event_items::event_type_and_name#23 (step 21)","globals::g_text1#5 (steps 8, 19, global)
+globals::g_text2#7 (steps 9, 20, global)
+globals::g_text1#5 (Show Custom Dialog steps 10, 21, global)
+globals::g_text2#7 (Show Custom Dialog step 10, global)
+registration_items::hotel_reservation_num#19 (step 12, portal row)
+registration_items::adicional#18 (step 13, portal row)
+registration_items::mesa#23 (step 23, portal row)",MBA.fmp12/scripts/4 (step 1),"objects/MBA.fmp12/layouts/29-Registro.txt
+objects/MBA.fmp12/layouts/64-Registro_Convencionista.txt
+objects/MBA.fmp12/layouts/65-Factura_Convencionista.txt
+objects/MBA.fmp12/layouts/66-Factura_Individual.txt",none,"Both dialogs have only an OK button, so the values are always written back. The comment in step 16 names dinner, lunch and breakfast; the field is_seating also includes Seminario."
+MBA.fmp12/scripts/38-registration_update_guests.txt,91a4a5a85de929bbeab1ef494e7f3047bb5c1f275c2a7891b18503167a2c13df,scripts,MBA.fmp12,38,registration_update_guests,data-change,server-domain,tier1,Sets the ticket quantity of every item of the registration to the number of guests plus 1 (the registrant). It walks all rows of the registration_items portal.,"registration::guests_count#17 (step 3)
+registration_items::uuid#22 (step 11)","registration_items::ticket_qty#13 (step 9, portal row, every row of portal registration_items)",MBA.fmp12/scripts/4 (step 1),"objects/MBA.fmp12/layouts/29-Registro.txt
+objects/MBA.fmp12/scripts/39-registration_delete_guest.txt",none,It overwrites quantities a user set by hand and the quantity of plan items.
+MBA.fmp12/scripts/39-registration_delete_guest.txt,188a6d75e2a5b13a8c01a3536d602ca353f1f3e3077b0434fd863b2e90c83a82,scripts,MBA.fmp12,39,registration_delete_guest,data-change,server-domain,tier2,"Deletes the current portal row after the FileMaker confirmation, then recalculates the ticket quantities with script 38 when the delete worked.",none,"delete: unresolved (Delete Portal Row step 1, portal row)",MBA.fmp12/scripts/38 (step 3),none found,none,"Nothing calls it. The guest portal on objects/MBA.fmp12/layouts/29-Registro.txt (key 106) runs a plain Delete Portal Row, so removing a guest there does not recalculate the quantities. The portal is not named in the script; the script name says guests (registration_guests)."
+MBA.fmp12/scripts/41-registrations.selectEvent-open.txt,b93d6d4eb284a5dbc02a35ad15b827e64bb6e664196133565f252fd563988da0,scripts,MBA.fmp12,41,registrations.selectEvent-open,find-query,server-query,tier1,"Opens the event picker for a registration that has no event yet: finds the items of active events (is_active = 1) and sorts them by event. With no result it goes back and shows ""Al momento no hay eventos activos.""","registration::event_uuid#21 (step 3)
+events::is_active#18 (find criterion step 9)
+events::uuid#1 (sort key step 18)",none,none,objects/MBA.fmp12/layouts/29-Registro.txt,none,"The picker layout is based on event_items, so an active event with no items is not offered. When the registration already has an event the script stops with no message (steps 3-4)."
+MBA.fmp12/scripts/42-registrations.selectEvent-select.txt,76d3bc4f5968317e2fd497314dc592a0fed7770a49daf640714269dd55d130bc,scripts,MBA.fmp12,42,registrations.selectEvent-select,data-change,server-domain,tier2,Picks the event of the row the user clicked: goes back to Registro and stores the event in the registration shown there.,events::uuid#1 (step 3),"registration::event_uuid#21 (step 6, current record of layout Registro)",none,objects/MBA.fmp12/layouts/33-Eventos_Activos.txt,none,It relies on Registro still showing the registration that opened the picker; no id is passed.
+MBA.fmp12/scripts/44-registrations.selectPackage-open.txt,feb37c9c2747d0b894514286d88ff26652ba4e3390b187b6f479ea8e54da0806,scripts,MBA.fmp12,44,registrations.selectPackage-open,find-query,server-query,tier1,"Opens the plan picker. When the registration already has a plan, it first asks to confirm that its activities will be deleted. It keeps the registration uuid in $$registration_uuid, then finds the active plan items of active events for the event of the registration, sorted by event, plan and order. With no result it goes back and shows a message.","registration::package_uuid#30 (step 4)
+registration::event_uuid#21 (step 13)
+registration::uuid#1 (step 14)
+events::is_active#18 (find criterion step 18)
+event_items::event_uuid#12 (find criterion step 19)
+package_items::active#15 (find criterion step 20)
+packages::event_uuid#16 (sort key step 30)
+package_items::package_uuid#12 (sort key step 30)
+package_items::order#16 (sort key step 30)",none,none,objects/MBA.fmp12/layouts/29-Registro.txt,none,It does not check that the registration has an event: with an empty event_uuid the event criterion in step 19 is empty.
+MBA.fmp12/scripts/45-registrations.selectPackage-select.txt,4261d33d23946957fc72a6221daca400b7c464c271f402676ab131db48ac1885,scripts,MBA.fmp12,45,registrations.selectPackage-select,data-change,server-domain,tier1,"Applies the plan the user picked: deletes every item of the registration in $$registration_uuid, creates one item per active item of the plan, and stores the plan and its event in the registration.","package_items::package_uuid#12 (steps 15, 18)
+packages::event_uuid#16 (step 16)
+registration_items::registration_uuid#5 (find criterion step 7)
+package_items::uuid (ExecuteSQL step 18)
+package_items::package_uuid (ExecuteSQL step 18)
+package_items::active (ExecuteSQL step 18)","delete: registration_items (Delete All Records step 10, found set from step 8)
+registration_items: new record per active plan item (New Record/Request step 27)
+registration_items::package_item_uuid#17 (step 29, new record)
+registration_items::registration_uuid#5 (step 30, new record)
+registration::package_uuid#30 (step 37, current record of layout Registro)
+registration::event_uuid#21 (step 38, current record of layout Registro)",none,objects/MBA.fmp12/layouts/32-Planes_Activos.txt,ExecuteSQL (step 18),"The loop tests at the end, so a plan with no active item would still create one item with no plan item. Items are deleted before the new ones are created, with no transaction."

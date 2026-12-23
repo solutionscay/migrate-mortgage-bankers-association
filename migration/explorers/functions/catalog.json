@@ -1,0 +1,252 @@
+{
+  "format_version": 3,
+  "objects": "../../objects",
+  "kinds": [
+    "custom-functions"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 24,
+  "entries": [
+    {
+      "source_id": "MBA.fmp12/custom-functions/1-FMDate.txt",
+      "source_hash": "1e1e76cf534083885984e59e52eb915ef8bfa7803c1bf65ad0a56f5a46961afe",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "1",
+      "name": "FMDate",
+      "lines": 8,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/2-json.code.txt",
+      "source_hash": "f7042a2d6be09ff04ee81c2dc144b4c334ccd3610d21f76be69fbac696e6bbbf",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "2",
+      "name": "json.code",
+      "lines": 16,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/3-sc.this.txt",
+      "source_hash": "744f9a3902f9a2b93995ee30ba72ebe82d3d19b787608ef0b3c82f4cca22f080",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "3",
+      "name": "sc.this",
+      "lines": 25,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/4-sc.getPair.txt",
+      "source_hash": "a378a3acdc5390556b49e9a7589bf667b6be364d9765b50d8b331986978c34c2",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "4",
+      "name": "sc.getPair",
+      "lines": 72,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/5-sc.parsePair.txt",
+      "source_hash": "4324753332bee7a80f063d8580147db94216b4f6ba149ce33532b86c8146d4d5",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "5",
+      "name": "sc.parsePair",
+      "lines": 27,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/6-sq.txt",
+      "source_hash": "16cb9b739a7438863237f807d5fe4fdd822e794cf79c13b89cfb8c6ff75e2218",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "6",
+      "name": "sq",
+      "lines": 8,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBA.fmp12/custom-functions/7-trimtrim.txt",
+      "source_hash": "9888cbab998d458b907d555a1e74d829bdc3f180b40e19957a55a7275751e425",
+      "file": "MBA.fmp12",
+      "kind": "custom-functions",
+      "id": "7",
+      "name": "trimtrim",
+      "lines": 18,
+      "output_file": "custom-functions/MBA.fmp12--be4e84c8/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/1-DifferenceValues.txt",
+      "source_hash": "69a56237ebfedf8c8f640557f8bafde5c2c6ad6ef1da7a61af33394e2df6c465",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "1",
+      "name": "DifferenceValues",
+      "lines": 27,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/2-FMDate.txt",
+      "source_hash": "f975c56186505dd3f1e0d6d78f27025bb19bb9a09a039c8db51f2c2fe784456b",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "2",
+      "name": "FMDate",
+      "lines": 8,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/3-fromListToSentence.txt",
+      "source_hash": "74f4721dbb67a5cc4d9c3dc7d5d2a5d2414474db248579437a1d7893c77d9f89",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "3",
+      "name": "fromListToSentence",
+      "lines": 22,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/4-isCourse_valid.txt",
+      "source_hash": "fd89f1427dbc9be4f205da3992ff60ea538e195ce04f6e9ee380856ae4d31fbf",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "4",
+      "name": "isCourse_valid",
+      "lines": 14,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/5-json.code.txt",
+      "source_hash": "6288108bb54fdd19e2d9ce9b467e5561886552ae2908658528fcfdad3f74660d",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "5",
+      "name": "json.code",
+      "lines": 16,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/6-JSON.this.txt",
+      "source_hash": "ddedc14e9f659c4d5f7f813a4b1c596dc5c950beb88b8d3b9ca08f1fed8d7359",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "6",
+      "name": "JSON.this",
+      "lines": 25,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/7-object.calendar.txt",
+      "source_hash": "1c287c7e60b11da0a95284561090e66c297db317355478a924563595bdbca550",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "7",
+      "name": "object.calendar",
+      "lines": 178,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/8-object.dailyStat.txt",
+      "source_hash": "4b42a0b408988f4f4cd13d883794dcac6a519cedac0000550a69c8acc627438b",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "8",
+      "name": "object.dailyStat",
+      "lines": 100,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/9-object.getGetPair.txt",
+      "source_hash": "7b724c453eb268a03339166b4554cc734062133a6169860b2e1dbd13255d40c8",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "9",
+      "name": "object.getGetPair",
+      "lines": 72,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/10-removeExtraReturns.txt",
+      "source_hash": "29b108cecb18a2e5d14c52c493033c8026483288f45d02fca1c458167ebd5b0e",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "10",
+      "name": "removeExtraReturns",
+      "lines": 17,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/11-solFM_fechaPalabras.txt",
+      "source_hash": "9fe417593cfe8cc78a52a371e64bbd30e4821b8fe4d4628b860868250941ed99",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "11",
+      "name": "solFM_fechaPalabras",
+      "lines": 49,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/12-sql.activeStudents.txt",
+      "source_hash": "63c329fd50cb97e7bb97846dc820d60f46ed46fd00c006152acd2b31848d208a",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "12",
+      "name": "sql.activeStudents",
+      "lines": 24,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/13-sql.enrollmentsCount.txt",
+      "source_hash": "998fd5777a82116cab550793e8b6c897ad1a43f991f7235cdb7b54718e0c914b",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "13",
+      "name": "sql.enrollmentsCount",
+      "lines": 59,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/14-sql.enrollmentsRevenue.txt",
+      "source_hash": "7a2eff275e5f5e833639e8518bad1508cfa0c42bdfce41d060cbd2e390193c1a",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "14",
+      "name": "sql.enrollmentsRevenue",
+      "lines": 59,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/15-squo.txt",
+      "source_hash": "9d2ec008b0da760627ea5b32426962f81c27715ba68693134f370c312502ebd7",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "15",
+      "name": "squo",
+      "lines": 7,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS.fmp12/custom-functions/16-uniqueValues.txt",
+      "source_hash": "dcc965e7abaf389212c3b65e7a058c1f505581b79e998a442bc794e98aabbc8a",
+      "file": "MBS.fmp12",
+      "kind": "custom-functions",
+      "id": "16",
+      "name": "uniqueValues",
+      "lines": 17,
+      "output_file": "custom-functions/MBS.fmp12--857e02d2/_root-001.csv"
+    },
+    {
+      "source_id": "MBS_SendMail.fmp12/custom-functions/1-TrimReturnsAndSpaces.txt",
+      "source_hash": "2bfd60a267f881f8a088f817a716872778890c1104ca080ad84bc7f26ce85463",
+      "file": "MBS_SendMail.fmp12",
+      "kind": "custom-functions",
+      "id": "1",
+      "name": "TrimReturnsAndSpaces",
+      "lines": 31,
+      "output_file": "custom-functions/MBS_SendMail.fmp12--1fef2279/_root-001.csv"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBA.fmp12/file/0-options.txt,822ffd7f7b7b5a074793224444617d0c4e92f40fe2f7227379c4dfd96ca87e1e,file,MBA.fmp12,0,options,"Startup options of MBA.fmp12. On first window open, script global_start goes to layout Convencion (events) and fits the window.","OnFirstWindowOpen -> script 3 global_start
+minimum version 12.0
+encryption type=0 (the legend does not decode this code)
+AllowKeychainAccessToSavePassword on
+RequireIOSPasscode off
+ShowSignInFields off
+HideAllToolbars off
+default menu set [Standard FileMaker Menus]","objects/MBA.fmp12/scripts/3-global_start.txt
+objects/MBA.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt",startup-logic,

@@ -1,0 +1,14 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBS.fmp12/scripts/173-sciSendMai.caller_module.txt,65b976b9b301f6b7ebe08623fea8cf4ecba0c2be74e265dc4f9b4db4883a0aa0,scripts,MBS.fmp12,173,sciSendMai.caller ( module ),integration,external-adapter,tier1,"Lists the students enrolled in the current date of a course (ce), short course (cc) or seminar (s), by the module in the parameter, and passes the list to g.createEmails in MBS_SendMail.fmp12, which makes an e-mail batch. With no students, or another module value, it exits without a message.","course_calendar::uuid#2 (step 4)
+course_enrollments::student_uuid (ExecuteSQL step 4)
+course_enrollments::course_calendar_uuid (ExecuteSQL step 4)
+short_course_calendar::uuid#2 (step 6)
+short_course_enrollments::student_uuid (ExecuteSQL step 6)
+short_course_enrollments::short_course_calendar_uuid (ExecuteSQL step 6)
+seminar_calendar::uuid#2 (step 8)
+seminar_enrollments::student_uuid (ExecuteSQL step 8)
+seminar_enrollments::seminar_calendar_uuid (ExecuteSQL step 8)",none,"MBS_SendMail.fmp12/scripts/1 (step 15, data source MBS_sendMail)","objects/MBS.fmp12/layouts/57-Cursos_Especializados.txt
+objects/MBS.fmp12/layouts/60-Seminarios.txt
+objects/MBS.fmp12/layouts/64-Cursos_Cortos.txt","ExecuteSQL (step 4)
+ExecuteSQL (step 6)
+ExecuteSQL (step 8)","The queries do not filter on enrollment status, so students who dropped out are included. Is that intended?"

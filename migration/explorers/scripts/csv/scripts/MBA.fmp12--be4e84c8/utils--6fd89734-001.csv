@@ -1,0 +1,4 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBA.fmp12/scripts/54-util_viewAsList.txt,306fe9a0ddef2bb1f28354fba2a504466cb1bbf14929b5a0a71bf27cc58bc3ac,scripts,MBA.fmp12,54,util_viewAsList,utility,client-ui,tier3,Shows the current layout in list view.,none,none,none,none found,none,Nothing calls it.
+MBA.fmp12/scripts/55-util_viewAsForm.txt,3035cbf435c184f448e70e94d1017e40a0742e9334bf1c0b5e39cc55686d7a83,scripts,MBA.fmp12,55,util_viewAsForm,utility,client-ui,tier3,Shows the current layout in form view.,none,none,none,none found,none,Nothing calls it.
+MBA.fmp12/scripts/56-util_viewAsTable.txt,a107d1905de789b772bf7cbe8cc4c52fe5e904eadab11d6f024c1e0341f641fc,scripts,MBA.fmp12,56,util_viewAsTable,utility,client-ui,tier3,Shows the current layout in table view.,none,none,none,none found,none,Nothing calls it.

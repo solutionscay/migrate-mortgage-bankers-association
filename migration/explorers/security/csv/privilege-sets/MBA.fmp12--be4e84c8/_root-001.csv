@@ -1,0 +1,19 @@
+source_id,source_hash,kind,file,id,name,records,record_rules,field_rules,layouts,value_lists,scripts,flags,extended,target_role,open_question
+MBA.fmp12/privilege-sets/1-Full_Access.txt,4ef66283b40d53df82dd6dcefcb61892c7cbfb6f66b64796987baf4ccf5a01bb,privilege-sets,MBA.fmp12,1,[Full Access],all,none,none,all,all,all,"allowModifyPassword
+manageAccounts
+managedExtended
+overrideValidationWarning
+exporting
+printing
+menu=All","fmapp
+fmreauthenticate10",ROLE-ADMIN,
+MBA.fmp12/privilege-sets/2-Data_Entry_Only.txt,42dee5afdfb02e3ebeae21c3a47190e38445167d662601a1eff15e6abaf7f89e,privilege-sets,MBA.fmp12,2,[Data Entry Only],all,none,none,view-only,view-only,executable-only,"allowModifyPassword
+idleDisconnect
+exporting
+printing
+menu=All",fmreauthenticate10,ROLE-STAFF,No account of this file uses this set.
+MBA.fmp12/privilege-sets/3-Read-Only_Access.txt,4cc05af0f3a3dcf0b1f821f1d14e90999bd1674b2f97138f1f3e7edfe7177055,privilege-sets,MBA.fmp12,3,[Read-Only Access],view-only,none,none,view-only,view-only,executable-only,"allowModifyPassword
+idleDisconnect
+exporting
+printing
+menu=All",fmreauthenticate10,"none: retired, only the inactive guest account uses this set (D-08)",

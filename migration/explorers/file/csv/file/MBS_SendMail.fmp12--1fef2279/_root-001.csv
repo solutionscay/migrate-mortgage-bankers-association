@@ -1,0 +1,10 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS_SendMail.fmp12/file/0-options.txt,7e3c8c4bfb3680734a1cf4411ab0fdd8b789767afe3ffd3f13b325c187cd7040,file,MBS_SendMail.fmp12,0,options,"Startup options of MBS_SendMail.fmp12. On first window open, script g.start sizes the window, installs the e-mail plug-in and registers it.","OnFirstWindowOpen -> script 3 g.start
+minimum version 12.0
+encryption type=0 (the legend does not decode this code)
+AllowKeychainAccessToSavePassword on
+RequireIOSPasscode off
+ShowSignInFields off
+HideAllToolbars off
+default menu set [Standard FileMaker Menus]","objects/MBS_SendMail.fmp12/scripts/3-g.start.txt
+objects/MBS_SendMail.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt",startup-logic,

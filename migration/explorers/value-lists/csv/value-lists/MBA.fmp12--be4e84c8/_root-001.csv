@@ -1,0 +1,26 @@
+source_id,source_hash,kind,file,id,name,source,values,stored_display,related_to,used_by,target,open_question
+MBA.fmp12/value-lists/1-event_status.txt,1d25fe472f610f5ddd516746b5c67a7e363019d56774cae9160b7a5f14a1845b,value-lists,MBA.fmp12,1,event_status,custom,"2 values: Activo, Inactivo",same,,"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/97-Convencion_Print.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",enum,
+MBA.fmp12/value-lists/2-registration_status.txt,ab2d47bb4684e581b0a510cb349206c85ef3aa1263a1e0737e8a18fc5ed9f1c0,value-lists,MBA.fmp12,2,registration_status,custom,"4 values: Registrado, Asistió, Canceló, No Canceló (plus 2 ""-"" separators)",same,,objects/MBA.fmp12/layouts/29-Registro.txt,enum,"registration::status auto-enters Nuevo, which is not in this list (OD-04-03)."
+MBA.fmp12/value-lists/3-package_active_events.txt,b1595538981b945a768f13c7644bd3f35deb373ca51e09a10546f1f71426140c,value-lists,MBA.fmp12,3,package_active_events,field,package_active_events::event_key#19,same,packages,objects/MBA.fmp12/layouts/40-Planes.txt,lookup-query,
+MBA.fmp12/value-lists/4-package_select_event_items.txt,951bc3cb2c09ef4d55d2b1d0766c2ce8c180eae8c382a13cf3cad8628d3c8a88,value-lists,MBA.fmp12,4,package_select_event_items,field,package_select_event_items::uuid#1,"stored package_select_event_items::uuid#1, displayed package_select_event_items::event_item_key#21",packages,none found,drop-candidate,No field uses this list. Can it go? (D-38)
+MBA.fmp12/value-lists/5-1.txt,caf37c7d1f8774e62f7c91d5b3ee015fd9157fcaa491d7b0b419187010bef342,value-lists,MBA.fmp12,5,1,custom,1 value: 1,same,,"objects/MBA.fmp12/layouts/29-Registro.txt
+objects/MBA.fmp12/layouts/40-Planes.txt",ui-only,
+MBA.fmp12/value-lists/6-event_item_types.txt,c453ed89225a48370d6dd75b291970aececa7035ff9498827abd6a89afc8df95,value-lists,MBA.fmp12,6,event_item_types,custom,"8 values: Hotel, Seminario, Foro, Desayuno, Almuerzo, Cena, Cocktail, Ajuste",same,,"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/36-Detalle_de_Evento.txt
+objects/MBA.fmp12/layouts/97-Convencion_Print.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",enum,
+MBA.fmp12/value-lists/7-tipo_de_pago.txt,4f934ff77149dbe9f1ff0481e9afaabe4d1685d72809ab2febd7e4d72ff2141d,value-lists,MBA.fmp12,7,tipo_de_pago,custom,"5 values: VISA, MC, AMEX, Efectivo, Cheque",same,,none found,enum,No field names this list. payments::payment_type on layout 29 is a drop-down list for which the DDR shows no value list. D-28 takes this list as the payment-type list. Is that right?
+MBA.fmp12/value-lists/8-registro_puerta_status.txt,ace5ad788bda3c9eb6213570dd4b2d315939c3c73ef79455f3573bbf977a9138,value-lists,MBA.fmp12,8,registro_puerta_status,custom,"3 values: Asistió, No Asistió, Canceló",same,,objects/MBA.fmp12/layouts/55-Registro_Puerta.txt,enum,"No Asistió is not in list registration_status, but both lists write registration::status (D-91)."
+MBA.fmp12/value-lists/9-categoria_auspiciador.txt,fe6ce5894944bd3e4804896dec00293bba18ee5d2cdb31c11d8af75a890ba422,value-lists,MBA.fmp12,9,categoria_auspiciador,custom,"5 values: Platino, Oro, Plata, Bronce, Otro",same,,"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/45-Auspiciadores.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",enum,
+MBA.fmp12/value-lists/10-convenciones.txt,3d34a7fee8f083e5e4be9aec09d8714083036f95006a0c6a05089c6c81f1747c,value-lists,MBA.fmp12,10,convenciones,field,events::name#12,same,,objects/MBA.fmp12/layouts/46-Lista_de_Auspiciadores_Totales.txt,lookup-query,
+MBA.fmp12/value-lists/11-registrationSelectEventItems.txt,34f4f69161e3dfce01ac89f92b9416f68cc31d2ffd713c9c2afa38545799012a,value-lists,MBA.fmp12,11,registrationSelectEventItems,field,registration_select_event_items::uuid#1,"stored registration_select_event_items::uuid#1, displayed registration_select_event_items::event_typeNameDate#28",registration,objects/MBA.fmp12/layouts/29-Registro.txt,lookup-query,
+MBA.fmp12/value-lists/12-sponsors.txt,25412e2947e272241831d7bab2d70908052cf887775edfa189ef9976d25f007b,value-lists,MBA.fmp12,12,sponsors,field,sponsor::sponsor_name#1,same,,"objects/MBA.fmp12/layouts/35-Convencion.txt
+objects/MBA.fmp12/layouts/99-Convencion_Edit.txt",lookup-query,The list offers the sponsor names already typed. Is it only a typing aid?
+MBA.fmp12/value-lists/13-costeado_por.txt,d1fee75947b4c23c997062ab4615165cd49a4d3087a6d5e5707cb944a79d5c4f,value-lists,MBA.fmp12,13,costeado_por,custom,"2 values: Afiliado, Individuo",same,,objects/MBA.fmp12/layouts/29-Registro.txt,enum,
+MBA.fmp12/value-lists/14-people.company.txt,0b1c8b78cdb5c2eba9e7d3bd75d31dd8f9c671f55b99654a36c85daa305c7d7e,value-lists,MBA.fmp12,14,people.company,field,people::company#23,same,,"objects/MBA.fmp12/layouts/25-Convencionista.txt
+objects/MBA.fmp12/layouts/29-Registro.txt",ui-only,
+MBA.fmp12/value-lists/15-event.event_items_name.txt,b4539058b62516841a5cd2c8b91fdfd4cec160245fb8d6db83050ebda6111519,value-lists,MBA.fmp12,15,event.event_items_name,field,event_items::name#13,same,events,none found,drop-candidate,No field uses this list. Can it go? (D-38)

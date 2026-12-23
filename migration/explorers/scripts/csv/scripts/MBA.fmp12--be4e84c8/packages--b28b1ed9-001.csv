@@ -1,0 +1,13 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+MBA.fmp12/scripts/48-package_create_item.txt,a2f9667f440223cdd7bf9e28e206b9231f1cfe2b36eb9db9e811e48e60cbbd6e,scripts,MBA.fmp12,48,package_create_item,data-change,server-domain,tier2,"Adds an empty plan item to the current plan, goes back to the plan and puts the cursor in the event item field.",packages::uuid#1 (step 5),"package_items: new record (New Record/Request step 10)
+package_items::package_uuid#12 (step 11, new record)",none,none found,none,Nothing calls it. Plan items come from script 50.
+MBA.fmp12/scripts/49-package_active.txt,bc016b28619d689326d53fc44751b8a631b17cdc628c264b73262e2c8bcbd241,scripts,MBA.fmp12,49,package_active,data-change,server-domain,tier2,"Switches a plan item on or off: sets active to 1 when it is not 1 and to empty when it is, then refreshes the window.",package_items::active#15 (step 3),"package_items::active#15 (step 3, portal row)",none,objects/MBA.fmp12/layouts/40-Planes.txt,none,none
+MBA.fmp12/scripts/50-package_select_event.txt,16d28d2bcd51b13b04412c3a968382b68a0f67c103320d10e85aa57d56dcf478,scripts,MBA.fmp12,50,package_select_event,data-change,server-domain,tier1,"Builds the items of a plan when its event is chosen: for each item of the event, in order, it creates a plan item when the plan does not have one yet. It stops with a message when the plan has no valid event or the event has no items.","packages::event_uuid#16 (steps 5, 11)
+packages::uuid#1 (step 10)
+package_items::package_uuid#12 (find criterion step 26)
+package_items::event_item_uuid#13 (find criterion step 27)
+event_items::uuid (ExecuteSQL step 11)
+event_items::event_uuid (ExecuteSQL step 11)
+event_items::order (ExecuteSQL step 11)","package_items: new record per missing event item (New Record/Request step 31)
+package_items::package_uuid#12 (step 32, new record)
+package_items::event_item_uuid#13 (step 33, new record)",none,objects/MBA.fmp12/layouts/40-Planes.txt,ExecuteSQL (step 11),Items of a previously chosen event are not removed.

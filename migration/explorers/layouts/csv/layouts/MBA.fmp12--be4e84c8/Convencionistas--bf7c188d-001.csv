@@ -1,0 +1,56 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBA.fmp12/layouts/25-Convencionista.txt,deae11e6e6d7070e6eb756da9ad2886e1a9080e809e95ac2e639b43b84a5d17b,layouts,MBA.fmp12,25,Convencionista,form,"people (base people, MBA.fmp12)",none,none,none,"key 69 (portal row) | Go to Related Record ""Registro"" (layout 29), new window | shows the registration of the portal row
+key 112 x | Delete Portal Row | with dialog; deletes the registration of the row
+key 110 (header bar) | no step
+key 86 Añadir Registro | script 21 people_create_registration | no parameter: creates a registration for the current person
+key 97 Convencionistas | script 8 global.navigation ( module ) | param ""people"": opens Convencionista in form view, Lista de Convencionistas in list view or Tabla de Convencionistas in table view, by the current view state
+key 100 Registros | script 8 global.navigation ( module ) | param ""registrations"": opens Registro in form view, Lista de Registro in list view or Tabla de Registro in table view, by the current view state
+key 104 Convenciones | script 8 global.navigation ( module ) | param ""events"": opens Convencion in form view, Lista de Eventos in list view or Tabla de Eventos in table view, by the current view state
+key 106 Planes | script 8 global.navigation ( module ) | param ""packages"": opens Planes in form view, Lista de Planes in list view or Tabla de Planes in table view, by the current view state",none,key 60 | registration | none | none,people.company#14,page,none
+MBA.fmp12/layouts/26-Lista_de_Convencionistas.txt,388a2cdda475cde32e33d2bdad7e6f5f4b0cfd2c303932447e5b7e1697244457,layouts,MBA.fmp12,26,Lista de Convencionistas,list,"people (base people, MBA.fmp12)",none,none,none,"key 15 Convencionistas | script 8 global.navigation ( module ) | param ""people"": opens Convencionista in form view, Lista de Convencionistas in list view or Tabla de Convencionistas in table view, by the current view state
+key 17 Registros | script 8 global.navigation ( module ) | param ""registrations"": opens Registro in form view, Lista de Registro in list view or Tabla de Registro in table view, by the current view state
+key 19 (icon, settings) | id=0 <unknown> (ref=none, deleted script) | param ""settings"": no action, target script is gone
+key 21 Convenciones | script 8 global.navigation ( module ) | param ""events"": opens Convencion in form view, Lista de Eventos in list view or Tabla de Eventos in table view, by the current view state
+key 23 Planes | script 8 global.navigation ( module ) | param ""packages"": opens Planes in form view, Lista de Planes in list view or Tabla de Planes in table view, by the current view state",none,none,none,page,"key 19 runs a deleted script with parameter ""settings"" (D-32)"
+MBA.fmp12/layouts/27-Lista_de_Convencionistas_PRINT.txt,b9eee8c8afe42bca70748c311f01eb7bf637c770df5c7c3533afea330ce1563b,layouts,MBA.fmp12,27,Lista de Convencionistas PRINT,report-print,"people (base people, MBA.fmp12)",none,none,none,none,none,none,none,drop-candidate,no reference found in MBA.fmp12 (a script that goes to a layout by calculated name would not show)
+MBA.fmp12/layouts/28-Tabla_de_Convencionistas.txt,88ea86700ee53c2a8eb783b5a507b8d2d85720a52521d4a9f53fd8fcd2c04b0b,layouts,MBA.fmp12,28,Tabla de Convencionistas,list,"people (base people, MBA.fmp12)",none,none,none,"key 9 Convencionistas | script 8 global.navigation ( module ) | param ""people"": opens Convencionista in form view, Lista de Convencionistas in list view or Tabla de Convencionistas in table view, by the current view state
+key 11 Registros | script 8 global.navigation ( module ) | param ""registrations"": opens Registro in form view, Lista de Registro in list view or Tabla de Registro in table view, by the current view state
+key 13 (icon, settings) | id=0 <unknown> (ref=none, deleted script) | param ""settings"": no action, target script is gone
+key 15 Convenciones | script 8 global.navigation ( module ) | param ""events"": opens Convencion in form view, Lista de Eventos in list view or Tabla de Eventos in table view, by the current view state
+key 17 Planes | script 8 global.navigation ( module ) | param ""packages"": opens Planes in form view, Lista de Planes in list view or Tabla de Planes in table view, by the current view state",none,none,none,merge,"key 13 runs a deleted script with parameter ""settings"" (D-32)"
+MBA.fmp12/layouts/97-Convencion_Print.txt,2458e1425053597be93893e94fb59690c092446024a7661d1350e764ebce481e,layouts,MBA.fmp12,97,Convencion Print,report-print,"event_items (base event_items, MBA.fmp12)",none,none,none,none,none,none,"event_status#1
+event_item_types#6",drop-candidate,no reference found in MBA.fmp12 (a script that goes to a layout by calculated name would not show)
+MBA.fmp12/layouts/98-Convencion_View.txt,9ed0b426d6e3e436f252969cad7a088d52001fe3233c2ab86c67014ecb6e5cec,layouts,MBA.fmp12,98,Convencion View,form,"events (base events, MBA.fmp12)",none,none,none,"key 28 Registros Individuos | script 60 events.print_Registro_Individuos | no parameter: prints Factura Individual for registrations of the event with costeado_por Individuo
+key 29 Lista de Facturación | script 64 registrations.print( Lista de Facturacion ) | no parameter: prints Lista de Facturacion for the event
+key 30 Registros Afiliados | script 61 events.print_Registro_Afiliados | no parameter: prints Factura Convencionista for registrations of the event with costeado_por Afiliado
+key 32 Convencionistas | script 8 global.navigation ( module ) | param ""people"": opens Convencionista in form view, Lista de Convencionistas in list view or Tabla de Convencionistas in table view, by the current view state
+key 34 Registros | script 8 global.navigation ( module ) | param ""registrations"": opens Registro in form view, Lista de Registro in list view or Tabla de Registro in table view, by the current view state
+key 36 (icon, settings) | id=0 <unknown> (ref=none, deleted script) | param ""settings"": no action, target script is gone
+key 38 Convenciones | script 8 global.navigation ( module ) | param ""events"": opens Convencion in form view, Lista de Eventos in list view or Tabla de Eventos in table view, by the current view state
+key 40 Planes | script 8 global.navigation ( module ) | param ""packages"": opens Planes in form view, Lista de Planes in list view or Tabla de Planes in table view, by the current view state
+key 43 Editar | script 14 event.edit | no parameter: finds the current event on layout Convencion Edit
+key 44 Labels Botellas | script 81 events.print_labels_botellas | no parameter: asks a quantity, then prints Labels Botellas Agua for number rows 1 to quantity
+key 45 Labels Cajas | script 82 events.print_label_cajas | no parameter: asks a quantity, then prints Labels Cajas for the number row equal to the quantity
+key 46 Labels Sobres | script 80 events.print_labels_sobres | no parameter: prints Labels Sobres for the registrations of the event
+key 47 Labels Paquete Conveción | script 79 events.print_label_paquete_convencion | no parameter: prints Labels Paquete de Convencion for registrations with a hotel item
+key 48 Carta Confirmacion | script 66 events.print_Carta_de_Confirmacion | no parameter: prints Carta de Confirmacion for registrations with a hotel item
+key 49 Lista de Convencionistas | script 63 convencionistas.print( Lista de Convencionistas ) | no parameter: prints Lista de Convencionistas Imprimir for registrations of the event with a hotel item
+key 50 Name Badge | script 71 registrations.print( Name Badge ) p- only for hotel | no parameter: prints Name Badge Principal for registrations with a hotel item
+key 51 Name Badge Acompañante | script 72 print_acompanante_badge | no parameter: prints Name Badge Acompañante for guests of registrations with a hotel item
+key 52 Ver Registros | script 28 event_view_registrations | no parameter: finds the registrations of the current event on Lista de Registro",none,none,none,merge,"opened only by script 15 (event.save), whose only button is on layout 99, which is opened only from this layout: no entry from the rest of the file. Is the pair 98/99 still used? key 36 runs a deleted script (D-32); meaning of the high-bit object flags is unknown (D-27)"
+MBA.fmp12/layouts/99-Convencion_Edit.txt,ce7999fbd059a4496aab8903c168c1cecd732d13a37a6243cd83925d58e0efab,layouts,MBA.fmp12,99,Convencion Edit,form,"events (base events, MBA.fmp12)",none,none,none,"key 20 Añadir Evento | script 25 event_create_event_item | no parameter: creates an event item for the current event
+key 31 - | Delete Portal Row | with dialog; deletes the event item of the row
+key 36 ""Ver"" | Go to Related Record ""Detalle de Evento"" (layout 36) | opens the event item of the row
+key 71 Lista de Auspiciadores | script 86 print_sponsor_list | no parameter: prints the sponsor list of the event
+key 72 Solicitudes de Auspicio (ES) | script 88 print_sponsor_solicitudes_ES | no parameter: opens the sponsors on the Spanish request letter
+key 73 Labels Cartas | script 89 print_sponsor_labels | no parameter: opens the sponsors on the letter labels
+key 74 Solicitudes de Auspicio (EN) | script 87 print_sponsor_solicitudes_EN | no parameter: opens the sponsors on the English request letter
+key 75 - | Delete Portal Row | with dialog; deletes the sponsor of the row
+key 77 ""Ver"" | script 93 view_sponsor_detail | no parameter: opens the related sponsor on layout Auspiciadores
+key 79 (icon, settings) | id=0 <unknown> (ref=none, deleted script) | param ""settings"": no action, target script is gone
+key 81 Guardar | script 15 event.save | no parameter: stops when the record has uncommitted changes; else sets the event totals and finds the event on Convencion View","key 36 | Ver detalla de Evento
+key 77 | Ver datos de Auspiciador","key 23 | event_items | event_items::date_start asc, event_items::time_start asc | none
+key 51 | sponsor | sponsor::sponsor_name asc | none","event_status#1
+event_item_types#6
+sponsors#12
+categoria_auspiciador#9",merge,"opened only by script 14 (event.edit), whose only button is on layout 98: no entry from the rest of the file. Is the pair 98/99 still used? key 79 runs a deleted script (D-32)"

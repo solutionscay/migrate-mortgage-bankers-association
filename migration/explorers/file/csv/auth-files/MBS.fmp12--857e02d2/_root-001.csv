@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+MBS.fmp12/auth-files/catalog-AuthFileCatalog.txt,6f40adf577bd34b45e2cff3c1da2576e7f4dca6e593c8d6ff8a6ca4e06378d19,auth-files,MBS.fmp12,catalog,AuthFileCatalog,File access protection of MBS.fmp12 is off: other FileMaker files can refer to it without authorization.,requireAuthorization=False,none,deployment-setting,

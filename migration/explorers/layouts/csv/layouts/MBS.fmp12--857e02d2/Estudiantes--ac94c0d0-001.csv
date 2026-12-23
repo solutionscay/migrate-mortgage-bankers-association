@@ -1,0 +1,56 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBS.fmp12/layouts/42-Lista_de_Estudiantes.txt,38a92cbebdf38c90c71cff0391fc2487541ee1094187e062898b708fd7cb5bc4,layouts,MBS.fmp12,42,Lista de Estudiantes,list,"students (base students, MBS.fmp12)",none,none,none,"key 99 (nav bar group) | no step
+key 52 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 55 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 57 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 59 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 61 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 63 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,none,affiliates#1,page,none
+MBS.fmp12/layouts/43-Estudiante.txt,d72dbe5b09c33f764cb7787256ce101250f207fa8990361708bd182612b562cb,layouts,MBS.fmp12,43,Estudiante,form,"students (base students, MBS.fmp12)",none,none,none,"key 4 field student_certifications::certification_uuid | script 48 students_print_certification | no parameter: opens the graduation certificate of the row, stops when the certification is not graduated
+key 37 (map icon) | Open URL (no dialog) | Google Maps search for the student's home address
+key 50 (map icon) | Open URL (no dialog) | Google Maps search for the affiliate's address
+key 88 (portal row) | script 41 student_open_course_enrollment | no parameter: opens the row's enrollment on Matricula de Curso
+key 90 Matricular en Curso | script 37 student_new_course_enrollment | no parameter: new window on Matricula de Curso with a new enrollment for the student
+key 105 (portal row) | script 42 student_open_seminar_enrollment | no parameter: opens the row's enrollment on Matricula de Seminario
+key 115 Matricular en Seminario | script 38 student_new_seminar_enrollment | no parameter: new window on Matricula de Seminario with a new enrollment for the student
+key 119 (portal row) | script 43 student_open_short_course_enrollment | no parameter: opens the row's enrollment on Matricula de Curso Corto
+key 138 Matricular en Curso Corto | script 39 student_new_short_course_enrollment | no parameter: new window on Matricula de Curso Corto with a new enrollment for the student
+key 157 (mail icon) | Send Mail (e-mail client) | to students::EMAIL
+key 159 (mail icon) | Send Mail (e-mail client) | to students::email_work
+key 168 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 171 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 173 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 175 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 177 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 179 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos
+key 181 (header bar) | no step","key 37 | Show in Google Maps
+key 50 | Show in Google Maps","key 3 | student_certifications | none | none
+key 75 | course_enrollments | course_enrollments::course_date desc | none
+key 95 | seminar_enrollments | seminar_enrollments::id desc | none
+key 118 | short_course_enrollments | short_course_enrollments::id desc | none","certifications#3
+course_uuids#6
+course_get_calendar_date#7
+seminar_uuids#10
+irregular_course_statuses#15
+short_course_uuids#13
+affiliates_by_name#2",page,meaning of the high-bit object flags is unknown (D-27); the list course_get_calendar_date is set on seminar and short-course date and status fields
+MBS.fmp12/layouts/44-Estudiante_-_Entrada_Manual.txt,60fc3d29d6435fae3959cb89ca2a13b7ed4502e5238bb84ecb3afaa5f3d0f5c3,layouts,MBS.fmp12,44,Estudiante - Entrada Manual,form,"students (base students, MBS.fmp12)",none,none,none,"key 4 field student_certifications::certification_uuid | script 48 students_print_certification | no parameter: opens the graduation certificate of the row, stops when the certification is not graduated
+key 37 (map icon) | Open URL (no dialog) | Google Maps search for the student's home address
+key 50 (map icon) | Open URL (no dialog) | Google Maps search for the affiliate's address
+key 76 Ver | script 22 student.viewCourseEnrollment | no parameter: opens the related enrollment on Matricula de Curso
+key 90 x | Delete Portal Row | with dialog; deletes the course enrollment of the row
+key 112 (mail icon) | Send Mail (e-mail client) | to students::EMAIL
+key 114 (mail icon) | Send Mail (e-mail client) | to students::email_work","key 37 | Show in Google Maps
+key 50 | Show in Google Maps","key 3 | student_certifications | none | none
+key 75 | course_enrollments | course_enrollments::course_date desc | none","certifications#3
+course_uuids#6
+course_statuses#5
+affiliates_by_name#2",drop-candidate,no reference found in MBS.fmp12 (a script that goes to a layout by calculated name would not show)
+MBS.fmp12/layouts/45-Tabla_de_Estudiantes.txt,571c6f06647692dcf8d4bd4a95aff2af7e7bfbc052a4d5038be2f7be4aa08c9e,layouts,MBS.fmp12,45,Tabla de Estudiantes,list,"students (base students, MBS.fmp12)",none,none,none,"key 4 Estudiantes | script 10 global.loadStudents | no parameter: opens Estudiante in form view, Lista de Estudiantes in list view or Tabla de Estudiantes in table view, by the current view state
+key 7 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 9 Afiliados | script 11 global.loadAfiliates | no parameter: opens Afiliado in form view, Lista de Afiliados in list view or Tabla de Afiliados in table view, by the current view state
+key 11 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 13 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 15 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos",none,none,none,merge,shows field students::S.S. as a column (inference: Social Security number)
+MBS.fmp12/layouts/46-Lista_de_Estudiantes_Activos.txt,92abaf2523b5d47187ba6de7e4c0c6dbcbeadd26f75aab675ce284baca3ef693,layouts,MBS.fmp12,46,Lista de Estudiantes Activos,report-print,"students (base students, MBS.fmp12)",none,none,none,none,none,none,none,print,"no reference to this layout except script 101, which has no caller; the total prints as literal text because <<Total Reservaciones>> does not resolve to a field"
+MBS.fmp12/layouts/47-Certificado_Graduacion.txt,e22d13622565fdb22496c63b8288d87399d2a67d3bd07dd28ef4f970aa77a7c7,layouts,MBS.fmp12,47,Certificado Graduacion,report-print,"student_certifications (base student_certifications, MBS.fmp12)",none,none,none,key 1 (certificate text and logo group) | no step,none,none,none,print,degree text names Loan Closing for every certification; is the text the same for all?

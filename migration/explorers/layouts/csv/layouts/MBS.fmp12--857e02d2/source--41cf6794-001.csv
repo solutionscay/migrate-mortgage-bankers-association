@@ -1,0 +1,16 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+MBS.fmp12/layouts/137-Reportes_Administrativos.txt,c9d7e80ac9c2e2c2d2b3245eb38b2e761e5ad6062bd59a7f4b63818db892be50,layouts,MBS.fmp12,137,Reportes Administrativos,navigation,"globals (base globals, MBS.fmp12)",none,none,none,"key 84 (icon, Reporte de Candidatos para Certificación) | script 92 reports.STU.certificationCandidates | no parameter: uses globals g_courses_left, g_date_range and g_certification_uuids
+key 214 (icon, Estudiantes Graduados (Todos)) | script 94 reports.STU.graduados | no parameter: all graduated certifications
+key 218 (icon, Graduaciones por Año) | script 97 reports.STU.graduadosPorAño | no parameter: uses globals::g_report_years[2]
+key 56 (icon, Comparar Cursos Por Año) | script 123 reports.CE.compararCursosPorAño | no parameter: uses globals::g_report_years[1]
+key 60 (icon, Total de Matrículas por Año) | script 124 reports.CE.totalMatriculasPorAño | no parameter: uses globals::g_report_years[3] to [4]
+key 66 (icon, Ingresos por Curso y Afiliado, course) | script 121 reports.CE.ingresosPorCursoYAfiliado | no parameter: uses globals::g_report_years[5] to [6]; status activo or baja
+key 161 (icon, Ingresos por Curso y Afiliado, short course) | script 140 reports.CC.ingresosPorCursoYAfiliado | no parameter: uses globals::g_report_years[7] to [8]; no status filter
+key 223 Estudiantes | script 10 global.loadStudents | no parameter: opens the students layout that matches the current view
+key 226 Seminarios | script 13 global.loadSeminars | no parameter: opens Seminarios
+key 228 Afiliados | script 11 global.loadAfiliates | no parameter: opens the affiliates layout that matches the current view
+key 230 Cursos Especializados | script 12 global.loadCourses | no parameter: opens Cursos Especializados
+key 232 Cursos Cortos | script 14 global.loadShortCoutses | no parameter: opens Cursos Cortos
+key 234 Reportes | script 15 global.loadReports | no parameter: opens Reportes Administrativos
+key 237 (header background shape) | no step",none,none,"certifications
+report.years",page,The tab Seminarios is empty. Are seminar reports missing or not wanted?
