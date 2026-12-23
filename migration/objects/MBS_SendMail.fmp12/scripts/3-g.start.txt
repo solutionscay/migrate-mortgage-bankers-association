@@ -1,0 +1,16 @@
+# script 3: g.start
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=3]
+# steps: 3 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “g.adjustWindow ( resize )” ]
+        DisableStepCollapsed state=False
+        Script id=2 name="g.adjustWindow ( resize )"
+   2    Perform Script [ “g.installPlugins” ]
+        DisableStepCollapsed state=False
+        Script id=19 name=g.installPlugins
+   3    Perform Script [ “g.pluginRegister” ]
+        DisableStepCollapsed state=False
+        Script id=9 name=g.pluginRegister

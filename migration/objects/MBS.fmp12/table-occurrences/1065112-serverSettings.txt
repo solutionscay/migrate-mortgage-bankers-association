@@ -1,0 +1,8 @@
+# table occurrence 1065112: serverSettings
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065112]
+# base table: MBS.fmp12/tables/152-serverSettings.txt
+
+Table id=1065112 color=#787878 baseTableId=152 baseTable=serverSettings name=serverSettings
+
+relationships: 0

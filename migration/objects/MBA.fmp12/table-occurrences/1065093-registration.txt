@@ -1,0 +1,114 @@
+# table occurrence 1065093: registration
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065093]
+# base table: MBA.fmp12/tables/133-registration.txt
+
+Table id=1065093 color=#787878 baseTableId=133 baseTable=registration name=registration
+
+relationships: 8
+
+Relationship id=1
+  LeftTable cascadeCreate=False cascadeDelete=False name=people to=1065090 base=MBA.fmp12/tables/130-people.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=people id=1 name=uuid
+      RightField
+        Field table=registration id=8 name=person_uuid
+
+Relationship id=4
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=True name=payments to=1065098 base=MBA.fmp12/tables/138-payments.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=payments id=14 name=registration_uuid
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_items id=5 name=registration_uuid
+
+Relationship id=6
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_hotel to=1065102 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_hotel id=5 name=registration_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=59 name=constant1
+      RightField
+        Field table=registration_hotel id=28 name=is_hotel
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=registration_guests to=1065094 base=MBA.fmp12/tables/134-registration_guests.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_guests id=5 name=registration_uuid
+
+Relationship id=8
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_select_event_items to=1065104 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=21 name=event_uuid
+      RightField
+        Field table=registration_select_event_items id=12 name=event_uuid
+
+Relationship id=28
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_items_IND to=1065119 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_items_IND id=5 name=registration_uuid
+    JoinPredicate type=NotEqual
+      LeftField
+        Field table=registration id=59 name=constant1
+      RightField
+        Field table=registration_items_IND id=55 name=from_package
+
+Relationship id=29
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_package to=1065120 base=MBA.fmp12/tables/136-packages.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=30 name=package_uuid
+      RightField
+        Field table=registration_package id=1 name=uuid

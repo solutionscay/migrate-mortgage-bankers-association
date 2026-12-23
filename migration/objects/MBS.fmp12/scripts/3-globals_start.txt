@@ -1,0 +1,48 @@
+# script 3: globals_start
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=3]
+# steps: 11 (3 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Perform Script [ “globals.loadIcons” ]
+        DisableStepCollapsed state=False
+        Script id=160 name=globals.loadIcons
+   4    Perform Script [ “globals.loadGlobals” ]
+        DisableStepCollapsed state=False
+        Script id=170 name=globals.loadGlobals
+   5 // Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    Go to Layout [ “Lista de Estudiantes” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Lista de Estudiantes"
+   7 // Set Field [ students::log_date_created; Get ( CurrentDate ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:CurrentDate
+        Field table=students id=5 name=log_date_created
+   8 // Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+  10    Show All Records
+        DisableStepCollapsed state=False
+  11    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

@@ -1,0 +1,39 @@
+# layout 47: Certificado Graduacion
+# file: MBS.fmp12
+# folder: Estudiantes
+# source: LayoutCatalog/Layout[@id=47]
+# objects: 3
+# theme: Classic
+# folder group: id=26 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=47 name="Certificado Graduacion"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=GroupButton key=1 LabelKey=0 bounds=98,10,571,741
+    GroupButtonObj numOfObjs=2
+      Object type=Text key=2 LabelKey=0 bounds=148,10,571,741
+        Text flags=10 tableViewVisibility=0
+          | Mortgage Bankers School of Puerto Rico, Inc. 
+          | certifies that 
+          | 
+          | <<students::NOMBRE>>
+          | 
+          | has successfully earned the degree of
+          | 
+          | <<student_certifications_certification::description>>
+          | 
+          | having demonstrated mastery in the area of Loan Closing through education, experience
+          | and professional knowledge and a consistent use of this expertise in a manner of the highest order, thereby meriting
+          |  this professional status awarded on <<graduation_date>>, in San Juan, Puerto Rico.
+          | 
+          |    
+          | ________________________		                              	________________________ 
+          | Chairman of the Board                   						President
+          Display: date format=6 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          FieldList quickFind=True
+            Field table=students id=17 name=NOMBRE
+            Field table=student_certifications_certification id=14 name=description
+            Field table=student_certifications id=26 name=graduation_date
+      Object type=Graphic key=3 LabelKey=0 bounds=98,304,163,462
+        GraphicObj pictFormat=3 mixColor=#0

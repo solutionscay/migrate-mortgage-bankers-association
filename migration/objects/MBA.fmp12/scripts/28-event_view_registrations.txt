@@ -1,0 +1,54 @@
+# script 28: event_view_registrations
+# file: MBA.fmp12
+# folder: events
+# source: ScriptCatalog/Script[@id=28]
+# steps: 12 (5 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=24 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2 // If [ events::count_registrations = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: events::count_registrations#21
+   3 // Show Custom Dialog [ Title: "Ver Registros"; Message: "No hay registros para este evento."; Default Button: “OK”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+   4 // Halt Script
+        DisableStepCollapsed state=False
+   5 // End If
+        DisableStepCollapsed state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Variable [ $event_uuid; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_uuid
+   8 // New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   9    Go to Layout [ “Lista de Registro” (registration) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=30 name="Lista de Registro"
+  10    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  11    Set Field [ registration::event_uuid; $event_uuid ]
+        DisableStepCollapsed state=False
+        Field table=registration id=21 name=event_uuid
+  12    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

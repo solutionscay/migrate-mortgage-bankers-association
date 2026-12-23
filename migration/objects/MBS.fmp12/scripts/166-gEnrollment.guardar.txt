@@ -1,0 +1,21 @@
+# script 166: gEnrollment.guardar
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=166]
+# steps: 3 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Field [ students::need_update; 1 ]
+        DisableStepCollapsed state=False
+        Field table=students id=81 name=need_update
+   2    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current

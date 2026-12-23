@@ -1,0 +1,34 @@
+# layout 46: Lista de Estudiantes Activos
+# file: MBS.fmp12
+# folder: Estudiantes
+# source: LayoutCatalog/Layout[@id=46]
+# objects: 7
+# theme: Classic
+# folder group: id=26 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=46 name="Lista de Estudiantes Activos"
+  Table id=1065091 name=students
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=71,0,86,50
+    Text: NOMBRE
+  Object type=Field key=2 LabelKey=1 bounds=89,0,103,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=3 LabelKey=0 bounds=71,217,86,277
+    Text: COMPAÑIA
+  Object type=Field key=4 LabelKey=3 bounds=89,217,103,470
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Text key=5 LabelKey=0 bounds=10,0,56,569
+    Text flags=2
+      | MBS
+      | Lista de Estudiantes Activos
+  Object type=Text key=6 LabelKey=0 bounds=128,0,155,569
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Text key=7 LabelKey=0 bounds=107,0,121,236
+    Text flags=10 tableViewVisibility=0: "Total de Estudiantes: <<Total Reservaciones>>"
+      FieldList quickFind=False

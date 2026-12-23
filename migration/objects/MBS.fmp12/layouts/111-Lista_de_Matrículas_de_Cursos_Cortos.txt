@@ -1,0 +1,75 @@
+# layout 111: Lista de Matrículas de Cursos Cortos
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=111]
+# objects: 24
+# theme: Sophisticated
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1219 quickFind=True includeInMenu=False id=111 name="Lista de Matrículas de Cursos Cortos"
+  Table id=1065130 name=short_course_enrollments
+  CustomMenuSet id=6 name=enroll_short_course
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=9 LabelKey=0 bounds=97,469,130,565
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::short_course_date#103
+      ValueList: course_get_calendar_date#7
+  Object type=Field key=10 LabelKey=0 bounds=97,919,130,1007
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::Cargo#86
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=11 LabelKey=0 bounds=97,1006,130,1094
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::PAGO#95
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=12 LabelKey=0 bounds=97,1093,130,1181
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::BALANCE#96
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=13 LabelKey=0 bounds=97,231,130,469
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::CURSO#124
+      ValueList: short_course_uuids#13
+  Object type=Field key=14 LabelKey=0 bounds=97,740,130,800
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::short_course_hours#93
+  Object type=Field key=15 LabelKey=0 bounds=97,652,130,740
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::log_date_created#63
+  Object type=Field key=16 LabelKey=0 bounds=97,800,130,919
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::Status#76
+      ValueList: irregular_course_statuses#15
+  Object type=Field key=17 LabelKey=0 bounds=97,565,130,657
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::short_course_status#104
+      ValueList: course_get_calendar_date#7
+  Object type=Field key=19 LabelKey=0 bounds=97,20,130,236
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+      ValueList: course_get_calendar_date#7
+  Object type=Text key=1 LabelKey=0 bounds=73,469,89,505
+    Text: Fecha
+  Object type=Text key=2 LabelKey=0 bounds=73,235,89,308
+    Text: "Curso Corto"
+  Object type=Text key=3 LabelKey=0 bounds=59,650,90,717
+    Text flags=2: "Fecha Matrícula"
+  Object type=Text key=4 LabelKey=0 bounds=73,740,89,775
+    Text: Horas
+  Object type=Text key=5 LabelKey=0 bounds=73,945,89,981
+    Text: Cargo
+  Object type=Text key=6 LabelKey=0 bounds=73,1037,89,1068
+    Text: Pago
+  Object type=Text key=7 LabelKey=0 bounds=73,1107,89,1153
+    Text: Balance
+  Object type=Text key=8 LabelKey=0 bounds=59,798,90,871
+    Text flags=2: "Estatus de Asistencia"
+  Object type=Text key=18 LabelKey=0 bounds=73,575,89,618
+    Text: Estatus
+  Object type=Text key=20 LabelKey=0 bounds=73,24,89,70
+    Text: Nombre
+  Object type=Text key=21 LabelKey=0 bounds=10,17,41,725
+    Text flags=2: "Lista de Matrículas · Cursos Cortos"
+  Object type=Line key=22 LabelKey=0 flags=12288 bounds=96,469,130,469
+  Object type=Line key=23 LabelKey=0 flags=12288 bounds=96,652,130,652
+  Object type=Line key=24 LabelKey=0 flags=12288 bounds=96,919,130,919

@@ -1,0 +1,16 @@
+# script 11: email.buttonSend
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=11]
+# steps: 3 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “g.smtpConnect” ]
+        DisableStepCollapsed state=False
+        Script id=10 name=g.smtpConnect
+   2    Perform Script [ “email.send” ]
+        DisableStepCollapsed state=False
+        Script id=8 name=email.send
+   3    Perform Script [ “g.smtpDisconnect” ]
+        DisableStepCollapsed state=False
+        Script id=12 name=g.smtpDisconnect

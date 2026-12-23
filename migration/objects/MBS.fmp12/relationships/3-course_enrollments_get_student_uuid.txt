@@ -1,0 +1,15 @@
+# relationship 3: course_enrollments = get_student_uuid
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=3]
+
+Relationship id=3
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_student_uuid to=1065114 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=1 name=NOMBRE
+      RightField
+        Field table=get_student_uuid id=17 name=NOMBRE

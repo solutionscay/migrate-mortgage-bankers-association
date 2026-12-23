@@ -1,0 +1,20 @@
+# table occurrence 1065117: virtual_table
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065117]
+# base table: MBA.fmp12/tables/142-virtual_table.txt
+
+Table id=1065117 color=#787878 baseTableId=142 baseTable=virtual_table name=virtual_table
+
+relationships: 1
+
+Relationship id=26
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=virtual_table to=1065117 base=MBA.fmp12/tables/142-virtual_table.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=53 name=g_
+      RightField
+        Field table=virtual_table id=2 name=uuid

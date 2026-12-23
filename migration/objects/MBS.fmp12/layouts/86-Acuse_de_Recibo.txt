@@ -1,0 +1,46 @@
+# layout 86: Acuse de Recibo
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=86]
+# objects: 5
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=86 name="Acuse de Recibo"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=GroupButton key=5 LabelKey=0 bounds=10,47,657,527
+    GroupButtonObj numOfObjs=4
+      Object type=Text key=1 LabelKey=0 bounds=111,47,657,527
+        Text flags=2
+          | ACUSE DE RECIBO
+          | 
+          | 
+          | Yo, _______________________________, estudiante de la MBS, certifico que he recibido una copia y he leído la política sobre la utilización del número del Seguro Social emitida por la Mortgage Bankers School de Puerto Rico. 
+          | 
+          | 
+          | _______________________________                                  _______________________________
+          | (Firma del estudiante)					            (Fecha)
+          | 
+          | 
+          | 
+          | 
+          | 
+          | AUTORIZACIÓN
+          | 
+          | 
+          | Yo, ______________________________, estudiante de la MBS,  Autorizo   No autorizo, a la MBS a divulgar mi número de Seguro Social como parte de mi expediente en cualquier asunto relacionado con un trámite educativo oficial. 
+          | 
+          | La política de la MBS en cuanto a no autorizar la utilización de mi Seguro Social no constituye condición de matrícula, graduación, transcripción de notas o créditos o prestación de servicios por la MBS.
+          | 
+          | Reconozco además que el hecho de que no haya autorizado a la utilización de mi número de Seguro Social, no impide a la MBS, utilizar el mismo para uso interno y externo, pero solo según se permite en la Política Sobre la Utilización del Número de Seguro Social de la cuál tengo copia.
+          | 
+          | 
+          | ________________________________                                 _______________________________
+          | (Firma del estudiante)					             (Fecha)
+      Object type=Line key=2 LabelKey=0 flags=12288 bounds=297,47,298,527
+      Object type=Line key=3 LabelKey=0 flags=12288 bounds=300,47,301,527
+      Object type=Field key=4 LabelKey=0 bounds=10,159,78,417
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: globals::MBS Logo#1

@@ -1,0 +1,15 @@
+# relationship 25: events = billing
+# file: MBA.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=25]
+
+Relationship id=25
+  LeftTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=billing to=1065116 base=MBA.fmp12/tables/141-billing.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=events id=1 name=uuid
+      RightField
+        Field table=billing id=4 name=event_uuid

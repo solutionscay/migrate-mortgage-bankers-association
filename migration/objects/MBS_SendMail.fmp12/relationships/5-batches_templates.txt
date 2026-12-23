@@ -1,0 +1,15 @@
+# relationship 5: batches = templates
+# file: MBS_SendMail.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=5]
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=batches to=1065093 base=MBS_SendMail.fmp12/tables/132-batches.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=templates to=1065089 base=MBS_SendMail.fmp12/tables/129-templates.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=batches id=5 name=template_id
+      RightField
+        Field table=templates id=2 name=uuid

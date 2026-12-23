@@ -1,0 +1,5 @@
+# auth file catalog: AuthFileCatalog
+# file: MBS_SendMail.fmp12
+# source: AuthFileCatalog
+
+requireAuthorization=False

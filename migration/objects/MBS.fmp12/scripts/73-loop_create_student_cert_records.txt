@@ -1,0 +1,24 @@
+# script 73: loop_create_student_cert_records
+# file: MBS.fmp12
+# folder: util
+# source: ScriptCatalog/Script[@id=73]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=67 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   2    Perform Script [ “student_create_certification_records ( student_uuid )”; Parameter: students::uuid ]
+        DisableStepCollapsed state=False
+        refs: students::uuid#2
+        Script id=34 name="student_create_certification_records ( student_uuid )"
+   3    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+   4    End Loop
+        DisableStepCollapsed state=False

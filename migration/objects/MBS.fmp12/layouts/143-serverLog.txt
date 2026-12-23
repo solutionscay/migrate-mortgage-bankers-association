@@ -1,0 +1,12 @@
+# layout 143: serverLog
+# file: MBS.fmp12
+# folder: server
+# source: LayoutCatalog/Layout[@id=143]
+# objects: 0
+# theme: Enlightened
+# folder group: id=40 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=143 name=serverLog
+  Table id=1065113 name=serverLog
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

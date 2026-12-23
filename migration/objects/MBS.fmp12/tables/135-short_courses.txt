@@ -1,0 +1,131 @@
+# table 135: short_courses
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=135]
+# fields: 19
+# records: 7
+
+Field id=19 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=short_courses:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=9 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Normal name=short_course
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Normal name=description
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Number fieldType=Normal name=cost_individual
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Number fieldType=Normal name=cost_affiliate
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Number fieldType=Normal name=hours
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Number fieldType=Normal name=nmls_fee
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Number fieldType=Normal name=nmls_cost_x_hour
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1.50
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Number fieldType=Normal name=nmls_total
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=short_courses:
+      | If (
+      | nmls_fee = 1 ; hours * nmls_cost_x_hour ;
+      | ""
+      | )
+      refs: fn:If, short_courses::nmls_fee#35, short_courses::hours#34, short_courses::nmls_cost_x_hour#36
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

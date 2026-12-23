@@ -1,0 +1,14 @@
+# script 159: util.nextLayout
+# file: MBS.fmp12
+# folder: util
+# source: ScriptCatalog/Script[@id=159]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=67 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Layout [ Get ( LayoutNumber ) + 1 ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=LayoutNumberByCalc
+        Layout
+          refs: fn:Get, fn:LayoutNumber

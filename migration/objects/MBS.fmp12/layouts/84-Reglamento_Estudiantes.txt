@@ -1,0 +1,118 @@
+# layout 84: Reglamento Estudiantes
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=84]
+# objects: 3
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=84 name="Reglamento Estudiantes"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=77,49,2842,524
+    Text flags=10 tableViewVisibility=0
+      | Reglamento para Estudiantes
+      | MARZO
+      | 
+      | La Mortgage Bankers School of Puerto Rico, Inc. (MBS) es una corporación sin fines de lucro, subsidiaria de la Mortgage Bankers Association of PR, Inc. (MBA) y posee una licencia del Consejo General de Educación para operar como Escuela.
+      | 
+      | La MBS es administrada por una Junta de Directores que es presidida por la Sra. <person-2>, quien a su vez es miembro de la Junta de Gobernadores de la MBA. Los miembros de la Junta de Directores de la MBS provienen de las empresas afiliadas a la MBA.
+      | 
+      | En una industria tan especializada como la nuestra, los conocimientos que se adquieren en la MBS son inigualables por cualquier otra institución, pues incluyen no sólo la teoría de cada curso en particular, sino la experiencia personal de los profesores, quienes se dedican a sus respectivas profesiones en puestos ejecutivos en las principales instituciones financieras de nuestro país.
+      | 
+      | El propósito de este Reglamento es diseminar las normas establecidas por la MBS que afectan a los estudiantes en su participación en la Escuela.
+      | 
+      | Derechos y Deberes del Estudiante:
+      | 
+      | El derecho principal y básico de todo estudiante es el educarse y aprender. Este consiste en ejercer su derecho a estudiar y el deber de comportarse de forma que su conducta no obstaculice a los demás miembros de la comunidad educativa en el ejercicio de sus derechos y el cumplimiento de todos sus deberes. La labor propia de la disciplina bajo estudio constituye el punto central de la relación maestro – estudiante. El profesor fomentará el diálogo creador y la libertad de expresión. Ni el profesor ni el estudiante utilizarán el salón de clases como tribuna para predicar doctrinas políticas partidistas, sectarias religiosas, ajenas a las materias de enseñanza.
+      | 
+      | El estudiante es siempre responsable de cumplir con las exigencias propias de la materia de estudio y con todos los requisitos del curso. La evaluación y calificación del estudiante se basará en consideración relativa a su aprovechamiento académico medido en todas las formas que sea posible hacerlo.
+      | 
+      | La relación del estudiante y el profesor fuera del salón de clases forma parte del proceso educativo.  El estudiante tiene el derecho a reunirse con el profesor en horas especialmente acordadas para solicitar orientación y esclarecer aspectos de su labor académica.
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | El estudiante deberá cumplir con el calendario académico y el horario establecido por la Escuela.  Deberá asistir a todas las clases con puntualidad. Las clases de la MBS se reunirán los jueves de 6:30 a 9:30 pm.  Cada 2 tardanzas de 15 minutos o más constituirán 1 ausencia.
+      | 
+      | Para completar el curso, deberán cumplir con los siguientes requisitos: tomar todos los exámenes, hacer todos los trabajos requeridos por el profesor, terminar con un promedio sobre 70%, y asistir a clases teniendo un máximo permitido de 1 ausencia (con o sin justificación). Esto es un requisito del Consejo General de Educación y para cumplir con la debida acreditación por estudiante.
+      | 
+      | Aquel estudiante que no cumpla con alguno de los requisitos especificados, recibirá un Incompleto.  
+      | 
+      | De tener alguna alegación al respecto, deberá comunicarse de inmediato con la oficina administrativa. Tendrá 30 días para reclamaciones, luego de la fecha del último día de clases.
+      | 
+      | Cada estudiante deberá firmar la hoja de asistencia diariamente como evidencia de asistencia a clases. Esto es responsabilidad del estudiante.
+      | 
+      | El estudiante que complete el curso recibirá un certificado de participación y una carta certificando su nota. Cualquier reclamación deberá ser notificada de inmediato al profesor o a la administración de la MBS.
+      | 
+      | Los cursos de la MBS tienen una duración de 9 sesiones de 3 horas cada una, para un total de 27 horas. Para los corredores de bienes raíces, las 27 horas equivalen a 6 créditos para la renovación de licencia, según aprobado por la Junta Examinadora de Corredores de Bienes Raíces del Departamento de Estado.
+      | 
+      | Importante:
+      | 
+      | •  Los cursos caducan a los 10 años de haberse tomado.
+      | •  Por cada ausencia se restarán 10 puntos.  La nota que obtenga por asistencia se calculará con su nota final.
+      | • Los exámenes diagnósticos de Banca Hipotecaria y Originación de Préstamos, no sustituyen la clase.  Deberá tomar estos cursos o convalidarlos con otros, si la certificación así lo requiere. 
+      | •  La MBA no se responsabiliza por daños o robo a su vehículo. 
+      | •  No se permite traer niños a la escuela.
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | Política Uso del Seguro Social:
+      | 
+      | La MBS tiene como norma la confidencialidad de la información que obtenemos de nuestros estudiantes.  Esta información incluye no sólo la que el estudiante provee, ya fuese su seguro social y datos personales, sino la que se relaciona con los cursos y notas que el estudiante obtiene. Esta información es de naturaleza confidencial y pertenece a la MBS. Sólo podrá ser examinada por los miembros de la Junta de Directores de la MBS y personal administrativo. Además, dicha información podrá estar disponible para las agencias reguladoras del gobierno federal, estatal y para los auditores externos de la MBA y MBS. Es norma de la MBS que en aquellos casos en que la compañía para la cual trabaja el estudiante haya pagado el curso, se infiere que el estudiante ha dado su consentimiento para que ésta tenga derecho a ser informada de la asistencia, nota del curso y cualquier otra información relacionada con el mismo. El estudiante que haya pagado su curso recibirá la información directamente de la MBS y la compañía para la cual labora no podrá tener acceso a ella, sin el previo consentimiento del estudiante. MBS tiene una estricta política de control sobre los números de seguro social, la cual le será entregada al estudiante el primer día de clases. 
+      | 
+      | Política Sobre Estudiantes que Padecen Asma:
+      | 
+      | La Mortgage Bankers School, reconoce y protege el derecho de los estudiantes que padecen de asma. Es la política de la MBS cumplir con la "Public Law 108-377-Oct. 30, 2004", conocida como Asthmatic School ChildrenTreatment and Health Management Act of 2004". En Puerto Rico será conocida como "Ley de Tratamiento de Estudiantes que Padecen Asma", Ley Núm. 56 de 1 de febrero de 2006.  MBS tiene una estricta política de control sobre los estudiantes que padecen asma, la cual le será entregada al estudiante el primer día de clases. 
+      | 
+      | Política Sobre Prevención y Seguridad Escolar:
+      | 
+      | La MBS, reconoce y protege el derecho de sus estudiantes de laborar en un ambiente libre de acoso y abuso, ya sea físico o mental. Es la política de la MBS el no tolerar conducta hostil entre los estudiantes y mantener un ambiente de tranquilidad, física y mental que fomente la educación y evitar el acoso en todas sus formas. Esta política aplicará a todo estudiante, profesor y visitantes. La política sobre prevencion y seguridad escolaar será entregada al estudiante el primer día de clases
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | Reglas dentro y fuera del salón de clases:
+      | 
+      | •  Ningún estudiante, bajo ninguna circunstancia, será admitido a la Escuela en estado de embriaguez o bajo evidente efecto de narcóticos o estupefacientes.  El uso de drogas y estupefacientes en las facilidades de la Escuela o áreas adyacentes está prohibido y es causa para la expulsión automática e irrevocable del estudiante, sin derecho a reembolso.
+      | •  Está totalmente prohibido comer dentro del salón de clases.
+      | 
+      | •  Los estudiantes deberán apagar sus celulares antes de entrar a sus salones, para no interrumpir el proceso de aprendizaje de los compañeros de clase.
+      | • Los guardias de seguridad contratados tienen instrucciones de reservar estacionamientos para los profesores. Le agradeceremos a los estudiantes cooperación al respecto.
+      | •  El Departamento de Bomberos prohibe fumar dentro de los salones de clase, el Dpto. de Salud lo prohibe en los pasillos, y la dueña del edificio (MBA) que nos cede las facilidades, lo prohibe en cualquier lugar dentro de su propiedad. Para fumar deberán salir fuera del edificio y del estacionamiento antes del horario de entrada o durante el “break”.
+      | 
+      | Manuales
+      | El costo del curso incluye un manual por estudiante.  Deberán conservar su manual durante todo el trimestre ya que su reposición tiene un costo de $75.00. Las clases se conducen en español pero la mayoría de los textos pueden ser en inglés.
+      | 
+      | Calendario
+      | Las clases comenzarán el <<course_first_day_spanish>>. <<course_free_days>> En caso de necesitar días adicionales de clase, la administración lo informará a todos los estudiantes y profesores. De haber algún día que no se reúnan las clases por causas ajenas a nuestra voluntad, se coordinará otro día para completar los 9 días de clases.
+      FieldList quickFind=True
+        Field table=course_enrollments id=91 name=course_first_day_spanish
+        Field table=course_enrollments id=90 name=course_free_days
+  Object type=Field key=2 LabelKey=0 bounds=1,165,65,408
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=3 LabelKey=0 bounds=100,754,119,850
+    Text flags=8 tableViewVisibility=0: <<semester>>
+      FieldList quickFind=True
+        Field table=course_enrollments id=89 name=semester

@@ -1,0 +1,61 @@
+# table occurrence 1065130: short_course_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065130]
+# base table: MBS.fmp12/tables/140-enrollments_short_course.txt
+
+Table id=1065130 color=#787878 baseTableId=140 baseTable=enrollments_short_course name=short_course_enrollments
+
+relationships: 4
+
+Relationship id=18
+  LeftTable cascadeCreate=False cascadeDelete=False name=students to=1065091 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=True name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=students id=2 name=uuid
+      RightField
+        Field table=short_course_enrollments id=71 name=student_uuid
+
+Relationship id=19
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=short_courses to=1065095 base=MBS.fmp12/tables/135-short_courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=72 name=short_course_uuid
+      RightField
+        Field table=short_courses id=20 name=uuid
+
+Relationship id=20
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_short_course_date to=1065131 base=MBS.fmp12/tables/143-calendar_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=72 name=short_course_uuid
+      RightField
+        Field table=get_short_course_date id=14 name=short_course_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=91 name=constant1
+      RightField
+        Field table=get_short_course_date id=24 name=is_active
+
+Relationship id=22
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=short_course_byName to=1065133 base=MBS.fmp12/tables/135-short_courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=92 name=short_course_calendar_uuid
+      RightField
+        Field table=short_course_byName id=21 name=id

@@ -1,0 +1,22 @@
+# custom function 3: fromListToSentence
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=3]
+
+CustomFunction id=3 functionArity=1 visible=True parameters=theList name=fromListToSentence
+  Calculation:
+    | Let ([
+    | 
+    | theNumberOfReturns = PatternCount ( theList; "¶" );
+    | 
+    | thePositionOfLastReturn = Position (theList; "¶"; 1; theNumberOfReturns );
+    | 
+    | theLastReturn = If (theNumberOfReturns>0;Replace ( theList; thePositionOfLastReturn; 1; " y " );theList);
+    | 
+    | theConvertedList = Substitute ( theLastReturn; "¶"; ", ")
+    | 
+    | ];
+    | 
+    | theConvertedList
+    | 
+    | )
+    refs: fn:Let, fn:PatternCount, fn:Position, fn:If, fn:Replace, fn:Substitute

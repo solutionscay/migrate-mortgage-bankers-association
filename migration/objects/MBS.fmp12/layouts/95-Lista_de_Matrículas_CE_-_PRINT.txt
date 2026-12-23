@@ -1,0 +1,79 @@
+# layout 95: Lista de Matrículas CE - PRINT
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=95]
+# objects: 22
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=95 name="Lista de Matrículas CE - PRINT"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=1 name="[Standard FileMaker Menus]"
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=130,359,158,431
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::COSTO#10
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=2 LabelKey=0 bounds=130,430,158,502
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::PAGO#12
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=3 LabelKey=0 bounds=48,5,90,572
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::course_uuid#72
+      ValueList: course_uuids#6
+  Object type=Field key=4 LabelKey=0 bounds=130,280,158,358
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::log_date_created#63
+  Object type=Text key=5 LabelKey=0 bounds=93,280,121,358
+    Text flags=2: "Fecha Matrícula"
+  Object type=Text key=6 LabelKey=0 bounds=106,387,121,422
+    Text: Cargo
+  Object type=Text key=7 LabelKey=0 bounds=106,462,121,492
+    Text: Pago
+  Object type=Text key=8 LabelKey=0 bounds=106,520,121,565
+    Text: Balance
+  Object type=Field key=9 LabelKey=0 bounds=130,502,158,574
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::BALANCE#11
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=10 LabelKey=0 bounds=127,0,160,156
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: students::NOMBRE#17
+      ValueList: seminar_uuids#10
+  Object type=Text key=11 LabelKey=0 bounds=106,12,121,57
+    Text: Nombre
+  Object type=Text key=12 LabelKey=0 bounds=106,163,121,212
+    Text: Teléfono
+  Object type=Text key=13 LabelKey=0 bounds=20,18,53,572
+    Text flags=14 tableViewVisibility=0: "Lista de Matrículas · Curso Especializado · <<course_date>>"
+      FieldList quickFind=False
+        Field table=course_enrollments id=78 name=course_date
+  Object type=Line key=14 LabelKey=0 flags=12288 bounds=126,279,162,279
+  Object type=Line key=15 LabelKey=0 flags=12288 bounds=126,279,162,279
+  Object type=Line key=16 LabelKey=0 flags=12288 bounds=126,358,162,358
+  Object type=Text key=17 LabelKey=0 bounds=195,0,223,574
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Field key=18 LabelKey=0 bounds=164,117,188,172
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Matrícula#14
+  Object type=Text key=19 LabelKey=0 bounds=167,12,180,110
+    Text: "Total de matriculas:"
+  Object type=Text key=20 LabelKey=0 bounds=127,156,160,279
+    Text flags=10 tableViewVisibility=0
+      | <<students::TELEFONO R.>>
+      | <<students::TELEFONO T.>>
+      FieldList quickFind=True
+        Field table=students id=20 name="TELEFONO R."
+        Field table=students id=21 name="TELEFONO T."
+  Object type=Field key=23 LabelKey=0 bounds=162,430,190,502
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Pago#20
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=24 LabelKey=0 bounds=162,502,190,574
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_enrollments::Total Balance#15
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No

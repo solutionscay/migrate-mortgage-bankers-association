@@ -1,0 +1,11 @@
+# value list 1: affiliates
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=1]
+
+ValueList id=1 name=affiliates
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=affiliates id=31 name=uuid
+  SecondaryField show=True sort=True
+    Field table=affiliates id=2 name=Socio
+  ShowRelated value=False

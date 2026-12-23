@@ -1,0 +1,20 @@
+# table occurrence 1065116: get_course_uuid
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065116]
+# base table: MBS.fmp12/tables/141-calendar_course.txt
+
+Table id=1065116 color=#787878 baseTableId=141 baseTable=calendar_course name=get_course_uuid
+
+relationships: 1
+
+Relationship id=6
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_course_uuid to=1065116 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=9 name=CURSO
+      RightField
+        Field table=get_course_uuid id=59 name=course

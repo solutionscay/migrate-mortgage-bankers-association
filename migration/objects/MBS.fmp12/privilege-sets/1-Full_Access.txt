@@ -1,0 +1,9 @@
+# privilege set 1: [Full Access]
+# file: MBS.fmp12
+# source: PrivilegesCatalog/PrivilegeSet[@id=1]
+
+PrivilegeSet comment="access to everything" id=1 allowModifyPassword=True manageAccounts=True managedExtended=True menu=All idleDisconnect=False overrideValidationWarning=True exporting=True printing=True name="[Full Access]"
+  Records value=CreateEditDelete
+  Layouts value=Modifiable allowCreation=True
+  ValueLists value=Modifiable allowCreation=True
+  Scripts value=Modifiable allowCreation=True

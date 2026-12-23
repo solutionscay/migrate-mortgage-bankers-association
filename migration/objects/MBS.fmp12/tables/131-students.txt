@@ -1,0 +1,503 @@
+# table 131: students
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=131]
+# fields: 61
+# records: 4040
+
+Field id=1 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=students:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Normal name=member_uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=students:
+      | get_affiliate_uuid::uuid
+      refs: get_affiliate_uuid::uuid#31
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=4061 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Normal name="===data source=="
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=COMPAÑIA
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+  (no formula in DDR)
+
+Field id=13 dataType=Text fieldType=Normal name="DIR. RESIDENCIAL"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name="DIR. TRABAJO"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=EMAIL
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Text fieldType=Normal name=Fax
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Normal name=NOMBRE
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=62 dataType=Text fieldType=Normal name=first_name
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=60 dataType=Text fieldType=Normal name=last_name1
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=61 dataType=Text fieldType=Normal name=last_name2
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Text fieldType=Normal name="Residencial 2"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=S.S.
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Text fieldType=Normal name="TELEFONO R."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Text fieldType=Normal name="TELEFONO T."
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Normal name="Trabajo 2"
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Number fieldType=Normal name=receive_email
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name="===data new==="
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name=certifications_of_interest
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=6
+  DisplayNames enable=False
+
+Field id=24 dataType=Date fieldType=Normal name=certifications_of_date
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=students:
+      | If (
+      |  not IsEmpty ( certifications_of_interest ) ; Get ( CurrentDate ) ;
+      | ""
+      | )
+      refs: fn:If, fn:not, fn:IsEmpty, students::certifications_of_interest#23, fn:Get, fn:CurrentDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=6
+  DisplayNames enable=False
+
+Field id=26 dataType=Text fieldType=Normal name=email_work
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=phone_mobile
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Text fieldType=Normal name=company_position
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Text fieldType=Normal name=company_department
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Normal name=home_city
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Normal name=home_state
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Text fieldType=Normal name=home_zip
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Text fieldType=Normal name=emergency_contact
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Text fieldType=Normal name=emergency_phone
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Text fieldType=Normal name=emergency_contact_relationship
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=39 dataType=Text fieldType=Normal name=work_experience
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=42 dataType=Text fieldType=Normal name=nmls
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Text fieldType=Normal name=student_id
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=Text fieldType=Normal name=status
+  Comment: active or inactive
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Number fieldType=Normal name=is_active
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Number fieldType=Normal name=current_enrollments
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Text fieldType=Normal name=display_name
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=students:
+      | NOMBRE &
+      | 
+      | If ( not IsEmpty ( COMPAÑIA ) ; " (" & COMPAÑIA & ")" )
+      refs: students::NOMBRE#17, fn:If, fn:not, fn:IsEmpty, students::COMPAÑIA#12
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=64 dataType=Text fieldType=Normal name=notes
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=69 dataType=Number fieldType=Normal name=check
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Text fieldType=Normal name====system===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=49 dataType=Number fieldType=Calculated name=average_points
+  Calculation table=students:
+    | Round ( ExecuteSQL (
+    | 
+    | "SELECT AVG ( Puntuacion )
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid ='" & uuid & "'
+    | 
+    | AND is_passed = 1 "
+    | 
+    | ; "" ; ""
+    | 
+    | ) ; 0
+    | 
+    | )
+    refs: fn:Round, fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=65 dataType=Text fieldType=Calculated name=average_grade
+  Calculation table=students:
+    | Case( 
+    | 
+    | average_points  ≥ 90;"A";
+    | average_points  ≥  80; "B";
+    | average_points ≥ 70; "C";
+    | average_points ≥ 60; "D";
+    | 
+    |   "F" 
+    | 
+    | )
+    refs: fn:Case, students::average_points#49
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=50 dataType=Number fieldType=Calculated name=total_credits
+  Calculation table=students:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( credits )
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid ='" & uuid & "'
+    | 
+    | AND is_passed = 1 "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=51 dataType=Number fieldType=Calculated name=total_hours
+  Calculation table=students:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( hours )
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid ='" & uuid & "'
+    | 
+    | AND is_passed = 1 "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=63 dataType=Number fieldType=Calculated name=is_affiliate
+  Calculation table=students:
+    | If (
+    | 
+    | affiliates::Cust Type = "ACTIVO" ; 1 ; ""
+    | 
+    | )
+    refs: fn:If, affiliates::Cust Type#46
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=66 dataType=Text fieldType=Calculated name=certifications_completed
+  Calculation table=students:
+    | fromListToSentence (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT \"title\" FROM student_certifications WHERE student_uuid = '" & students::uuid & "' AND \"left\" = 0 "
+    | 
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: cf:fromListToSentence, fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=67 dataType=Date fieldType=Calculated name=last_course_date
+  Calculation table=students:
+    | FMDate (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT course_date
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & students::uuid & "'
+    | 
+    | ORDER BY course_date DESC" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    | 
+    | )
+    refs: cf:FMDate, fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=68 dataType=Text fieldType=Calculated name=last_course
+  Calculation table=students:
+    | GetValue (
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT course
+    | 
+    | FROM course_enrollments
+    | 
+    | WHERE student_uuid = '" & students::uuid & "'
+    | 
+    | ORDER BY course_date DESC" ;
+    | 
+    | "" ; ""
+    | 
+    | ) ;
+    | 
+    | 1
+    | 
+    | )
+    refs: fn:GetValue, fn:ExecuteSQL, students::uuid#2
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=70 dataType=Text fieldType=Calculated name=affiliate_display
+  Calculation table=students:
+    | If (
+    | 
+    | not IsEmpty ( member_uuid ) ; affiliates::Socio ;
+    | 
+    | "No Afiliado"
+    | 
+    | )
+    refs: fn:If, fn:not, fn:IsEmpty, students::member_uuid#35, affiliates::Socio#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=71 dataType=Number fieldType=Normal name=update
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=81 dataType=Number fieldType=Normal name=need_update
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

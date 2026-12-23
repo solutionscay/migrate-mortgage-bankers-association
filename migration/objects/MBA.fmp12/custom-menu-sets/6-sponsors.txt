@@ -1,0 +1,16 @@
+# custom menu set 6: sponsors
+# file: MBA.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=6]
+
+CustomMenuSet id=6 name=sponsors
+  CustomMenuList
+    CustomMenu id=25 name="File Copy"
+    CustomMenu id=26 name="Edit Copy"
+    CustomMenu id=27 name="Insert Copy"
+    CustomMenu id=28 name="Records Copy"
+    CustomMenu id=29 name="Requests Copy"
+    CustomMenu id=47 name="View Copy"
+    CustomMenu id=43 name=sponsor_documents
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=46 name="Help Copy"

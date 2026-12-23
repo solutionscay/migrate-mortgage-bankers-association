@@ -1,0 +1,5 @@
+# account 2: Admin
+# file: MBA.fmp12
+# source: AccountCatalog/Account[@id=2]
+
+Account id=2 privilegeSet="[Full Access]" emptyPassword=False changePasswordOnNextLogin=False managedBy=FileMaker status=Active name=Admin

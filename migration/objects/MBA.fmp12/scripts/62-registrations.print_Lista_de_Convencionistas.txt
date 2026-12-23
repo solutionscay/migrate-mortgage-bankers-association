@@ -1,0 +1,41 @@
+# script 62: registrations.print( Lista de Convencionistas )
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=62]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   4    Go to Layout [ “Lista de Convencionistas Imprimir” (registration) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=51 name="Lista de Convencionistas Imprimir"
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Print Setup [  ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=False
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+   7    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+   8    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

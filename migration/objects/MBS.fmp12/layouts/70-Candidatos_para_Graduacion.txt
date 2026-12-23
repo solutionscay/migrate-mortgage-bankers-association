@@ -1,0 +1,55 @@
+# layout 70: Candidatos para Graduacion
+# file: MBS.fmp12
+# folder: Reportes
+# source: LayoutCatalog/Layout[@id=70]
+# objects: 9
+# theme: Classic
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=70 name="Candidatos para Graduacion"
+  Table id=1065106 name=student_certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=71,0,85,510
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: student_certifications::title#15
+  Object type=Text key=2 LabelKey=0 bounds=45,0,67,510
+    Text flags=10 tableViewVisibility=0: "<<count_records>> estudiantes  Son candidatos para graduación"
+      FieldList quickFind=False
+        Field table=student_certifications id=40 name=count_records
+  Object type=Text key=3 LabelKey=0 bounds=87,3,102,168
+    Text flags=10 tableViewVisibility=0: <<students::NOMBRE>>
+      FieldList quickFind=True
+        Field table=students id=17 name=NOMBRE
+  Object type=Text key=4 LabelKey=0 bounds=87,171,120,364
+    Text flags=10 tableViewVisibility=0
+      | <<students::DIR. RESIDENCIAL>> <<students::Residencial 2>>
+      | <<students::home_city>>, <<students::home_state>> <<students::home_zip>>
+      FieldList quickFind=True
+        Field table=students id=13 name="DIR. RESIDENCIAL"
+        Field table=students id=18 name="Residencial 2"
+        Field table=students id=30 name=home_city
+        Field table=students id=31 name=home_state
+        Field table=students id=32 name=home_zip
+  Object type=Text key=5 LabelKey=0 bounds=101,3,116,168
+    Text flags=10 tableViewVisibility=0: <<students::COMPAÑIA>>
+      FieldList quickFind=True
+        Field table=students id=12 name=COMPAÑIA
+  Object type=Text key=6 LabelKey=0 bounds=88,363,110,510
+    Text flags=10 tableViewVisibility=0: "R. <<students::TELEFONO R.>>"
+      FieldList quickFind=True
+        Field table=students id=20 name="TELEFONO R."
+  Object type=Text key=7 LabelKey=0 bounds=102,363,117,510
+    Text flags=10 tableViewVisibility=0: "T. <<students::TELEFONO T.>>"
+      FieldList quickFind=True
+        Field table=students id=21 name="TELEFONO T."
+  Object type=Text key=8 LabelKey=0 bounds=10,0,41,511
+    Text flags=2
+      | Mortgage Bankers School of P.R
+      | CANDIDATOS para GRADUACIón
+  Object type=Text key=9 LabelKey=0 bounds=132,144,171,366
+    Text flags=8 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False

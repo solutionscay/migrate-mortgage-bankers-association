@@ -1,0 +1,136 @@
+# script 44: registrations.selectPackage-open
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=44]
+# steps: 30 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    If [ not IsEmpty ( registration::package_uuid ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not, fn:IsEmpty, registration::package_uuid#30
+   5    Show Custom Dialog [ Title: "Cambiar Plan"; Message: "¿Desea cambiar el Plan? Las actividades del registro actual serán borradas."; Default Button: “OK”, Commit: “Yes”; Button 2: “Cancel”, Commit: “No” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False: "Cancel"
+          Button 3 CommitState=False
+   6    Set Variable [ $action; Value:Get ( LastMessageChoice ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastMessageChoice
+        Repetition
+          Calculation:
+            | 1
+        Name: $action
+   7    End If
+        DisableStepCollapsed state=False
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    If [ $action = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Exit Script [  ]
+        DisableStepCollapsed state=False
+  11    End If
+        DisableStepCollapsed state=False
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Set Variable [ $event_uuid; Value:registration::event_uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: registration::event_uuid#21
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_uuid
+  14    Set Variable [ $$registration_uuid; Value:registration::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: registration::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $$registration_uuid
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  17    Go to Layout [ “Planes Activos” (package_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=32 name="Planes Activos"
+  18    Set Field [ events::is_active; 1 ]
+        DisableStepCollapsed state=False
+        Field table=events id=18 name=is_active
+  19    Set Field [ event_items::event_uuid; $event_uuid ]
+        DisableStepCollapsed state=False
+        Field table=event_items id=12 name=event_uuid
+  20    Set Field [ package_items::active; 1 ]
+        DisableStepCollapsed state=False
+        Field table=package_items id=15 name=active
+  21    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  23    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  24    Set Variable [ $$registration_uuid; Value:"" ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $$registration_uuid
+  25    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+  26    Show Custom Dialog [ Title: "Seleccionar Plan"; Message: "Al momento no hay Eventos activos."; Default Button: “OK”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+  27    Halt Script
+        DisableStepCollapsed state=False
+  28    End If
+        DisableStepCollapsed state=False
+  29    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  30    Sort Records [ Keep records in sorted order; Specified Sort Order: packages::event_uuid; ascending
+        | package_items::package_uuid; ascending
+        | package_items::order; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=packages id=16 name=event_uuid
+          Sort type=Ascending
+            PrimaryField
+              Field table=package_items id=12 name=package_uuid
+          Sort type=Ascending
+            PrimaryField
+              Field table=package_items id=16 name=order

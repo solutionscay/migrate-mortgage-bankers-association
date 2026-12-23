@@ -1,0 +1,12 @@
+# layout 85: events
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=85]
+# objects: 0
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=85 name=events
+  Table id=1065091 name=events
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

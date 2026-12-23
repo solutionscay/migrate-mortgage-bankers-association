@@ -1,0 +1,291 @@
+# custom menu 37: Reports_course_enrollments
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=37]
+
+CustomMenu id=37 name=Reports_course_enrollments
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Reportes"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Reglamento para Estudiantes"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_reglamento” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=104 name=enroll_course_print_reglamento
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Acuse de Recibo - Politica para Utilizacion del #SS\""
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_acuse_ss” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=106 name=enroll_course_print_acuse_ss
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Politica: Utilizacion del #SS"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_ss” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=105 name=enroll_course_print_ss
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Politica: ASMA"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_asma” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=107 name=enroll_course_print_asma
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Politica: Prevencion y Seguridad"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_seguridad” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=109 name=enroll_course_print_seguridad
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Acuse de Recibo: Asma y Seguridad"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_acuse_seguridad” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=108 name=enroll_course_print_acuse_seguridad
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Hoja de Asistencia"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_hoja_de_asistencia” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=115 name=enroll_course_print_hoja_de_asistencia
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista para Puerta"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_lista_para_puerta” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=117 name=enroll_course_print_lista_para_puerta
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Matricula"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “lista_matricula_ce_print” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=51 name=lista_matricula_ce_print
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Matricula por Compania"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_matricula_x_compania” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=119 name=enroll_course_print_matricula_x_compania
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Entrega de Manual y Reglamento"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_entrega_manual_reglamento” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=118 name=enroll_course_print_entrega_manual_reglamento
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Carta Indicando Nota"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_carta_nota” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=112 name=enroll_course_print_carta_nota
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Carta F"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_carta_F” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=113 name=enroll_course_print_carta_F
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Export Notas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_export_registro_de_notas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=127 name=enroll_course_export_registro_de_notas
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Import Notas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_import_registro_de_notas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=128 name=enroll_course_import_registro_de_notas
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Reporte: Facturacion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_facturacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=110 name=enroll_course_print_facturacion
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Certificados"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “enroll_course_print_certificates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=111 name=enroll_course_print_certificates
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “course_enrollments_print_labels” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=87 name=course_enrollments_print_labels

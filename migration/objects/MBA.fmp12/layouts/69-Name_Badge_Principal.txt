@@ -1,0 +1,33 @@
+# layout 69: Name Badge Principal
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=69]
+# objects: 6
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=69 name="Name Badge Principal"
+  Table id=1065093 name=registration
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=89,64,115,243
+    Text flags=2: "Mortgage Bankers Association of P.R."
+  Object type=Text key=2 LabelKey=0 bounds=104,58,139,246
+    Text flags=10 tableViewVisibility=0
+      | <<event_name>>
+      | <<event_start_date>> - <<event_end_date>>
+      FieldList quickFind=True
+        Field table=registration id=40 name=event_name
+        Field table=registration id=13 name=event_start_date
+        Field table=registration id=45 name=event_end_date
+  Object type=Graphic key=3 LabelKey=0 bounds=79,29,120,66
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Field key=4 LabelKey=0 bounds=172,24,189,242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Field key=5 LabelKey=0 bounds=189,24,224,242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Field key=6 LabelKey=0 bounds=139,24,175,242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_badge#27

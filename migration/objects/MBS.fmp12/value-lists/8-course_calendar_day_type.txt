@@ -1,0 +1,10 @@
+# value list 8: course_calendar_day_type
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=8]
+
+ValueList id=8 name=course_calendar_day_type
+  Source value=Custom
+  CustomValues
+    Text
+      | Día de Clase
+      | Día de Fiesta

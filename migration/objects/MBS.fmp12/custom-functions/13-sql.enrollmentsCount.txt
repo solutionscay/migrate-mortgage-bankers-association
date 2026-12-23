@@ -1,0 +1,59 @@
+# custom function 13: sql.enrollmentsCount
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=13]
+
+CustomFunction id=13 functionArity=3 visible=True parameters=this;status;calendar_uuid name=sql.enrollmentsCount
+  Calculation:
+    | /*Let ([
+    | 
+    | this = "course_enrollments" ;
+    | 
+    | calendar_uuid = course_enrollments::course_calendar_uuid ;
+    | 
+    | status = "" 
+    | 
+    | ];*/
+    | 
+    | 
+    | ExecuteSQL (
+    | 
+    | 		"SELECT count ( \"uuid\" )
+    | 
+    | 		FROM " & this & " 
+    | 
+    | 		WHERE " &
+    | 
+    | 			If (
+    | 
+    | 				not IsEmpty ( status ) ; 
+    | 
+    | 				"sase_operation_status ='" & status & "'" ;
+    | 
+    | 				"\"uuid\" IS NOT NULL" 
+    | 
+    | 			)
+    | 
+    | 		&
+    | 
+    | 			If ( 
+    | 
+    | 				not IsEmpty (calendar_uuid ) ; " AND " &
+    | 
+    | 					Case (
+    | 
+    | 						this = "course_enrollments" ; " course_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						this = "short_course_enrollments" ; " short_course_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						this = "seminar_course_enrollments" ; " seminar_calendar_uuid ='" & calendar_uuid & "'" ;
+    | 						""
+    | 
+    | 					)
+    | 
+    | 				; ""
+    | 
+    | 			)
+    | ; "" ; ""
+    | 
+    | )
+    | 
+    | //)
+    refs: fn:ExecuteSQL, fn:If, fn:not, fn:IsEmpty, fn:Case

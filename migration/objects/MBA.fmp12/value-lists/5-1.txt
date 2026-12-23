@@ -1,0 +1,8 @@
+# value list 5: 1
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=5]
+
+ValueList id=5 name=1
+  Source value=Custom
+  CustomValues
+    Text: 1

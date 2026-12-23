@@ -1,0 +1,69 @@
+# script 8: global.navigation ( module )
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=8]
+# steps: 21 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Variable [ $module; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $module
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    If [ $module = "people" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Perform Script [ “global.loadPeople” ]
+        DisableStepCollapsed state=False
+        Script id=9 name=global.loadPeople
+   5    Exit Script [  ]
+        DisableStepCollapsed state=False
+   6    End If
+        DisableStepCollapsed state=False
+   7    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    If [ $module = "events" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Perform Script [ “global.loadEvents” ]
+        DisableStepCollapsed state=False
+        Script id=11 name=global.loadEvents
+  10    Exit Script [  ]
+        DisableStepCollapsed state=False
+  11    End If
+        DisableStepCollapsed state=False
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    If [ $module = "packages" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Perform Script [ “global.loadPackages” ]
+        DisableStepCollapsed state=False
+        Script id=12 name=global.loadPackages
+  15    Exit Script [  ]
+        DisableStepCollapsed state=False
+  16    End If
+        DisableStepCollapsed state=False
+  17    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    If [ $module = "registrations" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Perform Script [ “global.loadRegistrations” ]
+        DisableStepCollapsed state=False
+        Script id=10 name=global.loadRegistrations
+  20    Exit Script [  ]
+        DisableStepCollapsed state=False
+  21    End If
+        DisableStepCollapsed state=False

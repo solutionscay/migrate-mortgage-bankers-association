@@ -1,0 +1,20 @@
+# relationship 20: short_course_enrollments = get_short_course_date
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=20]
+
+Relationship id=20
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_short_course_date to=1065131 base=MBS.fmp12/tables/143-calendar_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=72 name=short_course_uuid
+      RightField
+        Field table=get_short_course_date id=14 name=short_course_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=91 name=constant1
+      RightField
+        Field table=get_short_course_date id=24 name=is_active

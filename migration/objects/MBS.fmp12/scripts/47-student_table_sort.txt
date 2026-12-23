@@ -1,0 +1,18 @@
+# script 47: student_table_sort
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=47]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Sort Records [ Keep records in sorted order; Specified Sort Order: students::NOMBRE; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=students id=17 name=NOMBRE

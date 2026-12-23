@@ -1,0 +1,41 @@
+# layout 92: Carta Indicando Notas
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=92]
+# objects: 5
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=92 name="Carta Indicando Notas"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Graphic key=1 LabelKey=0 bounds=469,3,545,248
+    GraphicObj pictFormat=3 mixColor=#0
+  Object type=Text key=2 LabelKey=0 bounds=314,56,663,519
+    Text flags=10 tableViewVisibility=0
+      | Estimado(a) estudiante:
+      | 
+      | ¡Felicitaciones! La nota que obtuvo en el curso de <<courses::course>> durante el trimestre de Febrero a Abril de 2014 es la siguiente: <<Promedio Final>>. 
+      | 
+      | Esperamos saludarte nuevamente en el próximo trimestre que dará comienzo en el mes de Agosto de 2014. Te exhortamos a que continúes preparándote para obtener tu certificación. 
+      | 
+      | Son nuestros mejores deseos,
+      | 
+      |                   
+      |                                      
+      | <person-2>
+      | Presidenta
+      FieldList quickFind=True
+        Field table=courses id=13 name=course
+        Field table=course_enrollments id=124 name="Promedio Final"
+  Object type=Field key=3 LabelKey=0 flags=16777216 bounds=234,56,253,309
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=4 LabelKey=0 bounds=256,56,275,309
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=5 LabelKey=0 bounds=173,56,192,306
+    Text: "23 de abril de 2014"

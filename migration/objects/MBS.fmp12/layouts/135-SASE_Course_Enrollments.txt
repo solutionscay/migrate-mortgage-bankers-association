@@ -1,0 +1,12 @@
+# layout 135: SASE Course Enrollments
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=135]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=135 name="SASE Course Enrollments"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

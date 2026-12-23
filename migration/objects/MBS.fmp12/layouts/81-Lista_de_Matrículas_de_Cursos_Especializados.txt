@@ -1,0 +1,91 @@
+# layout 81: Lista de Matrículas de Cursos Especializados
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=81]
+# objects: 31
+# theme: Sophisticated
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1255 quickFind=True includeInMenu=False id=81 name="Lista de Matrículas de Cursos Especializados"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=5 name=enroll_course
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=9 LabelKey=0 bounds=97,339,130,431
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_date#78
+  Object type=Field key=10 LabelKey=0 bounds=97,909,130,1017
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::INVOICE #:#39
+  Object type=Field key=11 LabelKey=0 bounds=97,1016,130,1095
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::COSTO#10
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=12 LabelKey=0 bounds=97,1094,130,1173
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::PAGO#12
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=13 LabelKey=0 bounds=97,1172,130,1251
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::BALANCE#11
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=14 LabelKey=0 bounds=97,153,130,338
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_uuid#72
+      ValueList: course_uuids#6
+  Object type=Field key=15 LabelKey=0 bounds=97,618,130,679
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::Examen#113
+  Object type=Field key=16 LabelKey=0 bounds=97,678,130,753
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::Promedio Asignaciones#122
+  Object type=Field key=17 LabelKey=0 bounds=97,830,130,909
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::Asistencia y Puntualidad#123
+  Object type=Field key=18 LabelKey=0 bounds=97,524,130,619
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::log_date_created#63
+  Object type=Field key=19 LabelKey=0 bounds=97,430,130,525
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::course_status#74
+  Object type=Field key=20 LabelKey=0 bounds=97,11,130,158
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=25 LabelKey=0 bounds=10,17,43,1320
+    Text flags=2: "Lista de Matrículas · Cursos Especializados en la Banca Hipotecaria"
+  Object type=Line key=26 LabelKey=0 flags=12288 bounds=96,339,131,339
+  Object type=Line key=27 LabelKey=0 flags=12288 bounds=96,910,131,910
+  Object type=Line key=28 LabelKey=0 flags=12288 bounds=96,524,131,524
+  Object type=Field key=29 LabelKey=0 bounds=97,752,130,831
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_enrollments::Promedio Final#124
+      Display: number flags=8 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=GroupButton key=31 LabelKey=0 bounds=60,17,96,1230
+    GroupButtonObj numOfObjs=13
+      Object type=Text key=1 LabelKey=0 bounds=61,339,94,418
+        Text flags=2
+          | Fecha
+          | Curso
+      Object type=Text key=2 LabelKey=0 bounds=75,616,92,670
+        Text flags=2: Examen
+      Object type=Text key=3 LabelKey=0 bounds=60,672,91,747
+        Text flags=2: "Promedio Asignaciones"
+      Object type=Text key=4 LabelKey=0 bounds=61,826,96,901
+        Text flags=2: "Asistencia y Puntualidad"
+      Object type=Text key=5 LabelKey=0 bounds=75,916,91,970
+        Text: "Factura #"
+      Object type=Text key=6 LabelKey=0 bounds=75,1041,91,1075
+        Text: Costo
+      Object type=Text key=7 LabelKey=0 bounds=75,1123,91,1154
+        Text: Pago
+      Object type=Text key=8 LabelKey=0 bounds=75,1184,91,1230
+        Text: Balance
+      Object type=Text key=21 LabelKey=0 bounds=75,157,91,192
+        Text: Curso
+      Object type=Text key=22 LabelKey=0 bounds=61,535,92,596
+        Text flags=2: "Fecha Matrícula"
+      Object type=Text key=23 LabelKey=0 bounds=75,436,91,479
+        Text: Estatus
+      Object type=Text key=24 LabelKey=0 bounds=75,17,91,63
+        Text: Nombre
+      Object type=Text key=30 LabelKey=0 bounds=60,748,91,823
+        Text flags=2: "Promedio Final"

@@ -1,0 +1,100 @@
+# custom function 8: object.dailyStat
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=8]
+
+CustomFunction id=8 functionArity=1 visible=True parameters=this name=object.dailyStat
+  Calculation:
+    | Let ([
+    | 
+    | 	s1 = json.code ( "value" ) ;
+    | 	s2 = json.code ( "next" ) ;	
+    |     s3 = json.code ( "quo" ) ;
+    | 
+    | 
+    |     				// active_students
+    | 
+    |     				as = sql.activeStudents ( "count" ) ;
+    |     				prop1 = "active_students" ;
+    |     				value1 = squo ( as ) ;
+    |     				object = prop1 & s1 & value1 ;
+    | 
+    |     				// course_enrollments
+    |     				entity = "course_enrollments" ;
+    | 					
+    | 					status = "Confirmado" ;
+    | 					ce_c = sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					status = "Pendiente" ;
+    | 					ce_p =  sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					prop1 = "course_enrollments_confirmado" ; 
+    | 					prop2 = "course_enrollments_pendiente" ; 
+    | 					props = prop1 & s2 & prop2 ;
+    | 
+    | 					value1 = squo ( ce_c ) ;
+    | 					value2 = squo ( ce_p ) ;
+    | 					values = value1 & s2 & value2  ;	
+    | 					object =
+    | 						object & s2 &
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 ;
+    | 
+    | 					// short_course_enrollments
+    | 					entity = "short_course_enrollments" ;
+    | 					
+    | 					status = "Confirmado" ;
+    | 					sce_c = sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					status = "Pendiente" ;
+    | 					sce_p =  sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					prop1 = "short_course_enrollments_confirmado" ; 
+    | 					prop2 = "short_course_enrollments_pendiente" ; 
+    | 					props = 
+    | 						props & s2 &
+    | 						prop1 & s2 & prop2 ;
+    | 
+    | 					value1 = squo ( sce_c ) ;
+    | 					value2 = squo ( sce_p ) ;
+    | 					values = 
+    | 						values & s2 &
+    | 						value1 & s2 & value2  ;	
+    | 
+    | 					object =
+    | 						object & s2 &
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 ;
+    | 
+    | 					// seminar_enrollments
+    | 					entity = "seminar_enrollments" ;
+    | 					
+    | 					status = "Confirmado" ;
+    | 					see_c = sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					status = "Pendiente" ;
+    | 					see_p =  sql.enrollmentsCount ( entity ; status ; "" ) ;
+    | 
+    | 					prop1 = "seminar_enrollments_confirmado" ; 
+    | 					prop2 = "seminar_enrollments_pendiente" ; 
+    | 					props = 
+    | 						props & s2 &
+    | 						prop1 & s2 & prop2 ;
+    | 
+    | 					value1 = squo ( see_c ) ;
+    | 					value2 = squo ( see_p ) ;
+    | 					values = 
+    | 						values & s2 &
+    | 						value1 & s2 & value2  ;	
+    | 					object =
+    | 						object & s2 &
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 
+    | 
+    | 					
+    | 				];
+    | 					Case ( 
+    | 						this = "object" ; object ;
+    | 						this = "values" ; values ;
+    | 						this = "props" ; props )				
+    | 					)
+    refs: fn:Let, cf:json.code, cf:sql.activeStudents, cf:squo, cf:sql.enrollmentsCount, fn:Case

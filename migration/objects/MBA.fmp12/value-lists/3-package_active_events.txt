@@ -1,0 +1,10 @@
+# value list 3: package_active_events
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=3]
+
+ValueList id=3 name=package_active_events
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=package_active_events id=19 name=event_key
+  ShowRelated value=True
+    Table id=1065096 name=packages

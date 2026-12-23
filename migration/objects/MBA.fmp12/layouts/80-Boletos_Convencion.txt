@@ -1,0 +1,33 @@
+# layout 80: Boletos Convencion
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=80]
+# objects: 4
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=80 name="Boletos Convencion"
+  Table id=1065111 name=event_item_registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 flags=16777216 bounds=0,10,140,278
+    Text flags=10 tableViewVisibility=0
+      | MBA OF P.R.
+      | <<events::name>>
+      | ONE TICKET
+      FieldList quickFind=True
+        Field table=events id=12 name=name
+  Object type=Rect key=2 LabelKey=0 bounds=1,10,140,278
+  Object type=Graphic key=3 LabelKey=0 bounds=4,18,48,56
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=4 LabelKey=0 bounds=78,10,143,268
+    Text flags=10 tableViewVisibility=0
+      | <<event_items::date_display>>
+      | <<event_items::name>>-<<event_items::location_room>>
+      | <<event_items::time_start>> ~ <<event_items::time_end>>
+      FieldList quickFind=True
+        Field table=event_items id=29 name=date_display
+        Field table=event_items id=13 name=name
+        Field table=event_items id=16 name=location_room
+        Field table=event_items id=19 name=time_start
+        Field table=event_items id=20 name=time_end

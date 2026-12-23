@@ -1,0 +1,33 @@
+# script 49: package_active
+# file: MBA.fmp12
+# folder: packages
+# source: ScriptCatalog/Script[@id=49]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=47 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Field [ package_items::active; If ( 
+        | 
+        | package_items::active = 1 ; "" ;
+        | 
+        | 1
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        refs: fn:If, package_items::active#15
+        Field table=package_items id=15 name=active
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Refresh Window
+        | [ Flush cached join results; Flush cached external data ]
+        Option state=True
+        FlushSQLData state=True
+        DisableStepCollapsed state=False

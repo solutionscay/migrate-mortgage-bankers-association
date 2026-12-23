@@ -1,0 +1,258 @@
+# table 131: events
+# file: MBA.fmp12
+# source: BaseTableCatalog/BaseTable[@id=131]
+# fields: 29
+# records: 4
+
+Field id=8 dataType=Text fieldType=Normal name====Keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=1 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=events:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Text fieldType=Normal name====Log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name====Data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=name
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Date fieldType=Normal name=date_start
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Date fieldType=Normal name=date_end
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=events:
+      | If ( IsEmpty ( date_end ) ; date_start ; date_end )
+      refs: fn:If, fn:IsEmpty, events::date_end#15, events::date_start#14
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Text fieldType=Normal name=location
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Number fieldType=Calculated name=price
+  Calculation table=events:
+    | Sum ( event_items::price )
+    refs: fn:Sum, event_items::price#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Normal name=status
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Activo
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====System===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Normal name=is_active
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=events:
+      | If ( 
+      | status = "Activo" ; 1 ;
+      | 0
+      | )
+      refs: fn:If, events::status#17
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=event_key
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=events:
+      | name & " · " & date_start
+      refs: events::name#12, events::date_start#14
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Calculated name=count_registrations
+  Calculation table=events:
+    | ExecuteSQL (
+    | 
+    | "SELECT COUNT ( \"uuid\" )
+    | 
+    | FROM registration
+    | 
+    | WHERE event_uuid ='" & events::uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, events::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Calculated name=count_guests
+  Calculation table=events:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( \"guests_count\" )
+    | 
+    | FROM registration
+    | 
+    | WHERE event_uuid ='" & events::uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, events::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Number fieldType=Calculated name=count_total
+  Calculation table=events:
+    | count_registrations + count_guests
+    refs: events::count_registrations#21, events::count_guests#22
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Number fieldType=Calculated name=total
+  Calculation table=events:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( \"total\" )
+    | 
+    | FROM registration
+    | 
+    | WHERE event_uuid ='" & events::uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, events::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Number fieldType=Calculated name=payments
+  Calculation table=events:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( \"payment_total\" )
+    | 
+    | FROM registration
+    | 
+    | WHERE event_uuid ='" & events::uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, events::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Number fieldType=Calculated name=balance
+  Calculation table=events:
+    | ExecuteSQL (
+    | 
+    | "SELECT SUM ( \"balance\" )
+    | 
+    | FROM registration
+    | 
+    | WHERE event_uuid ='" & events::uuid & "'" ;
+    | 
+    | "" ; ""
+    | 
+    | )
+    refs: fn:ExecuteSQL, events::uuid#1
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Binary fieldType=Normal name=pdf
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+    Remote type=Secure withFewerFolders=False relativeToPath=MBA/ relativeTo=0
+  DisplayNames enable=False
+
+Field id=29 dataType=Number fieldType=Calculated name=sponsor_promised
+  Calculation table=events:
+    | Sum ( sponsor::promised )
+    refs: fn:Sum, sponsor::promised#4
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Number fieldType=Calculated name=sponsor_received
+  Calculation table=events:
+    | Sum ( sponsor::amount_received)
+    refs: fn:Sum, sponsor::amount_received#3
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Number fieldType=Calculated name=sponsor_total
+  Calculation table=events:
+    | sponsor_promised + sponsor_received
+    refs: events::sponsor_promised#29, events::sponsor_received#30
+  AutoEnter alwaysEvaluate=True
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

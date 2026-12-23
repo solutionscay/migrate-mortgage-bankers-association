@@ -1,0 +1,10 @@
+# value list 4: course_types
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=4]
+
+ValueList id=4 name=course_types
+  Source value=Custom
+  CustomValues
+    Text
+      | Requisito
+      | Electiva

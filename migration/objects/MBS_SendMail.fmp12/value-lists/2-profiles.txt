@@ -1,0 +1,11 @@
+# value list 2: profiles
+# file: MBS_SendMail.fmp12
+# source: ValueListCatalog/ValueList[@id=2]
+
+ValueList id=2 name=profiles
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=profiles id=1 name=email
+  SecondaryField show=True sort=True
+    Field table=profiles id=2 name=name
+  ShowRelated value=False

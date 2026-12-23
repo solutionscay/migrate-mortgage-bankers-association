@@ -1,0 +1,8 @@
+# table occurrence 1065089: MBA
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065089]
+# base table: MBA.fmp12/tables/129-MBA.txt
+
+Table id=1065089 color=#787878 baseTableId=129 baseTable=MBA name=MBA
+
+relationships: 0

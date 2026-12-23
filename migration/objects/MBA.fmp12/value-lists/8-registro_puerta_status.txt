@@ -1,0 +1,11 @@
+# value list 8: registro_puerta_status
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=8]
+
+ValueList id=8 name=registro_puerta_status
+  Source value=Custom
+  CustomValues
+    Text
+      | Asistió
+      | No Asistió
+      | Canceló

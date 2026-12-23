@@ -1,0 +1,71 @@
+# script 72: print_acompanante_badge
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=72]
+# steps: 16 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $event_uuid; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_uuid
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Name Badge Acompañante” (registration_guests) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=70 name="Name Badge Acompañante"
+   8    Set Field [ registration_guests::event_uuid; $event_uuid ]
+        DisableStepCollapsed state=False
+        Field table=registration_guests id=11 name=event_uuid
+   9    Set Field [ registration::has_hotel; 1 ]
+        DisableStepCollapsed state=False
+        Field table=registration id=47 name=has_hotel
+  10    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    If [ Get ( LastError ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  13    Print Setup [  ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=False
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  14    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  15    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+  16    End If
+        DisableStepCollapsed state=False

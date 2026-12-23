@@ -1,0 +1,106 @@
+# custom menu 46: Help Copy
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=46]
+
+CustomMenu id=46 name="Help Copy"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Help value=51
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="FileMaker Pro Help F1" id=57670
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Keyboard Shortcuts" id=49290
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="" id=49365
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Learning Resources" id=50268
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=21 name="[Product Documentation]"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Consultants and Solutions" id=49366
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Provide FileMaker Feedback" id=49317
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Check for Updates..." id=49289
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Register FileMaker Pro" id=49288
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Claris Community" id=49312
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Service and Support" id=49367
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=False overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | If( Abs(Get( SystemPlatform )) = 2; 1; 0 )
+            refs: fn:If, fn:Abs, fn:Get, fn:SystemPlatform
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=False overrideName=False specifyScript=True
+      Command name="About FileMaker Pro..." id=57664
+      Conditions
+        Install
+          Calculation:
+            | If( Abs(Get( SystemPlatform )) = 2; 1; 0 )
+            refs: fn:If, fn:Abs, fn:Get, fn:SystemPlatform

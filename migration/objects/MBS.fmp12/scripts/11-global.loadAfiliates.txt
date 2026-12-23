@@ -1,0 +1,39 @@
+# script 11: global.loadAfiliates
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=11]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    If [ Get ( LayoutViewState ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   2    Go to Layout [ “Afiliado” (affiliates) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=48 name=Afiliado
+   3    Else If [ Get ( LayoutViewState ) = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   4    Go to Layout [ “Lista de Afiliados” (affiliates) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=49 name="Lista de Afiliados"
+   5    View As
+        | [ View as List ]
+        DisableStepCollapsed state=False
+        View value=List
+   6    Else If [ Get ( LayoutViewState ) = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   7    Go to Layout [ “Tabla de Afiliados” (affiliates) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=50 name="Tabla de Afiliados"
+   8    End If
+        DisableStepCollapsed state=False

@@ -1,0 +1,44 @@
+# table occurrence 1065091: events
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065091]
+# base table: MBA.fmp12/tables/131-events.txt
+
+Table id=1065091 color=#66008D baseTableId=131 baseTable=events name=events
+
+relationships: 3
+
+Relationship id=20
+  LeftTable cascadeCreate=True cascadeDelete=True name=event_items to=1065092 base=MBA.fmp12/tables/132-event_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=event_items id=12 name=event_uuid
+      RightField
+        Field table=events id=1 name=uuid
+
+Relationship id=21
+  LeftTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=sponsor to=1065100 base=MBA.fmp12/tables/140-sponsor.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=events id=1 name=uuid
+      RightField
+        Field table=sponsor id=17 name=event_key
+
+Relationship id=25
+  LeftTable cascadeCreate=False cascadeDelete=False name=events to=1065091 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=billing to=1065116 base=MBA.fmp12/tables/141-billing.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=events id=1 name=uuid
+      RightField
+        Field table=billing id=4 name=event_uuid

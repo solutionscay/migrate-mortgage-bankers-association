@@ -1,0 +1,70 @@
+# script 39: student_new_short_course_enrollment
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=39]
+# steps: 15 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Perform Script [ “global_center_window_caller” ]
+        DisableStepCollapsed state=False
+        Script id=5 name=global_center_window_caller
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Variable [ $student_uuid; Value:students::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: students::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $student_uuid
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    New Window [ Style: Document; Name: "Matrícula de Curso Corto"; Height: 632; Width: 784; Top: If ( $$windowTop1 > 0 ; $$windowTop1 ; 1 ) + (($$windowHeight1 - 632 ) / 2 ); Left: If ( $$windowLeft1 > 0 ; $$windowLeft1 ; 1 ) + ( ($$windowWidth1 - 784 ) / 2 ); Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+        DistanceFromTop
+          refs: fn:If
+        DistanceFromLeft
+          refs: fn:If
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+   7    Show/Hide Toolbars
+        | [ Lock; Hide ]
+        IncludeEditRecordToolbar state=False
+        Lock state=True
+        DisableStepCollapsed state=False
+        ShowHide value=Hide
+   8    Go to Layout [ “Matricula de Curso Corto” (short_course_enrollments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=113 name="Matricula de Curso Corto"
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Perform Script [ “global_center_window_destroyer” ]
+        DisableStepCollapsed state=False
+        Script id=6 name=global_center_window_destroyer
+  11    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    New Record/Request
+        DisableStepCollapsed state=False
+  13    Set Field [ short_course_enrollments::student_uuid; $student_uuid ]
+        DisableStepCollapsed state=False
+        Field table=short_course_enrollments id=71 name=student_uuid
+  14    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  15    Go to Field [ short_course_enrollments::short_course_uuid ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=short_course_enrollments id=72 name=short_course_uuid

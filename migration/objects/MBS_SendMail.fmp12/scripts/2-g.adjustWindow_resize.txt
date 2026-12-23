@@ -1,0 +1,11 @@
+# script 2: g.adjustWindow ( resize )
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=2]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

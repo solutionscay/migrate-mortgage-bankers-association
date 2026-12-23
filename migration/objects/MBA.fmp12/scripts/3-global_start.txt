@@ -1,0 +1,17 @@
+# script 3: global_start
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=3]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Layout [ “Convencion” (events) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=35 name=Convencion
+   2    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

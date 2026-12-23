@@ -1,0 +1,16 @@
+# custom menu set 5: packages
+# file: MBA.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=5]
+
+CustomMenuSet id=5 name=packages
+  CustomMenuList
+    CustomMenu id=25 name="File Copy"
+    CustomMenu id=26 name="Edit Copy"
+    CustomMenu id=34 name=packages.view
+    CustomMenu id=27 name="Insert Copy"
+    CustomMenu id=1 name=[Format]
+    CustomMenu id=28 name="Records Copy"
+    CustomMenu id=29 name="Requests Copy"
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=46 name="Help Copy"

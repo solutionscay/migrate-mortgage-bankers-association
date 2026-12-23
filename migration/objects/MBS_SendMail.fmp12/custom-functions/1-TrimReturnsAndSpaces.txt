@@ -1,0 +1,31 @@
+# custom function 1: TrimReturnsAndSpaces
+# file: MBS_SendMail.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=1]
+
+CustomFunction id=1 functionArity=1 visible=True parameters=text name=TrimReturnsAndSpaces
+  Calculation:
+    | //Remove initial and final returns
+    | //Based on a CF from <person-9>'s site, but rewritten for clarity
+    | //<person-10> 6/11/09
+    | 
+    | //TrimReturnsAndSpaces ( text )
+    | 
+    | 
+    | //was 
+    | //LeftWords ( text; 99999999 )
+    | //but this removed final sentence punctuation
+    | 
+    | Let([
+    | CharactersToTrim = "  	¶" ;
+    | TrimOnLeft? = PatternCount ( CharactersToTrim ; Left ( text; 1 ));
+    | TrimOnRight? = PatternCount ( CharactersToTrim; Right ( text; 1 ));
+    | ShortenStringLengthBy = TrimOnLeft? + TrimOnRight? 
+    | ];
+    | 
+    | If ( ShortenStringLengthBy;
+    |    // There is either a character on the front or back of the string to trim
+    |    // Shave off a character from the front, back or both ends
+    |    TrimReturnsAndSpaces ( Middle ( text; 1 + TrimOnLeft? ; Length ( text ) - ShortenStringLengthBy ) ) ;
+    | Text )
+    | )
+    refs: fn:Let, fn:PatternCount, fn:Left, fn:Right, fn:If, cf:TrimReturnsAndSpaces, fn:Middle, fn:Length

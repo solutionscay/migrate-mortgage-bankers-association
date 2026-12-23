@@ -1,0 +1,118 @@
+# custom menu 31: Edit Copy
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=31]
+
+CustomMenu id=31 name="Edit Copy"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Edit value=3
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Undo id=49320
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=90 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Redo id=49321
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=90 modifier=5
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Cut id=57635
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=88 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Copy id=57634
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=67 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Paste id=57637
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=86 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Paste Text Only" id=49245
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=86 modifier=7
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Clear id=57632
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Select All" id=57642
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=65 modifier=4
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=10 name=[Find/Replace]
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=18 name=[Spelling]
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Export Field Contents..." id=50217
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=False overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | If( Abs(Get( SystemPlatform )) = 2; 1; 0 )
+            refs: fn:If, fn:Abs, fn:Get, fn:SystemPlatform
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=False overrideName=False specifyScript=True
+      Command name=&Settings... id=49153
+      Conditions
+        Install
+          Calculation:
+            | If( Abs(Get( SystemPlatform )) = 2; 1; 0 )
+            refs: fn:If, fn:Abs, fn:Get, fn:SystemPlatform

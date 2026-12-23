@@ -1,0 +1,85 @@
+# script 94: events.facturacion_por_plan
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=94]
+# steps: 19 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $event_uuid; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_uuid
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Lista de Facturacion por Plan” (registration_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=101 name="Lista de Facturacion por Plan"
+   8    Set Field [ registration::event_uuid; $event_uuid ]
+        DisableStepCollapsed state=False
+        Field table=registration id=21 name=event_uuid
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    If [ Get ( LastError )   ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  12    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  13    Exit Script [  ]
+        DisableStepCollapsed state=False
+  14    End If
+        DisableStepCollapsed state=False
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Sort Records [ Keep records in sorted order; Specified Sort Order: registration::package_uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=registration id=30 name=package_uuid
+  17    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=1 PrintableHeight=576 PrintableWidth=763 PaperRight=600 PaperBottom=780 PaperLeft=-12 PaperTop=-12
+          PlatformData PlatformType=W_PM: (7428 bytes of printer settings, not shown)
+          PlatformData PlatformType=WMod: (29 bytes of printer settings, not shown)
+  18    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  19    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

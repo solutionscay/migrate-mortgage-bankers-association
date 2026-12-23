@@ -1,0 +1,49 @@
+# custom function 11: solFM_fechaPalabras
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=11]
+
+CustomFunction id=11 functionArity=1 visible=True parameters=fecha name=solFM_fechaPalabras
+  Calculation:
+    | Let ( 
+    | [
+    | 
+    | 
+    | dayNumber = Day ( fecha ) ;
+    | diaNumero = DayOfWeek (fecha);
+    | MesNumero = Month (fecha);
+    | 
+    | diaNombre = 
+    | 
+    | Case(
+    | diaNumero =  1; "domingo";
+    | diaNumero =  2; "lunes";
+    | diaNumero =  3; "martes";
+    | diaNumero =  4; "miércoles";
+    | diaNumero =  5; "jueves";
+    | diaNumero =  6; "viernes";
+    | diaNumero =  7;  "sábado" 
+    | );
+    | 
+    | 
+    | MesNombre=
+    | Case(
+    | MesNumero =1;"enero";
+    | MesNumero =2;"febrero";
+    | MesNumero =3;"marzo";
+    | MesNumero =4;"abril";
+    | MesNumero =5;"mayo";
+    | MesNumero =6;"junio";
+    | MesNumero =7;"julio";
+    | MesNumero =8;"agosto";
+    | MesNumero =9;"septiembre";
+    | MesNumero =10;"octubre";
+    | MesNumero =11;"noviembre";
+    | MesNumero =12;"diciembre"
+    | );
+    | 
+    | anio = Year ( fecha )];
+    | 
+    | diaNombre  & ", " & dayNumber & " de " & MesNombre & " de " & anio
+    | 
+    | )
+    refs: fn:Let, fn:Day, fn:DayOfWeek, fn:Month, fn:Case, fn:Year

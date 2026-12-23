@@ -1,0 +1,180 @@
+# custom menu 41: Records_Students
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=41]
+
+CustomMenu id=41 name=Records_Students
+  Options previewMode=True findMode=False browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Records value=7
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=False specifyScript=True
+      Command name="New Record" id=50157
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=78 modifier=4
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “student_new_record” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=33 name=student_new_record
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=False specifyScript=True
+      Command name="Duplicate Record" id=50161
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=68 modifier=4
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “student_duplicate_record” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=35 name=student_duplicate_record
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Delete Record..." id=50158
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=69 modifier=4
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Delete All Records..." id=50159
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=15 name="[Go to Record]"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Refresh Window" id=50155
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=82 modifier=5
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Show All Records" id=50164
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=74 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Show Omitted Only" id=50165
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Omit Record" id=50163
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=84 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Omit Multiple..." id=50162
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=84 modifier=5
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Modify Last Find" id=50171
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=82 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=22 name="[Saved Finds]"
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Sort Records..." id=50196
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=83 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Unsort id=50213
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=False specifyScript=True
+      Command name="Perform Quick Find" id=49330
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “student_quick_find” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=45 name=student_quick_find
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Replace Field Contents..." id=50190
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=61 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Relookup Field Contents" id=50195
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Revert Record..." id=50160
+      Conditions
+        Install
+          Calculation:
+            | 1

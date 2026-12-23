@@ -1,0 +1,17 @@
+# custom menu set 3: students
+# file: MBS.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=3]
+
+CustomMenuSet id=3 name=students
+  CustomMenuList
+    CustomMenu id=48 name=File_Students
+    CustomMenu id=31 name="Edit Copy"
+    CustomMenu id=33 name=View_Students
+    CustomMenu id=26 name="Insert Copy"
+    CustomMenu id=1 name=[Format]
+    CustomMenu id=41 name=Records_Students
+    CustomMenu id=46 name="Requests Copy"
+    CustomMenu id=35 name=Reports_Students
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=29 name="Help Copy"

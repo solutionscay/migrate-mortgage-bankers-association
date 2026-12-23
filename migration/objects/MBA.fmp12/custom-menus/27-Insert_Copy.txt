@@ -1,0 +1,87 @@
+# custom menu 27: Insert Copy
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=27]
+
+CustomMenu id=27 name="Insert Copy"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Insert value=5
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Picture... id=50257
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="" id=50168
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Audio/Video... id=50301
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=PDF... id=50302
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=File... id=50216
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Current Date" id=49243
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=45 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Current Time" id=49244
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=59 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Current User Name" id=49248
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=78 modifier=5
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="From Index..." id=49246
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=73 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="From Last Visited Record" id=49242
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=39 modifier=4

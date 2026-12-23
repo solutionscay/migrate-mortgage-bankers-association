@@ -1,0 +1,5 @@
+# extended privilege 5: fmxml
+# file: MBA.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=5]
+
+ExtendedPrivilege id=5 comment="Access via XML Web Publishing - FMS only" name=fmxml

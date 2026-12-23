@@ -1,0 +1,11 @@
+# custom menu 9: [Manage]
+# file: MBS_SendMail.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=9]
+
+CustomMenu id=9 name=[Manage]
+  Options previewMode=True findMode=True browseMode=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Manage value=157

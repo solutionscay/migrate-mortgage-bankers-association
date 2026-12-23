@@ -1,0 +1,54 @@
+# layout 68: Lista por Mesa
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=68]
+# objects: 11
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=68 name="Lista por Mesa"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=116,4,129,90
+    Text: COMPAÑIA
+  Object type=Text key=2 LabelKey=0 bounds=117,224,130,278
+    Text flags=2: NOMBRE
+  Object type=Text key=3 LabelKey=0 bounds=164,224,178,349
+    Text flags=2: "Total Reservaciones:"
+  Object type=Field key=4 LabelKey=0 bounds=133,4,151,220
+    FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: people::company#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=5 LabelKey=0 bounds=133,224,151,430
+    FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=6 LabelKey=0 bounds=3,67,103,513
+    Text flags=14 tableViewVisibility=0
+      | Mortgage Bankers Association of Puerto Rico
+      | <<events::name>>
+      | <<event_items::event_type_and_name>>
+      | <<event_items::time_start>> - <<event_items::time_end>>
+      | 
+      | Lista por Mesa
+      FieldList quickFind=False
+        Field table=events id=12 name=name
+        Field table=event_items id=23 name=event_type_and_name
+        Field table=event_items id=19 name=time_start
+        Field table=event_items id=20 name=time_end
+  Object type=Text key=7 LabelKey=0 bounds=184,0,200,575
+    Text flags=8 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=8 LabelKey=0 bounds=206,0,222,575
+    Text flags=10 tableViewVisibility=0: "{{CurrentDate}} • {{CurrentTime}} • {{UserName}}"
+      FieldList quickFind=False
+  Object type=Field key=9 LabelKey=0 bounds=133,435,151,532
+    FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::mesa#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=10 LabelKey=0 bounds=116,435,129,489
+    Text flags=2: "MESA #"
+  Object type=Field key=11 LabelKey=0 bounds=164,342,178,396
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_ticket_qty#32

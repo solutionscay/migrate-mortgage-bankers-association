@@ -1,0 +1,8 @@
+# table occurrence 1065111: stat_daily
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065111]
+# base table: MBS.fmp12/tables/151-stat_daily.txt
+
+Table id=1065111 color=#787878 baseTableId=151 baseTable=stat_daily name=stat_daily
+
+relationships: 0

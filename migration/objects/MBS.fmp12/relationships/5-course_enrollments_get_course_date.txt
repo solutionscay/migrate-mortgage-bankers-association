@@ -1,0 +1,20 @@
+# relationship 5: course_enrollments = get_course_date
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=5]
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_course_date to=1065115 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=72 name=course_uuid
+      RightField
+        Field table=get_course_date id=14 name=course_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=77 name=constant1
+      RightField
+        Field table=get_course_date id=24 name=is_active

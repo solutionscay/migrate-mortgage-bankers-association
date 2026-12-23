@@ -1,0 +1,12 @@
+# layout 151: util.Certifications
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=151]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=151 name=util.Certifications
+  Table id=1065096 name=certifications
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

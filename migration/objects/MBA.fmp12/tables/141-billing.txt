@@ -1,0 +1,33 @@
+# table 141: billing
+# file: MBA.fmp12
+# source: BaseTableCatalog/BaseTable[@id=141]
+# fields: 4
+# records: 0
+
+Field id=1 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=billing:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name=event_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=TimeStamp fieldType=Normal name=timestamp
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Binary fieldType=Normal name=file
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+

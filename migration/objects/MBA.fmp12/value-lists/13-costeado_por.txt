@@ -1,0 +1,10 @@
+# value list 13: costeado_por
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=13]
+
+ValueList id=13 name=costeado_por
+  Source value=Custom
+  CustomValues
+    Text
+      | Afiliado
+      | Individuo

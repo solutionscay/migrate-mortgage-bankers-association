@@ -1,0 +1,10 @@
+# value list 15: event.event_items_name
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=15]
+
+ValueList id=15 name=event.event_items_name
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=event_items id=13 name=name
+  ShowRelated value=True
+    Table id=1065091 name=events

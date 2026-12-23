@@ -1,0 +1,690 @@
+# layout 43: Estudiante
+# file: MBS.fmp12
+# folder: Estudiantes
+# source: LayoutCatalog/Layout[@id=43]
+# objects: 179
+# theme: Sophisticated
+# folder group: id=26 groupCollapsed=False includeInMenu=True
+
+Layout width=1185 quickFind=True includeInMenu=True id=43 name=Estudiante
+  Table id=1065091 name=students
+  CustomMenuSet id=3 name=students
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=TabControl key=1 LabelKey=0 bounds=125,768,329,1151
+    TabControlObj tabHeight=19 visPanelKey=2 defaultVisPanelKey=2 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8 style=tabPanel.default
+      Object type=TabPanel key=2 LabelKey=0 style=tabPanel.default bounds=125,768,329,1151
+        Text: Certificaciones
+        TabPanelObj tabLeftEdge=0 tabWidth=134 tabPanelFlagSet=0
+          Object type=Portal key=3 LabelKey=0 bounds=202,768,329,1151
+            PortalObj portalFlags=16 numOfRows=6 initialRow=1
+              TableAliasKey: student_certifications
+              FieldList
+                Field table=student_certifications id=13 name=certification_uuid
+                Field table=student_certifications id=26 name=graduation_date
+                Field table=student_certifications id=22 name=total
+                Field table=student_certifications id=21 name=completed
+                Field table=student_certifications id=24 name=left
+                Field table=student_certifications id=28 name=average_points
+                Field table=student_certifications id=29 name=average_grade
+                Field table=student_certifications id=30 name=total_credits
+              Object type=GroupButton key=4 LabelKey=0 flags=65536 bounds=202,768,224,843
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “students_print_certification” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=48 name=students_print_certification
+                  Object type=Field key=5 LabelKey=0 bounds=202,768,224,843
+                    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: student_certifications::certification_uuid#13
+                      ValueList: certifications#3
+              Object type=Field key=6 LabelKey=0 bounds=202,1065,223,1150
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::graduation_date#26
+              Object type=Field key=7 LabelKey=0 bounds=202,876,224,904
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::total#22
+              Object type=Field key=8 LabelKey=0 bounds=202,843,224,871
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::completed#21
+              Object type=Field key=9 LabelKey=0 bounds=202,911,224,947
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::left#24
+              Object type=Field key=10 LabelKey=0 bounds=202,957,224,988
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::average_points#28
+              Object type=Field key=11 LabelKey=0 bounds=202,987,224,1018
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::average_grade#29
+              Object type=Field key=12 LabelKey=0 bounds=202,1026,224,1057
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: student_certifications::total_credits#30
+              Object type=Text key=13 LabelKey=0 bounds=205,871,221,877
+                Text: /
+          Object type=Text key=14 LabelKey=0 bounds=182,1071,199,1137
+            Text style=label.normal: Graduación
+          Object type=Text key=15 LabelKey=0 bounds=182,970,199,999
+            Text style=label.normal: Nota
+          Object type=Text key=16 LabelKey=0 bounds=182,1014,198,1065
+            Text style=label.normal: Créditos
+          Object type=Text key=17 LabelKey=0 bounds=182,884,198,958
+            Text style=label.normal: "x Completar"
+          Object type=Text key=18 LabelKey=0 bounds=182,774,199,844
+            Text style=label.normal: Certificación
+      Object type=TabPanel key=19 LabelKey=0 bounds=125,768,329,1151
+        Text: Experiencia
+        TabPanelObj tabLeftEdge=135 tabWidth=116 tabPanelFlagSet=0
+          Object type=Field key=20 LabelKey=0 bounds=178,815,297,1103
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::work_experience#39
+          Object type=Text key=21 LabelKey=0 bounds=158,782,175,1103
+            Text flags=2 style=label.normal: "Experiencia de Trabajo en la Industria Hipotecaria"
+      Object type=TabPanel key=22 LabelKey=0 bounds=125,768,329,1151
+        Text: "Otros Detalles"
+        TabPanelObj tabLeftEdge=252 tabWidth=131 tabPanelFlagSet=0
+          Object type=Text key=23 LabelKey=0 bounds=160,975,176,1123
+            Text style=label.normal: "Certificationes de Interés"
+          Object type=Field key=24 LabelKey=0 bounds=177,988,311,1063
+            FieldObj numOfReps=5 flags=32 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::certifications_of_interest#23 rep=1/6
+              ValueList: certifications#3
+          Object type=Field key=25 LabelKey=0 bounds=177,1060,311,1135
+            FieldObj numOfReps=5 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::certifications_of_date#24 rep=1/6
+              ValueList: certifications#3
+              Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=26 LabelKey=0 bounds=177,783,290,989
+            FieldObj numOfReps=1 flags=10466 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::notes#64
+          Object type=Text key=27 LabelKey=0 bounds=160,783,177,818
+            Text style=label.normal: Notas
+          Object type=Field key=28 LabelKey=0 bounds=289,862,311,989
+            FieldObj numOfReps=1 flags=10466 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::nmls#42
+          Object type=Text key=29 LabelKey=0 bounds=291,778,307,856
+            Text style=label.normal: "Código NMLS"
+  Object type=TabControl key=30 LabelKey=0 bounds=125,386,329,734
+    TabControlObj tabHeight=19 visPanelKey=31 defaultVisPanelKey=31 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8 style=tabPanel.default
+      Object type=TabPanel key=31 LabelKey=0 style=tabPanel.default bounds=125,386,329,734
+        Text: "Dir. Personal"
+        TabPanelObj tabLeftEdge=0 tabWidth=99 tabPanelFlagSet=0
+          Object type=Text key=32 LabelKey=0 bounds=215,394,231,477
+            Text: Pueblo-Ciudad
+          Object type=Text key=33 LabelKey=0 bounds=236,438,253,477
+            Text: Estado
+          Object type=Text key=34 LabelKey=0 bounds=257,402,274,477
+            Text: "Código Postal"
+          Object type=Text key=35 LabelKey=0 bounds=173,412,189,477
+            Text: "Dirección 1"
+          Object type=Text key=36 LabelKey=0 bounds=194,412,210,477
+            Text: "Dirección 2"
+          Object type=Button key=37 LabelKey=0 flags=16384 bounds=169,683,191,710
+            ToolTip
+              Calculation:
+                | "Show in Google Maps"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=111 name="Open URL"
+                StepText
+                  | Open URL [ "http://local.google.com/maps?" & "q=" 
+                  | 	& 
+                  | students::DIR. RESIDENCIAL
+                  | 	& ", " & 
+                  | students::Residencial 2
+                  | 	& ", " & 
+                  | students::home_city
+                  | 	& ", " & 
+                  | students::home_state
+                  | 	& ", " & 
+                  | students::home_zip ]
+                  | [ No dialog ]
+                NoInteract state=True
+                Option state=False
+                DisableStepCollapsed state=False
+                Calculation:
+                  | "http://local.google.com/maps?" & "q=" 
+                  | 	& 
+                  | students::DIR. RESIDENCIAL
+                  | 	& ", " & 
+                  | students::Residencial 2
+                  | 	& ", " & 
+                  | students::home_city
+                  | 	& ", " & 
+                  | students::home_state
+                  | 	& ", " & 
+                  | students::home_zip
+                  refs: students::DIR. RESIDENCIAL#13, students::Residencial 2#18, students::home_city#30, students::home_state#31, students::home_zip#32
+          Object type=Graphic key=38 LabelKey=0 bounds=175,690,189,704
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=map.png
+          Object type=Field key=39 LabelKey=0 bounds=190,485,212,710
+            FieldObj numOfReps=1 flags=8418 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::Residencial 2#18
+          Object type=Field key=40 LabelKey=0 bounds=253,485,275,710
+            FieldObj numOfReps=1 flags=10466 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::home_zip#32
+          Object type=Field key=41 LabelKey=0 bounds=169,485,191,685
+            FieldObj numOfReps=1 flags=8418 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::DIR. RESIDENCIAL#13
+          Object type=Field key=42 LabelKey=0 bounds=211,485,233,710
+            FieldObj numOfReps=1 flags=10466 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::home_city#30
+          Object type=Field key=43 LabelKey=0 bounds=232,485,254,710
+            FieldObj numOfReps=1 flags=10466 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::home_state#31
+      Object type=TabPanel key=44 LabelKey=0 bounds=125,386,329,734
+        Text: "Dir. Socio"
+        TabPanelObj tabLeftEdge=100 tabWidth=81 tabPanelFlagSet=0
+          Object type=Text key=45 LabelKey=0 bounds=215,397,232,477
+            Text: Pueblo-Ciudad
+          Object type=Text key=46 LabelKey=0 bounds=236,438,253,477
+            Text: Estado
+          Object type=Text key=47 LabelKey=0 bounds=257,402,274,477
+            Text: "Código Postal"
+          Object type=Text key=48 LabelKey=0 bounds=173,415,190,477
+            Text: "Dirección 1"
+          Object type=Text key=49 LabelKey=0 bounds=194,412,210,477
+            Text: "Dirección 2"
+          Object type=Button key=50 LabelKey=0 flags=16384 bounds=169,683,191,710
+            ToolTip
+              Calculation:
+                | "Show in Google Maps"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=111 name="Open URL"
+                StepText
+                  | Open URL [ "http://local.google.com/maps?" & "q=" 
+                  | 	& 
+                  | affiliates::Address
+                  | 	& ", " & 
+                  | affiliates::Address1
+                  | 	& ", " & 
+                  | affiliates::City
+                  | 	& ", " & 
+                  | affiliates::${State/Zip}
+                  | 	& ", " & 
+                  | affiliates::zip ]
+                  | [ No dialog ]
+                NoInteract state=True
+                Option state=False
+                DisableStepCollapsed state=False
+                Calculation:
+                  | "http://local.google.com/maps?" & "q=" 
+                  | 	& 
+                  | affiliates::Address
+                  | 	& ", " & 
+                  | affiliates::Address1
+                  | 	& ", " & 
+                  | affiliates::City
+                  | 	& ", " & 
+                  | affiliates::${State/Zip}
+                  | 	& ", " & 
+                  | affiliates::zip
+                  refs: affiliates::Address#4, affiliates::Address1#14, affiliates::City#5, affiliates::State/Zip#6, affiliates::zip#36
+          Object type=Graphic key=51 LabelKey=0 bounds=175,690,189,704
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=map.png
+          Object type=Field key=52 LabelKey=0 bounds=190,485,212,710
+            FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: affiliates::Address1#14
+          Object type=Field key=53 LabelKey=0 bounds=253,485,275,710
+            FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: affiliates::zip#36
+          Object type=Field key=54 LabelKey=0 bounds=169,485,191,685
+            FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: affiliates::Address#4
+          Object type=Field key=55 LabelKey=0 bounds=211,485,233,710
+            FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: affiliates::City#5
+          Object type=Field key=56 LabelKey=0 bounds=232,485,254,710
+            FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: affiliates::State/Zip#6
+      Object type=TabPanel key=57 LabelKey=0 bounds=125,386,329,734
+        Text: "Contacto de Emergencia"
+        TabPanelObj tabLeftEdge=182 tabWidth=166 tabPanelFlagSet=0
+          Object type=Field key=58 LabelKey=0 bounds=179,469,201,694
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::emergency_contact#36
+          Object type=Text key=59 LabelKey=0 bounds=182,412,199,458
+            Text: Nombre
+          Object type=Field key=60 LabelKey=0 bounds=200,469,222,694
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::emergency_phone#37
+          Object type=Text key=61 LabelKey=0 bounds=203,408,220,458
+            Text: Teléfono
+          Object type=Field key=62 LabelKey=0 bounds=221,469,243,694
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: students::emergency_contact_relationship#38
+          Object type=Text key=63 LabelKey=0 bounds=224,396,241,460
+            Text: Parentesco
+  Object type=TabControl key=64 LabelKey=0 flags=-1073741824 bounds=377,0,772,1184
+    TabControlObj tabHeight=30 visPanelKey=65 defaultVisPanelKey=65 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8 style=tabPanel.large
+      Object type=TabPanel key=65 LabelKey=0 flags=-1073741824 bounds=377,0,772,1184
+        Text: Cursos
+        TabPanelObj tabLeftEdge=0 tabWidth=359 tabPanelFlagSet=0
+          Object type=Text key=66 LabelKey=0 bounds=429,228,446,300
+            Text style=label.normal: "Fecha Curso"
+          Object type=Text key=67 LabelKey=0 bounds=429,526,446,558
+            Text style=label.normal: Punt.
+          Object type=Text key=68 LabelKey=0 bounds=429,590,446,619
+            Text style=label.normal: Nota
+          Object type=Text key=69 LabelKey=0 bounds=429,658,446,686
+            Text style=label.normal: Aus.
+          Object type=Text key=70 LabelKey=0 bounds=429,715,446,747
+            Text style=label.normal: Tard.
+          Object type=Text key=71 LabelKey=0 bounds=429,778,446,832
+            Text style=label.normal: "Factura #"
+          Object type=Text key=72 LabelKey=0 bounds=429,933,446,968
+            Text style=label.normal: Costo
+          Object type=Text key=73 LabelKey=0 bounds=429,1024,446,1056
+            Text style=label.normal: Pago
+          Object type=Text key=74 LabelKey=0 bounds=429,1095,446,1142
+            Text style=label.normal: Balance
+          Object type=Portal key=75 LabelKey=0 flags=-1073741824 bounds=446,0,704,1184
+            PortalObj portalFlags=25 numOfRows=8 initialRow=1
+              TableAliasKey: course_enrollments
+              FieldList
+                Field table=course_enrollments id=78 name=course_date
+                Field table=course_enrollments id=39 name="INVOICE #:"
+                Field table=course_enrollments id=10 name=COSTO
+                Field table=course_enrollments id=12 name=PAGO
+                Field table=course_enrollments id=11 name=BALANCE
+                Field table=course_enrollments id=72 name=course_uuid
+                Field table=course_enrollments id=57 name=Puntuacion
+                Field table=course_enrollments id=28 name=NOTA
+                Field table=course_enrollments id=22 name=AUSENCIAS
+                Field table=course_enrollments id=27 name=TARDANZAS
+                Field table=course_enrollments id=63 name=log_date_created
+                Field table=course_enrollments id=74 name=course_status
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Descending
+                  PrimaryField
+                    Field table=course_enrollments id=78 name=course_date
+              Object type=Field key=76 LabelKey=0 bounds=446,220,479,312
+                FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::course_date#78
+              Object type=Field key=77 LabelKey=0 bounds=446,767,479,894
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::INVOICE #:#39
+              Object type=Field key=78 LabelKey=0 bounds=446,893,479,981
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::COSTO#10
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=79 LabelKey=0 bounds=446,980,479,1068
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::PAGO#12
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=80 LabelKey=0 bounds=446,1067,479,1155
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::BALANCE#11
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=81 LabelKey=0 bounds=447,27,478,220
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::course_uuid#72
+                  ValueList: course_uuids#6
+              Object type=Field key=82 LabelKey=0 bounds=446,511,479,579
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::Puntuacion#57
+              Object type=Field key=83 LabelKey=0 bounds=446,572,479,640
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::NOTA#28
+              Object type=Field key=84 LabelKey=0 bounds=446,639,479,707
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::AUSENCIAS#22
+              Object type=Field key=85 LabelKey=0 bounds=446,700,479,768
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::TARDANZAS#27
+              Object type=Field key=86 LabelKey=0 bounds=446,404,479,512
+                FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::log_date_created#63
+              Object type=Field key=87 LabelKey=0 bounds=446,310,479,405
+                FieldObj numOfReps=1 flags=32800 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+                  Field: course_enrollments::course_status#74
+              Object type=GroupButton key=88 LabelKey=0 flags=65536 bounds=447,0,478,1147
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “student_open_course_enrollment” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=41 name=student_open_course_enrollment
+                  Object type=Rect key=89 LabelKey=0 bounds=447,0,478,1147
+          Object type=Button key=90 LabelKey=0 flags=-268435456 bounds=720,977,756,1148
+            Text flags=2 style="Accent Button 1": "Matricular en Curso"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “student_new_course_enrollment” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=37 name=student_new_course_enrollment
+          Object type=Text key=91 LabelKey=0 bounds=429,34,446,70
+            Text style=label.normal: Curso
+          Object type=Text key=92 LabelKey=0 bounds=429,404,446,512
+            Text flags=2 style=label.normal: "Fecha Matrícula"
+          Object type=Text key=93 LabelKey=0 bounds=429,321,446,365
+            Text style=label.normal: Estatus
+      Object type=TabPanel key=94 LabelKey=0 flags=-1073741824 style=tabPanel.large bounds=377,0,772,1184
+        Text: Seminarios
+        TabPanelObj tabLeftEdge=360 tabWidth=399 tabPanelFlagSet=0
+          Object type=Portal key=95 LabelKey=0 flags=-1073741824 bounds=446,0,704,1184
+            PortalObj portalFlags=25 numOfRows=8 initialRow=1
+              TableAliasKey: seminar_enrollments
+              FieldList
+                Field table=seminar_enrollments id=102 name=seminar_date
+                Field table=seminar_enrollments id=86 name=Cargo
+                Field table=seminar_enrollments id=95 name=PAGO
+                Field table=seminar_enrollments id=96 name=BALANCE
+                Field table=seminar_enrollments id=72 name=seminar_uuid
+                Field table=seminar_enrollments id=93 name=hours
+                Field table=seminar_enrollments id=63 name=log_date_created
+                Field table=seminar_enrollments id=76 name=Status
+                Field table=seminar_enrollments id=103 name=seminar_status
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Descending
+                  PrimaryField
+                    Field table=seminar_enrollments id=61 name=id
+              Object type=Field key=96 LabelKey=0 bounds=447,211,478,332
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::seminar_date#102
+                  ValueList: course_get_calendar_date#7
+              Object type=Field key=97 LabelKey=0 bounds=446,888,479,976
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::Cargo#86
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=98 LabelKey=0 bounds=446,975,479,1063
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::PAGO#95
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=99 LabelKey=0 bounds=446,1062,479,1150
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::BALANCE#96
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=100 LabelKey=0 bounds=447,27,478,212
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::seminar_uuid#72
+                  ValueList: seminar_uuids#10
+              Object type=Field key=101 LabelKey=0 bounds=446,520,479,588
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::hours#93
+              Object type=Field key=102 LabelKey=0 bounds=446,415,479,521
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::log_date_created#63
+              Object type=Field key=103 LabelKey=0 bounds=446,715,479,889
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::Status#76
+                  ValueList: irregular_course_statuses#15
+              Object type=Field key=104 LabelKey=0 bounds=447,332,478,416
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: seminar_enrollments::seminar_status#103
+                  ValueList: course_get_calendar_date#7
+              Object type=GroupButton key=105 LabelKey=0 flags=65536 bounds=446,1,480,1165
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “student_open_seminar_enrollment” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=42 name=student_open_seminar_enrollment
+                  Object type=Rect key=106 LabelKey=0 bounds=446,1,480,1165
+          Object type=Text key=107 LabelKey=0 bounds=429,218,446,332
+            Text style=label.normal: "Fecha del Seminario"
+          Object type=Text key=108 LabelKey=0 bounds=429,41,446,99
+            Text style=label.normal: Seminario
+          Object type=Text key=109 LabelKey=0 bounds=429,415,446,521
+            Text style=label.normal: "Fecha de Matrícula"
+          Object type=Text key=110 LabelKey=0 bounds=429,536,446,572
+            Text style=label.normal: Horas
+          Object type=Text key=111 LabelKey=0 bounds=429,923,446,959
+            Text style=label.normal: Cargo
+          Object type=Text key=112 LabelKey=0 bounds=429,1008,446,1040
+            Text style=label.normal: Pago
+          Object type=Text key=113 LabelKey=0 bounds=429,1079,446,1126
+            Text style=label.normal: Balance
+          Object type=Text key=114 LabelKey=0 bounds=429,726,446,784
+            Text style=label.normal: Asistencia
+          Object type=Button key=115 LabelKey=0 flags=-268435456 bounds=720,977,756,1148
+            Text flags=2 style="Accent Button 1": "Matricular en Seminario"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “student_new_seminar_enrollment” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=38 name=student_new_seminar_enrollment
+          Object type=Text key=116 LabelKey=0 bounds=429,344,446,388
+            Text style=label.normal: Estatus
+      Object type=TabPanel key=117 LabelKey=0 flags=-1073741824 bounds=377,0,772,1184
+        Text: "Cursos Cortos"
+        TabPanelObj tabLeftEdge=760 tabWidth=424 tabPanelFlagSet=0
+          Object type=Portal key=118 LabelKey=0 flags=-1073741824 bounds=446,0,704,1184
+            PortalObj portalFlags=25 numOfRows=8 initialRow=1
+              TableAliasKey: short_course_enrollments
+              FieldList
+                Field table=short_course_enrollments id=103 name=short_course_date
+                Field table=short_course_enrollments id=86 name=Cargo
+                Field table=short_course_enrollments id=95 name=PAGO
+                Field table=short_course_enrollments id=96 name=BALANCE
+                Field table=short_course_enrollments id=125 name=short_course
+                Field table=short_course_enrollments id=93 name=short_course_hours
+                Field table=short_course_enrollments id=63 name=log_date_created
+                Field table=short_course_enrollments id=76 name=Status
+                Field table=short_course_enrollments id=104 name=short_course_status
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Descending
+                  PrimaryField
+                    Field table=short_course_enrollments id=61 name=id
+              Object type=GroupButton key=119 LabelKey=0 flags=65536 bounds=446,1,480,1148
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “student_open_short_course_enrollment” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=43 name=student_open_short_course_enrollment
+                  Object type=Rect key=120 LabelKey=0 bounds=446,1,480,1148
+              Object type=Field key=121 LabelKey=0 bounds=447,291,478,406
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::short_course_date#103
+                  ValueList: course_get_calendar_date#7
+              Object type=Field key=122 LabelKey=0 bounds=446,888,479,976
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::Cargo#86
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=123 LabelKey=0 bounds=446,975,479,1063
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::PAGO#95
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=124 LabelKey=0 bounds=446,1062,479,1150
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::BALANCE#96
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=125 LabelKey=0 bounds=447,27,478,291
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::short_course#125
+                  ValueList: short_course_uuids#13
+              Object type=Field key=126 LabelKey=0 bounds=446,633,479,714
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::short_course_hours#93
+              Object type=Field key=127 LabelKey=0 bounds=446,508,479,635
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::log_date_created#63
+              Object type=Field key=128 LabelKey=0 bounds=446,715,479,889
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::Status#76
+                  ValueList: irregular_course_statuses#15
+              Object type=Field key=129 LabelKey=0 bounds=447,406,478,506
+                FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: short_course_enrollments::short_course_status#104
+                  ValueList: course_get_calendar_date#7
+          Object type=Text key=130 LabelKey=0 bounds=429,326,446,363
+            Text style=label.normal: Fecha
+          Object type=Text key=131 LabelKey=0 bounds=429,36,446,104
+            Text style=label.normal: "Curso Corto"
+          Object type=Text key=132 LabelKey=0 bounds=429,519,446,625
+            Text style=label.normal: "Fecha de Matrícula"
+          Object type=Text key=133 LabelKey=0 bounds=429,650,446,686
+            Text style=label.normal: Horas
+          Object type=Text key=134 LabelKey=0 bounds=429,903,446,939
+            Text style=label.normal: Cargo
+          Object type=Text key=135 LabelKey=0 bounds=429,1005,446,1037
+            Text style=label.normal: Pago
+          Object type=Text key=136 LabelKey=0 bounds=429,1072,446,1119
+            Text style=label.normal: Balance
+          Object type=Text key=137 LabelKey=0 bounds=429,726,446,844
+            Text style=label.normal: "Estatus de Asistencia"
+          Object type=Button key=138 LabelKey=0 flags=-268435456 bounds=720,977,756,1148
+            Text flags=2 style="Accent Button 1": "Matricular en Curso Corto"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “student_new_short_course_enrollment” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=39 name=student_new_short_course_enrollment
+          Object type=Text key=139 LabelKey=0 bounds=429,416,446,460
+            Text style=label.normal: Estatus
+  Object type=Field key=141 LabelKey=0 bounds=122,131,144,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style=field.bold
+      Field: students::NOMBRE#17
+  Object type=Text key=142 LabelKey=0 bounds=125,74,142,120
+    Text style=label.normal: Nombre
+  Object type=Field key=143 LabelKey=0 bounds=164,131,186,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+      ValueList: affiliates_by_name#2
+  Object type=Field key=144 LabelKey=0 bounds=227,131,249,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO R.#20
+  Object type=Field key=145 LabelKey=0 bounds=248,131,270,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO T.#21
+  Object type=Field key=146 LabelKey=0 bounds=269,131,291,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::phone_mobile#27
+  Object type=Field key=147 LabelKey=0 bounds=290,131,312,331
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::EMAIL#15
+  Object type=Field key=148 LabelKey=0 bounds=311,131,333,331
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::email_work#26
+  Object type=Field key=149 LabelKey=0 bounds=185,131,207,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::company_department#40
+  Object type=Text key=150 LabelKey=0 bounds=167,48,184,120
+    Text flags=2 style=label.normal: Compañía
+  Object type=Text key=151 LabelKey=0 bounds=188,26,205,122
+    Text flags=2 style=label.normal: Departamento
+  Object type=Text key=152 LabelKey=0 bounds=230,50,247,116
+    Text flags=2 style=label.normal: "Tel. Casa"
+  Object type=Text key=153 LabelKey=0 bounds=251,32,268,114
+    Text flags=2 style=label.normal: "Tel. Trabajo"
+  Object type=Text key=154 LabelKey=0 bounds=272,34,289,113
+    Text flags=2 style=label.normal: "Tel. Celular"
+  Object type=Text key=155 LabelKey=0 bounds=293,16,310,118
+    Text flags=2 style=label.normal: "Email Personal"
+  Object type=Text key=156 LabelKey=0 bounds=314,14,331,115
+    Text flags=2 style=label.normal: "Email Trabajo"
+  Object type=Button key=157 LabelKey=0 bounds=290,329,312,356
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=63 name="Send Mail"
+        StepText: Send Mail [ Send via E-mail Client; To: students::EMAIL ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        To UseFoundSet=False
+          Calculation:
+            | students::EMAIL
+            refs: students::EMAIL#15
+        MultipleEmails state=False
+        SendViaSMTP state=False
+        SendViaOAuthAuthentication state=False
+        SMTPEncryptionType type=SMTPEncryptionNone
+        SMTPAuthenticationType type=SMTPAuthenticationNone
+        OAuthProvider type=OAuthProviderGoogle
+  Object type=Graphic key=158 LabelKey=0 bounds=295,336,309,350
+    GraphicObj pictFormat=27 mixColor=#0
+      Image name=email.png
+  Object type=Button key=159 LabelKey=0 bounds=311,329,333,356
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=63 name="Send Mail"
+        StepText: Send Mail [ Send via E-mail Client; To: students::email_work ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        To UseFoundSet=False
+          Calculation:
+            | students::email_work
+            refs: students::email_work#26
+        MultipleEmails state=False
+        SendViaSMTP state=False
+        SendViaOAuthAuthentication state=False
+        SMTPEncryptionType type=SMTPEncryptionNone
+        SMTPAuthenticationType type=SMTPAuthenticationNone
+        OAuthProvider type=OAuthProviderGoogle
+  Object type=Graphic key=160 LabelKey=0 bounds=315,336,329,350
+    GraphicObj pictFormat=27 mixColor=#0
+      Image name=email.png
+  Object type=Field key=161 LabelKey=0 bounds=206,131,228,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::company_position#28
+  Object type=Text key=162 LabelKey=0 bounds=209,63,226,122
+    Text flags=2 style=label.normal: Posición
+  Object type=Field key=163 LabelKey=0 bounds=143,131,165,356
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::student_id#43
+  Object type=Text key=164 LabelKey=0 bounds=146,56,162,120
+    Text style=label.normal: "Student ID"
+  Object type=GroupButton key=168 LabelKey=0 flags=65536 bounds=9,33,28,116
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=169 LabelKey=0 bounds=9,33,28,116
+        Text: Estudiantes
+  Object type=Rect key=170 LabelKey=0 bounds=0,33,4,116
+  Object type=GroupButton key=171 LabelKey=0 flags=65536 bounds=9,438,28,512
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=172 LabelKey=0 bounds=9,438,28,512
+        Text: Seminarios
+  Object type=GroupButton key=173 LabelKey=0 flags=65536 bounds=10,156,29,212
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=174 LabelKey=0 bounds=10,156,29,212
+        Text: Afiliados
+  Object type=GroupButton key=175 LabelKey=0 flags=65536 bounds=10,257,29,402
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=176 LabelKey=0 bounds=10,257,29,402
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=177 LabelKey=0 flags=65536 bounds=10,551,29,644
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=178 LabelKey=0 bounds=10,551,29,644
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=179 LabelKey=0 flags=65536 bounds=10,683,29,743
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=180 LabelKey=0 bounds=10,683,29,743
+        Text: Reportes
+  Object type=GroupButton key=181 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+    GroupButtonObj numOfObjs=1
+      Object type=Rect key=182 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+  Object type=Text key=140 LabelKey=0 bounds=47,30,79,1037
+    Text flags=10 tableViewVisibility=0: "Estudiante #<<student_id>> · <<display_name>>"
+      FieldList quickFind=True
+        Field table=students id=43 name=student_id
+        Field table=students id=34 name=display_name

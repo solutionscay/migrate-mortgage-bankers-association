@@ -1,0 +1,137 @@
+# script 92: reports.STU.certificationCandidates
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=92]
+# steps: 30 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   5    Go to Layout [ “Candidatos para Certificacion” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=69 name="Candidatos para Certificacion"
+   6    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   7    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+   8    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  11    Set Field [ student_certifications::is_graduated; "==" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=25 name=is_graduated
+  12    Set Field [ student_certifications::left; globals::g_courses_left ]
+        DisableStepCollapsed state=False
+        refs: globals::g_courses_left#5
+        Field table=student_certifications id=24 name=left
+  13 // Set Field [ student_certifications::course_uuids_left; globals::g_courses_uuids ]
+        DisableStepCollapsed state=False
+        refs: globals::g_courses_uuids#4
+        Field table=student_certifications id=37 name=course_uuids_left
+  14    Set Field [ student_certifications::certification_uuid; globals::g_certification_uuids ]
+        DisableStepCollapsed state=False
+        refs: globals::g_certification_uuids#6
+        Field table=student_certifications id=13 name=certification_uuid
+  15    Set Field [ course_enrollments::course_date; " ≥ " & globals::g_date_range ]
+        DisableStepCollapsed state=False
+        refs: globals::g_date_range#3
+        Field table=course_enrollments id=78 name=course_date
+  16    Duplicate Record/Request
+        DisableStepCollapsed state=False
+  17    Omit Record
+        DisableStepCollapsed state=False
+  18    Set Field [ student_certifications::title; "GMB" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=15 name=title
+  19    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  20    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  23    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  24    Halt Script
+        DisableStepCollapsed state=False
+  25    End If
+        DisableStepCollapsed state=False
+  26    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  27    Sort Records [ Keep records in sorted order; Specified Sort Order: student_certifications::certification_uuid; ascending
+        | student_certifications::course_uuids_left; ascending
+        | students::uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=student_certifications id=13 name=certification_uuid
+          Sort type=Ascending
+            PrimaryField
+              Field table=student_certifications id=37 name=course_uuids_left
+          Sort type=Ascending
+            PrimaryField
+              Field table=students id=2 name=uuid
+  28    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  29    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  30    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

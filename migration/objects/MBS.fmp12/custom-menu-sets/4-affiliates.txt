@@ -1,0 +1,16 @@
+# custom menu set 4: affiliates
+# file: MBS.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=4]
+
+CustomMenuSet id=4 name=affiliates
+  CustomMenuList
+    CustomMenu id=42 name=File_Affiliates
+    CustomMenu id=31 name="Edit Copy"
+    CustomMenu id=34 name=View_Affiliates
+    CustomMenu id=26 name="Insert Copy"
+    CustomMenu id=1 name=[Format]
+    CustomMenu id=40 name=Reportes_Affiliates
+    CustomMenu id=27 name="Records Copy"
+    CustomMenu id=2 name=[Scripts]
+    CustomMenu id=3 name=[Window]
+    CustomMenu id=29 name="Help Copy"

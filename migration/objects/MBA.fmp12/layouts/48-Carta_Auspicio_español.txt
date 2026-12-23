@@ -1,0 +1,92 @@
+# layout 48: Carta Auspicio (español)
+# file: MBA.fmp12
+# folder: Auspiciadores
+# source: LayoutCatalog/Layout[@id=48]
+# objects: 15
+# theme: Classic
+# folder group: id=19 groupCollapsed=False includeInMenu=False
+
+Layout width=556 quickFind=True includeInMenu=False id=48 name="Carta Auspicio (español)"
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=15 LabelKey=0 bounds=260,40,725,505
+    Text flags=14 tableViewVisibility=0
+      | La Mortgage Bankers Association of Puerto Rico (MBA), celebra este año su trigésima octava Convención Anual del 7 al 9 de junio de 2012, en el Hotel Ritz Carlton de Isla Verde.
+      | 
+      | Nuevamente celebraremos la Convención en el área metropolitana, lo cual la hace más accesible para nuestros afiliados, relacionados y amigos. El jueves, 7 de junio, se ofrecerá durante el día sesiones educativas “Educational Business Meeting”, de mucho interés para los miembros de la industria. El viernes, 8 de junio, se llevará a cabo el Foro de Negocios con oradores de Puerto Rico y Estados Unidos. Luego del Foro de Negocios, estaremos celebrando un Almuerzo de Negocios con la participación de los  candidatos a la gobernación de Puerto Rico.
+      | 
+      | El  jueves en la noche, celebraremos un Coctel de Confraternización para el disfrute de los participantes de las sesiones educativas y los convencionistas. El viernes a las 7:00 p.m. estaremos celebrando nuestra Cena de Convención,  durante la misma, se llevará a cabo la juramentación de la nueva Junta de Gobernadores por el Presidente de la MBAA señor <person-7>. Esa noche estaremos rindiendo reconocimiento al señor <person-8> quien fuera Comisionado de Instituciones Financieras de Puerto Rico hasta el pasado mes de diciembre, también, se estará rindiendo homenaje póstumo por su trayectoria en la MBA y su labor Humanitaria a quien en vida fuera nuestro Presidente, el fenecido <person-6> A estos efectos, esa noche, se estará estableciendo el premio “MBA Community Service Award”.
+      | 
+      | Auspiciadores como usted hacen posible la celebración de estos eventos. Nos honraría grandemente poder contar con su auspicio y que sea parte de esta celebración. Sugerimos una aportación de <<sponsor::requested_amount>>. Para su conveniencia, incluimos los beneficios de auspiciador por categoría, la hoja de compromiso y un afiche alusivo a la Convención.
+      | 
+      | Agradeceremos su acostumbrada colaboración y esperamos saludarle durante las actividades.
+      | 
+      | Cordialmente,
+      | 
+      | 
+      | 
+      | 
+      | 
+      | 
+      | <person-5>
+      | Presidente
+      FieldList quickFind=False
+        Field table=sponsor id=2 name=requested_amount
+  Object type=Text key=16 LabelKey=0 bounds=88,40,106,152
+    Text: "16 de marzo de 2012"
+  Object type=Graphic key=17 LabelKey=0 bounds=0,70,54,120
+    GraphicObj pictFormat=27 mixColor=#0
+      Image name="MBA COLOR.png"
+  Object type=Text key=18 LabelKey=0 bounds=41,102,63,453
+    Text: "Mortgage Bankers Association of Puerto Rico"
+  Object type=Text key=19 LabelKey=0 bounds=678,112,725,434
+    Text flags=2
+      | “La Voz del Financiamiento Hipotecario de Puerto Rico”
+      | <postal-box>
+      | <postal-city>
+      | Tel. <phone>, Fax <fax>
+  Object type=Graphic key=20 LabelKey=0 bounds=593,40,638,187
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=21 LabelKey=0 bounds=150,40,257,345
+    Text flags=14 tableViewVisibility=0
+      | <<sponsor::contact_name>>
+      | <<sponsor::sponsor_name>>
+      | <<sponsor::address>>
+      | <<sponsor::city>> <<sponsor::state>>, <<sponsor::zip>>
+      | 
+      | 
+      | 
+      | <<sponsor::greeting>>
+      FieldList quickFind=False
+        Field table=sponsor id=9 name=contact_name
+        Field table=sponsor id=1 name=sponsor_name
+        Field table=sponsor id=5 name=address
+        Field table=sponsor id=11 name=city
+        Field table=sponsor id=13 name=state
+        Field table=sponsor id=12 name=zip
+        Field table=sponsor id=7 name=greeting
+  Object type=Field key=9 LabelKey=0 flags=128 bounds=18,0,32,120
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::sponsor_name#1
+  Object type=Field key=10 LabelKey=0 flags=128 bounds=18,120,32,195
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::requested_amount#2
+  Object type=Field key=11 LabelKey=0 flags=128 bounds=18,195,32,315
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::address#5
+  Object type=Field key=12 LabelKey=0 flags=128 bounds=18,315,32,435
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::greeting#7
+  Object type=Field key=13 LabelKey=0 flags=128 bounds=18,435,32,555
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::contact_name#9
+  Object type=Field key=14 LabelKey=0 flags=128 bounds=18,555,32,675
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::city#11
+  Object type=Field key=15 LabelKey=0 flags=128 bounds=18,675,32,795
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::zip#12
+  Object type=Field key=16 LabelKey=0 flags=128 bounds=18,795,32,915
+    FieldObj numOfReps=1 flags=32768 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=0
+      Field: sponsor::state#13

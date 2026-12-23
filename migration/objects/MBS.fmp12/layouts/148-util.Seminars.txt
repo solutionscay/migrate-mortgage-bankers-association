@@ -1,0 +1,12 @@
+# layout 148: util.Seminars
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=148]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=148 name=util.Seminars
+  Table id=1065093 name=seminars
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

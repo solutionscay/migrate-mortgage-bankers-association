@@ -1,0 +1,5 @@
+# custom menu set 1: [Standard FileMaker Menus]
+# file: MBS.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=1]
+
+CustomMenuSet id=1 name="[Standard FileMaker Menus]"

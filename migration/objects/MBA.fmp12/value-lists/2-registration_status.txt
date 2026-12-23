@@ -1,0 +1,14 @@
+# value list 2: registration_status
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=2]
+
+ValueList id=2 name=registration_status
+  Source value=Custom
+  CustomValues
+    Text
+      | Registrado
+      | -
+      | Asistió
+      | -
+      | Canceló
+      | No Canceló

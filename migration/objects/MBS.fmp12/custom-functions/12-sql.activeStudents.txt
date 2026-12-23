@@ -1,0 +1,24 @@
+# custom function 12: sql.activeStudents
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=12]
+
+CustomFunction id=12 functionArity=1 visible=True parameters=this name=sql.activeStudents
+  Calculation:
+    | If (
+    | 
+    | this = "count" ; 
+    | 
+    | ExecuteSQL (
+    | 
+    | "SELECT count ( \"uuid\" )
+    | 
+    | FROM students
+    | 
+    | WHERE is_active=1" ;
+    | 
+    | "" ; "" 
+    | 
+    | ) ; ""
+    | 
+    | )
+    refs: fn:If, fn:ExecuteSQL

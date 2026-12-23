@@ -1,0 +1,28 @@
+# layout 56: Labels para Afiliados
+# file: MBS.fmp12
+# folder: Afiliados
+# source: LayoutCatalog/Layout[@id=56]
+# objects: 2
+# theme: Classic
+# folder group: id=28 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=56 name="Labels para Afiliados"
+  Table id=1065090 name=affiliates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=12,8,84,178
+    Text flags=10 tableViewVisibility=0
+      FieldList quickFind=False
+  Object type=Text key=2 LabelKey=0 bounds=17,2,82,186
+    Text flags=10 tableViewVisibility=0
+      | <<Socio>>
+      | <<Other Name>>
+      | <<Address>>
+      | <<City>> <<State/Zip>> <<zip>>
+      FieldList quickFind=True
+        Field table=affiliates id=2 name=Socio
+        Field table=affiliates id=3 name="Other Name"
+        Field table=affiliates id=4 name=Address
+        Field table=affiliates id=5 name=City
+        Field table=affiliates id=6 name=State/Zip
+        Field table=affiliates id=36 name=zip

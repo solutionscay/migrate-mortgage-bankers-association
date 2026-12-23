@@ -1,0 +1,57 @@
+# layout 173: Lista de Asistentes (email)
+# file: MBS.fmp12
+# source: LayoutCatalog/Layout[@id=173]
+# objects: 15
+# theme: Classic
+
+Layout width=1024 quickFind=True includeInMenu=False id=173 name="Lista de Asistentes (email)"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=236,17,256,177
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=2 LabelKey=0 bounds=278,0,298,508
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Text key=3 LabelKey=0 bounds=171,17,187,401
+    Text flags=10 tableViewVisibility=0: "Fecha: <<seminar_date>>"
+      FieldList quickFind=True
+        Field table=seminar_enrollments id=102 name=seminar_date
+  Object type=Text key=4 LabelKey=0 bounds=80,71,101,479
+    Text flags=2: "LISTA DE ASISTENTES"
+  Object type=Text key=5 LabelKey=0 bounds=117,17,167,554
+    Text flags=10 tableViewVisibility=0: "Seminario <<seminars::seminar>>"
+      FieldList quickFind=True
+        Field table=seminars id=30 name=seminar
+  Object type=Text key=7 LabelKey=0 bounds=168,162,188,546
+    Text flags=10 tableViewVisibility=0: "Total de Estudiantes: <<Total Reservaciones>>"
+      FieldList quickFind=False
+        Field table=seminar_enrollments id=75 name="Total Reservaciones"
+  Object type=Field key=8 LabelKey=0 bounds=258,45,274,105
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Reservaciones#75
+  Object type=Field key=9 LabelKey=0 bounds=0,146,68,404
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=10 LabelKey=0 bounds=258,11,274,45
+    Text: Total:
+  Object type=Field key=11 LabelKey=0 bounds=236,370,256,563
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::EMAIL#15
+  Object type=Text key=12 LabelKey=0 bounds=200,18,218,567
+    Text flags=10 tableViewVisibility=0: "<<students::COMPAÑIA>> (<<Total Reservaciones>>)"
+      FieldList quickFind=True
+        Field table=students id=12 name=COMPAÑIA
+        Field table=seminar_enrollments id=75 name="Total Reservaciones"
+  Object type=Field key=13 LabelKey=0 bounds=236,177,256,370
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::email_work#26
+  Object type=Text key=14 LabelKey=0 bounds=222,370,234,590
+    Text flags=2: "Email Personal"
+  Object type=Text key=15 LabelKey=0 bounds=222,179,234,399
+    Text flags=2: "Email Trabajo"
+  Object type=Text key=16 LabelKey=0 bounds=222,18,234,238
+    Text flags=2: Nombre

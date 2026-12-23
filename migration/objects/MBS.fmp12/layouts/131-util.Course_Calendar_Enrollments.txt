@@ -1,0 +1,12 @@
+# layout 131: util.Course Calendar Enrollments
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=131]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=131 name="util.Course Calendar Enrollments"
+  Table id=1065122 name=course_calendar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

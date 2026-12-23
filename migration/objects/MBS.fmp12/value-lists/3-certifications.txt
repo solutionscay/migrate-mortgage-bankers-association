@@ -1,0 +1,11 @@
+# value list 3: certifications
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=3]
+
+ValueList id=3 name=certifications
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=certifications id=2 name=uuid
+  SecondaryField show=True sort=True
+    Field table=certifications id=13 name=certification
+  ShowRelated value=False

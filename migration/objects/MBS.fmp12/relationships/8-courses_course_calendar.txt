@@ -1,0 +1,15 @@
+# relationship 8: courses = course_calendar
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=8]
+
+Relationship id=8
+  LeftTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=course_calendar to=1065117 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=courses id=2 name=uuid
+      RightField
+        Field table=course_calendar id=14 name=course_uuid

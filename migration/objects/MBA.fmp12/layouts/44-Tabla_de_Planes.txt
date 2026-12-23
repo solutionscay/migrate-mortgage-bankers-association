@@ -1,0 +1,76 @@
+# layout 44: Tabla de Planes
+# file: MBA.fmp12
+# folder: Manejo de Convenciones
+# source: LayoutCatalog/Layout[@id=44]
+# objects: 15
+# theme: Enlightened
+# folder group: id=17 groupCollapsed=False includeInMenu=True
+
+Layout width=1279 quickFind=True includeInMenu=False id=44 name="Tabla de Planes"
+  Table id=1065096 name=packages
+  CustomMenuSet id=5 name=packages
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=45,45,76,1052
+    Text flags=2: "Packages Table"
+  Object type=Field key=2 LabelKey=0 bounds=95,45,117,327
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: packages::name#12
+  Object type=Field key=3 LabelKey=0 bounds=95,327,117,437
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: package_items::price#14
+  Object type=Rect key=4 LabelKey=0 flags=1073741824 bounds=0,0,34,1279
+  Object type=GroupButton key=5 LabelKey=0 flags=65536 bounds=9,29,27,135
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "people" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "people"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=6 LabelKey=0 bounds=9,29,27,135
+        Text: Convencionistas
+  Object type=GroupButton key=7 LabelKey=0 flags=65536 bounds=9,183,28,246
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "registrations" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "registrations"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=8 LabelKey=0 bounds=9,183,28,246
+        Text: Registros
+  Object type=GroupButton key=9 LabelKey=0 flags=1342242816 bounds=0,1150,34,1182
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “<unknown>”; Parameter: "settings" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "settings"
+        Script id=0 name=<unknown> ref=none
+      Object type=RRect key=10 LabelKey=0 flags=1342177280 bounds=0,1150,34,1182
+  Object type=GroupButton key=11 LabelKey=0 flags=65536 bounds=9,290,27,382
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "events" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "events"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=12 LabelKey=0 bounds=9,290,27,382
+        Text: Convenciones
+  Object type=GroupButton key=13 LabelKey=0 flags=65536 bounds=9,432,27,480
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "packages" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "packages"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=14 LabelKey=0 bounds=9,432,27,480
+        Text: Planes
+  Object type=Rect key=15 LabelKey=0 bounds=0,397,4,513

@@ -1,0 +1,178 @@
+# layout 98: Convencion View
+# file: MBA.fmp12
+# folder: Convencionistas
+# source: LayoutCatalog/Layout[@id=98]
+# objects: 26
+# theme: Classic
+# folder group: id=13 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=98 name="Convencion View"
+  Table id=1065091 name=events
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=27 LabelKey=0 bounds=45,10,76,354
+    Text flags=10 tableViewVisibility=0: "Convención: <<name>>"
+      FieldList quickFind=True
+        Field table=events id=12 name=name
+  Object type=Button key=28 LabelKey=0 bounds=97,165,132,309
+    Text flags=2: "Registros Individuos"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_Registro_Individuos” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=60 name=events.print_Registro_Individuos
+  Object type=Button key=29 LabelKey=0 bounds=97,10,132,154
+    Text flags=2: "Lista de Facturación"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Lista de Facturacion )” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=64 name="registrations.print( Lista de Facturacion )"
+  Object type=Button key=30 LabelKey=0 bounds=97,320,132,464
+    Text flags=2: "Registros Afiliados"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_Registro_Afiliados” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=61 name=events.print_Registro_Afiliados
+  Object type=Rect key=31 LabelKey=0 flags=1073741824 bounds=0,0,34,1279
+  Object type=GroupButton key=32 LabelKey=0 flags=65536 bounds=9,29,27,135
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "people" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "people"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=33 LabelKey=0 bounds=9,29,27,135
+        Text: Convencionistas
+  Object type=GroupButton key=34 LabelKey=0 flags=65536 bounds=9,183,28,246
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "registrations" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "registrations"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=35 LabelKey=0 bounds=9,183,28,246
+        Text: Registros
+  Object type=GroupButton key=36 LabelKey=0 flags=1342242816 bounds=0,1150,34,1182
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “<unknown>”; Parameter: "settings" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "settings"
+        Script id=0 name=<unknown> ref=none
+      Object type=RRect key=37 LabelKey=0 flags=1342177280 bounds=0,1150,34,1182
+  Object type=GroupButton key=38 LabelKey=0 flags=65536 bounds=9,290,28,389
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "events" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "events"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=39 LabelKey=0 bounds=9,290,28,389
+        Text: Convenciones
+  Object type=GroupButton key=40 LabelKey=0 flags=65536 bounds=9,432,28,478
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "packages" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "packages"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=41 LabelKey=0 bounds=9,432,28,478
+        Text: Planes
+  Object type=Field key=42 LabelKey=0 flags=-1073741824 bounds=139,0,834,758
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 webContainer=1 autoPlay=1 quickFind=0 pictFormat=775
+      Field: events::pdf#28
+  Object type=Button key=43 LabelKey=0 bounds=43,603,78,722
+    Text flags=2: Editar
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “event.edit” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=event.edit
+  Object type=Button key=44 LabelKey=0 flags=-2147483648 bounds=877,185,918,297
+    Text flags=2: "Labels Botellas"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_labels_botellas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=81 name=events.print_labels_botellas
+  Object type=Button key=45 LabelKey=0 flags=-2147483648 bounds=839,296,879,408
+    Text flags=2: "Labels Cajas"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_label_cajas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=82 name=events.print_label_cajas
+  Object type=Button key=46 LabelKey=0 flags=-2147483648 bounds=839,185,879,297
+    Text flags=2: "Labels Sobres"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_labels_sobres” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=80 name=events.print_labels_sobres
+  Object type=Button key=47 LabelKey=0 flags=-2147483648 bounds=839,407,879,569
+    Text flags=2: "Labels Paquete Conveción"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_label_paquete_convencion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=79 name=events.print_label_paquete_convencion
+  Object type=Button key=48 LabelKey=0 flags=-2147483648 bounds=878,407,918,569
+    Text flags=2: "Carta Confirmacion"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_Carta_de_Confirmacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=66 name=events.print_Carta_de_Confirmacion
+  Object type=Button key=49 LabelKey=0 flags=-2147483648 bounds=839,568,879,711
+    Text flags=2: "Lista de Convencionistas"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “convencionistas.print( Lista de Convencionistas )” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=63 name="convencionistas.print( Lista de Convencionistas )"
+  Object type=Button key=50 LabelKey=0 flags=-2147483648 bounds=839,8,879,186
+    Text flags=2: "Name Badge"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Name Badge ) p- only for hotel” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=71 name="registrations.print( Name Badge ) p- only for hotel"
+  Object type=Button key=51 LabelKey=0 flags=-2147483648 bounds=878,8,918,186
+    Text flags=2: "Name Badge Acompañante"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_acompanante_badge” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=72 name=print_acompanante_badge
+  Object type=Button key=52 LabelKey=0 name="Añadir reservacion 2" bounds=97,603,132,718
+    Text flags=2: "Ver Registros"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “event_view_registrations” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=28 name=event_view_registrations

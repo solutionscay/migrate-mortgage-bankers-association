@@ -1,0 +1,120 @@
+# script 37: registration_items_edit_attributes
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=37]
+# steps: 24 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Set Variable [ $row; Value:Get ( ActivePortalRowNumber ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ActivePortalRowNumber
+        Repetition
+          Calculation:
+            | 1
+        Name: $row
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    #Hotel
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    #------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    If [ registration_items::is_hotel = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: registration_items::is_hotel#28
+   8    Set Field [ globals::g_text1; registration_items::hotel_reservation_num ]
+        DisableStepCollapsed state=False
+        refs: registration_items::hotel_reservation_num#19
+        Field table=globals id=5 name=g_text1
+   9    Set Field [ globals::g_text2; registration_items::adicional ]
+        DisableStepCollapsed state=False
+        refs: registration_items::adicional#18
+        Field table=globals id=7 name=g_text2
+  10    Show Custom Dialog [ Title: "Detalles de Estadia"; Message: "Entrar numero reservación y noches adicionales si alguna."; Default Button: “OK”, Commit: “Yes”; Input #1: globals::g_text1, "Numero de Reservación"; Input #2: globals::g_text2, "Noche Adicional" ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+        InputFields
+          InputField UsePasswordCharacter=False
+            Field table=globals id=5 name=g_text1
+          InputField UsePasswordCharacter=False
+            Field table=globals id=7 name=g_text2
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+  11    Go to Portal Row [ $row ]
+        | [ Select; No dialog ]
+        NoInteract state=True
+        SelectAll state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=ByCalculation
+  12    Set Field [ registration_items::hotel_reservation_num; globals::g_text1 ]
+        DisableStepCollapsed state=False
+        refs: globals::g_text1#5
+        Field table=registration_items id=19 name=hotel_reservation_num
+  13    Set Field [ registration_items::adicional; globals::g_text2 ]
+        DisableStepCollapsed state=False
+        refs: globals::g_text2#7
+        Field table=registration_items id=18 name=adicional
+  14    End If
+        DisableStepCollapsed state=False
+  15    #------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #Seating (Cena, Almuerzo, Desayuno)
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    #------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    If [ registration_items::is_seating = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: registration_items::is_seating#29
+  19    Set Field [ globals::g_text1; registration_items::mesa ]
+        DisableStepCollapsed state=False
+        refs: registration_items::mesa#23
+        Field table=globals id=5 name=g_text1
+  20    Set Field [ globals::g_text2; "" ]
+        DisableStepCollapsed state=False
+        Field table=globals id=7 name=g_text2
+  21    Show Custom Dialog [ Title: "Detalle de Mesa"; Message: "Entrar numero de mesa asignada para " & event_items::event_type_and_name & "."; Default Button: “OK”, Commit: “Yes”; Input #1: globals::g_text1, "Mesa" ]
+        DisableStepCollapsed state=False
+        Message
+          refs: event_items::event_type_and_name#23
+        Buttons
+          Button 1 CommitState=True: "OK"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+        InputFields
+          InputField UsePasswordCharacter=False
+            Field table=globals id=5 name=g_text1
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+          InputField UsePasswordCharacter=False
+            Field table="" id=0 name="" ref=none
+  22    Go to Portal Row [ $row ]
+        | [ Select; No dialog ]
+        NoInteract state=True
+        SelectAll state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=ByCalculation
+  23    Set Field [ registration_items::mesa; globals::g_text1 ]
+        DisableStepCollapsed state=False
+        refs: globals::g_text1#5
+        Field table=registration_items id=23 name=mesa
+  24    End If
+        DisableStepCollapsed state=False

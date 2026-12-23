@@ -1,0 +1,91 @@
+# layout 32: Planes Activos
+# file: MBA.fmp12
+# folder: Registro
+# source: LayoutCatalog/Layout[@id=32]
+# objects: 23
+# theme: Sky
+# folder group: id=15 groupCollapsed=False includeInMenu=True
+
+Layout width=1213 quickFind=True includeInMenu=False id=32 name="Planes Activos"
+  Table id=1065097 name=package_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=55,134,86,493
+    Text flags=6: "Seleccionar Plan"
+  Object type=Field key=2 LabelKey=0 bounds=293,866,323,1176
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: packages::price#13
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=3 LabelKey=0 bounds=259,668,286,763
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::date_start#14
+  Object type=Field key=4 LabelKey=0 bounds=259,857,286,952
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::date_end#15
+  Object type=Field key=5 LabelKey=0 bounds=259,431,286,609
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::location_room#16
+  Object type=Field key=6 LabelKey=14 bounds=259,89,286,219
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::type#18
+  Object type=Field key=7 LabelKey=15 bounds=259,218,286,431
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::name#13
+  Object type=Field key=8 LabelKey=0 bounds=259,762,286,857
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::time_start#19
+      Display: time flags=131 hourStyle=0 minsecStyle=1 separator=: amString=" AM" pmString=" PM" ampmString=""
+  Object type=Field key=9 LabelKey=0 bounds=259,952,286,1047
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: event_items::time_end#20
+      Display: time flags=131 hourStyle=0 minsecStyle=1 separator=: amString=" AM" pmString=" PM" ampmString=""
+  Object type=Field key=10 LabelKey=0 bounds=259,1046,286,1176
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: package_items::price#14
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=11 LabelKey=0 bounds=236,667,252,771
+    Text flags=6: Comienza
+  Object type=Text key=12 LabelKey=0 bounds=236,431,252,535
+    Text flags=6: Lugar
+  Object type=Text key=13 LabelKey=0 bounds=236,1105,252,1176
+    Text flags=6: Precio
+  Object type=Text key=14 LabelKey=0 bounds=236,217,252,270
+    Text flags=6: Nombre
+  Object type=Text key=15 LabelKey=0 bounds=236,88,253,134
+    Text flags=6: Tipo
+  Object type=Text key=16 LabelKey=0 bounds=236,857,252,961
+    Text flags=6: Termina
+  Object type=Text key=17 LabelKey=0 bounds=199,64,221,374
+    Text flags=14 tableViewVisibility=0: "Plan <<packages::name>>"
+      FieldList quickFind=False
+        Field table=packages id=12 name=name
+  Object type=Text key=18 LabelKey=0 bounds=265,72,284,80
+    Text flags=4: •
+  Object type=Text key=19 LabelKey=0 bounds=146,30,176,1080
+    Text flags=12 tableViewVisibility=0: "<<events::name>> • <<events::date_start>> - <<events::date_end>> @ <<events::location>>"
+      FieldList quickFind=False
+        Field table=events id=12 name=name
+        Field table=events id=14 name=date_start
+        Field table=events id=15 name=date_end
+        Field table=events id=16 name=location
+  Object type=Button key=20 LabelKey=0 flags=65536 bounds=198,1080,222,1170
+    Text flags=4: Seleccionar
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.selectPackage-select” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=45 name=registrations.selectPackage-select
+  Object type=Button key=21 LabelKey=0 bounds=44,31,96,121
+    Text flags=6: Regresar
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Registro” (MBA) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=15 name=Registro ref=folder
+  Object type=Field key=22 LabelKey=0 bounds=259,609,286,667
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: package_items::ticket_qty#17
+  Object type=Text key=23 LabelKey=0 bounds=236,591,252,673
+    Text flags=6: "# Tickets"

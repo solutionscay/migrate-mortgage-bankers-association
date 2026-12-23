@@ -1,0 +1,113 @@
+# script 93: students_graduation_candidates
+# file: MBS.fmp12
+# folder: reports
+# source: ScriptCatalog/Script[@id=93]
+# steps: 24 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=80 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   5    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    Go to Layout [ “Candidatos para Graduacion” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=70 name="Candidatos para Graduacion"
+   7    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   8    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=1 PrintableHeight=576 PrintableWidth=734 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+   9    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Set Field [ student_certifications::is_graduated; "==" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=25 name=is_graduated
+  12    Set Field [ student_certifications::left; "<1" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=24 name=left
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  17    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  18    Halt Script
+        DisableStepCollapsed state=False
+  19    End If
+        DisableStepCollapsed state=False
+  20    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    Sort Records [ Keep records in sorted order; Specified Sort Order: student_certifications::certification_uuid; ascending
+        | student_certifications::student_uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=student_certifications id=13 name=certification_uuid
+          Sort type=Ascending
+            PrimaryField
+              Field table=student_certifications id=12 name=student_uuid
+  22    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  23    Print Setup [ Orientation: Portrait; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  24    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

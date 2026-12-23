@@ -1,0 +1,9 @@
+# value list 16: Professors
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=16]
+
+ValueList id=16 name=Professors
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=professors id=1 name=name
+  ShowRelated value=False

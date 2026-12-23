@@ -1,0 +1,50 @@
+# layout 67: Registro de Asistencia
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=67]
+# objects: 11
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=67 name="Registro de Asistencia"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=92,4,105,90
+    Text: COMPAÑIA
+  Object type=Text key=2 LabelKey=0 bounds=92,251,105,305
+    Text flags=2: NOMBRE
+  Object type=Text key=3 LabelKey=0 bounds=167,4,180,101
+    Text flags=2: "Total Reservaciones:"
+  Object type=Field key=4 LabelKey=0 bounds=127,4,149,251
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=5 LabelKey=0 bounds=127,251,148,490
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=6 LabelKey=0 bounds=166,101,184,166
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::count_records#37
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Line key=7 LabelKey=0 flags=12288 bounds=149,500,149,723
+  Object type=Text key=8 LabelKey=0 bounds=92,500,105,539
+    Text: FIRMA
+  Object type=Text key=9 LabelKey=0 bounds=6,0,95,732
+    Text flags=14 tableViewVisibility=0
+      | Mortgage Bankers Association of Puerto Rico
+      | <<registration_item_event_item::name>>
+      | <<registration_item_event_item::time_start>> - <<registration_item_event_item::time_end>>
+      | 
+      | Registro de Asistencia
+      FieldList quickFind=False
+        Field table=registration_item_event_item id=13 name=name
+        Field table=registration_item_event_item id=19 name=time_start
+        Field table=registration_item_event_item id=20 name=time_end
+  Object type=Text key=10 LabelKey=0 bounds=188,0,204,732
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Graphic key=11 LabelKey=0 bounds=6,157,69,211
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="LOGO MBA SMALL.png"

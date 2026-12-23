@@ -1,0 +1,43 @@
+# layout 51: Imprimir Lista de Afiliados
+# file: MBS.fmp12
+# folder: Afiliados
+# source: LayoutCatalog/Layout[@id=51]
+# objects: 10
+# theme: Classic
+# folder group: id=28 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=51 name="Imprimir Lista de Afiliados"
+  Table id=1065090 name=affiliates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=31 LabelKey=0 bounds=187,15,213,225
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Socio#2
+  Object type=Field key=32 LabelKey=0 bounds=187,225,213,428
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Other Name#3
+  Object type=Field key=33 LabelKey=0 bounds=187,428,213,567
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Tipo de negocio#12
+  Object type=Text key=34 LabelKey=0 bounds=103,1,234,574
+    Text flags=2
+      | Lista de Miembros de la mba
+      | al 28  de FEBRERO de 2014
+  Object type=Text key=35 LabelKey=0 bounds=239,0,289,573
+    Text flags=10 tableViewVisibility=0
+      | Mortgage bankers association of p.r.
+      | Página {{PageNumber}}
+      FieldList quickFind=False
+  Object type=Graphic key=36 LabelKey=0 bounds=9,158,98,417
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Backup_of_Logo MBA identificado_100.jpg"
+  Object type=Field key=37 LabelKey=38 bounds=218,512,233,566
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: affiliates::TOTAL#13
+  Object type=Text key=38 LabelKey=0 bounds=218,453,233,512
+    Text flags=2: TOTAL
+  Object type=Line key=39 LabelKey=0 flags=12288 bounds=221,435,221,566
+  Object type=Text key=40 LabelKey=0 bounds=154,15,169,148
+    Text flags=8 tableViewVisibility=0: "Afiliados (<<TOTAL>>)"
+      FieldList quickFind=False
+        Field table=affiliates id=13 name=TOTAL

@@ -1,0 +1,8 @@
+# table occurrence 1065109: virtual_table
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065109]
+# base table: MBS.fmp12/tables/149-virtual_table.txt
+
+Table id=1065109 color=#787878 baseTableId=149 baseTable=virtual_table name=virtual_table
+
+relationships: 0

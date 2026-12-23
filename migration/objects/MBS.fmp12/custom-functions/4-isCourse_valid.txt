@@ -1,0 +1,14 @@
+# custom function 4: isCourse_valid
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=4]
+
+CustomFunction id=4 functionArity=1 visible=True parameters=status name=isCourse_valid
+  Calculation:
+    | If (
+    | 
+    | status = "Pendiente" or status = "Confirmado" ; 1 ;
+    | 
+    | 0
+    | 
+    | )
+    refs: fn:If, fn:or

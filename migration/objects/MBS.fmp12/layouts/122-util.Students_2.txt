@@ -1,0 +1,12 @@
+# layout 122: util.Students 2
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=122]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=122 name="util.Students 2"
+  Table id=1065091 name=students
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

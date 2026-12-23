@@ -1,0 +1,11 @@
+# value list 10: seminar_uuids
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=10]
+
+ValueList id=10 name=seminar_uuids
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=seminars id=20 name=uuid
+  SecondaryField show=True sort=True
+    Field table=seminars id=30 name=seminar
+  ShowRelated value=False

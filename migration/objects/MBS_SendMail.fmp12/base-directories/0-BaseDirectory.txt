@@ -1,0 +1,6 @@
+# base directory 0: BaseDirectory
+# file: MBS_SendMail.fmp12
+# folder: BaseDirectoryList
+# source: BaseDirectoryCatalog/BaseDirectory[@id=0]
+
+BaseDirectory id=0: Files/Send Emails/

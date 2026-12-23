@@ -1,0 +1,91 @@
+# layout 67: Transcripcion de Creditos
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=67]
+# objects: 32
+# theme: Classic
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=67 name="Transcripcion de Creditos"
+  Table id=1065092 name=courses
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=210,6,228,247
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::course#13
+  Object type=Field key=2 LabelKey=0 bounds=210,247,225,290
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_grade#24
+  Object type=Field key=3 LabelKey=0 bounds=210,290,228,371
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_semester#31
+  Object type=Field key=4 LabelKey=0 bounds=210,425,225,473
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_hours#28
+  Object type=GroupButton key=5 LabelKey=0 bounds=82,60,120,425
+    GroupButtonObj numOfObjs=2
+      Object type=Text key=6 LabelKey=0 bounds=82,71,105,414
+        Text: "Transcripción Oficial de Créditos"
+      Object type=Text key=7 LabelKey=0 bounds=105,60,120,425
+        Text: "Certificamos que el estudiante ha completado los siguientes cursos:"
+  Object type=Text key=8 LabelKey=0 bounds=189,6,203,104
+    Text: "Cursos tomados"
+  Object type=Text key=9 LabelKey=0 bounds=189,262,204,299
+    Text: Notas
+  Object type=Text key=10 LabelKey=0 bounds=189,308,203,365
+    Text: Semestre
+  Object type=Text key=11 LabelKey=0 bounds=189,371,203,423
+    Text: Creditos
+  Object type=Text key=12 LabelKey=0 bounds=189,430,203,468
+    Text: Horas
+  Object type=Line key=13 LabelKey=0 flags=12288 bounds=205,0,205,483
+  Object type=Field key=14 LabelKey=0 bounds=210,371,225,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_credits#25
+  Object type=Text key=15 LabelKey=0 bounds=139,6,170,473
+    Text flags=10 tableViewVisibility=0
+      | <<courses::transcript_student_name>> 
+      | Num. <<transcript_student_id>>
+      FieldList quickFind=True
+        Field table=courses id=29 name=transcript_student_name
+        Field table=courses id=35 name=transcript_student_id
+  Object type=Line key=16 LabelKey=0 flags=12288 bounds=236,0,236,483
+  Object type=Text key=17 LabelKey=0 bounds=237,151,252,262
+    Text: "Promedio General:"
+  Object type=Field key=18 LabelKey=0 bounds=236,259,251,302
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_student_average#33
+  Object type=Field key=19 LabelKey=0 bounds=236,371,251,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::transcript_student_credits#34
+  Object type=Text key=20 LabelKey=0 bounds=237,335,252,371
+    Text: Total:
+  Object type=Text key=21 LabelKey=0 bounds=258,6,273,362
+    Text: "Este estudiante completó las siguientes certificaciones de la MBS:"
+  Object type=Text key=22 LabelKey=0 bounds=341,15,355,120
+    Text: "Sello de la Escuela"
+  Object type=Text key=23 LabelKey=0 bounds=341,175,355,308
+    Text: "Directora Ejecutiva MBA"
+  Object type=Text key=24 LabelKey=0 bounds=341,379,355,415
+    Text: Fecha
+  Object type=Line key=25 LabelKey=0 flags=12288 bounds=337,0,337,135
+  Object type=Line key=26 LabelKey=0 flags=12288 bounds=337,172,337,307
+  Object type=Line key=27 LabelKey=0 flags=12288 bounds=337,330,337,465
+  Object type=Text key=28 LabelKey=0 bounds=323,307,350,487
+    Text flags=10 tableViewVisibility=0: <<transcript_get_current_date>>
+      Display: date format=4 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      FieldList quickFind=True
+        Field table=courses id=39 name=transcript_get_current_date
+  Object type=Text key=29 LabelKey=0 bounds=307,5,338,131
+    Text flags=2: "Mortgage Bankers School of Puerto Rico"
+  Object type=Text key=30 LabelKey=0 bounds=369,0,425,483
+    Text flags=2
+      | No tiene tachadura de borradura.
+      |  Efectivo Enero 2013- Nuestros cursos tienen una duración de 9 sesiones de 3 horas cada una, para un total de 27 horas, traducidas en 6 créditos por curso.
+  Object type=Text key=31 LabelKey=0 bounds=273,6,304,473
+    Text flags=10 tableViewVisibility=0: <<transcript_student_certifications>>
+      FieldList quickFind=True
+        Field table=courses id=37 name=transcript_student_certifications
+  Object type=Field key=32 LabelKey=0 bounds=2,111,70,369
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1

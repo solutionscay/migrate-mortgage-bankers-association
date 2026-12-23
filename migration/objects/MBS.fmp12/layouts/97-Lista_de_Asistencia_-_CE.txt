@@ -1,0 +1,36 @@
+# layout 97: Lista de Asistencia - CE
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=97]
+# objects: 10
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=97 name="Lista de Asistencia - CE"
+  Table id=1065099 name=course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=147,16,160,65
+    Text: NOMBRE
+  Object type=Field key=2 LabelKey=0 bounds=73,111,113,461
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_courses::short_course#30
+  Object type=Field key=3 LabelKey=0 bounds=167,16,183,261
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Line key=4 LabelKey=0 flags=4096 bounds=181,270,181,572
+  Object type=Field key=5 LabelKey=0 bounds=3,159,71,417
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=6 LabelKey=0 bounds=223,0,246,572
+    Text flags=10 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=7 LabelKey=0 bounds=147,270,160,305
+    Text: FIRMA
+  Object type=Text key=8 LabelKey=0 bounds=124,16,147,298
+    Text flags=2: FECHA:_____________________________________
+  Object type=Field key=9 LabelKey=0 bounds=200,55,215,110
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Reservaciones#75
+  Object type=Text key=10 LabelKey=0 bounds=201,16,213,54
+    Text: TOTAL:

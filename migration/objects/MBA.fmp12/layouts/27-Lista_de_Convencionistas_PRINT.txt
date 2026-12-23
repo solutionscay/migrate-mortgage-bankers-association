@@ -1,0 +1,39 @@
+# layout 27: Lista de Convencionistas PRINT
+# file: MBA.fmp12
+# folder: Convencionistas
+# source: LayoutCatalog/Layout[@id=27]
+# objects: 12
+# theme: Classic
+# folder group: id=13 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=27 name="Lista de Convencionistas PRINT"
+  Table id=1065090 name=people
+  CustomMenuSet id=2 name=people
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=2 bounds=76,1,105,112
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Text key=2 LabelKey=0 bounds=60,3,72,59
+    Text flags=2: Nombre
+  Object type=Text key=3 LabelKey=0 bounds=21,12,52,574
+    Text flags=2: "Lista de Convencionistas"
+  Object type=Field key=4 LabelKey=5 bounds=76,111,105,236
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Text key=5 LabelKey=0 bounds=60,113,72,195
+    Text flags=2: Compañia
+  Object type=Field key=6 LabelKey=7 bounds=76,235,91,346
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone1#17
+  Object type=Text key=7 LabelKey=0 bounds=59,237,72,310
+    Text flags=2: Teléfonos
+  Object type=Field key=8 LabelKey=0 bounds=90,235,105,346
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone2#18
+  Object type=Field key=9 LabelKey=0 bounds=76,346,105,574
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::email#22
+  Object type=Text key=10 LabelKey=0 bounds=60,348,72,404
+    Text flags=2: E-mail
+  Object type=Line key=11 LabelKey=0 flags=12288 bounds=72,0,72,567
+  Object type=Line key=12 LabelKey=0 flags=12288 bounds=103,2,103,569

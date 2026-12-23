@@ -1,0 +1,15 @@
+# relationship 19: registration_items = registration_item_event
+# file: MBA.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=19]
+
+Relationship id=19
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration_items to=1065095 base=MBA.fmp12/tables/135-registration_items.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=registration_item_event to=1065113 base=MBA.fmp12/tables/131-events.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration_items id=50 name=event_uuid
+      RightField
+        Field table=registration_item_event id=1 name=uuid

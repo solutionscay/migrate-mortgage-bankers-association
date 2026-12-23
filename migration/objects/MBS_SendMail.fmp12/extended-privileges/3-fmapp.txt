@@ -1,0 +1,8 @@
+# extended privilege 3: fmapp
+# file: MBS_SendMail.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=3]
+
+ExtendedPrivilege id=3 comment="Access via FileMaker Network" name=fmapp
+  PrivilegeSetList
+    PrivilegeSet id=1 name="[Full Access]"
+    PrivilegeSet id=2 name="[Data Entry Only]"

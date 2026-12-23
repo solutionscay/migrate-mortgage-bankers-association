@@ -1,0 +1,58 @@
+# script 48: students_print_certification
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=48]
+# steps: 14 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    If [ student_certifications::is_graduated  ≠ 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: student_certifications::is_graduated#25
+   4    Halt Script
+        DisableStepCollapsed state=False
+   5    End If
+        DisableStepCollapsed state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Variable [ $uuid; Value:student_certifications::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: student_certifications::uuid#2
+        Repetition
+          Calculation:
+            | 1
+        Name: $uuid
+   8    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   9    Go to Layout [ “Certificado Graduacion” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=47 name="Certificado Graduacion"
+  10    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  11    Set Field [ student_certifications::uuid; $uuid ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=2 name=uuid
+  12    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

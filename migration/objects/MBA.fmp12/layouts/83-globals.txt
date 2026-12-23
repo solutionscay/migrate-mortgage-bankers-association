@@ -1,0 +1,12 @@
+# layout 83: globals
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=83]
+# objects: 0
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=83 name=globals
+  Table id=1065099 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

@@ -1,0 +1,13 @@
+# script 68: view_as_form
+# file: MBS.fmp12
+# folder: util
+# source: ScriptCatalog/Script[@id=68]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=67 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    View As
+        | [ View as Form ]
+        DisableStepCollapsed state=False
+        View value=Form

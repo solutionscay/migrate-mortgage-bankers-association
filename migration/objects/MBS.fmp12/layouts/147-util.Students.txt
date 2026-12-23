@@ -1,0 +1,21 @@
+# layout 147: util.Students
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=147]
+# objects: 3
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=147 name=util.Students
+  Table id=1065091 name=students
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=23 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=26 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::member_uuid#35
+  Object type=Field key=31 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: students::need_update#81

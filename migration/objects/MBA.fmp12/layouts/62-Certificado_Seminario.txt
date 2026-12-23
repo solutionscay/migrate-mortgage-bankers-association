@@ -1,0 +1,48 @@
+# layout 62: Certificado Seminario
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=62]
+# objects: 20
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=62 name="Certificado Seminario"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Rect key=1 LabelKey=0 bounds=18,16,552,708
+  Object type=Rect key=2 LabelKey=0 bounds=238,109,288,614
+  Object type=Field key=3 LabelKey=0 bounds=245,109,296,614
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Graphic key=4 LabelKey=0 bounds=422,236,476,478
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=5 LabelKey=0 bounds=461,252,514,462
+    Text
+      | <person-1>
+      | Directora Ejecutiva
+  Object type=Text key=6 LabelKey=0 bounds=129,190,214,592
+    Text flags=2
+      | Mortgage Bankers Association of Puerto Rico
+      |                      
+      |                       certifica que
+  Object type=Rect key=7 LabelKey=0 bounds=33,631,86,691
+  Object type=Oval key=8 LabelKey=0 bounds=3,665,63,725
+  Object type=Oval key=9 LabelKey=0 bounds=506,665,566,725
+  Object type=Rect key=10 LabelKey=0 bounds=483,631,536,691
+  Object type=Rect key=11 LabelKey=0 bounds=483,34,536,94
+  Object type=Oval key=12 LabelKey=0 bounds=506,2,566,62
+  Object type=Rect key=13 LabelKey=0 bounds=33,34,86,94
+  Object type=Oval key=14 LabelKey=0 bounds=3,2,63,62
+  Object type=Line key=15 LabelKey=0 flags=4096 bounds=50,57,50,670
+  Object type=Line key=16 LabelKey=0 flags=4096 bounds=519,57,519,671
+  Object type=Line key=17 LabelKey=0 flags=12288 bounds=54,673,515,673
+  Object type=Line key=18 LabelKey=0 flags=12288 bounds=54,53,515,53
+  Object type=Graphic key=19 LabelKey=0 bounds=73,136,144,190
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="LOGO MBA SMALL.png"
+  Object type=Text key=20 LabelKey=0 bounds=312,112,436,617
+    Text flags=2
+      | Ha completado 6 horas crédito de Financiamiento Hipotecario durante el Foro Educativo "Mortgage Industry Adapting to a Changing Landscape", ofrecido por la Mortgage Bankers Association of Puerto Rico, el jueves, 6 de junio de 2013, 
+      | en San Juan, Puerto Rico.

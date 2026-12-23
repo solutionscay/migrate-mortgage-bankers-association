@@ -1,0 +1,224 @@
+# layout 103: virtual_table
+# file: MBA.fmp12
+# source: LayoutCatalog/Layout[@id=103]
+# objects: 22
+# theme: Enlightened Print
+
+Layout width=1315 quickFind=True includeInMenu=True id=103 name=virtual_table
+  Table id=1065117 name=virtual_table
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Text key=7 LabelKey=0 bounds=11,12,44,171
+    Text flags=2
+      | Reporte de Contabilidad
+      | Convencion MBA 2013
+  Object type=Field key=12 LabelKey=0 flags=65 bounds=52,0,64,26
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=1/30
+  Object type=Field key=14 LabelKey=0 flags=65 bounds=52,28,64,109
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=3/30
+  Object type=Field key=15 LabelKey=0 flags=65 bounds=52,110,64,191
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=4/30
+  Object type=Field key=17 LabelKey=0 flags=65 bounds=52,191,64,237
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=5/30
+  Object type=Field key=18 LabelKey=0 flags=65 bounds=52,238,64,284
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=6/30
+  Object type=Field key=19 LabelKey=0 flags=65 bounds=52,284,64,330
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=7/30
+  Object type=Field key=20 LabelKey=0 flags=65 bounds=52,332,64,378
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=8/30
+  Object type=Field key=21 LabelKey=0 flags=65 bounds=52,378,64,424
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=9/30
+  Object type=Field key=22 LabelKey=0 flags=65 bounds=52,425,64,471
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=10/30
+  Object type=Field key=23 LabelKey=0 flags=65 bounds=52,472,64,518
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=11/30
+  Object type=Field key=24 LabelKey=0 flags=65 bounds=52,518,64,564
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=12/30
+  Object type=Field key=25 LabelKey=0 flags=65 bounds=52,565,64,611
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=13/30
+  Object type=Field key=27 LabelKey=0 flags=65 bounds=52,611,64,657
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=14/30
+  Object type=Field key=42 LabelKey=0 flags=65 bounds=52,657,64,703
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=15/30
+  Object type=Field key=43 LabelKey=0 flags=65 bounds=52,703,64,749
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=16/30
+  Object type=Field key=44 LabelKey=0 flags=65 bounds=52,749,64,795
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=17/30
+  Object type=Field key=45 LabelKey=0 flags=65 bounds=52,795,64,841
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=18/30
+  Object type=Field key=46 LabelKey=0 flags=65 bounds=52,841,64,887
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=19/30
+  Object type=Field key=47 LabelKey=0 flags=65 bounds=52,885,64,931
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=20/30
+  Object type=Field key=48 LabelKey=0 flags=65 bounds=52,930,64,976
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=21/30
+  Object type=Field key=49 LabelKey=0 flags=65 bounds=52,976,64,1022
+    ConditionalFormatting
+      Item id=0 flags=5
+        Condition op=0
+          Calculation:
+            | virtual_table::is_header = 1 or virtual_table::is_sum = 1
+            refs: virtual_table::is_header#10, fn:or, virtual_table::is_sum#12
+        Format: background-color: rgba(90.1961%,90.1961%,90.1961%,1);
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: virtual_table::rowArray#1 rep=22/30

@@ -1,0 +1,77 @@
+# layout 104: Lista de Matrículas de Seminarios PRINT
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=104]
+# objects: 22
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=104 name="Lista de Matrículas de Seminarios PRINT"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=1 name="[Standard FileMaker Menus]"
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=127,366,160,438
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Cargo#86
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=2 LabelKey=0 bounds=127,437,160,509
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::PAGO#95
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=3 LabelKey=0 bounds=49,12,91,579
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::seminar_uuid#72
+      ValueList: seminar_uuids#10
+  Object type=Field key=4 LabelKey=0 bounds=127,287,160,365
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::log_date_created#63
+  Object type=Text key=5 LabelKey=0 bounds=94,287,122,365
+    Text flags=2: "Fecha Matrícula"
+  Object type=Text key=6 LabelKey=0 bounds=107,394,122,429
+    Text: Cargo
+  Object type=Text key=7 LabelKey=0 bounds=107,469,122,499
+    Text: Pago
+  Object type=Text key=8 LabelKey=0 bounds=107,527,122,572
+    Text: Balance
+  Object type=Field key=9 LabelKey=0 bounds=127,509,160,581
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::BALANCE#96
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=10 LabelKey=0 bounds=127,7,160,174
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: students::NOMBRE#17
+      ValueList: seminar_uuids#10
+  Object type=Text key=11 LabelKey=0 bounds=107,19,122,64
+    Text: Nombre
+  Object type=Field key=12 LabelKey=0 bounds=127,173,160,287
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: students::TELEFONO R.#20
+      ValueList: seminar_uuids#10
+  Object type=Text key=13 LabelKey=0 bounds=107,186,122,235
+    Text: Teléfono
+  Object type=Text key=14 LabelKey=0 bounds=21,25,54,579
+    Text flags=14 tableViewVisibility=0: "Lista de Matrículas · Seminario · <<seminar_date>>"
+      FieldList quickFind=False
+        Field table=seminar_enrollments id=102 name=seminar_date
+  Object type=Line key=15 LabelKey=0 flags=12288 bounds=126,286,162,286
+  Object type=Line key=16 LabelKey=0 flags=12288 bounds=126,286,162,286
+  Object type=Line key=17 LabelKey=0 flags=12288 bounds=126,365,162,365
+  Object type=Text key=18 LabelKey=0 bounds=199,7,234,581
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Field key=19 LabelKey=0 bounds=175,126,191,181
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Reservaciones#75
+  Object type=Text key=20 LabelKey=0 bounds=178,19,191,126
+    Text: "Total de matriculas:"
+  Object type=Field key=21 LabelKey=0 bounds=162,438,191,510
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Pago#107
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=22 LabelKey=0 bounds=162,510,191,582
+    FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Balance#108
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No

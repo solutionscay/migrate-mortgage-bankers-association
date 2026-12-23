@@ -1,0 +1,17 @@
+# custom function 16: uniqueValues
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=16]
+
+CustomFunction id=16 functionArity=1 visible=True parameters=values name=uniqueValues
+  Calculation:
+    | Let([
+    | l = values;
+    | v= GetValue(l; 1);
+    | newL = RightValues( l ; ValueCount( l ) - 1)
+    | ] ;
+    | Case(
+    |   l = "" ;"" ; 
+    |   If(    ValueCount(FilterValues(l; v)) > 1 ;  "" ; v & "¶" ) & uniqueValues( newL ) 
+    |  )
+    | )
+    refs: fn:Let, fn:GetValue, fn:RightValues, fn:ValueCount, fn:Case, fn:If, fn:FilterValues, fn:UniqueValues

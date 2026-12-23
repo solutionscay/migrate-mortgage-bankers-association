@@ -1,0 +1,11 @@
+# value list 1: templates
+# file: MBS_SendMail.fmp12
+# source: ValueListCatalog/ValueList[@id=1]
+
+ValueList id=1 name=templates
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=templates id=2 name=uuid
+  SecondaryField show=True sort=True
+    Field table=templates id=11 name=subject
+  ShowRelated value=False

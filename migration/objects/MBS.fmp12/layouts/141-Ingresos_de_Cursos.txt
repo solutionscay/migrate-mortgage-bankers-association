@@ -1,0 +1,156 @@
+# layout 141: Ingresos de Cursos
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=141]
+# objects: 10
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=141 name="Ingresos de Cursos"
+  Table id=1065117 name=course_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=ExternalObject key=1 LabelKey=0 bounds=64,0,515,725
+    ExternalObj typeID=CHRT typeIndex=0 externalFlagSet=19
+      SeriesSource source="Current Found Set"
+        ShowRecordGroupDataWhenSorted: True
+      ChartSeries
+        XSeriesList
+          Series
+            Value
+              Calculation:
+                | course_calendar::course
+                refs: course_calendar::course#59
+            DataSymbol: 1
+        YSeriesList
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_revenue_individual
+                refs: course_calendar::sase_revenue_individual#60
+            Title
+              Text
+                Calculation:
+                  | "Individuo"
+            DataSymbol: 1
+          Series
+            Value
+              Calculation:
+                | course_calendar::sase_revenue_member
+                refs: course_calendar::sase_revenue_member#61
+            Title
+              Text
+                Calculation:
+                  | "Afiliado"
+            DataSymbol: 1
+        WSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+        ZSeriesList
+          Series
+            DataSymbol: 1
+          Series
+            DataSymbol: 1
+      Visual
+        Type: Stacked Bar
+        Style: Solid
+        Appearance: Flat
+        Scheme: Saturated
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        ShowDataPoints pieShowPercent=False pieShowActual=True value=True
+      VisualExtension
+        MajorGridLines value=False
+          Color: #666666FF
+        MinorGridLines value=False
+          Color: #AAAAAAFF
+        SeriesColor
+          Color: #3879A3FF
+          Color: #D89241FF
+        SchemeColorTransparency value=""
+        DataLabel
+          font-family fontID=4 postscript=Helvetica codeset=Roman: Helvetica
+          Font-size: 12
+          Face: 0
+          Color: #333333FF
+      Legend style=Normal
+        Border
+          Style: No Border
+          Width: 1
+          Color: #333333FF
+        Background
+          Style: Transparent
+          ColorList
+            Color: #FFFFFFFF
+            Color: #FFFFFFFF
+        LegendPosition: Top
+      ChartAxis
+        XAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          XAxisExtension
+            MinCalc value=False
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          XAxisFormat
+            FormatType value=NoFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=# negativeStyle=0 flags=10; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+        YAxisList
+          Axis
+            Label
+              Angle: 0
+            ConstrainAxis enable=False
+              Min: ?
+              Max: ?
+          YAxisExtension
+            MinCalc value=False
+              Calculation:
+                | 1
+            MaxCalc value=False
+            MidPointCalc value=False
+            MajorTickIncrement value=? show=False
+            MinorTickIncrement value=? show=False
+            Scale value=Linear
+          YAxisFormat
+            FormatType value=NumericFormat
+              Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=3590; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+      DataLabelFormat
+        FormatType value=NoFormat
+          Display: number falseString="" trueString="" decimalDigits=2 negativeColor=0 decimalPoint=. thousandsSep=, currencySymbol=$ negativeStyle=0 flags=1; time ampmString="" pmString=" PM" amString=" AM" separator=: minsecStyle=0 hourStyle=0 flags=136
+  Object type=Field key=2 LabelKey=0 bounds=539,104,565,277
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_calendar::sum_revenue_individual#63
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=3 LabelKey=0 bounds=521,104,535,195
+    Text: "Total $ Individuo"
+  Object type=Field key=4 LabelKey=0 bounds=539,287,565,460
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_calendar::sum_revenue_afiliado#64
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=5 LabelKey=0 bounds=521,287,535,369
+    Text: "Total $ Afiliado"
+  Object type=Field key=6 LabelKey=0 bounds=539,470,565,643
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: course_calendar::sum_revenue_total#65
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=7 LabelKey=0 bounds=521,470,535,540
+    Text: "Gran Total $"
+  Object type=Text key=8 LabelKey=0 bounds=22,0,48,717
+    Text flags=2: "Ingresos por Individuo y Afiliado - 2013"
+  Object type=Field key=9 LabelKey=10 bounds=120,847,137,1100
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: course_calendar::sase_date#49
+  Object type=Text key=10 LabelKey=0 bounds=119,768,137,836
+    Text: sase_date

@@ -1,0 +1,20 @@
+# table occurrence 1065094: registration_guests
+# file: MBA.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065094]
+# base table: MBA.fmp12/tables/134-registration_guests.txt
+
+Table id=1065094 color=#787878 baseTableId=134 baseTable=registration_guests name=registration_guests
+
+relationships: 1
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=registration to=1065093 base=MBA.fmp12/tables/133-registration.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=registration_guests to=1065094 base=MBA.fmp12/tables/134-registration_guests.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=registration id=1 name=uuid
+      RightField
+        Field table=registration_guests id=5 name=registration_uuid

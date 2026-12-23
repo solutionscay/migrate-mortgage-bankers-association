@@ -1,0 +1,11 @@
+# custom menu 7: [Go to Layout]
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=7]
+
+CustomMenu id=7 name="[Go to Layout]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name="Go to Layout" value=161

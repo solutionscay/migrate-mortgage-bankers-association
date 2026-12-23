@@ -1,0 +1,17 @@
+# script 21: email.attachment
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=21]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Insert File [ batches::attachment ]
+        | [ Storage method: Insert ]
+        | [ Display icon ]
+        | [ Compression: Never compress ]
+        DisableStepCollapsed state=False
+        UniversalPathList type=Embedded
+        Field table=batches id=26 name=attachment
+        DialogOptions asFile=True enable=True
+          Storage type=InsertOnly
+          Compress type=Never

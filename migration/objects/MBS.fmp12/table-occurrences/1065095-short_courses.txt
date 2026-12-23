@@ -1,0 +1,32 @@
+# table occurrence 1065095: short_courses
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065095]
+# base table: MBS.fmp12/tables/135-short_courses.txt
+
+Table id=1065095 color=#787878 baseTableId=135 baseTable=short_courses name=short_courses
+
+relationships: 2
+
+Relationship id=19
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_course_enrollments to=1065130 base=MBS.fmp12/tables/140-enrollments_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=short_courses to=1065095 base=MBS.fmp12/tables/135-short_courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_course_enrollments id=72 name=short_course_uuid
+      RightField
+        Field table=short_courses id=20 name=uuid
+
+Relationship id=21
+  LeftTable cascadeCreate=False cascadeDelete=False name=short_courses to=1065095 base=MBS.fmp12/tables/135-short_courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=short_course_calendar to=1065132 base=MBS.fmp12/tables/143-calendar_short_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=short_courses id=20 name=uuid
+      RightField
+        Field table=short_course_calendar id=14 name=short_course_uuid

@@ -1,0 +1,27 @@
+# layout 62: Labels - Matricula Seminario
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=62]
+# objects: 1
+# theme: Classic
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=62 name="Labels - Matricula Seminario"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=17,6,82,192
+    Text flags=10 tableViewVisibility=0
+      | <<students::NOMBRE>>
+      | <<students::COMPAÑIA>>
+      | <<students::DIR. RESIDENCIAL>>
+      | <<students::Residencial 2>>
+      | <<students::home_city>> <<students::home_state>> <<students::home_zip>>
+      FieldList quickFind=True
+        Field table=students id=17 name=NOMBRE
+        Field table=students id=12 name=COMPAÑIA
+        Field table=students id=13 name="DIR. RESIDENCIAL"
+        Field table=students id=18 name="Residencial 2"
+        Field table=students id=30 name=home_city
+        Field table=students id=31 name=home_state
+        Field table=students id=32 name=home_zip

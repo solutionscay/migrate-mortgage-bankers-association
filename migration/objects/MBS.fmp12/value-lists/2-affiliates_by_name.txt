@@ -1,0 +1,9 @@
+# value list 2: affiliates_by_name
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=2]
+
+ValueList id=2 name=affiliates_by_name
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=affiliates id=2 name=Socio
+  ShowRelated value=False

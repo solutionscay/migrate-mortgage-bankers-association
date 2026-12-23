@@ -1,0 +1,22 @@
+# script 93: view_sponsor_detail
+# file: MBA.fmp12
+# source: ScriptCatalog/Script[@id=93]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Related Record [ From table: “sponsor”; Using layout: “Auspiciadores” (sponsor) ]
+        | [ Show only related records ]
+        Option state=False
+        MatchAllRecords state=False
+        ShowInNewWindow state=False
+        DisableStepCollapsed state=False
+        Restore state=True
+        LayoutDestination value=SelectedLayout
+        NewWndStyles Style=Document Close=Yes Minimize=Yes Maximize=Yes Resize=Yes Styles=983554
+        Table id=1065100 name=sponsor
+        Layout id=45 name=Auspiciadores
+   2    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

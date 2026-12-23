@@ -1,0 +1,47 @@
+# layout 117: Listado de Matrícula por Compañía - CC
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=117]
+# objects: 11
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=117 name="Listado de Matrícula por Compañía - CC"
+  Table id=1065130 name=short_course_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=180,246,207,503
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=2 LabelKey=0 bounds=238,0,273,511
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Text key=3 LabelKey=0 bounds=153,17,168,401
+    Text flags=10 tableViewVisibility=0: "Fecha: <<short_course_date>>"
+      FieldList quickFind=True
+        Field table=short_course_enrollments id=103 name=short_course_date
+  Object type=Text key=4 LabelKey=0 bounds=80,50,99,458
+    Text flags=2: "LISTADO DE MATRíCULA POR COMPAñÌA"
+  Object type=Text key=5 LabelKey=0 bounds=129,17,142,444
+    Text flags=10 tableViewVisibility=0: "Curso Corto <<short_courses::short_course>>"
+      FieldList quickFind=True
+        Field table=short_courses id=30 name=short_course
+  Object type=Field key=6 LabelKey=0 bounds=180,10,207,246
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Field key=7 LabelKey=0 bounds=142,438,164,498
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Reservaciones#75
+  Object type=Text key=8 LabelKey=0 bounds=147,318,160,431
+    Text flags=2: "Total de Estudiantes"
+  Object type=Field key=9 LabelKey=0 bounds=214,65,233,125
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: short_course_enrollments::Total Reservaciones#75
+  Object type=Field key=10 LabelKey=0 bounds=0,125,68,383
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=11 LabelKey=0 bounds=217,24,230,56
+    Text flags=2: Total:

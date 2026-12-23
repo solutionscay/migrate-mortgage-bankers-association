@@ -1,0 +1,100 @@
+# layout 26: Lista de Convencionistas
+# file: MBA.fmp12
+# folder: Convencionistas
+# source: LayoutCatalog/Layout[@id=26]
+# objects: 25
+# theme: Enlightened
+# folder group: id=13 groupCollapsed=False includeInMenu=True
+
+Layout width=1279 quickFind=True includeInMenu=True id=26 name="Lista de Convencionistas"
+  Table id=1065090 name=people
+  CustomMenuSet id=7 name=convencionistas
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=2 bounds=116,40,138,190
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_first#8
+  Object type=Text key=2 LabelKey=0 bounds=97,40,113,96
+    Text flags=2: Nombre
+  Object type=Field key=3 LabelKey=0 bounds=116,189,138,358
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::name_last#9
+  Object type=Text key=4 LabelKey=0 bounds=97,189,114,258
+    Text flags=2: Apellido
+  Object type=Text key=5 LabelKey=0 bounds=45,45,76,1052
+    Text flags=2: "Lista de Convencionistas"
+  Object type=Field key=6 LabelKey=7 bounds=116,357,138,567
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Text key=7 LabelKey=0 bounds=97,357,114,439
+    Text flags=2: Compañia
+  Object type=Field key=8 LabelKey=9 bounds=116,566,138,722
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone1#17
+  Object type=Text key=9 LabelKey=0 bounds=97,566,114,639
+    Text flags=2: "Teléfono 1"
+  Object type=Field key=10 LabelKey=11 bounds=116,721,138,877
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::phone2#18
+  Object type=Text key=11 LabelKey=0 bounds=97,721,114,790
+    Text flags=2: "Teléfono 2"
+  Object type=Field key=12 LabelKey=0 bounds=116,876,138,1164
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::email#22
+  Object type=Text key=13 LabelKey=0 bounds=97,876,114,932
+    Text flags=2: E-mail
+  Object type=Rect key=14 LabelKey=0 flags=1073741824 bounds=0,0,34,1279
+  Object type=GroupButton key=15 LabelKey=0 flags=65536 bounds=9,29,28,145
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "people" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "people"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=16 LabelKey=0 bounds=9,29,28,145
+        Text: Convencionistas
+  Object type=GroupButton key=17 LabelKey=0 flags=65536 bounds=9,183,28,246
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "registrations" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "registrations"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=18 LabelKey=0 bounds=9,183,28,246
+        Text: Registros
+  Object type=GroupButton key=19 LabelKey=0 flags=1342242816 bounds=0,1150,34,1182
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “<unknown>”; Parameter: "settings" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "settings"
+        Script id=0 name=<unknown> ref=none
+      Object type=RRect key=20 LabelKey=0 flags=1342177280 bounds=0,1150,34,1182
+  Object type=GroupButton key=21 LabelKey=0 flags=65536 bounds=9,290,28,382
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "events" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "events"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=22 LabelKey=0 bounds=9,290,28,382
+        Text: Convenciones
+  Object type=GroupButton key=23 LabelKey=0 flags=65536 bounds=9,432,28,478
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.navigation ( module )”; Parameter: "packages" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "packages"
+        Script id=8 name="global.navigation ( module )"
+      Object type=Text key=24 LabelKey=0 bounds=9,432,28,478
+        Text: Planes
+  Object type=Rect key=25 LabelKey=0 bounds=0,28,4,144

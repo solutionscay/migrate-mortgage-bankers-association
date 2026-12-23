@@ -1,0 +1,13 @@
+# script 56: util_viewAsTable
+# file: MBA.fmp12
+# folder: utils
+# source: ScriptCatalog/Script[@id=56]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=53 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    View As
+        | [ View as Table ]
+        DisableStepCollapsed state=False
+        View value=Table

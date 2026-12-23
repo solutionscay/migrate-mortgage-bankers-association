@@ -1,0 +1,32 @@
+# script 6: global_center_window_destroyer
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=6]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    #---------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Destroy Variables
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #---------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $$windowLeft1; Value:"" ]
+        DisableStepCollapsed state=False
+        Name: $$windowLeft1
+   6    Set Variable [ $$windowWidth1; Value:"" ]
+        DisableStepCollapsed state=False
+        Name: $$windowWidth1
+   7    Set Variable [ $$windowTop1; Value:"" ]
+        DisableStepCollapsed state=False
+        Name: $$windowTop1
+   8    Set Variable [ $$windowHeight1; Value:"" ]
+        DisableStepCollapsed state=False
+        Name: $$windowHeight1

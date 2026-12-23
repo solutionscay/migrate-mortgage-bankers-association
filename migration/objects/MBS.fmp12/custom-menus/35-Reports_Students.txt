@@ -1,0 +1,28 @@
+# custom menu 35: Reports_Students
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=35]
+
+CustomMenu id=35 name=Reports_Students
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Reportes"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Transcripcion de Creditos"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “students_credit_transcription” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=91 name=students_credit_transcription

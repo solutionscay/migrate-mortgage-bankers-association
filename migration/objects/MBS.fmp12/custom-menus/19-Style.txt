@@ -1,0 +1,11 @@
+# custom menu 19: [Style]
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=19]
+
+CustomMenu id=19 name=[Style]
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=Style value=21

@@ -1,0 +1,197 @@
+# custom menu 42: registration.reports
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=42]
+
+CustomMenu id=42 name=registration.reports
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Documents"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Registro de Convencionistas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Registro de Convencionista)” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=59 name="registrations.print( Registro de Convencionista)"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Hoja de Registro"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_registro_asistencia” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=67 name=print_registro_asistencia
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Convencionistas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Lista de Convencionistas )” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=62 name="registrations.print( Lista de Convencionistas )"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Facturacion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Lista de Facturacion )” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=64 name="registrations.print( Lista de Facturacion )"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Carta de Confirmacion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_Carta_de_Confirmacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=66 name=events.print_Carta_de_Confirmacion
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Certificado Seminario"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_certificado_seminario” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=69 name=print_certificado_seminario
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Name Badge Principal"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “registrations.print( Name Badge ) p- only for hotel” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=71 name="registrations.print( Name Badge ) p- only for hotel"
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Name Badge Acompañante"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_acompanante_badge” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=72 name=print_acompanante_badge
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels para Sobre"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_labels_sobres” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=80 name=events.print_labels_sobres
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels Paquete de Convencion"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_label_paquete_convencion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=79 name=events.print_label_paquete_convencion
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels Botellas de Agua"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_labels_botellas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=81 name=events.print_labels_botellas
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels Cajas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “events.print_label_cajas” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=82 name=events.print_label_cajas

@@ -1,0 +1,47 @@
+# layout 56: Reporte de Mesas
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=56]
+# objects: 10
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=615 quickFind=True includeInMenu=False id=56 name="Reporte de Mesas"
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=2 LabelKey=0 bounds=90,252,103,328
+    Text flags=2: COMPAÑIA
+  Object type=Text key=3 LabelKey=0 bounds=90,56,103,116
+    Text flags=2: NOMBRE
+  Object type=Text key=4 LabelKey=0 bounds=2,0,53,575
+    Text flags=10 tableViewVisibility=0
+      | MORTGAGE BANKERS ASSOCIATION OF P.R.
+      | <<registration_item_event_item::name>>
+      | Reporte de Mesas
+      FieldList quickFind=True
+        Field table=registration_item_event_item id=13 name=name
+  Object type=Field key=5 LabelKey=0 bounds=107,252,137,432
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::company#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=6 LabelKey=0 bounds=107,56,122,242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=7 LabelKey=0 bounds=146,0,162,575
+    Text flags=8 tableViewVisibility=0: "Página {{PageNumber}}"
+      FieldList quickFind=False
+  Object type=Text key=8 LabelKey=0 bounds=168,0,184,575
+    Text flags=10 tableViewVisibility=0: "{{CurrentDate}} • {{CurrentTime}} • {{UserName}}"
+      FieldList quickFind=False
+  Object type=Field key=9 LabelKey=0 bounds=122,56,137,242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::guest_names#40
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=10 LabelKey=0 bounds=78,0,102,50
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::mesa#23
+      Display: number flags=2049 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#FF000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=11 LabelKey=0 bounds=61,0,74,50
+    Text flags=2: MESA

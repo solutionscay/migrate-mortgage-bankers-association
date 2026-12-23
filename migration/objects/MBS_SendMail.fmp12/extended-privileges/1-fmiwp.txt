@@ -1,0 +1,5 @@
+# extended privilege 1: fmiwp
+# file: MBS_SendMail.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=1]
+
+ExtendedPrivilege id=1 comment="" name=fmiwp

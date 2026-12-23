@@ -1,0 +1,258 @@
+# layout 137: Reportes Administrativos
+# file: MBS.fmp12
+# folder: source
+# source: LayoutCatalog/Layout[@id=137]
+# objects: 71
+# theme: Sophisticated
+# folder group: id=38 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=137 name="Reportes Administrativos"
+  Table id=1065105 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=TabControl key=47 LabelKey=0 flags=1073741826 bounds=92,0,677,1023
+    TabControlObj tabHeight=24 visPanelKey=52 defaultVisPanelKey=52 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8
+      Object type=TabPanel key=52 LabelKey=0 flags=1073741826 bounds=92,0,677,1023
+        TitleCalc
+          Calculation:
+            | "Estudiantes"
+        TabPanelObj tabLeftEdge=0 tabWidth=233 tabPanelFlagSet=1
+          Object type=Rect key=76 LabelKey=0 style="Column Header Region" bounds=289,39,440,558
+          Object type=Text key=77 LabelKey=0 bounds=306,50,325,605
+            Text flags=2 style=h3: "Reporte de Candidatos para Certificación"
+          Object type=Field key=78 LabelKey=0 bounds=394,183,425,262
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+              Field: globals::g_courses_left#5
+          Object type=Text key=79 LabelKey=0 bounds=401,52,430,169
+            Text
+              | Cantidad de cursos 
+              | para certificación
+          Object type=Field key=80 LabelKey=0 bounds=394,391,425,492
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=0 pictFormat=5
+              Field: globals::g_date_range#3
+          Object type=Text key=81 LabelKey=0 bounds=401,271,418,378
+            Text flags=2: "Desde últ. clase"
+          Object type=Text key=82 LabelKey=0 bounds=339,48,356,149
+            Text flags=2: Certificaciones
+          Object type=Field key=83 LabelKey=82 bounds=361,48,380,400
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=4(radio-button-set) tableViewVisibility=0 quickFind=0 pictFormat=5
+              Field: globals::g_certification_uuids#6
+              ValueList: certifications#3
+          Object type=Button key=84 LabelKey=0 flags=65536 bounds=289,510,440,558
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.STU.certificationCandidates” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=92 name=reports.STU.certificationCandidates
+          Object type=Graphic key=85 LabelKey=0 bounds=353,522,377,546
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+          Object type=Rect key=213 LabelKey=0 style="Column Header Region" bounds=468,39,509,368
+          Object type=Button key=214 LabelKey=0 bounds=468,320,509,368
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.STU.graduados” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=94 name=reports.STU.graduados
+          Object type=Text key=215 LabelKey=0 bounds=479,52,503,307
+            Text flags=2 style=h3: "Estudiantes Graduados (Todos)"
+          Object type=Graphic key=216 LabelKey=0 bounds=477,332,501,356
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+          Object type=Rect key=217 LabelKey=0 style="Column Header Region" bounds=162,39,264,368
+          Object type=Button key=218 LabelKey=0 bounds=162,320,264,368
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.STU.graduadosPorAño” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=97 name=reports.STU.graduadosPorAño
+          Object type=Field key=219 LabelKey=220 bounds=208,104,233,222
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=2/40
+              ValueList: report.years#20
+          Object type=Text key=220 LabelKey=0 bounds=212,72,228,97
+            Text style=label.normal: Año
+          Object type=Text key=221 LabelKey=0 bounds=175,52,201,281
+            Text flags=2 style=h3: "Graduaciones por Año"
+          Object type=Graphic key=222 LabelKey=0 bounds=201,331,225,355
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+      Object type=TabPanel key=49 LabelKey=0 flags=1073741826 bounds=92,0,677,1023
+        TitleCalc
+          Calculation:
+            | "Cursos Especializados"
+        TabPanelObj tabLeftEdge=234 tabWidth=305 tabPanelFlagSet=1
+          Object type=Rect key=53 LabelKey=0 style="Column Header Region" bounds=283,38,385,367
+          Object type=Rect key=54 LabelKey=0 style="Column Header Region" bounds=162,38,264,367
+          Object type=Rect key=55 LabelKey=0 style="Column Header Region" bounds=404,38,506,367
+          Object type=Button key=56 LabelKey=0 bounds=283,319,385,367
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.CE.compararCursosPorAño” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=123 name=reports.CE.compararCursosPorAño
+          Object type=Field key=57 LabelKey=58 bounds=329,103,354,221
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=1/40
+              ValueList: report.years#20
+          Object type=Text key=58 LabelKey=0 bounds=333,71,349,96
+            Text style=label.normal: Año
+          Object type=Text key=59 LabelKey=0 bounds=292,55,318,284
+            Text flags=2 style=h3: "Comparar Cursos Por Año"
+          Object type=Button key=60 LabelKey=0 bounds=162,319,264,367
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.CE.totalMatriculasPorAño” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=124 name=reports.CE.totalMatriculasPorAño
+          Object type=Field key=61 LabelKey=62 bounds=212,104,237,181
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=3/40
+              ValueList: report.years#20
+          Object type=Text key=62 LabelKey=0 bounds=216,55,232,94
+            Text style=label.normal: Desde
+          Object type=Text key=63 LabelKey=0 bounds=177,55,203,284
+            Text flags=2 style=h3: "Total de Matrículas por Año"
+          Object type=Field key=64 LabelKey=0 bounds=210,226,235,303
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=4/40
+              ValueList: report.years#20
+          Object type=Text key=65 LabelKey=0 bounds=217,186,233,221
+            Text style=label.normal: Hasta
+          Object type=Button key=66 LabelKey=0 flags=65536 bounds=404,319,506,367
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.CE.ingresosPorCursoYAfiliado” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=121 name=reports.CE.ingresosPorCursoYAfiliado
+          Object type=Text key=67 LabelKey=0 bounds=422,60,448,311
+            Text flags=2 style=h3: "Ingresos por Curso y Afiliado"
+          Object type=Field key=68 LabelKey=69 bounds=459,108,484,177
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=5/40
+              ValueList: report.years#20
+          Object type=Text key=69 LabelKey=0 bounds=463,60,479,99
+            Text style=label.normal: Desde
+          Object type=Field key=70 LabelKey=0 bounds=459,227,484,296
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: globals::g_report_years#13 rep=6/40
+              ValueList: report.years#20
+          Object type=Text key=71 LabelKey=0 bounds=463,185,479,220
+            Text style=label.normal: Hasta
+          Object type=Graphic key=72 LabelKey=0 bounds=443,330,467,354
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+          Object type=Graphic key=73 LabelKey=0 bounds=203,330,227,354
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+          Object type=Graphic key=74 LabelKey=0 bounds=322,330,346,354
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+      Object type=TabPanel key=50 LabelKey=0 flags=1073741826 bounds=92,0,677,1023
+        TitleCalc
+          Calculation:
+            | "Cursos Cortos"
+        TabPanelObj tabLeftEdge=540 tabWidth=253 tabPanelFlagSet=1
+          Object type=Rect key=160 LabelKey=0 style="Column Header Region" bounds=404,38,506,367
+          Object type=Button key=161 LabelKey=0 flags=65536 bounds=404,319,506,367
+            Text flags=2 style="Accent Button 1"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “reports.CC.ingresosPorCursoYAfiliado” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=140 name=reports.CC.ingresosPorCursoYAfiliado
+          Object type=Text key=162 LabelKey=0 bounds=422,60,448,311
+            Text flags=2 style=h3: "Ingresos por Curso y Afiliado"
+          Object type=Field key=163 LabelKey=164 bounds=459,108,484,177
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5 style=popUpMenu.14pt
+              Field: globals::g_report_years#13 rep=7/40
+              ValueList: report.years#20
+          Object type=Text key=164 LabelKey=0 bounds=463,60,479,99
+            Text style=label.normal: Desde
+          Object type=Field key=165 LabelKey=0 bounds=459,227,484,296
+            FieldObj numOfReps=1 flags=40 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: globals::g_report_years#13 rep=8/40
+              ValueList: report.years#20
+          Object type=Text key=166 LabelKey=0 bounds=463,185,479,220
+            Text style=label.normal: Hasta
+          Object type=Graphic key=167 LabelKey=0 bounds=443,330,467,354
+            GraphicObj pictFormat=3 mixColor=#0
+              Image name=1394060300_67.png
+      Object type=TabPanel key=51 LabelKey=0 flags=1073741826 bounds=92,0,677,1023
+        TitleCalc
+          Calculation:
+            | "Seminarios"
+        TabPanelObj tabLeftEdge=794 tabWidth=229 tabPanelFlagSet=1
+  Object type=GroupButton key=223 LabelKey=0 flags=65536 bounds=9,38,27,115
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=224 LabelKey=0 bounds=9,38,27,115
+        Text: Estudiantes
+  Object type=Rect key=225 LabelKey=0 bounds=0,677,4,760
+  Object type=GroupButton key=226 LabelKey=0 flags=65536 bounds=9,443,28,517
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=227 LabelKey=0 bounds=9,443,28,517
+        Text: Seminarios
+  Object type=GroupButton key=228 LabelKey=0 flags=65536 bounds=10,161,29,217
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=229 LabelKey=0 bounds=10,161,29,217
+        Text: Afiliados
+  Object type=GroupButton key=230 LabelKey=0 flags=65536 bounds=10,262,29,407
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=231 LabelKey=0 bounds=10,262,29,407
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=232 LabelKey=0 flags=65536 bounds=10,556,29,649
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=233 LabelKey=0 bounds=10,556,29,649
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=234 LabelKey=0 flags=65536 bounds=10,688,28,756
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=235 LabelKey=0 bounds=10,688,28,756
+        Text: Reportes
+  Object type=GroupButton key=237 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+    GroupButtonObj numOfObjs=1
+      Object type=Rect key=238 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+  Object type=Text key=239 LabelKey=0 bounds=47,30,79,1037
+    Text flags=2: Reportes

@@ -1,0 +1,10 @@
+# script 20: Re-Login
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=20]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Re-Login [ Current File ]
+        NoInteract state=False
+        DisableStepCollapsed state=False

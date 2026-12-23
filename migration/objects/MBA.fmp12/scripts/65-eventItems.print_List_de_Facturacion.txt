@@ -1,0 +1,77 @@
+# script 65: eventItems.print_List_de_Facturacion
+# file: MBA.fmp12
+# folder: Print Documents
+# source: ScriptCatalog/Script[@id=65]
+# steps: 18 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=58 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $event_item_uuid; Value:event_items::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: event_items::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_item_uuid
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Lista de Facturacion por Actividad” (registration_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=59 name="Lista de Facturacion por Actividad"
+   8    Set Field [ registration_items::event_item_uuid; $event_item_uuid ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=12 name=event_item_uuid
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    If [ Get ( LastError )   ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  12    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  13    Exit Script [  ]
+        DisableStepCollapsed state=False
+  14    End If
+        DisableStepCollapsed state=False
+  15    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Print Setup [  ]
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=False
+        PageFormat PageOrientation=Portrait ScaleFactor=1 PrintableHeight=734 PrintableWidth=576 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6972 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  17    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  18    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

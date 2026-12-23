@@ -1,0 +1,53 @@
+# script 165: gEnrollment.deleteRecord
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=165]
+# steps: 11 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Show Custom Dialog [ Title: "Borrar"; Message: "Presione Borrar para eliminar el archivo, o Cancelar para regresar."; Default Button: “Borrar”, Commit: “Yes”; Button 2: “Cancelar”, Commit: “No” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "Borrar"
+          Button 2 CommitState=False: "Cancelar"
+          Button 3 CommitState=False
+   2    If [ Get ( LastMessageChoice ) = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastMessageChoice
+   3    Set Field [ students::need_update; 1 ]
+        DisableStepCollapsed state=False
+        Field table=students id=81 name=need_update
+   4    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   5    If [ Get ( LastError ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+   6    Delete Record/Request
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+   7    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+   8    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Show Custom Dialog [ Title: "Borrar"; Message: "No se pudo completar la acción."; Default Button: “Ok”, Commit: “Yes” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "Ok"
+          Button 2 CommitState=False
+          Button 3 CommitState=False
+  10    End If
+        DisableStepCollapsed state=False
+  11    End If
+        DisableStepCollapsed state=False

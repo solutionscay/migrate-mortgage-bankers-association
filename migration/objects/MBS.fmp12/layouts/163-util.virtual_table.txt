@@ -1,0 +1,12 @@
+# layout 163: util.virtual_table
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=163]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=163 name=util.virtual_table
+  Table id=1065109 name=virtual_table
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

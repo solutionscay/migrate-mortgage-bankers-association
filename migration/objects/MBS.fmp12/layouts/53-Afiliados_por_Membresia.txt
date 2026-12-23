@@ -1,0 +1,49 @@
+# layout 53: Afiliados por Membresia
+# file: MBS.fmp12
+# folder: Afiliados
+# source: LayoutCatalog/Layout[@id=53]
+# objects: 13
+# theme: Classic
+# folder group: id=28 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=False id=53 name="Afiliados por Membresia"
+  Table id=1065090 name=affiliates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=156,0,186,222
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Socio#2
+  Object type=Field key=2 LabelKey=0 bounds=156,222,186,405
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Other Name#3
+  Object type=Text key=3 LabelKey=0 bounds=97,0,132,573
+    Text flags=10 tableViewVisibility=0
+      | Lista de Miembros de la mba
+      | a la fecha de {{CurrentDate}}
+      FieldList quickFind=False
+  Object type=Text key=4 LabelKey=0 bounds=213,0,264,573
+    Text flags=10 tableViewVisibility=0
+      | Mortgage bankers association of p.r.
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Graphic key=5 LabelKey=0 bounds=18,162,97,415
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Backup_of_Logo MBA identificado_100.jpg"
+  Object type=Text key=6 LabelKey=0 bounds=143,0,154,26
+    Text: Socio
+  Object type=Text key=7 LabelKey=0 bounds=143,222,154,257
+    Text: Nombre
+  Object type=Line key=8 LabelKey=0 flags=4096 bounds=187,0,187,574
+  Object type=Line key=9 LabelKey=0 flags=4096 bounds=153,0,153,574
+  Object type=Field key=10 LabelKey=0 bounds=156,405,186,563
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Miembro#11
+  Object type=Text key=11 LabelKey=0 bounds=143,405,154,444
+    Text: Miembro
+  Object type=Field key=12 LabelKey=13 bounds=191,508,206,562
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: affiliates::TOTAL#13
+  Object type=Text key=13 LabelKey=0 bounds=192,460,207,508
+    Text: TOTAL

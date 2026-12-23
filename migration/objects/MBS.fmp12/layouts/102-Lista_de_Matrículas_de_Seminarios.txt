@@ -1,0 +1,81 @@
+# layout 102: Lista de Matrículas de Seminarios
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=102]
+# objects: 26
+# theme: Sophisticated
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1184 quickFind=True includeInMenu=False id=102 name="Lista de Matrículas de Seminarios"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=7 name=enroll_seminar
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=27 LabelKey=0 bounds=97,530,130,619
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_date#102
+      ValueList: course_get_calendar_date#7
+  Object type=Field key=28 LabelKey=0 bounds=97,936,130,1014
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::Cargo#86
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=29 LabelKey=0 bounds=97,1013,130,1091
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::PAGO#95
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=30 LabelKey=0 bounds=97,311,130,530
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_uuid#72
+      ValueList: seminar_uuids#10
+  Object type=Field key=31 LabelKey=0 bounds=97,806,130,864
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::hours#93
+  Object type=Field key=32 LabelKey=0 bounds=97,723,130,807
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::log_date_created#63
+  Object type=Field key=33 LabelKey=0 bounds=97,864,130,935
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::Status#76
+      ValueList: irregular_course_statuses#15
+  Object type=Field key=34 LabelKey=0 bounds=97,618,130,724
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_status#103
+      ValueList: course_get_calendar_date#7
+  Object type=Text key=35 LabelKey=0 bounds=62,530,92,619
+    Text flags=2: "Fecha Seminario"
+  Object type=Text key=36 LabelKey=0 bounds=75,323,91,384
+    Text: Seminario
+  Object type=Text key=37 LabelKey=0 bounds=62,723,92,807
+    Text flags=2: "Fecha Matrícula"
+  Object type=Text key=38 LabelKey=0 bounds=75,816,91,851
+    Text: Horas
+  Object type=Text key=39 LabelKey=0 bounds=75,965,91,1001
+    Text: Cargo
+  Object type=Text key=40 LabelKey=0 bounds=75,1049,91,1080
+    Text: Pago
+  Object type=Text key=41 LabelKey=0 bounds=75,1112,91,1158
+    Text: Balance
+  Object type=Text key=42 LabelKey=0 bounds=75,867,91,925
+    Text: Asistencia
+  Object type=Text key=43 LabelKey=0 bounds=75,633,91,676
+    Text: Estatus
+  Object type=Field key=44 LabelKey=0 bounds=97,1090,130,1174
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::BALANCE#96
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Field key=45 LabelKey=0 bounds=97,11,130,200
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+      ValueList: seminar_uuids#10
+  Object type=Text key=46 LabelKey=0 bounds=75,22,91,68
+    Text: Nombre
+  Object type=Field key=47 LabelKey=0 bounds=97,199,130,313
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO R.#20
+      ValueList: seminar_uuids#10
+  Object type=Text key=48 LabelKey=0 bounds=75,212,91,262
+    Text: Teléfono
+  Object type=Text key=49 LabelKey=0 bounds=10,17,43,555
+    Text flags=2: "Lista de Matrículas · Seminarios"
+  Object type=Line key=50 LabelKey=0 flags=12288 bounds=96,312,132,312
+  Object type=Line key=51 LabelKey=0 flags=12288 bounds=96,720,132,720
+  Object type=Line key=52 LabelKey=0 flags=12288 bounds=96,936,132,936

@@ -1,0 +1,11 @@
+# custom menu 12: [Line Spacing]
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=12]
+
+CustomMenu id=12 name="[Line Spacing]"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name="Line Spacing" value=24

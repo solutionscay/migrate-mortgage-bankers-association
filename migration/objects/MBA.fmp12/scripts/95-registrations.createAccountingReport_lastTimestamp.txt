@@ -1,0 +1,662 @@
+# script 95: registrations.createAccountingReport(lastTimestamp)
+# file: MBA.fmp12
+# source: ScriptCatalog/Script[@id=95]
+# steps: 147 (5 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Set Variable [ $event_id; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_id
+   4    Set Variable [ $last_timestamp; Value:"3/25/2012 12:00 AM" ]
+        DisableStepCollapsed state=False
+        Name: $last_timestamp
+   5 // Set Variable [ $last_timestamp; Value:"3/25/2014 12:00 AM" ]
+        DisableStepCollapsed state=False
+        Name: $last_timestamp
+   6    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    #Get the event names
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Set Variable [ $events; Value:globals::g_events
+        | 
+        | /*ExecuteSQL (
+        | 
+        | "SELECT DISTINCT( event_item_name)
+        | 
+        | FROM registration_items
+        | 
+        | WHERE event_uuid ='" & $event_id & "'" ;
+        | 
+        | "" ; ""
+        | 
+        | )*/ ]
+        DisableStepCollapsed state=False
+        Value
+          refs: globals::g_events#13
+        Repetition
+          Calculation:
+            | 1
+        Name: $events
+  10    Set Variable [ $count; Value:ValueCount ( $events ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:ValueCount
+        Repetition
+          Calculation:
+            | 1
+        Name: $count
+  11    If [ $count = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Exit Script [ Result: "error: no event names found" ]
+        DisableStepCollapsed state=False
+  13    End If
+        DisableStepCollapsed state=False
+  14    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    #Clear the virtual table
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Go to Layout [ “virtual_table” (virtual_table) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=103 name=virtual_table
+  18    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  19    Exit Script [ Result: "error: virtual table not found" ]
+        DisableStepCollapsed state=False
+  20    End If
+        DisableStepCollapsed state=False
+  21    #clear table
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Delete All Records
+        | [ No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+  23    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    #Set the array headers
+        DisableStepCollapsed state=False
+        Restore state=False
+  25    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  26    New Record/Request
+        DisableStepCollapsed state=False
+  27    #--parent class header
+        DisableStepCollapsed state=False
+        Restore state=False
+  28    Set Field [ virtual_table::is_header; 1 ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=10 name=is_header
+  29    Set Field [ virtual_table::headerArray; "#" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 name=headerArray
+  30    Set Field [ virtual_table::headerArray[2]; "Fecha" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 repetition=2 name=headerArray
+  31    Set Field [ virtual_table::headerArray[3]; "Compañia" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 repetition=3 name=headerArray
+  32    Set Field [ virtual_table::headerArray[4]; "Nombre" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 repetition=4 name=headerArray
+  33    Set Variable [ $pad; Value:4 ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $pad
+  34    #--child class header
+        DisableStepCollapsed state=False
+        Restore state=False
+  35    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  36    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  37    Set Variable [ $event; Value:GetValue ( $events ; $counter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:GetValue
+        Repetition
+          Calculation:
+            | 1
+        Name: $event
+  38    Set Variable [ $event_table; Value:Let ([
+        | 
+        | x = $event & ":'" & $counter + $pad &"'"
+        | 
+        | ];
+        | 
+        | If (
+        | 
+        | not IsEmpty ( $event_table ) ; $event_table  & ¶ & x ;
+        | 
+        | x
+        | 
+        | )
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:If, fn:not, fn:IsEmpty
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_table
+  39    Set Field [ virtual_table::headerArray[$pad + $counter]; $event ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 repetition=0 name=headerArray
+  40    Exit Loop If [ $counter  ≥  $count ]
+        DisableStepCollapsed state=False
+  41    End Loop
+        DisableStepCollapsed state=False
+  42    #set the horizontal total label
+        DisableStepCollapsed state=False
+        Restore state=False
+  43    Set Field [ virtual_table::headerArray[$count + $pad + 1]; "Totales" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=14 repetition=0 name=headerArray
+  44    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  45    #Get registration item records
+        DisableStepCollapsed state=False
+        Restore state=False
+  46    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  47    Go to Layout [ “registration_items” (registration_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=90 name=registration_items
+  48    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  49    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  50    Set Variable [ $i; Value:$i + 1 ]
+        DisableStepCollapsed state=False
+        Name: $i
+  51 // Set Field [ registration_items::registration_uuid; "*" ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=5 name=registration_uuid
+  52 // Set Field [ registration_items::log_timestamp_created; ">"  &  $last_timestamp ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=51 name=log_timestamp_created
+  53    Set Field [ registration_items::event_uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=50 name=event_uuid
+  54    Set Field [ registration_items::event_item_name; GetValue ( $events ; $i ) ]
+        DisableStepCollapsed state=False
+        refs: fn:GetValue
+        Field table=registration_items id=48 name=event_item_name
+  55    Set Field [ registration_items::package_item_uuid; If ( globals::g_boolean = 1 ; "" ; "==" ) ]
+        DisableStepCollapsed state=False
+        refs: fn:If, globals::g_boolean#14
+        Field table=registration_items id=17 name=package_item_uuid
+  56    New Record/Request
+        DisableStepCollapsed state=False
+  57 // Set Field [ registration_items::registration_uuid; "*" ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=5 name=registration_uuid
+  58 // Set Field [ registration_items::log_timestamp_modified; ">"  &  $last_timestamp ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=52 name=log_timestamp_modified
+  59    Set Field [ registration_items::event_uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=50 name=event_uuid
+  60    Set Field [ registration_items::event_item_name; GetValue ( $events ; $i ) ]
+        DisableStepCollapsed state=False
+        refs: fn:GetValue
+        Field table=registration_items id=48 name=event_item_name
+  61    Set Field [ registration_items::package_item_uuid; If ( globals::g_boolean = 1 ; "" ; "==" ) ]
+        DisableStepCollapsed state=False
+        refs: fn:If, globals::g_boolean#14
+        Field table=registration_items id=17 name=package_item_uuid
+  62    Exit Loop If [ $i = $count ]
+        DisableStepCollapsed state=False
+  63    New Record/Request
+        DisableStepCollapsed state=False
+  64    End Loop
+        DisableStepCollapsed state=False
+  65    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  66    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  67    #Records found
+        DisableStepCollapsed state=False
+        Restore state=False
+  68    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  69    If [ Get ( LastError )  ≠  0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  70    Exit Script [  ]
+        DisableStepCollapsed state=False
+  71    End If
+        DisableStepCollapsed state=False
+  72    Sort Records [ Keep records in sorted order; Specified Sort Order: registration::registration_number; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=registration id=28 name=registration_number
+  73    Go to Record/Request/Page
+        | [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  74    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  75    #Loop through
+        DisableStepCollapsed state=False
+        Restore state=False
+  76    #------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  77    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  78    #--check if this is a new record
+        DisableStepCollapsed state=False
+        Restore state=False
+  79    If [ IsEmpty ($new_reg_id)
+        | 
+        | or
+        | 
+        | (not IsEmpty ( $new_reg_id )) and ($new_reg_id  ≠ $reg_id ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:IsEmpty, fn:or, fn:not, fn:and
+  80    Set Variable [ $total1; Value:"" ]
+        DisableStepCollapsed state=False
+        Name: $total1
+  81    Set Variable [ $total2; Value:"" ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $total2
+  82    #--get sum for horizontal total
+        DisableStepCollapsed state=False
+        Restore state=False
+  83    Set Variable [ $i; Value:$pad + 1 ]
+        DisableStepCollapsed state=False
+        Name: $i
+  84    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  85    Set Variable [ $sum; Value:Let ([
+        | 
+        | x = virtual_table::rowArray[$i];
+        | 
+        | p = Position ( x ; "-" ; 1 ; 1 );
+        | 
+        | l = Length ( x ) ;
+        | 
+        | a =GetAsNumber( Left ( x ; p  )) ;
+        | 
+        | b = GetAsNumber ( Middle ( x ; p + 1   ; l - p ) ) ;
+        | 
+        | $total1 = If ( not IsEmpty ( $total1 ) ; $total1 + a ; a );
+        | 
+        | $total2 = If ( not IsEmpty ( $total2 ) ; $total2 + b ; b )
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, virtual_table::rowArray#1, fn:Position, fn:Length, fn:GetAsNumber, fn:Left, fn:Middle, fn:If, fn:not, fn:IsEmpty
+        Name: $sum
+  86    Exit Loop If [ $i > ( $count + $pad ) ]
+        DisableStepCollapsed state=False
+  87    Set Variable [ $i; Value:$i + 1 ]
+        DisableStepCollapsed state=False
+        Name: $i
+  88    End Loop
+        DisableStepCollapsed state=False
+  89    Set Field [ virtual_table::rowArray[$count + $pad + 1]; $total1 & "-" & $total2 ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=0 name=rowArray
+  90    #--horizontal total
+        DisableStepCollapsed state=False
+        Restore state=False
+  91    Set Field [ registration_items::g_; Get ( UUID ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:UUID
+        Field table=registration_items id=53 name=g_
+  92    End If
+        DisableStepCollapsed state=False
+  93    #--get parent class elements
+        DisableStepCollapsed state=False
+        Restore state=False
+  94    Set Variable [ $x; Value:Let ([
+        | 
+        | $reg_id = registration_items::registration_uuid ;
+        | $id = registration::registration_number ;
+        | $company = people::company ;
+        | $name = people::full_name 
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, registration_items::registration_uuid#5, registration::registration_number#28, people::company#23, people::full_name#24
+        Repetition
+          Calculation:
+            | 1
+        Name: $x
+  95    #--get child class elements
+        DisableStepCollapsed state=False
+        Restore state=False
+  96    Set Variable [ $x; Value:Let ([
+        | 
+        | $date = GetAsDate ( registration_items::log_timestamp_modified ) ;
+        | $tickets = registration_items::ticket_qty ;
+        | $total = registration_items::total ;
+        | $event = registration_items::event_item_name
+        | 
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:GetAsDate, registration_items::log_timestamp_modified#52, registration_items::ticket_qty#13, registration_items::total#16, registration_items::event_item_name#48
+        Repetition
+          Calculation:
+            | 1
+        Name: $x
+  97    Set Variable [ $value; Value:$tickets & " - " & $total ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $value
+  98    #--create virtual table record
+        DisableStepCollapsed state=False
+        Restore state=False
+  99    Set Field [ virtual_table::id; $id ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=3 name=id
+ 100    Set Field [ virtual_table::rowArray; $id ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 name=rowArray
+ 101    Set Field [ virtual_table::rowArray[2]; $date ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=2 name=rowArray
+ 102    Set Field [ virtual_table::rowArray[3]; $company ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=3 name=rowArray
+ 103    Set Field [ virtual_table::rowArray[4]; $name ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=4 name=rowArray
+ 104    Set Variable [ $key; Value:sc.this ( $event_table ; $event ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: cf:sc.this
+        Repetition
+          Calculation:
+            | 1
+        Name: $key
+ 105    #--get new value or add to existing value
+        DisableStepCollapsed state=False
+        Restore state=False
+ 106    If [ not IsEmpty ( virtual_table::rowArray[$key] ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not, fn:IsEmpty, virtual_table::rowArray#1
+ 107    Set Variable [ $x; Value:Let ([
+        | 
+        | x = virtual_table::rowArray[$key];
+        | 
+        | p = Position ( x ; "-" ; 1 ; 1 );
+        | 
+        | l = Length ( x ) ;
+        | 
+        | a =GetAsNumber( Left ( x ; p  )) ;
+        | 
+        | b = GetAsNumber ( Middle ( x ; p + 1   ; l - p ) ) ;
+        | 
+        | $a = If ( not IsEmpty ( a ) ; a + $tickets ; $tickets );
+        | 
+        | $b = If ( not IsEmpty ( b ) ; b + $total ; $total ) ;
+        | 
+        | $new_value = $a & "-" & $b
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, virtual_table::rowArray#1, fn:Position, fn:Length, fn:GetAsNumber, fn:Left, fn:Middle, fn:If, fn:not, fn:IsEmpty
+        Name: $x
+ 108    Set Field [ virtual_table::rowArray[$key]; $new_value ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=0 name=rowArray
+ 109    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+ 110    Set Field [ virtual_table::rowArray[$key]; $value ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=0 name=rowArray
+ 111    End If
+        DisableStepCollapsed state=False
+ 112    #--go to next record
+        DisableStepCollapsed state=False
+        Restore state=False
+ 113    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+ 114    #--set the next record parent id
+        DisableStepCollapsed state=False
+        Restore state=False
+ 115    Set Variable [ $new_reg_id; Value:registration_items::registration_uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: registration_items::registration_uuid#5
+        Repetition
+          Calculation:
+            | 1
+        Name: $new_reg_id
+ 116    End Loop
+        DisableStepCollapsed state=False
+ 117    Go to Layout [ “virtual_table” (virtual_table) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=103 name=virtual_table
+ 118    #---------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+ 119    #Sum
+        DisableStepCollapsed state=False
+        Restore state=False
+ 120    #---------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+ 121    New Record/Request
+        DisableStepCollapsed state=False
+ 122    Set Field [ virtual_table::is_sum; 1 ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=12 name=is_sum
+ 123    Set Field [ virtual_table::id; "99999999" ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=3 name=id
+ 124    Set Variable [ $counter; Value:5 ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $counter
+ 125    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+ 126    Set Variable [ $a; Value:"" ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $a
+ 127    Set Variable [ $b; Value:"" ]
+        DisableStepCollapsed state=False
+        Repetition
+          Calculation:
+            | 1
+        Name: $b
+ 128    Go to Record/Request/Page
+        | [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+ 129    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+ 130    If [ virtual_table::is_sum = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: virtual_table::is_sum#12
+ 131    Set Field [ virtual_table::rowArray[$counter]; $a & "-" & $b ]
+        DisableStepCollapsed state=False
+        Field table=virtual_table id=1 repetition=0 name=rowArray
+ 132    Else If [ virtual_table::is_header = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: virtual_table::is_header#10
+ 133    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+ 134    Set Variable [ $sum; Value:Let ([
+        | 
+        | x = virtual_table::rowArray[$counter];
+        | 
+        | p = Position ( x ; "-" ; 1 ; 1 );
+        | 
+        | l = Length ( x ) ;
+        | 
+        | a =GetAsNumber( Left ( x ; p  )) ;
+        | 
+        | b = GetAsNumber ( Middle ( x ; p + 1   ; l - p ) ) ;
+        | 
+        | $a = If ( not IsEmpty ( $a ) ; $a + a ; a );
+        | 
+        | $b = If ( not IsEmpty ( $b ) ; $b + b ; b )
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, virtual_table::rowArray#1, fn:Position, fn:Length, fn:GetAsNumber, fn:Left, fn:Middle, fn:If, fn:not, fn:IsEmpty
+        Name: $sum
+ 135    End If
+        DisableStepCollapsed state=False
+ 136    Go to Record/Request/Page
+        | [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+ 137    End Loop
+        DisableStepCollapsed state=False
+ 138    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+ 139    Exit Loop If [ $counter = 15 ]
+        DisableStepCollapsed state=False
+ 140    End Loop
+        DisableStepCollapsed state=False
+ 141    #
+        DisableStepCollapsed state=False
+        Restore state=False
+ 142    Go to Layout [ “virtual_table” (virtual_table) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=103 name=virtual_table
+ 143    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=1 PrintableHeight=576 PrintableWidth=734 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (7366 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+ 144    Scroll Window
+        | [ Home ]
+        DisableStepCollapsed state=False
+        ScrollOperation value=Home
+ 145    Sort Records [ Keep records in sorted order; Specified Sort Order: virtual_table::id; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=virtual_table id=3 name=id
+ 146    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+ 147    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

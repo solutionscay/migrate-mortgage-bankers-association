@@ -1,0 +1,12 @@
+# value list 4: package_select_event_items
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=4]
+
+ValueList id=4 name=package_select_event_items
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=package_select_event_items id=1 name=uuid
+  SecondaryField show=True sort=True
+    Field table=package_select_event_items id=21 name=event_item_key
+  ShowRelated value=True
+    Table id=1065096 name=packages

@@ -1,0 +1,11 @@
+# script 5: g.refresh
+# file: MBS_SendMail.fmp12
+# source: ScriptCatalog/Script[@id=5]
+# steps: 1 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

@@ -1,0 +1,54 @@
+# layout 106: Hoja de Asistencia
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=106]
+# objects: 18
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=106 name="Hoja de Asistencia"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=197,13,209,54
+    Text: Nombre
+  Object type=Field key=2 LabelKey=0 bounds=211,11,233,215
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=3 LabelKey=0 bounds=258,0,286,508
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Text key=4 LabelKey=0 bounds=117,11,129,42
+    Text: Fecha
+  Object type=Text key=5 LabelKey=0 bounds=117,239,149,557
+    Text flags=14 tableViewVisibility=0: "Curso <<seminars::seminar>>"
+      FieldList quickFind=False
+        Field table=seminars id=30 name=seminar
+  Object type=Text key=6 LabelKey=0 bounds=81,177,100,331
+    Text: "Hoja de asistencia"
+  Object type=Line key=7 LabelKey=0 flags=12288 bounds=126,54,126,229
+  Object type=Text key=8 LabelKey=0 bounds=154,11,167,52
+    Text: Profesor
+  Object type=Line key=9 LabelKey=0 flags=12288 bounds=162,54,162,229
+  Object type=Text key=10 LabelKey=0 bounds=154,239,167,318
+    Text: "Profesor Invitado"
+  Object type=Line key=11 LabelKey=0 flags=12288 bounds=162,323,162,498
+  Object type=Text key=12 LabelKey=0 bounds=197,314,212,344
+    Text: Firma
+  Object type=Line key=13 LabelKey=0 flags=12288 bounds=233,314,233,507
+  Object type=Text key=14 LabelKey=0 bounds=197,219,212,299
+    Text: "Hora de llegada"
+  Object type=Line key=15 LabelKey=0 flags=12288 bounds=233,219,233,296
+  Object type=Field key=16 LabelKey=0 bounds=0,125,68,383
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=17 LabelKey=0 bounds=197,54,212,188
+    Text flags=8 tableViewVisibility=0: "(<<Total Reservaciones>>)"
+      FieldList quickFind=False
+        Field table=seminar_enrollments id=75 name="Total Reservaciones"
+  Object type=Text key=18 LabelKey=0 bounds=239,13,254,245
+    Text flags=8 tableViewVisibility=0: "Total de estudiantes: <<Total Reservaciones>>"
+      FieldList quickFind=False
+        Field table=seminar_enrollments id=75 name="Total Reservaciones"

@@ -1,0 +1,10 @@
+# value list 9: course_enrollment_paid_by
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=9]
+
+ValueList id=9 name=course_enrollment_paid_by
+  Source value=Custom
+  CustomValues
+    Text
+      | COMPAÑIA
+      | INDIVIDUAL

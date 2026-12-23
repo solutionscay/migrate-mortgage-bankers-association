@@ -1,0 +1,260 @@
+# layout 57: Cursos Especializados
+# file: MBS.fmp12
+# folder: Manejo de Ofrecimientos
+# source: LayoutCatalog/Layout[@id=57]
+# objects: 61
+# theme: Sophisticated
+# folder group: id=30 groupCollapsed=False includeInMenu=True
+
+Layout width=1199 quickFind=True includeInMenu=True id=57 name="Cursos Especializados"
+  Table id=1065092 name=courses
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Rect key=65 LabelKey=0 flags=1073741824 bounds=36,0,90,1205
+  Object type=Text key=1 LabelKey=0 bounds=47,30,79,560
+    Text flags=2 style=h1.black: "Cursos Especializados"
+  Object type=TabControl key=2 LabelKey=0 flags=1073741826 bounds=159,0,777,1201
+    TabControlObj tabHeight=30 visPanelKey=3 defaultVisPanelKey=3 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=4 tabFlagSet=8
+      Object type=TabPanel key=3 LabelKey=0 flags=1073741826 bounds=159,0,777,1201
+        Text: Calendario
+        TabPanelObj tabLeftEdge=0 tabWidth=612 tabPanelFlagSet=0
+          Object type=Text key=4 LabelKey=0 bounds=224,371,240,431
+            Text flags=2: Quorum
+          Object type=Text key=5 LabelKey=0 bounds=224,240,241,292
+            Text: Matricula
+          Object type=Text key=6 LabelKey=0 bounds=224,442,240,518
+            Text: "Se necesitan"
+          Object type=Text key=7 LabelKey=0 bounds=224,873,241,959
+            Text flags=2: Status
+          Object type=Portal key=8 LabelKey=0 flags=1073741824 bounds=243,0,575,1197
+            PortalObj portalFlags=25 numOfRows=10 initialRow=1
+              TableAliasKey: course_calendar
+              FieldList
+                FieldReference id=13 name=date repetition=1 UUID=""
+                  TableOccurrenceReference id=1065117 name=course_calendar UUID=""
+                Field table=course_calendar id=12 name=status
+                Field table=course_calendar id=16 name=quorum
+                Field table=course_calendar id=18 name=needed
+                Field table=course_calendar id=19 name=cost_member
+                Field table=course_calendar id=20 name=cost_individual
+                Field table=course_calendar id=22 name=hours
+                Field table=course_calendar id=21 name=credits
+                Field table=course_calendar id=17 name=enrollments
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Descending
+                  PrimaryField
+                    Field table=course_calendar id=3 name=id
+              Object type=Field key=9 LabelKey=0 bounds=243,847,277,980
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::status#12
+                  ValueList: course_statuses#5
+              Object type=Field key=10 LabelKey=0 bounds=243,358,277,444
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::quorum#16
+                  ValueList: course_types#4
+              Object type=Field key=13 LabelKey=0 bounds=243,444,277,518
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::needed#18
+                  ValueList: course_types#4
+              Object type=Field key=16 LabelKey=0 bounds=243,666,277,758
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::cost_member#19
+                  ValueList: course_types#4
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=17 LabelKey=0 bounds=243,756,277,848
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::cost_individual#20
+                  ValueList: course_types#4
+                  Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+              Object type=Field key=18 LabelKey=0 bounds=243,518,277,592
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::hours#22
+                  ValueList: course_types#4
+              Object type=Field key=19 LabelKey=0 bounds=243,592,277,666
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: course_calendar::credits#21
+                  ValueList: course_types#4
+              Object type=Button key=20 LabelKey=0 flags=81920 bounds=243,1,277,226
+                ToolTip
+                  Calculation:
+                    | "Fechas del Curso"
+                Text flags=2
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “course_view_calendar” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=53 name=course_view_calendar
+              Object type=Graphic key=21 LabelKey=0 bounds=249,19,270,40
+                GraphicObj pictFormat=3 mixColor=#0
+                  Image name=1346342087_schedule.png
+              Object type=Text key=22 LabelKey=0 bounds=249,40,268,344
+                Text flags=8 tableViewVisibility=0: "Clases comienzan: <<course_calendar::date>>"
+                  Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+                  FieldList quickFind=True
+                    Field table=course_calendar id=13 name=date
+              Object type=GroupButton key=11 LabelKey=0 flags=65536 bounds=243,226,277,306
+                GroupButtonObj numOfObjs=1
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “course_view_enrollments” ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Script id=54 name=course_view_enrollments
+                  Object type=Field key=12 LabelKey=0 flags=16384 bounds=243,226,277,306
+                    ToolTip
+                      Calculation:
+                        | "Ver lista de matricula"
+                    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: course_calendar::enrollments#17
+                      ValueList: course_types#4
+              Object type=Button key=66 LabelKey=0 flags=1342177280 bounds=243,1100,277,1176
+                Text flags=2 style="Accent Button 3": Borrar
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText
+                      | Perform Script [ “g.deletePortalRow ( access )”; Parameter: 0
+                      | 
+                      | //if ( course_calendar::status = "Pendiente" ; 1 ; 0 ) ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | 0
+                      | 
+                      | //if ( course_calendar::status = "Pendiente" ; 1 ; 0 )
+                    Script id=164 name="g.deletePortalRow ( access )"
+              Object type=Button key=75 LabelKey=0 flags=65536 bounds=243,304,277,355
+                Text flags=2 style="Accent Button 2"
+                ButtonObj buttonFlags=0 iconSize=8 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “sciSendMai.caller ( module )”; Parameter: "ce" ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | "ce"
+                    Script id=173 name="sciSendMai.caller ( module )"
+              Object type=Graphic key=76 LabelKey=0 bounds=250,319,270,339
+                GraphicObj pictFormat=3 mixColor=#0
+                  Image name=1394068548_message.png
+          Object type=Text key=23 LabelKey=0 bounds=224,684,240,764
+            Text flags=2: "Precio Afiliado"
+          Object type=Text key=24 LabelKey=0 bounds=224,785,241,847
+            Text flags=2: "No Afiliado"
+          Object type=Button key=25 LabelKey=0 flags=65536 bounds=585,1009,632,1138
+            Text flags=2 style="Accent Button 1": "Abrir Curso"
+            ButtonObj buttonFlags=0 iconSize=8 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “course_add_date” ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Script id=52 name=course_add_date
+          Object type=Text key=26 LabelKey=0 bounds=224,532,241,568
+            Text: Horas
+          Object type=Text key=27 LabelKey=0 bounds=224,592,240,643
+            Text: Creditos
+          Object type=Text key=28 LabelKey=0 bounds=226,19,243,81
+            Text: Calendario
+      Object type=TabPanel key=29 LabelKey=0 flags=1073741826 bounds=159,0,777,1201
+        Text: Detalles
+        TabPanelObj tabLeftEdge=613 tabWidth=588 tabPanelFlagSet=0
+          Object type=Text key=30 LabelKey=0 bounds=232,47,249,113
+            Text: Descripcion
+          Object type=Field key=31 LabelKey=30 bounds=255,49,682,438
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::course_description#14
+          Object type=Text key=32 LabelKey=0 bounds=232,465,249,525
+            Text: Requisitos
+          Object type=Field key=33 LabelKey=32 bounds=255,466,682,855
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::course_requirements#15
+          Object type=Text key=34 LabelKey=0 bounds=289,893,306,931
+            Text: Precio
+          Object type=Field key=35 LabelKey=0 bounds=278,946,312,1046
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::cost_member#16
+              Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Field key=36 LabelKey=0 bounds=278,1045,312,1145
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::cost_individual#17
+              Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Text key=37 LabelKey=0 bounds=255,967,272,1010
+            Text: Afiliado
+          Object type=Text key=38 LabelKey=0 bounds=255,1058,272,1120
+            Text: "No Afiliado"
+          Object type=Text key=39 LabelKey=0 bounds=395,886,412,934
+            Text: Créditos
+          Object type=Field key=40 LabelKey=0 bounds=384,945,418,1045
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::credits#21
+              Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Field key=41 LabelKey=0 bounds=417,945,451,1045
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::hours#22
+              Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Text key=42 LabelKey=0 bounds=428,898,445,934
+            Text: Horas
+          Object type=Field key=43 LabelKey=0 bounds=351,945,385,1045
+            FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: courses::quorom#36
+              Display: number flags=270 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+          Object type=Text key=44 LabelKey=0 bounds=362,887,379,934
+            Text: Quorum
+  Object type=Text key=45 LabelKey=0 bounds=118,38,135,74
+    Text: Curso
+  Object type=Field key=46 LabelKey=45 bounds=114,84,139,1119
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: courses::course#13
+  Object type=GroupButton key=50 LabelKey=0 flags=65536 bounds=9,33,27,109
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadStudents” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=10 name=global.loadStudents
+      Object type=Text key=51 LabelKey=0 bounds=9,33,27,109
+        Text: Estudiantes
+  Object type=Rect key=52 LabelKey=0 bounds=0,261,4,401
+  Object type=GroupButton key=53 LabelKey=0 flags=65536 bounds=9,438,28,512
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadSeminars” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=13 name=global.loadSeminars
+      Object type=Text key=54 LabelKey=0 bounds=9,438,28,512
+        Text: Seminarios
+  Object type=GroupButton key=55 LabelKey=0 flags=65536 bounds=10,156,29,212
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadAfiliates” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=11 name=global.loadAfiliates
+      Object type=Text key=56 LabelKey=0 bounds=10,156,29,212
+        Text: Afiliados
+  Object type=GroupButton key=57 LabelKey=0 flags=65536 bounds=10,257,28,413
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadCourses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=12 name=global.loadCourses
+      Object type=Text key=58 LabelKey=0 bounds=10,257,28,413
+        Text: "Cursos Especializados"
+  Object type=GroupButton key=59 LabelKey=0 flags=65536 bounds=10,551,29,644
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadShortCoutses” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=14 name=global.loadShortCoutses
+      Object type=Text key=60 LabelKey=0 bounds=10,551,29,644
+        Text: "Cursos Cortos"
+  Object type=GroupButton key=61 LabelKey=0 flags=65536 bounds=10,683,29,743
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “global.loadReports” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=15 name=global.loadReports
+      Object type=Text key=62 LabelKey=0 bounds=10,683,29,743
+        Text: Reportes

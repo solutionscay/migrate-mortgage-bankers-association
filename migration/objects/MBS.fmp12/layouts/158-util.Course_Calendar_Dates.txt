@@ -1,0 +1,30 @@
+# layout 158: util.Course Calendar Dates
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=158]
+# objects: 6
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=158 name="util.Course Calendar Dates"
+  Table id=1065102 name=calendar_course_dates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=20,0,37,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::date#13
+  Object type=Field key=20 LabelKey=0 flags=8320 bounds=20,120,37,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::status#14
+  Object type=Field key=21 LabelKey=0 flags=8320 bounds=20,240,37,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::note#15
+  Object type=Field key=22 LabelKey=0 flags=8320 bounds=20,360,37,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::profesor#16
+  Object type=Field key=23 LabelKey=0 flags=8320 bounds=20,480,37,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::spanish_date#17
+  Object type=Field key=24 LabelKey=0 flags=8320 bounds=20,600,37,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: calendar_course_dates::display_date#18

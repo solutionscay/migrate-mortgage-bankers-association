@@ -1,0 +1,5 @@
+# extended privilege 6: fmphp
+# file: MBS_SendMail.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=6]
+
+ExtendedPrivilege id=6 comment="Access via PHP Web Publishing - FMS only" name=fmphp

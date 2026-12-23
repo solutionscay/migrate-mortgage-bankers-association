@@ -1,0 +1,128 @@
+# custom menu 47: View Copy
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=47]
+
+CustomMenu id=47 name="View Copy"
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=False
+  Conditions
+    Install
+      Calculation:
+        | 1
+  BaseMenu name=View value=4
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Browse Mode" id=49155
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=66 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Find Mode" id=49158
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=70 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Layout Mode" id=49156
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=76 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Preview Mode" id=49157
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=85 modifier=4
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=True overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+      CustomMenu id=7 name="[Go to Layout]"
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="View as Form" id=50197
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="View as List" id=50198
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="View as Table" id=50199
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Status Toolbar" id=49173
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=83 modifier=6
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Customize Status Toolbar..." id=49322
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Formatting Bar" id=50204
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name=Ruler id=50200
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=True isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=False
+      Conditions
+        Install
+          Calculation:
+            | 1
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Zoom In" id=49254
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=43 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False winPlatform=True macPlatform=True overrideName=False specifyScript=True
+      Command name="Zoom Out" id=49255
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=45 modifier=4

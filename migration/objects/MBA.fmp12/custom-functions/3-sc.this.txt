@@ -1,0 +1,25 @@
+# custom function 3: sc.this
+# file: MBA.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=3]
+
+CustomFunction id=3 functionArity=2 visible=True parameters=object;this name=sc.this
+  Calculation:
+    | Let (
+    | [
+    | 
+    | x = sc.getPair ( object ; this ; json.code ( "next" ) ) ;
+    | 
+    | l = Length ( x ) ; 
+    | 
+    | p1 = Position ( x ; "'" ; 1 ; 1 ) ;
+    | 
+    | p2 = Position ( x ; "'" ; 1 ; 2 ) 
+    | 
+    | ];
+    | 
+    | 
+    | Middle ( x ; p1 +1 ; ( p2 -1 ) - p1 )
+    | 
+    | 
+    | )
+    refs: fn:Let, cf:sc.getPair, cf:json.code, fn:Length, fn:Position, fn:Middle

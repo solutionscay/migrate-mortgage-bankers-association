@@ -1,0 +1,18 @@
+# layout 76: Labels Botellas Agua
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=76]
+# objects: 2
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=76 name="Labels Botellas Agua"
+  Table id=1065099 name=globals
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=51,60,111,244
+    Text: MBA
+  Object type=Text key=2 LabelKey=0 bounds=114,19,139,286
+    Text flags=8 tableViewVisibility=0: "Convención {{CurrentDate}}"
+      Display: date format=1 monthStyle=0 dayStyle=0 separator=/ elements=0,0,0,8 separators="|| ||"
+      FieldList quickFind=False

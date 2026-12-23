@@ -1,0 +1,69 @@
+# script 25: event_create_event_item
+# file: MBA.fmp12
+# folder: events
+# source: ScriptCatalog/Script[@id=25]
+# steps: 17 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=24 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    #Set Variables
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Set Variable [ $event_id; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_id
+   6    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    #Create Event Item
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Go to Layout [ “event_items” (event_items) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=86 name=event_items
+  10    New Record/Request
+        DisableStepCollapsed state=False
+  11    Set Field [ event_items::event_uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=event_items id=12 name=event_uuid
+  12    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    #Go back to portal row
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    #----------------------------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+  16    Go to Portal Row
+        | [ Select; Last ]
+        NoInteract state=False
+        SelectAll state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Last
+  17    Go to Field [ event_items::type ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=event_items id=18 name=type

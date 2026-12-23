@@ -1,0 +1,30 @@
+# layout 144: util.Seminar Enrollments
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=144]
+# objects: 6
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=144 name="util.Seminar Enrollments"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=7 LabelKey=0 flags=12416 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_date#102
+  Object type=Field key=8 LabelKey=0 flags=12416 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_status#103
+  Object type=Field key=11 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::Cargo#86
+  Object type=Field key=21 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::log_date_created#63
+  Object type=Field key=24 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_calendar_uuid#92
+  Object type=Field key=29 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::student_uuid#71

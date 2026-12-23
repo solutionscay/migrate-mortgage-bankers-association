@@ -1,0 +1,178 @@
+# custom function 7: object.calendar
+# file: MBS.fmp12
+# source: CustomFunctionCatalog/CustomFunction[@id=7]
+
+CustomFunction id=7 functionArity=3 visible=True parameters=entity;this;calendar_uuid name=object.calendar
+  Calculation:
+    | Let ([
+    | 
+    |     s1 = json.code ( "value" ) ;
+    |     s2 = json.code ( "next" ) ;	
+    |     s3 = json.code ( "quo" ) ;
+    | 
+    |     vars =
+    | 
+    |     	Case (
+    | 
+    |     		entity = "course_calendar" ;
+    | 
+    |     			Let ([
+    |     			
+    |     				// course_calendar
+    |     				entity = "course_enrollments" ;
+    | 					
+    | 					cc_t = sql.enrollmentsCount ( entity ; "" ; calendar_uuid ) ;
+    | 
+    | 					status = "Baja" ;
+    | 					cc_b =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 
+    | 					status = "Cancelado" ;
+    | 					cc_c =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 					cc_a = cc_t - ( cc_b + cc_c) ;
+    | 
+    | 					cr_i = sql.enrollmentsRevenue ( "course_enrollments" ; "INDIVIDUAL" ; calendar_uuid ) ;
+    | 
+    | 					cr_c = sql.enrollmentsRevenue ( "course_enrollments" ; "COMPAÑIA" ; calendar_uuid ) ;
+    | 
+    | 					prop1 = "course_calendar_all" ; 
+    | 					prop2 = "course_calendar_baja" ; 
+    | 					prop3 = "course_calendar_cancelado" ; 
+    | 					prop4 = "course_calendar_activo" ; 
+    | 					prop5 = "course_calendar_revenue_individual" ;
+    | 					prop6 = "course_calendar_revenue_compania" ;
+    | 					prop7 = "course_calendar_revenue_total" ;
+    | 
+    | 					props = prop1 & s2 & prop2 & s2 & prop3 & s2 & prop4 & s2 & prop5 & prop6;
+    | 
+    | 					value1 = squo ( cc_t ) ;
+    | 					value2 = squo ( cc_b ) ;
+    | 					value3 = squo ( cc_c ) ;
+    | 					value4 = squo ( cc_a ) ;
+    | 					value5 = squo ( cr_i ) ;
+    | 					value6 = squo ( cr_c ) ;
+    | 					value7 = squo ( cr_i + cr_c ) ;
+    | 					values = value1 & s2 & value2 & s2 & value3 & s2 & value4 & s2 & value5 & s2 & value6 & s2 & value7 ;	
+    | 					object =
+    | 	
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 & s2 & 
+    | 						prop3 & s1 & value3 & s2 &
+    | 						prop4 & s1 & value4 & s2 &
+    | 						prop5 & s1 & value5 & s2 &
+    | 						prop6 & s1 & value6 & s2 &
+    | 						prop7 & s1 & value7
+    | 
+    | 					];
+    | 
+    | 						Case ( 
+    | 						this = "object" ; object ;
+    | 						this = "values" ; values ;
+    | 						this = "props" ; props 	
+    | 						)			
+    | 						
+    | 					) ;
+    | 
+    | 			entity = "short_course_calendar" ;
+    | 
+    | 				Let ([
+    | 
+    | 					// short_course_enrollments
+    | 					entity = "short_course_enrollments" ;
+    | 					
+    | 					cc_t = sql.enrollmentsCount ( entity ; "" ; calendar_uuid ) ;
+    | 
+    | 					status = "Baja" ;
+    | 					cc_b =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 
+    | 					status = "Cancelado" ;
+    | 					cc_c =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 					cc_a = cc_t - ( cc_b + cc_c) ;
+    | 
+    | 					prop1 = "course_calendar_all" ; 
+    | 					prop2 = "course_calendar_baja" ; 
+    | 					prop3 = "course_calendar_cancelado" ; 
+    | 					prop4 = "course_calendar_activo" ; 
+    | 
+    | 					props = prop1 & s2 & prop2 & s2 & prop3 & s2 & prop4 ;
+    | 
+    | 					value1 = squo ( cc_t ) ;
+    | 					value2 = squo ( cc_b ) ;
+    | 					value3 = squo ( cc_c ) ;
+    | 					value4 = squo ( cc_a ) ;
+    | 					values = value1 & s2 & value2 & s2 & value3 & s2 & value4 ;	
+    | 					object =
+    | 						
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 & s2 & 
+    | 						prop3 & s1 & value3 & s2 &
+    | 						prop4 & s1 & value4
+    | 
+    | 					];
+    | 						
+    | 						Case ( 
+    | 						this = "object" ; object ;
+    | 						this = "values" ; values ;
+    | 						this = "props" ; props 			
+    | 						)
+    | 
+    | 
+    | 					);
+    | 
+    | 
+    | 			entity = "seminar_calendar" ;
+    | 
+    | 				Let ([
+    | 
+    | 					// seminar_enrollments
+    | 					entity = "seminar_enrollments" ;
+    | 					
+    | 					cc_t = sql.enrollmentsCount ( entity ; "" ; calendar_uuid ) ;
+    | 
+    | 					status = "Baja" ;
+    | 					cc_b =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 
+    | 					status = "Cancelado" ;
+    | 					cc_c =  sql.enrollmentsCount ( entity ; status ; calendar_uuid ) ;
+    | 
+    | 					cc_a = cc_t - ( cc_b + cc_c) ;
+    | 
+    | 					prop1 = "course_calendar_all" ; 
+    | 					prop2 = "course_calendar_baja" ; 
+    | 					prop3 = "course_calendar_cancelado" ; 
+    | 					prop4 = "course_calendar_activo" ; 
+    | 
+    | 					props = prop1 & s2 & prop2 & s2 & prop3 & s2 & prop4 ;
+    | 
+    | 					value1 = squo ( cc_t ) ;
+    | 					value2 = squo ( cc_b ) ;
+    | 					value3 = squo ( cc_c ) ;
+    | 					value4 = squo ( cc_a ) ;
+    | 					values = value1 & s2 & value2 & s2 & value3 & s2 & value4 ;	
+    | 					object =
+    | 						
+    | 						prop1 & s1 & value1 & s2 &
+    | 						prop2 & s1 & value2 & s2 & 
+    | 						prop3 & s1 & value3 & s2 &
+    | 						prop4 & s1 & value4 
+    | 
+    | 					];
+    | 
+    | 					Case ( 
+    | 						this = "object" ; object ;
+    | 						this = "values" ; values ;
+    | 						this = "props" ; props 
+    | 						)
+    | 
+    | 					)
+    | 					
+    | 				)];
+    | 									
+    | vars					
+    | 
+    | )
+    refs: fn:Let, cf:json.code, fn:Case, cf:sql.enrollmentsCount, cf:sql.enrollmentsRevenue, cf:squo

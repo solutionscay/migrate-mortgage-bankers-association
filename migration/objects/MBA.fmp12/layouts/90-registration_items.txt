@@ -1,0 +1,80 @@
+# layout 90: registration_items
+# file: MBA.fmp12
+# folder: Util
+# source: LayoutCatalog/Layout[@id=90]
+# objects: 24
+# theme: Enlightened
+# folder group: id=23 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=90 name=registration_items
+  Table id=1065095 name=registration_items
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=4 bounds=59,732,81,811
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_total#34
+  Object type=Text key=4 LabelKey=0 bounds=62,661,79,721
+    Text: sum_total
+  Object type=Field key=7 LabelKey=8 bounds=60,561,82,640
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: registration_items::sum_ticket_qty#32
+  Object type=Text key=8 LabelKey=0 bounds=63,463,80,550
+    Text: sum_ticket_qty
+  Object type=Field key=13 LabelKey=14 bounds=61,176,83,429
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::event_item_name#48
+  Object type=Text key=14 LabelKey=0 bounds=64,61,81,165
+    Text: event_item_name
+  Object type=Field key=15 LabelKey=16 bounds=95,176,117,429
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::event_item_name#48
+  Object type=Text key=16 LabelKey=0 bounds=98,61,115,165
+    Text: event_item_name
+  Object type=Field key=17 LabelKey=0 bounds=92,435,114,688
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_items::event_uuid#50
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=57,120,75,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::price#15
+  Object type=Field key=20 LabelKey=0 flags=8320 bounds=57,240,75,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::ticket_qty#13
+  Object type=Field key=21 LabelKey=0 flags=8320 bounds=57,360,75,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::total#16
+  Object type=Field key=22 LabelKey=0 flags=12416 bounds=57,600,75,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: registration_items::hotel_reservation_num#19
+  Object type=Field key=23 LabelKey=0 flags=12416 bounds=57,720,75,840
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: registration_items::adicional#18
+  Object type=Field key=24 LabelKey=0 flags=12416 bounds=57,840,75,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: registration_items::mesa#23
+  Object type=Field key=42 LabelKey=0 flags=12416 bounds=57,960,75,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: people::company#23
+  Object type=Field key=45 LabelKey=0 flags=12416 bounds=57,1080,75,1200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: people::full_name#24
+  Object type=Field key=64 LabelKey=0 flags=8320 bounds=57,600,75,720
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::log_timestamp_created#51
+  Object type=Field key=65 LabelKey=0 flags=8320 bounds=57,720,75,947
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::log_timestamp_modified#52
+  Object type=Field key=72 LabelKey=0 flags=8320 bounds=57,947,75,1067
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::registration_uuid#5
+  Object type=Field key=75 LabelKey=0 flags=12416 bounds=57,1667,75,1787
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: registration::person_uuid#8
+  Object type=Field key=78 LabelKey=0 flags=12416 bounds=57,1787,75,1907
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: people::name_first#8
+  Object type=Field key=104 LabelKey=0 flags=8320 bounds=57,1187,75,1307
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::package_item_uuid#17
+  Object type=Field key=105 LabelKey=0 flags=8320 bounds=57,1307,75,1427
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: registration_items::event_item_uuid#12

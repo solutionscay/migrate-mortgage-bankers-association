@@ -1,0 +1,12 @@
+# layout 127: utill.Course Calendar
+# file: MBS.fmp12
+# folder: util
+# source: LayoutCatalog/Layout[@id=127]
+# objects: 0
+# theme: Enlightened
+# folder group: id=36 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=127 name="utill.Course Calendar"
+  Table id=1065117 name=course_calendar
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True

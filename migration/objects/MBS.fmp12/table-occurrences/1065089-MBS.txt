@@ -1,0 +1,8 @@
+# table occurrence 1065089: MBS
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065089]
+# base table: missing ref=missing
+
+Table id=1065089 color=#787878 baseTableId=129 baseTable="" name=MBS
+
+relationships: 0

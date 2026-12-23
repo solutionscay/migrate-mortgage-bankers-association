@@ -1,0 +1,49 @@
+# layout 55: Lista de E-mail de Afiliados
+# file: MBS.fmp12
+# folder: Afiliados
+# source: LayoutCatalog/Layout[@id=55]
+# objects: 14
+# theme: Classic
+# folder group: id=28 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 quickFind=True includeInMenu=True id=55 name="Lista de E-mail de Afiliados"
+  Table id=1065090 name=affiliates
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=2 LabelKey=0 bounds=188,0,239,573
+    Text flags=10 tableViewVisibility=0
+      | Mortgage bankers association of p.r.
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Graphic key=3 LabelKey=0 bounds=19,162,98,415
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Backup_of_Logo MBA identificado_100.jpg"
+  Object type=Text key=4 LabelKey=0 bounds=133,0,144,26
+    Text: Socio
+  Object type=Text key=5 LabelKey=0 bounds=133,151,144,186
+    Text: Nombre
+  Object type=Line key=6 LabelKey=0 flags=4096 bounds=162,0,162,574
+  Object type=Line key=7 LabelKey=0 flags=4096 bounds=146,0,146,574
+  Object type=Field key=8 LabelKey=0 bounds=147,0,162,144
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Socio#2
+  Object type=Field key=9 LabelKey=0 bounds=147,151,162,289
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Other Name#3
+  Object type=Field key=12 LabelKey=13 bounds=165,518,180,572
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: affiliates::TOTAL#13
+  Object type=Text key=13 LabelKey=0 bounds=166,470,181,518
+    Text: TOTAL
+  Object type=Field key=14 LabelKey=0 bounds=147,289,162,361
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Miembro#11
+  Object type=Text key=16 LabelKey=0 bounds=133,289,148,328
+    Text: Miembro
+  Object type=Field key=17 LabelKey=0 bounds=147,362,162,670
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::E-mail#19
+  Object type=Text key=19 LabelKey=0 bounds=129,361,142,387
+    Text: Email

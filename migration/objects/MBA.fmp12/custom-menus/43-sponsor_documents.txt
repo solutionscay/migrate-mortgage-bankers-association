@@ -1,0 +1,84 @@
+# custom menu 43: sponsor_documents
+# file: MBA.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=43]
+
+CustomMenu id=43 name=sponsor_documents
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Documentos"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Auspiciadores"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_sponsor_list” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=86 name=print_sponsor_list
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Solicitudes"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_sponsor_solicitudes_EN” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=87 name=print_sponsor_solicitudes_EN
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Carta de Solicitud"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_sponsor_letter_spanish” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=91 name=print_sponsor_letter_spanish
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Carta de Solicitude "
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_sponsor_letter_english” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=90 name=print_sponsor_letter_english
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels Cartas"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_sponsor_labels” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=89 name=print_sponsor_labels

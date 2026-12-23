@@ -1,0 +1,120 @@
+# script 148: sase.find_modified_courses ( timestamp )-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=148]
+# steps: 20 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $vars; Value:Let ([
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $sp = Get ( ScriptParameter ) ;
+        | 
+        | $date = GetAsDate ( $sp ) ;
+        | 
+        | $time = GetAsTime ( $sp )
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:ScriptParameter, fn:GetAsDate, fn:GetAsTime
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   5    Go to Layout [ <unknown> ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=0 name="" ref=none
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Field [ courses::log_date_modified; " ≥ " & $date ]
+        DisableStepCollapsed state=False
+        Field table=courses id=8 name=log_date_modified
+   8    Set Field [ courses::log_time_modified; " ≥ " & $time ]
+        DisableStepCollapsed state=False
+        Field table=courses id=9 name=log_time_modified
+   9    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    New Record/Request
+        DisableStepCollapsed state=False
+  11    Set Field [ course_calendar::log_date_modified; " ≥ " & $date ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar id=8 name=log_date_modified
+  12    Set Field [ course_calendar::log_time_modified; " ≥ " & $time ]
+        DisableStepCollapsed state=False
+        Field table=course_calendar id=9 name=log_time_modified
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    #Load object
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    #---------------------------------------------
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    Set Variable [ $vars; Value:Let ([ 
+        | 
+        | $script = Get ( ScriptName ) ;
+        | 
+        | $error = Get ( LastError ) ; 
+        | 
+        | $step = "Perform Find[]" ;
+        | 
+        | x = "; " ;
+        | 
+        | $log = "no modified courses found" ;
+        | 
+        | $foundcount = Get ( FoundCount ) ;
+        | 
+        | $object = 
+        | 
+        | "script: " & $script & x &
+        | "error: " & x &
+        | "step: " & $step & x &
+        | "timestamp: " & Get ( CurrentHostTimestamp ) & x &
+        | "log: " & $log & x &
+        | "foundcount: " & $foundcount
+        | 
+        | ] ; 
+        | 
+        | "" 
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, fn:Get, fn:ScriptName, fn:LastError, fn:FoundCount, fn:CurrentHostTimestamp
+        Repetition
+          Calculation:
+            | 1
+        Name: $vars
+  19    Perform Script [ “sase.log( message )”; Parameter: $object ]
+        DisableStepCollapsed state=False
+        Script id=30 name="sase.log( message )"
+  20    Exit Script [ Result: $foundcount ]
+        DisableStepCollapsed state=False

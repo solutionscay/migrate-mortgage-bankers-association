@@ -1,0 +1,534 @@
+# layout 172: Print Estudiante
+# file: MBS.fmp12
+# source: LayoutCatalog/Layout[@id=172]
+# objects: 123
+# theme: Classic
+
+Layout width=742 quickFind=True includeInMenu=True id=172 name="Print Estudiante"
+  Table id=1065091 name=students
+  CustomMenuSet id=1 name="[Standard FileMaker Menus]"
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Field key=141 LabelKey=0 bounds=122,101,144,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=142 LabelKey=0 bounds=125,20,144,95
+    Text flags=2: Nombre
+  Object type=Field key=143 LabelKey=0 bounds=181,101,203,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+      ValueList: affiliates_by_name#2
+  Object type=Field key=144 LabelKey=0 bounds=264,101,286,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO R.#20
+  Object type=Field key=145 LabelKey=0 bounds=285,101,307,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::TELEFONO T.#21
+  Object type=Field key=146 LabelKey=0 bounds=306,101,328,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::phone_mobile#27
+  Object type=Field key=147 LabelKey=0 bounds=347,101,369,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::EMAIL#15
+  Object type=Field key=148 LabelKey=0 bounds=368,101,390,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::email_work#26
+  Object type=Field key=149 LabelKey=0 bounds=202,101,224,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::company_department#40
+  Object type=Text key=150 LabelKey=0 bounds=184,20,201,95
+    Text flags=2: Compañía
+  Object type=Text key=151 LabelKey=0 bounds=205,20,222,95
+    Text flags=2: Departamento
+  Object type=Text key=152 LabelKey=0 bounds=267,20,284,95
+    Text flags=2: "Tel. Casa"
+  Object type=Text key=153 LabelKey=0 bounds=288,20,305,95
+    Text flags=2: "Tel. Trabajo"
+  Object type=Text key=154 LabelKey=0 bounds=309,20,326,95
+    Text flags=2: "Tel. Celular"
+  Object type=Text key=155 LabelKey=0 bounds=350,20,367,95
+    Text flags=2: "Email Personal"
+  Object type=Text key=156 LabelKey=0 bounds=371,20,388,95
+    Text flags=2: "Email Trabajo"
+  Object type=Field key=161 LabelKey=0 bounds=223,101,245,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::company_position#28
+  Object type=Text key=162 LabelKey=0 bounds=226,20,243,95
+    Text flags=2: Posición
+  Object type=Field key=163 LabelKey=0 bounds=143,101,165,269
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::student_id#43
+  Object type=Text key=164 LabelKey=0 bounds=146,20,161,95
+    Text flags=2: "Student ID"
+  Object type=Text key=140 LabelKey=0 bounds=80,0,98,573
+    Text flags=10 tableViewVisibility=0: "Estudiante #<<student_id>> · <<display_name>>"
+      FieldList quickFind=True
+        Field table=students id=43 name=student_id
+        Field table=students id=34 name=display_name
+  Object type=Text key=184 LabelKey=0 bounds=122,296,139,404
+    Text flags=2: "Dir. Personal"
+  Object type=Text key=32 LabelKey=0 bounds=185,296,200,370
+    Text: Pueblo-Ciudad
+  Object type=Text key=33 LabelKey=0 bounds=206,296,221,331
+    Text: Estado
+  Object type=Text key=34 LabelKey=0 bounds=227,296,242,365
+    Text: "Código Postal"
+  Object type=Text key=35 LabelKey=0 bounds=143,296,158,352
+    Text: "Dirección 1"
+  Object type=Text key=36 LabelKey=0 bounds=164,296,179,352
+    Text: "Dirección 2"
+  Object type=Field key=39 LabelKey=0 bounds=160,378,182,555
+    FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::Residencial 2#18
+  Object type=Field key=40 LabelKey=0 bounds=223,378,245,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::home_zip#32
+  Object type=Field key=41 LabelKey=0 bounds=139,378,161,555
+    FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::DIR. RESIDENCIAL#13
+  Object type=Field key=42 LabelKey=0 bounds=181,378,203,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::home_city#30
+  Object type=Field key=43 LabelKey=0 bounds=202,378,224,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::home_state#31
+  Object type=Field key=186 LabelKey=0 bounds=0,141,68,399
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=45 LabelKey=0 bounds=328,296,343,370
+    Text: Pueblo-Ciudad
+  Object type=Text key=46 LabelKey=0 bounds=349,296,364,331
+    Text: Estado
+  Object type=Text key=47 LabelKey=0 bounds=370,296,385,365
+    Text: "Código Postal"
+  Object type=Text key=48 LabelKey=0 bounds=286,296,301,352
+    Text: "Dirección 1"
+  Object type=Text key=49 LabelKey=0 bounds=307,296,322,352
+    Text: "Dirección 2"
+  Object type=Field key=52 LabelKey=0 bounds=303,378,325,555
+    FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Address1#14
+  Object type=Field key=53 LabelKey=0 bounds=366,378,388,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::zip#36
+  Object type=Field key=54 LabelKey=0 bounds=282,378,304,555
+    FieldObj numOfReps=1 flags=8422 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::Address#4
+  Object type=Field key=55 LabelKey=0 bounds=324,378,346,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::City#5
+  Object type=Field key=56 LabelKey=0 bounds=345,378,367,555
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: affiliates::State/Zip#6
+  Object type=Text key=187 LabelKey=0 bounds=264,296,282,404
+    Text flags=2: "Dir. Socio"
+  Object type=Text key=188 LabelKey=0 flags=1 bounds=771,221,797,293
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2
+      | Fecha 
+      | Curso
+  Object type=Text key=190 LabelKey=0 flags=1 bounds=782,383,797,406
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2: Nota
+  Object type=Text key=193 LabelKey=0 flags=1 bounds=782,445,797,488
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2: "Factura #"
+  Object type=Portal key=197 LabelKey=0 flags=-1073741744 bounds=799,0,1063,616
+    PortalObj portalFlags=24 numOfRows=12 initialRow=1
+      TableAliasKey: course_enrollments
+      FieldList
+        Field table=course_enrollments id=78 name=course_date
+        Field table=course_enrollments id=11 name=BALANCE
+        Field table=course_enrollments id=72 name=course_uuid
+        Field table=course_enrollments id=63 name=log_date_created
+        Field table=course_enrollments id=28 name=NOTA
+        Field table=course_enrollments id=39 name="INVOICE #:"
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Descending
+          PrimaryField
+            Field table=course_enrollments id=78 name=course_date
+      Object type=Field key=198 LabelKey=0 bounds=799,221,820,296
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::course_date#78
+      Object type=Field key=202 LabelKey=0 bounds=799,494,821,564
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::BALANCE#11
+          Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      Object type=Field key=203 LabelKey=0 bounds=799,26,820,221
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::course_uuid#72
+          ValueList: course_uuids#6
+      Object type=Field key=208 LabelKey=0 bounds=799,296,820,365
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::log_date_created#63
+      Object type=Field key=205 LabelKey=0 bounds=799,363,820,431
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::NOTA#28
+      Object type=Field key=199 LabelKey=0 bounds=799,431,821,493
+        FieldObj numOfReps=1 flags=32804 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: course_enrollments::INVOICE #:#39
+      Object type=Text key=274 LabelKey=0 bounds=802,8,820,112
+        Text flags=8 tableViewVisibility=0: {{RecordNumber}}
+          FieldList quickFind=False
+  Object type=Text key=210 LabelKey=0 flags=1 bounds=782,26,797,54
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2: Curso
+  Object type=Text key=211 LabelKey=0 flags=1 bounds=771,297,797,359
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2
+      | Fecha 
+      | Matrícula
+  Object type=Text key=196 LabelKey=0 flags=1 bounds=782,516,797,552
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2: Balance
+  Object type=Text key=213 LabelKey=0 bounds=1775,0,1790,576
+    Text flags=10 tableViewVisibility=0: "Estudiante #<<student_id>> · <<display_name>>"
+      FieldList quickFind=True
+        Field table=students id=43 name=student_id
+        Field table=students id=34 name=display_name
+  Object type=Text key=216 LabelKey=0 flags=17 bounds=1125,516,1140,552
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Balance
+  Object type=Text key=217 LabelKey=0 flags=17 bounds=1125,420,1140,466
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Asistencia
+  Object type=Portal key=218 LabelKey=0 flags=-1073741744 bounds=1142,0,1406,624
+    PortalObj portalFlags=24 numOfRows=12 initialRow=1
+      TableAliasKey: seminar_enrollments
+      FieldList
+        Field table=seminar_enrollments id=102 name=seminar_date
+        Field table=seminar_enrollments id=96 name=BALANCE
+        Field table=seminar_enrollments id=63 name=log_date_created
+        Field table=seminar_enrollments id=93 name=hours
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Descending
+          PrimaryField
+            Field table=seminar_enrollments id=61 name=id
+      Object type=Field key=219 LabelKey=0 flags=16 bounds=1141,203,1163,278
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: seminar_enrollments::seminar_date#102
+          ValueList: course_get_calendar_date#7
+      Object type=Field key=222 LabelKey=0 flags=16 bounds=1141,493,1163,561
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: seminar_enrollments::BALANCE#96
+          Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      Object type=Field key=225 LabelKey=0 flags=16 bounds=1141,280,1163,350
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: seminar_enrollments::log_date_created#63
+      Object type=Field key=224 LabelKey=0 flags=16 bounds=1141,351,1163,419
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: seminar_enrollments::hours#93
+      Object type=Text key=279 LabelKey=0 bounds=1145,8,1163,112
+        Text flags=8 tableViewVisibility=0: {{RecordNumber}}
+          FieldList quickFind=False
+  Object type=Text key=230 LabelKey=0 flags=17 bounds=1110,208,1140,268
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text
+      | Fecha 
+      | del Seminario
+  Object type=Text key=231 LabelKey=0 flags=17 bounds=1125,26,1140,70
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Seminario
+  Object type=Text key=232 LabelKey=0 flags=17 bounds=1111,282,1140,350
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text flags=2
+      | Fecha 
+      | de Matrícula
+  Object type=Text key=233 LabelKey=0 flags=17 bounds=1125,365,1140,393
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsValid, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Horas
+  Object type=Field key=226 LabelKey=0 flags=16 bounds=1141,420,1163,488
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::Status#76
+      ValueList: irregular_course_statuses#15
+  Object type=Field key=223 LabelKey=0 flags=16 bounds=1141,26,1163,204
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: seminar_enrollments::seminar_uuid#72
+      ValueList: seminar_uuids#10
+  Object type=Text key=235 LabelKey=0 bounds=746,26,765,589
+    Text flags=2: "Cursos Especializados"
+  Object type=Text key=236 LabelKey=0 flags=16 bounds=1089,26,1108,589
+    Text flags=2: Seminarios
+  Object type=Portal key=237 LabelKey=0 flags=-1073741744 bounds=1487,0,1751,694
+    PortalObj portalFlags=24 numOfRows=12 initialRow=1
+      TableAliasKey: short_course_enrollments
+      FieldList
+        Field table=short_course_enrollments id=103 name=short_course_date
+        Field table=short_course_enrollments id=93 name=short_course_hours
+        Field table=short_course_enrollments id=76 name=Status
+        Field table=short_course_enrollments id=63 name=log_date_created
+        Field table=short_course_enrollments id=96 name=BALANCE
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Descending
+          PrimaryField
+            Field table=short_course_enrollments id=61 name=id
+      Object type=Field key=240 LabelKey=0 flags=16 bounds=1487,204,1508,275
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: short_course_enrollments::short_course_date#103
+          ValueList: course_get_calendar_date#7
+      Object type=Field key=245 LabelKey=0 flags=16 bounds=1487,336,1509,393
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: short_course_enrollments::short_course_hours#93
+      Object type=Field key=247 LabelKey=0 flags=16 bounds=1487,399,1509,492
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: short_course_enrollments::Status#76
+          ValueList: irregular_course_statuses#15
+      Object type=Field key=246 LabelKey=0 flags=16 bounds=1487,274,1509,336
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: short_course_enrollments::log_date_created#63
+      Object type=Field key=243 LabelKey=0 flags=16 bounds=1487,496,1509,567
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: short_course_enrollments::BALANCE#96
+          Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+      Object type=Text key=280 LabelKey=0 bounds=1488,8,1506,112
+        Text flags=8 tableViewVisibility=0: {{RecordNumber}}
+          FieldList quickFind=False
+  Object type=Text key=249 LabelKey=0 flags=17 bounds=1471,229,1485,258
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Fecha
+  Object type=Text key=250 LabelKey=0 flags=17 bounds=1471,36,1485,90
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: "Curso Corto"
+  Object type=Text key=251 LabelKey=0 flags=17 bounds=1459,281,1485,335
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text
+      | Fecha 
+      | de Matrícula
+  Object type=Text key=252 LabelKey=0 flags=17 bounds=1471,349,1485,377
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Horas
+  Object type=Text key=255 LabelKey=0 flags=17 bounds=1471,520,1485,556
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: Balance
+  Object type=Text key=256 LabelKey=0 flags=17 bounds=1471,395,1485,489
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsValid ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsValid, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: "Estatus de Asistencia"
+  Object type=Text key=259 LabelKey=0 flags=16 bounds=1431,26,1450,589
+    Text flags=2: "Cursos Cortos"
+  Object type=Text key=268 LabelKey=0 flags=17 bounds=746,162,762,393
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsEmpty ( course_enrollments::uuid )
+            refs: fn:not, fn:IsEmpty, course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: "No tiene matrículas de cursos especializados"
+  Object type=Text key=269 LabelKey=0 flags=17 bounds=1089,104,1106,278
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsEmpty ( seminar_enrollments::uuid )
+            refs: fn:not, fn:IsEmpty, seminar_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: "No tiene matrículas de seminarios"
+  Object type=Text key=270 LabelKey=0 flags=17 bounds=1431,118,1448,305
+    ConditionalFormatting
+      Item id=0 flags=3
+        Condition op=0
+          Calculation:
+            | not IsEmpty ( short_course_enrollments::uuid )
+            refs: fn:not, fn:IsEmpty, short_course_enrollments::uuid#60
+        Format: color: rgba(100%,100%,100%,1);
+    Text: "No tiene matrículas de cursos cortos"
+  Object type=Portal key=3 LabelKey=0 bounds=451,21,542,379
+    PortalObj portalFlags=16 numOfRows=6 initialRow=1
+      TableAliasKey: student_certifications
+      FieldList
+        Field table=student_certifications id=26 name=graduation_date
+        Field table=student_certifications id=22 name=total
+        Field table=student_certifications id=21 name=completed
+        Field table=student_certifications id=24 name=left
+        Field table=student_certifications id=28 name=average_points
+        Field table=student_certifications id=29 name=average_grade
+        Field table=student_certifications id=30 name=total_credits
+        Field table=student_certifications id=13 name=certification_uuid
+      Object type=Field key=6 LabelKey=0 bounds=451,314,467,373
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::graduation_date#26
+      Object type=Field key=7 LabelKey=0 bounds=451,128,467,155
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::total#22
+      Object type=Field key=8 LabelKey=0 bounds=451,95,467,123
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::completed#21
+      Object type=Field key=9 LabelKey=0 bounds=451,162,467,198
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::left#24
+      Object type=Field key=10 LabelKey=0 bounds=451,205,467,236
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::average_points#28
+      Object type=Field key=11 LabelKey=0 bounds=451,237,467,268
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::average_grade#29
+      Object type=Field key=12 LabelKey=0 bounds=451,274,467,305
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: student_certifications::total_credits#30
+      Object type=Text key=13 LabelKey=0 bounds=453,122,469,130
+        Text: /
+      Object type=GroupButton key=4 LabelKey=0 flags=65536 bounds=453,25,465,86
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “students_print_certification” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=48 name=students_print_certification
+          Object type=Field key=5 LabelKey=0 bounds=453,25,465,86
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: student_certifications::certification_uuid#13
+              ValueList: certifications#3
+  Object type=Text key=14 LabelKey=0 bounds=435,314,450,372
+    Text flags=2: Graduación
+  Object type=Text key=15 LabelKey=0 bounds=435,214,450,240
+    Text flags=2: Nota
+  Object type=Text key=16 LabelKey=0 bounds=435,257,450,299
+    Text flags=2: Créditos
+  Object type=Text key=17 LabelKey=0 bounds=435,129,450,189
+    Text flags=2: "x Completar"
+  Object type=Text key=18 LabelKey=0 bounds=435,20,450,83
+    Text flags=2: Certificación
+  Object type=Field key=20 LabelKey=0 bounds=451,404,543,552
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::work_experience#39
+  Object type=Text key=21 LabelKey=0 bounds=417,404,435,725
+    Text flags=2: "Experiencia de Trabajo"
+  Object type=Text key=23 LabelKey=0 bounds=579,231,594,350
+    Text flags=2: "Certificationes de Interés"
+  Object type=Field key=24 LabelKey=0 bounds=593,231,685,300
+    FieldObj numOfReps=5 flags=36 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::certifications_of_interest#23 rep=1/6
+      ValueList: certifications#3
+  Object type=Field key=25 LabelKey=0 bounds=593,302,685,377
+    FieldObj numOfReps=5 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::certifications_of_date#24 rep=1/6
+      ValueList: certifications#3
+      Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=26 LabelKey=0 bounds=593,25,685,231
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::notes#64
+  Object type=Text key=27 LabelKey=0 bounds=579,25,594,54
+    Text flags=2: Notas
+  Object type=Field key=28 LabelKey=0 bounds=685,104,703,231
+    FieldObj numOfReps=1 flags=10470 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::nmls#42
+  Object type=Text key=29 LabelKey=0 bounds=686,25,702,94
+    Text flags=2: "Código NMLS"
+  Object type=Text key=271 LabelKey=0 bounds=410,22,429,255
+    Text flags=2: Certificaciones
+  Object type=Text key=272 LabelKey=0 bounds=555,22,574,255
+    Text flags=2: "Otros Detalles"
+  Object type=Field key=244 LabelKey=0 flags=16 bounds=1486,26,1508,204
+    FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: short_course_enrollments::short_course#125
+      ValueList: short_course_uuids#13
+  Object type=Oval key=276 LabelKey=0 bounds=750,13,760,23
+  Object type=Oval key=277 LabelKey=0 flags=16 bounds=1092,13,1102,23
+  Object type=Oval key=278 LabelKey=0 flags=16 bounds=1434,13,1444,23

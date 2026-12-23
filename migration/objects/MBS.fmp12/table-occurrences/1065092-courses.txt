@@ -1,0 +1,44 @@
+# table occurrence 1065092: courses
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065092]
+# base table: MBS.fmp12/tables/132-courses.txt
+
+Table id=1065092 color=#787878 baseTableId=132 baseTable=courses name=courses
+
+relationships: 3
+
+Relationship id=4
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=72 name=course_uuid
+      RightField
+        Field table=courses id=2 name=uuid
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=certification_requirements to=1065097 base=MBS.fmp12/tables/137-certification_requirements.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=courses id=2 name=uuid
+      RightField
+        Field table=certification_requirements id=15 name=course_uuid
+
+Relationship id=8
+  LeftTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=course_calendar to=1065117 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=courses id=2 name=uuid
+      RightField
+        Field table=course_calendar id=14 name=course_uuid

@@ -1,0 +1,46 @@
+# layout 105: Listado de Matrícula de Seminarios por Compañía
+# file: MBS.fmp12
+# folder: Matriculas
+# source: LayoutCatalog/Layout[@id=105]
+# objects: 10
+# theme: Classic
+# folder group: id=34 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=105 name="Listado de Matrícula de Seminarios por Compañía"
+  Table id=1065098 name=seminar_enrollments
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=169,288,191,503
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::NOMBRE#17
+  Object type=Text key=2 LabelKey=0 bounds=215,0,250,508
+    Text flags=10 tableViewVisibility=0
+      | Página {{PageNumber}}
+      | 
+      | {{CurrentDate}} • {{CurrentTime}} • {{UserName}}
+      FieldList quickFind=False
+  Object type=Text key=3 LabelKey=0 bounds=147,17,162,401
+    Text flags=10 tableViewVisibility=0: "Fecha: <<seminar_date>>"
+      FieldList quickFind=True
+        Field table=seminar_enrollments id=102 name=seminar_date
+  Object type=Text key=4 LabelKey=0 bounds=80,50,99,458
+    Text flags=2: "LISTADO DE MATRíCULA POR COMPAñÌA"
+  Object type=Text key=5 LabelKey=0 bounds=117,17,142,498
+    Text flags=10 tableViewVisibility=0: "Seminario <<seminars::seminar>>"
+      FieldList quickFind=True
+        Field table=seminars id=30 name=seminar
+  Object type=Field key=6 LabelKey=0 bounds=169,11,191,288
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: students::COMPAÑIA#12
+  Object type=Text key=7 LabelKey=0 bounds=147,288,159,508
+    Text flags=10 tableViewVisibility=0: "Total de Estudiantes: <<Total Reservaciones>>"
+      FieldList quickFind=False
+        Field table=seminar_enrollments id=75 name="Total Reservaciones"
+  Object type=Field key=8 LabelKey=0 bounds=195,45,210,105
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: seminar_enrollments::Total Reservaciones#75
+  Object type=Field key=9 LabelKey=0 bounds=0,125,68,383
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: globals::MBS Logo#1
+  Object type=Text key=10 LabelKey=0 bounds=195,11,210,45
+    Text: Total:

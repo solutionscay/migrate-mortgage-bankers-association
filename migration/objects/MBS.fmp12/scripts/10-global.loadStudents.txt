@@ -1,0 +1,35 @@
+# script 10: global.loadStudents
+# file: MBS.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=10]
+# steps: 7 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    If [ Get ( LayoutViewState ) = 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   2    Go to Layout [ “Estudiante” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=43 name=Estudiante
+   3    Else If [ Get ( LayoutViewState ) = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   4    Go to Layout [ “Lista de Estudiantes” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Lista de Estudiantes"
+   5    Else If [ Get ( LayoutViewState ) = 2 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LayoutViewState
+   6    Go to Layout [ “Tabla de Estudiantes” (students) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=45 name="Tabla de Estudiantes"
+   7    End If
+        DisableStepCollapsed state=False

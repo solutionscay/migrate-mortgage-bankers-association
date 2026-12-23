@@ -1,0 +1,12 @@
+# value list 14: short_course_get_calendar_date
+# file: MBS.fmp12
+# source: ValueListCatalog/ValueList[@id=14]
+
+ValueList id=14 name=short_course_get_calendar_date
+  Source value=Field
+  PrimaryField show=False sort=False
+    Field table=get_short_course_date id=2 name=uuid
+  SecondaryField show=True sort=True
+    Field table=get_short_course_date id=25 name=display
+  ShowRelated value=True
+    Table id=1065130 name=short_course_enrollments

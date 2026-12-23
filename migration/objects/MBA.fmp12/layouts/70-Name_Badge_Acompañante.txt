@@ -1,0 +1,33 @@
+# layout 70: Name Badge Acompañante
+# file: MBA.fmp12
+# folder: Documentos
+# source: LayoutCatalog/Layout[@id=70]
+# objects: 6
+# theme: Classic
+# folder group: id=21 groupCollapsed=False includeInMenu=False
+
+Layout width=1024 quickFind=True includeInMenu=False id=70 name="Name Badge Acompañante"
+  Table id=1065094 name=registration_guests
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 bounds=172,32,189,257
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_guests::name_full#8
+  Object type=Field key=2 LabelKey=0 bounds=187,32,222,257
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_guests::company#10
+  Object type=Field key=3 LabelKey=0 bounds=137,32,175,257
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: registration_guests::name_badge#9
+  Object type=Text key=4 LabelKey=0 bounds=93,72,119,246
+    Text flags=2: "Mortgage Bankers Association of P.R."
+  Object type=Graphic key=5 LabelKey=0 bounds=81,32,128,72
+    GraphicObj pictFormat=27 mixColor=#0
+  Object type=Text key=6 LabelKey=0 bounds=106,65,143,253
+    Text flags=10 tableViewVisibility=0
+      | <<registration::event_name>>
+      | <<registration::event_start_date>> - <<registration::event_end_date>>
+      FieldList quickFind=True
+        Field table=registration id=40 name=event_name
+        Field table=registration id=13 name=event_start_date
+        Field table=registration id=45 name=event_end_date

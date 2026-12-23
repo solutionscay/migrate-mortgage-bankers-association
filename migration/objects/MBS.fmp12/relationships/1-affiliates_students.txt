@@ -1,0 +1,15 @@
+# relationship 1: affiliates = students
+# file: MBS.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=1]
+
+Relationship id=1
+  LeftTable cascadeCreate=False cascadeDelete=False name=affiliates to=1065090 base=MBS.fmp12/tables/130-affiliates.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=students to=1065091 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=affiliates id=31 name=uuid
+      RightField
+        Field table=students id=35 name=member_uuid

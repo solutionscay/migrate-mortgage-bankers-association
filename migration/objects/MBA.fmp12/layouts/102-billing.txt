@@ -1,0 +1,30 @@
+# layout 102: billing
+# file: MBA.fmp12
+# source: LayoutCatalog/Layout[@id=102]
+# objects: 8
+# theme: Enlightened
+
+Layout width=1024 quickFind=True includeInMenu=True id=102 name=billing
+  Table id=1065116 name=billing
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=55,98,73,127
+    Text: uuid
+  Object type=Field key=2 LabelKey=1 bounds=52,138,74,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: billing::uuid#1
+  Object type=Text key=3 LabelKey=0 bounds=79,62,97,127
+    Text: event_uuid
+  Object type=Field key=4 LabelKey=3 bounds=76,138,98,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: billing::event_uuid#4
+  Object type=Text key=5 LabelKey=0 bounds=103,63,121,127
+    Text: timestamp
+  Object type=Field key=6 LabelKey=5 bounds=100,138,122,379
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: billing::timestamp#2
+  Object type=Text key=7 LabelKey=0 bounds=127,106,145,127
+    Text: file
+  Object type=Field key=8 LabelKey=7 bounds=124,138,249,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: billing::file#3

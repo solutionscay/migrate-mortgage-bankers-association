@@ -1,0 +1,169 @@
+# layout 36: Detalle de Evento
+# file: MBA.fmp12
+# folder: Manejo de Convenciones
+# source: LayoutCatalog/Layout[@id=36]
+# objects: 40
+# theme: Enlightened
+# folder group: id=17 groupCollapsed=False includeInMenu=True
+
+Layout width=1276 quickFind=True includeInMenu=False id=36 name="Detalle de Evento"
+  Table id=1065092 name=event_items
+  CustomMenuSet id=4 name=events
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=154,50,171,102
+    Text: Actividad
+  Object type=Text key=2 LabelKey=0 bounds=45,52,80,832
+    Text flags=10 tableViewVisibility=0: "Actividad: <<event_items::name>>"
+      FieldList quickFind=True
+        Field table=event_items id=13 name=name
+  Object type=Text key=3 LabelKey=0 bounds=187,45,204,103
+    Text: Comienza
+  Object type=Text key=4 LabelKey=0 bounds=209,55,226,103
+    Text: Termina
+  Object type=Text key=5 LabelKey=0 bounds=187,297,204,331
+    Text: Lugar
+  Object type=Text key=6 LabelKey=0 bounds=155,806,170,855
+    Text: Registros
+  Object type=Field key=7 LabelKey=6 bounds=151,867,173,944
+    FieldObj numOfReps=1 flags=4 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::count_registration_items#25
+  Object type=Field key=8 LabelKey=13 bounds=150,109,172,610
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::name#13
+  Object type=Field key=9 LabelKey=0 bounds=184,338,206,610
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::location_room#16
+  Object type=Field key=10 LabelKey=0 bounds=184,109,206,200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::date_start#14
+      Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=11 LabelKey=0 bounds=206,109,228,200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::date_end#15
+      Display: date format=2 monthStyle=0 dayStyle=0 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=12 LabelKey=0 bounds=151,658,173,795
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::type#18
+      ValueList: event_item_types#6
+  Object type=Text key=13 LabelKey=0 bounds=154,618,171,664
+    Text flags=2: Tipo
+  Object type=Field key=14 LabelKey=0 bounds=184,200,206,281
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::time_start#19
+      Display: time flags=131 hourStyle=0 minsecStyle=1 separator=: amString=" AM" pmString=" PM" ampmString=""
+  Object type=Field key=15 LabelKey=0 bounds=206,200,228,281
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::time_end#20
+      Display: time flags=131 hourStyle=0 minsecStyle=1 separator=: amString=" AM" pmString=" PM" ampmString=""
+  Object type=Field key=16 LabelKey=0 bounds=184,658,206,795
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::price#17
+      Display: number flags=2574 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=17 LabelKey=0 bounds=187,618,203,676
+    Text flags=2: Precio
+  Object type=Portal key=18 LabelKey=0 bounds=282,18,543,1182
+    PortalObj portalFlags=17 numOfRows=10 initialRow=1
+      TableAliasKey: event_item_registration_items
+      FieldList
+        Field table=event_item_registration_people id=24 name=full_name
+        Field table=event_item_registration_people id=23 name=company
+        Field table=event_item_registration_people id=17 name=phone1
+      Object type=Field key=19 LabelKey=0 bounds=285,37,306,290
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: event_item_registration_people::full_name#24
+      Object type=Field key=20 LabelKey=0 bounds=285,290,306,543
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: event_item_registration_people::company#23
+      Object type=Field key=21 LabelKey=0 bounds=285,542,306,795
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: event_item_registration_people::phone1#17
+  Object type=Text key=22 LabelKey=0 bounds=266,37,282,90
+    Text flags=2: Nombre
+  Object type=Text key=23 LabelKey=0 bounds=266,290,282,427
+    Text flags=2: Compañia
+  Object type=Text key=24 LabelKey=0 bounds=266,542,282,679
+    Text flags=2: Telefono
+  Object type=Button key=25 LabelKey=0 bounds=43,1165,78,1256
+    Text flags=2: Boletos
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_boletos_convencion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=84 name=print_boletos_convencion
+  Object type=Button key=26 LabelKey=0 bounds=43,1002,78,1155
+    Text flags=2: "Lista de Facturación"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “eventItems.print_List_de_Facturacion” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=65 name=eventItems.print_List_de_Facturacion
+  Object type=Button key=27 LabelKey=0 bounds=43,839,78,992
+    Text flags=2: "Registro de Asistencia"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_registro_asistencia” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=67 name=print_registro_asistencia
+  Object type=Button key=28 LabelKey=0 bounds=558,45,589,198
+    Text flags=2: "Labels Mesa"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_labels_de_mesa” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=74 name=print_labels_de_mesa
+  Object type=Button key=29 LabelKey=0 bounds=558,213,589,366
+    Text flags=2: "Certificado Seminario"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_certificado_seminario” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=69 name=print_certificado_seminario
+  Object type=Rect key=30 LabelKey=0 flags=1073741824 bounds=0,0,34,1279
+  Object type=GroupButton key=31 LabelKey=0 flags=1342242816 bounds=0,1150,34,1182
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “<unknown>”; Parameter: "settings" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "settings"
+        Script id=0 name=<unknown> ref=none
+      Object type=RRect key=32 LabelKey=0 flags=1342177280 bounds=0,1150,34,1182
+  Object type=GroupButton key=33 LabelKey=0 flags=65536 bounds=9,45,28,129
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Convencion” (events) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=35 name=Convencion
+      Object type=Text key=34 LabelKey=0 bounds=9,45,28,129
+        Text: Convención
+  Object type=Text key=35 LabelKey=0 bounds=9,177,28,237
+    Text: Actividad
+  Object type=Rect key=36 LabelKey=0 bounds=0,149,4,265
+  Object type=Text key=37 LabelKey=0 bounds=102,36,119,103
+    Text: Convención
+  Object type=Field key=38 LabelKey=0 bounds=98,109,140,1002
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: event_items::event_display#26
+  Object type=Button key=39 LabelKey=0 bounds=43,712,78,829
+    Text flags=2: "Registro Puerta"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_registro_puerta” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=68 name=print_registro_puerta
+  Object type=Button key=40 LabelKey=0 bounds=597,45,628,198
+    Text flags=2: "Reporte de Mesas"
+    ButtonObj buttonFlags=0 iconSize=8 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “print_reporte_de_mesa” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=75 name=print_reporte_de_mesa

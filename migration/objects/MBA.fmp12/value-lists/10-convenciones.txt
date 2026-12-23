@@ -1,0 +1,9 @@
+# value list 10: convenciones
+# file: MBA.fmp12
+# source: ValueListCatalog/ValueList[@id=10]
+
+ValueList id=10 name=convenciones
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=events id=12 name=name
+  ShowRelated value=False

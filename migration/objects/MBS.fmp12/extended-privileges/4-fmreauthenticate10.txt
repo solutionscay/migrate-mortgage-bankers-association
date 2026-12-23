@@ -1,0 +1,9 @@
+# extended privilege 4: fmreauthenticate10
+# file: MBS.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=4]
+
+ExtendedPrivilege id=4 comment="Require re-authentication after the specified minutes in sleep/background." name=fmreauthenticate10
+  PrivilegeSetList
+    PrivilegeSet id=1 name="[Full Access]"
+    PrivilegeSet id=2 name="[Data Entry Only]"
+    PrivilegeSet id=3 name="[Read-Only Access]"

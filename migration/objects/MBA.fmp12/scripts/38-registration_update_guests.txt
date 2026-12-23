@@ -1,0 +1,60 @@
+# script 38: registration_update_guests
+# file: MBA.fmp12
+# folder: registrations
+# source: ScriptCatalog/Script[@id=38]
+# steps: 14 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=31 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Set Variable [ $guests; Value:registration::guests_count ]
+        DisableStepCollapsed state=False
+        Value
+          refs: registration::guests_count#17
+        Repetition
+          Calculation:
+            | 1
+        Name: $guests
+   4    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   5    Go to Portal Row
+        | [ Select; First ]
+        NoInteract state=False
+        SelectAll state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Object [ Object Name: "registration_items"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   8    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Set Field [ registration_items::ticket_qty; $guests + 1 ]
+        DisableStepCollapsed state=False
+        Field table=registration_items id=13 name=ticket_qty
+  10    Go to Portal Row
+        | [ Select; Next; Exit after last ]
+        NoInteract state=False
+        SelectAll state=True
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+  11    If [ not IsValid ( registration_items::uuid ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:not, fn:IsValid, registration_items::uuid#22
+  12    Exit Loop If [ 1 ]
+        DisableStepCollapsed state=False
+  13    End If
+        DisableStepCollapsed state=False
+  14    End Loop
+        DisableStepCollapsed state=False

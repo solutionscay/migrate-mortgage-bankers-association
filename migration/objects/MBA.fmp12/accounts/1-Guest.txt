@@ -1,0 +1,5 @@
+# account 1: [Guest]
+# file: MBA.fmp12
+# source: AccountCatalog/Account[@id=1]
+
+Account id=1 privilegeSet="[Read-Only Access]" emptyPassword=False changePasswordOnNextLogin=False managedBy=FileMaker status=Inactive name=[Guest]

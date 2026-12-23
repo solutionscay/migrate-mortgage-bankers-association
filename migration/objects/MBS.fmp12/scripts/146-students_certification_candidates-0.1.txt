@@ -1,0 +1,113 @@
+# script 146: students_certification_candidates-0.1
+# file: MBS.fmp12
+# folder: source
+# source: ScriptCatalog/Script[@id=146]
+# steps: 28 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=143 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Show Custom Dialog [ Title: "Cantidad de cursos que faltan"; Message: "Especifique la cantidad de cursos que le faltan al estudiante para certificación."; Default Button: “1”, Commit: “Yes”; Button 2: “2”, Commit: “No”; Button 3: “Cancelar”, Commit: “No” ]
+        DisableStepCollapsed state=False
+        Buttons
+          Button 1 CommitState=True: "1"
+          Button 2 CommitState=False: "2"
+          Button 3 CommitState=False: "Cancelar"
+   3    If [ Get ( LastMessageChoice ) = 3 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastMessageChoice
+   4    Halt Script
+        DisableStepCollapsed state=False
+   5    End If
+        DisableStepCollapsed state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Variable [ $amount; Value:Get ( LastMessageChoice ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastMessageChoice
+        Repetition
+          Calculation:
+            | 1
+        Name: $amount
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+  10    Go to Layout [ “Candidatos para Certificacion” (student_certifications) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=69 name="Candidatos para Certificacion"
+  11    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 14" ]
+        | [ Restore ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=1 PrintableHeight=576 PrintableWidth=950 PaperRight=594 PaperBottom=990 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (6968 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  14    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit
+  15    Set Field [ student_certifications::is_graduated; "==" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=25 name=is_graduated
+  16    Set Field [ student_certifications::left; "  ≤ " & $amount ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=24 name=left
+  17    Duplicate Record/Request
+        DisableStepCollapsed state=False
+  18    Omit Record
+        DisableStepCollapsed state=False
+  19    Set Field [ student_certifications::title; "GMB" ]
+        DisableStepCollapsed state=False
+        Field table=student_certifications id=15 name=title
+  20    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  21    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  23    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  24    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  25    Halt Script
+        DisableStepCollapsed state=False
+  26    End If
+        DisableStepCollapsed state=False
+  27    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  28    Sort Records [ Keep records in sorted order; Specified Sort Order: student_certifications::student_uuid; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=student_certifications id=12 name=student_uuid

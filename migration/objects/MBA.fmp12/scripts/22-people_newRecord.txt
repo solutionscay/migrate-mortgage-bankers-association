@@ -1,0 +1,15 @@
+# script 22: people_newRecord
+# file: MBA.fmp12
+# folder: people
+# source: ScriptCatalog/Script[@id=22]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=20 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Layout [ “Convencionista” (people) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=25 name=Convencionista
+   2    New Record/Request
+        DisableStepCollapsed state=False

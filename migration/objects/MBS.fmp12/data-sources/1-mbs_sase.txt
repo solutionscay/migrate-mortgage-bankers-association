@@ -1,0 +1,5 @@
+# data source 1: mbs_sase
+# file: MBS.fmp12
+# source: ExternalDataSourcesCatalog/FileReference[@id=1]
+
+FileReference id=1 pathList=file:sci_admin name=mbs_sase

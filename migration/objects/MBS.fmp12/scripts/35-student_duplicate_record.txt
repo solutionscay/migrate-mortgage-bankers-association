@@ -1,0 +1,25 @@
+# script 35: student_duplicate_record
+# file: MBS.fmp12
+# folder: students
+# source: ScriptCatalog/Script[@id=35]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=32 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Duplicate Record/Request
+        DisableStepCollapsed state=False
+   2    Set Field [ students::uuid; Get ( UUID ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:UUID
+        Field table=students id=2 name=uuid
+   3    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   4    Perform Script [ “student_create_certification_records ( student_uuid )”; Parameter: students::uuid ]
+        DisableStepCollapsed state=False
+        refs: students::uuid#2
+        Script id=34 name="student_create_certification_records ( student_uuid )"

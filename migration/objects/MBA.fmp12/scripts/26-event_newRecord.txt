@@ -1,0 +1,15 @@
+# script 26: event_newRecord
+# file: MBA.fmp12
+# folder: events
+# source: ScriptCatalog/Script[@id=26]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=24 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Go to Layout [ “Convencion” (events) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=35 name=Convencion
+   2    New Record/Request
+        DisableStepCollapsed state=False

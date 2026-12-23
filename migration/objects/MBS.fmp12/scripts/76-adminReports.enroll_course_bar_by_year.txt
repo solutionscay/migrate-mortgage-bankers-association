@@ -1,0 +1,164 @@
+# script 76: adminReports.enroll_course_bar_by_year
+# file: MBS.fmp12
+# folder: admin reports
+# source: ScriptCatalog/Script[@id=76]
+# steps: 38 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=75 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Perform Script [ “global_script_header” ]
+        DisableStepCollapsed state=False
+        Script id=4 name=global_script_header
+   2    Commit Records/Requests
+        | [ Skip data entry validation; No dialog ]
+        NoInteract state=True
+        Option state=True
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Variable [ $vars; Value:Let ([
+        | 
+        | $statuses = globals::status1 ;
+        | 
+        | $count = ValueCount ( $statuses ) ;
+        | 
+        | $date_range = globals::date_range & "…" & globals::date_range[2]
+        | 
+        | ];
+        | 
+        | ""
+        | 
+        | ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Let, globals::status1#9, fn:ValueCount, globals::date_range#8
+        Name: $vars
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    New Window [ Style: Document; Close: Yes; Minimize: Yes; Maximize: Yes; Resize: Yes ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=CurrentLayout
+   7    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   8    Show/Hide Toolbars
+        | [ Show ]
+        IncludeEditRecordToolbar state=False
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   9    Go to Layout [ “Bar - Cursos por Año” (course_enrollments) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=76 name="Bar - Cursos por Año"
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Set Variable [ $counter; Value:$counter + 1 ]
+        DisableStepCollapsed state=False
+        Name: $counter
+  15    Set Variable [ $status; Value:GetValue ( $statuses ; $counter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:GetValue
+        Repetition
+          Calculation:
+            | 1
+        Name: $status
+  16    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Set Field [ course_enrollments::course_status; $status ]
+        DisableStepCollapsed state=False
+        Field table=course_enrollments id=74 name=course_status
+  18    Set Field [ course_enrollments::course_date; $date_range ]
+        DisableStepCollapsed state=False
+        Field table=course_enrollments id=78 name=course_date
+  19    Set Field [ course_enrollments::CURSO; "*" ]
+        DisableStepCollapsed state=False
+        Field table=course_enrollments id=9 name=CURSO
+  20    Set Field [ course_enrollments::STATUS; "activo" ]
+        DisableStepCollapsed state=False
+        Field table=course_enrollments id=35 name=STATUS
+  21    Duplicate Record/Request
+        DisableStepCollapsed state=False
+  22    Set Field [ course_enrollments::STATUS; "baja" ]
+        DisableStepCollapsed state=False
+        Field table=course_enrollments id=35 name=STATUS
+  23    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  24    Exit Loop If [ $counter ≥ $count ]
+        DisableStepCollapsed state=False
+  25    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  26    End Loop
+        DisableStepCollapsed state=False
+  27    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  28    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  29    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  30    If [ Get ( LastError )  ≠ 0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:LastError
+  31    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+  32    Halt Script
+        DisableStepCollapsed state=False
+  33    End If
+        DisableStepCollapsed state=False
+  34    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  35    Sort Records [ Keep records in sorted order; Specified Sort Order: course_enrollments::course_year; ascending
+        | course_enrollments::CURSO; ascending ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=course_enrollments id=97 name=course_year
+          Sort type=Ascending
+            PrimaryField
+              Field table=course_enrollments id=9 name=CURSO
+  36    Enter Preview Mode
+        DisableStepCollapsed state=False
+        Pause state=False
+  37    Print Setup [ Orientation: Landscape; Paper size: 8.5" x 11" ]
+        | [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        PageFormat PageOrientation=Landscape ScaleFactor=1 PrintableHeight=576 PrintableWidth=734 PaperRight=594 PaperBottom=774 PaperLeft=-18 PaperTop=-18
+          PlatformData PlatformType=M_PM: (7366 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+          PlatformData PlatformType=MMod: (29 bytes of printer settings, not shown)
+  38    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

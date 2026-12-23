@@ -1,0 +1,12 @@
+# table 150: professors
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=150]
+# fields: 1
+# records: 27
+
+Field id=1 dataType=Text fieldType=Normal name=name
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

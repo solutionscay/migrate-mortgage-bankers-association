@@ -1,0 +1,76 @@
+# table occurrence 1065099: course_enrollments
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065099]
+# base table: MBS.fmp12/tables/139-enrollments_course.txt
+
+Table id=1065099 color=#DA77FE baseTableId=139 baseTable=enrollments_course name=course_enrollments
+
+relationships: 5
+
+Relationship id=2
+  LeftTable cascadeCreate=False cascadeDelete=False name=students to=1065091 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=True
+      Sort type=Descending
+        PrimaryField
+          Field table=course_enrollments id=78 name=course_date
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=students id=2 name=uuid
+      RightField
+        Field table=course_enrollments id=71 name=student_uuid
+
+Relationship id=3
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_student_uuid to=1065114 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=1 name=NOMBRE
+      RightField
+        Field table=get_student_uuid id=17 name=NOMBRE
+
+Relationship id=4
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=72 name=course_uuid
+      RightField
+        Field table=courses id=2 name=uuid
+
+Relationship id=5
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_course_date to=1065115 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=72 name=course_uuid
+      RightField
+        Field table=get_course_date id=14 name=course_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=77 name=constant1
+      RightField
+        Field table=get_course_date id=24 name=is_active
+
+Relationship id=6
+  LeftTable cascadeCreate=False cascadeDelete=False name=course_enrollments to=1065099 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=get_course_uuid to=1065116 base=MBS.fmp12/tables/141-calendar_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=course_enrollments id=9 name=CURSO
+      RightField
+        Field table=get_course_uuid id=59 name=course

@@ -1,0 +1,382 @@
+# table 141: calendar_course
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=141]
+# fields: 43
+# records: 35
+
+Field id=1 dataType=Text fieldType=Normal name====keys===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=uuid
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=calendar_course:
+      | Get ( UUID )
+      refs: fn:Get, fn:UUID
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=3 dataType=Number fieldType=Normal name=id
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=104 generate=OnCreation
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name=course_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=4 dataType=Text fieldType=Normal name====log===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Date fieldType=Normal name=log_date_created
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=6 dataType=Time fieldType=Normal name=log_time_created
+  AutoEnter allowEditing=True value=CreationTime
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=log_created_by
+  AutoEnter allowEditing=True value=CreationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Date fieldType=Normal name=log_date_modified
+  AutoEnter allowEditing=True value=ModificationDate
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Time fieldType=Normal name=log_time_modified
+  AutoEnter allowEditing=True value=ModificationTime
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=log_modified_by
+  AutoEnter allowEditing=True value=ModificationAccountName
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name====data===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=status
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Pendiente
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=semester
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=calendar_course (inactive):
+      | Case (
+      | 
+      | Month ( date )  ≥  1 and Month ( date )  ≤  8 ; "Febrero" ;
+      | Month ( date )  ≥  9 and Month ( date )  ≤  12 ; "Septiembre" ;
+      | ""
+      | 
+      | )
+      refs: fn:Case, fn:Month, calendar_course::date#13, fn:and
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Text fieldType=Normal name====reference===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Number fieldType=Normal name=cost_member
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=calendar_course:
+      | courses::cost_member
+      refs: courses::cost_member#16
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Number fieldType=Normal name=cost_individual
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=calendar_course:
+      | courses::cost_individual
+      refs: courses::cost_individual#17
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Normal name=credits
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | courses::credits
+      refs: courses::credits#21
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Number fieldType=Normal name=hours
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | courses::hours
+      refs: courses::hours#22
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Text fieldType=Normal name====system===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Number fieldType=Normal name=is_active
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | isCourse_valid ( status )
+      refs: cf:isCourse_valid, calendar_course::status#12
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Text fieldType=Normal name=display
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | date & " (" & status & ")"
+      refs: calendar_course::date#13, calendar_course::status#12
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Date fieldType=Calculated name=date
+  Calculation table=course_calendar:
+    | If ( course_calendar::sase_update = 1 ; calendar_course_dates::date ; calendar_course_dates::date )
+    refs: fn:If, course_calendar::sase_update#40, calendar_course_dates::date#13
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Number fieldType=Calculated name=semester_month
+  Calculation table=calendar_course:
+    | Case (
+    | 
+    | Month ( date )  ≥  1 and Month ( date )  ≤  8 ; "Febrero" ;
+    | Month ( date )  ≥  9 and Month ( date )  ≤  12 ; "Septiembre" ;
+    | ""
+    | 
+    | )
+    refs: fn:Case, fn:Month, calendar_course::date#13, fn:and
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Calculated name=quorum
+  Calculation table=course_calendar:
+    | courses::quorom
+    refs: courses::quorom#36
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Calculated name=enrollments
+  Calculation table=course_calendar:
+    | If (
+    | 		sase_update = 1 ;
+    | 
+    | 		ExecuteSQL (
+    | 
+    | 			"SELECT COUNT(\"uuid\") 
+    | 
+    | 			FROM course_enrollments 
+    | 
+    | 			WHERE course_calendar_uuid = '" & course_calendar::uuid & "'" ;
+    | 
+    | 		"" ; 
+    |                 ""
+    | 
+    | 		) 
+    | 
+    | 	)
+    refs: fn:If, course_calendar::sase_update#40, fn:ExecuteSQL, course_calendar::uuid#2
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Calculated name=needed
+  Calculation table=calendar_course:
+    | quorum - enrollments
+    refs: calendar_course::quorum#16, calendar_course::enrollments#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Number fieldType=Calculated name=count_baja
+  Calculation table=course_calendar:
+    | If (
+    | 		sase_update = 1 ;
+    | 
+    | 		ExecuteSQL (
+    | 
+    | 			"SELECT COUNT(\"uuid\") 
+    | 
+    | 			FROM course_enrollments 
+    | 
+    | 			WHERE course_calendar_uuid = '" & course_calendar::uuid & "'
+    | 
+    |                         AND STATUS = 'baja'" ;
+    | 
+    | 		"" ; 
+    |                 ""
+    | 
+    | 		) 
+    | 
+    | 	)
+    refs: fn:If, course_calendar::sase_update#40, fn:ExecuteSQL, course_calendar::uuid#2
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=59 dataType=Text fieldType=Normal name=course
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | courses::course
+      refs: courses::course#13
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=47 dataType=Text fieldType=Normal name====sase===
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=49 dataType=Date fieldType=Normal name=sase_date
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | If ( sase_update = 1 ; calendar_course_dates::date ; date )
+      refs: fn:If, calendar_course::sase_update#40, calendar_course_dates::date#13, calendar_course::date#13
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Number fieldType=Normal name=sase_update
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: 1
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=55 dataType=Number fieldType=Normal name=sase_enrollments_all
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_all" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=54 dataType=Number fieldType=Normal name=sase_baja
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=calendar_course:
+      | JSON.this ( js_calendar_butler ; "course_calendar_baja" )
+      refs: cf:JSON.this, calendar_course::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=56 dataType=Number fieldType=Normal name=sase_enrollments_active
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_activo" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=57 dataType=Number fieldType=Normal name=sase_cancelado
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_cancelado" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=58 dataType=Text fieldType=Normal name=js_calendar_butler
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | If (
+      | 
+      | sase_update = 1 ; object.calendar ( "course_calendar" ; "object" ; course_calendar::uuid ) ;
+      | 
+      | js_calendar_butler
+      | 
+      | )
+      refs: fn:If, course_calendar::sase_update#40, cf:object.calendar, course_calendar::uuid#2, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=60 dataType=Number fieldType=Normal name=sase_revenue_individual
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_revenue_individual" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=61 dataType=Number fieldType=Normal name=sase_revenue_member
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_revenue_compania" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=62 dataType=Number fieldType=Normal name=sase_revenue_total
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=course_calendar:
+      | JSON.this ( js_calendar_butler ; "course_calendar_revenue_total" )
+      refs: cf:JSON.this, course_calendar::js_calendar_butler#58
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=63 dataType=Number fieldType=Summary name=sum_revenue_individual
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=60 name=sase_revenue_individual
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=64 dataType=Number fieldType=Summary name=sum_revenue_afiliado
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=61 name=sase_revenue_member
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=65 dataType=Number fieldType=Summary name=sum_revenue_total
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=62 name=sase_revenue_total
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+

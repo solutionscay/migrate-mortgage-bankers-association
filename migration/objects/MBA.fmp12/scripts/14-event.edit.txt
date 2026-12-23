@@ -1,0 +1,71 @@
+# script 14: event.edit
+# file: MBA.fmp12
+# folder: globals
+# source: ScriptCatalog/Script[@id=14]
+# steps: 17 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+# step text: under a step, a line that starts with "| " continues the text of the step
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   4    Set Variable [ $event_id; Value:events::uuid ]
+        DisableStepCollapsed state=False
+        Value
+          refs: events::uuid#1
+        Repetition
+          Calculation:
+            | 1
+        Name: $event_id
+   5    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   7    Go to Layout [ “Convencion Edit” (events) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=99 name="Convencion Edit"
+   8    Set Field [ events::uuid; $event_id ]
+        DisableStepCollapsed state=False
+        Field table=events id=1 name=uuid
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Set Variable [ $error; Value:Get ( LastError ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:LastError
+        Repetition
+          Calculation:
+            | 1
+        Name: $error
+  12    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    If [ $error  ≠  0 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Exit Script [  ]
+        DisableStepCollapsed state=False
+  15    End If
+        DisableStepCollapsed state=False
+  16    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Adjust Window
+        | [ Resize to Fit ]
+        DisableStepCollapsed state=False
+        WindowState value=ResizeToFit

@@ -1,0 +1,55 @@
+# table 149: virtual_table
+# file: MBS.fmp12
+# source: BaseTableCatalog/BaseTable[@id=149]
+# fields: 7
+# records: 59
+
+Field id=1 dataType=Text fieldType=Normal name=student_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=2 dataType=Text fieldType=Normal name=course_requirement_uuid
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=5 dataType=Number fieldType=Summary name=count_students
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Count
+    SummaryField
+      Field id=1 name=student_uuid
+  AutoEnter allowEditing=True
+  DisplayNames enable=False
+
+Field id=6 dataType=Text fieldType=Normal name=certification_uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=virtual_table:
+      | /*<Table Missing>::<Field Missing>*/
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=course_uuid
+  AutoEnter allowEditing=True overwriteExistingValue=True calculation=True
+    Calculation table=virtual_table:
+      | /*<Table Missing>::<Field Missing>*/
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Number fieldType=Normal name=count_courses
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Number fieldType=Normal name=count_certifications
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=virtual_table (inactive):
+      | /*GetSummary ( <Field Missing> ; <Field Missing>)*/
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

@@ -1,0 +1,84 @@
+# custom menu 40: Reportes_Affiliates
+# file: MBS.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=40]
+
+CustomMenu id=40 name=Reportes_Affiliates
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Reportes"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Afiliados"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “affiliates_print_list” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=81 name=affiliates_print_list
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Directorio"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “affiliates_print_directorio” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=83 name=affiliates_print_directorio
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Lista de Emails"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “affiliates_print_email_list” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=82 name=affiliates_print_email_list
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Afiliados por Membresía"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “affiliates_print_miembros” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=84 name=affiliates_print_miembros
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Labels"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “affiliates_print_labels” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=85 name=affiliates_print_labels

@@ -1,0 +1,90 @@
+# layout 45: Auspiciadores
+# file: MBA.fmp12
+# folder: Auspiciadores
+# source: LayoutCatalog/Layout[@id=45]
+# objects: 26
+# theme: Enlightened
+# folder group: id=19 groupCollapsed=False includeInMenu=False
+
+Layout width=865 quickFind=True includeInMenu=False id=45 name=Auspiciadores
+  Table id=1065100 name=sponsor
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=False showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=2 bounds=112,170,134,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::sponsor_name#1
+  Object type=Text key=2 LabelKey=0 bounds=115,45,132,165
+    Text flags=2: Auspiciador
+  Object type=Field key=3 LabelKey=0 bounds=153,170,175,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::contact_name#9
+  Object type=Text key=4 LabelKey=0 bounds=156,45,173,165
+    Text flags=2: Contacto
+  Object type=Text key=5 LabelKey=0 bounds=45,45,76,840
+    Text flags=10 tableViewVisibility=0: "Auspiciador • <<sponsor_name>>"
+      FieldList quickFind=True
+        Field table=sponsor id=1 name=sponsor_name
+  Object type=Field key=6 LabelKey=7 bounds=153,507,175,775
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::phone#6
+  Object type=Text key=7 LabelKey=0 bounds=158,431,175,502
+    Text flags=2: Teléfono
+  Object type=Field key=8 LabelKey=0 bounds=112,507,134,775
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::address#5
+  Object type=Text key=9 LabelKey=0 bounds=115,431,132,502
+    Text flags=2: Dirección
+  Object type=Field key=10 LabelKey=0 bounds=174,170,196,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::title#8
+  Object type=Text key=11 LabelKey=0 bounds=177,66,194,165
+    Text flags=2: Titulo
+  Object type=Field key=12 LabelKey=0 bounds=195,170,217,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::greeting#7
+  Object type=Text key=13 LabelKey=0 bounds=198,66,215,165
+    Text flags=2: Saludo
+  Object type=Text key=14 LabelKey=0 bounds=136,56,153,165
+    Text flags=2: Categoría
+  Object type=Field key=15 LabelKey=14 bounds=133,170,155,423
+    FieldObj numOfReps=1 flags=1056 inputMode=0 keyboardType=0 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::type#10
+      ValueList: categoria_auspiciador#9
+  Object type=Field key=16 LabelKey=0 flags=16384 bounds=133,507,155,629
+    ToolTip
+      Calculation:
+        | "ciudad"
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::city#11
+  Object type=Field key=17 LabelKey=0 flags=16384 bounds=133,685,155,775
+    ToolTip
+      Calculation:
+        | "zip code"
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::zip#12
+  Object type=Field key=18 LabelKey=0 flags=16384 bounds=133,629,155,685
+    ToolTip
+      Calculation:
+        | "State"
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: sponsor::state#13
+  Object type=Text key=20 LabelKey=0 bounds=272,481,294,619
+    Text flags=2: "Total Pedido:"
+  Object type=Field key=21 LabelKey=22 bounds=318,637,360,775
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::total_recibido#15
+      Display: number flags=6670 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#A4080000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=22 LabelKey=0 bounds=329,454,351,619
+    Text flags=2: "Total Recibido:"
+  Object type=Field key=23 LabelKey=24 bounds=375,637,417,775
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::total_prometido#16
+      Display: number flags=6670 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#A4080000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=24 LabelKey=0 bounds=386,460,429,619
+    Text flags=2: "Total Prometido:"
+  Object type=Text key=25 LabelKey=0 bounds=253,94,270,165
+    Text flags=2: Logo
+  Object type=Field key=26 LabelKey=25 bounds=253,170,450,423
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=0 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: sponsor::logo#21
+  Object type=Rect key=27 LabelKey=0 flags=1073741824 bounds=0,0,34,866

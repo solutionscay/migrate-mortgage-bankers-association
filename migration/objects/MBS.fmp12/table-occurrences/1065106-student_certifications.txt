@@ -1,0 +1,76 @@
+# table occurrence 1065106: student_certifications
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065106]
+# base table: MBS.fmp12/tables/146-student_certifications.txt
+
+Table id=1065106 color=#787878 baseTableId=146 baseTable=student_certifications name=student_certifications
+
+relationships: 4
+
+Relationship id=25
+  LeftTable cascadeCreate=False cascadeDelete=False name=students to=1065091 base=MBS.fmp12/tables/131-students.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=True name=student_certifications to=1065106 base=MBS.fmp12/tables/146-student_certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=students id=2 name=uuid
+      RightField
+        Field table=student_certifications id=12 name=student_uuid
+
+Relationship id=27
+  LeftTable cascadeCreate=False cascadeDelete=False name=student_certifications to=1065106 base=MBS.fmp12/tables/146-student_certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=student_certification_enrollments to=1065135 base=MBS.fmp12/tables/139-enrollments_course.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=12 name=student_uuid
+      RightField
+        Field table=student_certification_enrollments id=71 name=student_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=13 name=certification_uuid
+      RightField
+        Field table=student_certification_enrollments id=85 name=applicable_certifications
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=32 name=constant1
+      RightField
+        Field table=student_certification_enrollments id=82 name=is_passed
+
+Relationship id=28
+  LeftTable cascadeCreate=False cascadeDelete=False name=student_certifications to=1065106 base=MBS.fmp12/tables/146-student_certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=student_certification_requirements_left to=1065136 base=MBS.fmp12/tables/137-certification_requirements.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=13 name=certification_uuid
+      RightField
+        Field table=student_certification_requirements_left id=14 name=certification_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=37 name=course_uuids_left
+      RightField
+        Field table=student_certification_requirements_left id=15 name=course_uuid
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=32 name=constant1
+      RightField
+        Field table=student_certification_requirements_left id=16 name=required
+
+Relationship id=29
+  LeftTable cascadeCreate=False cascadeDelete=False name=student_certifications to=1065106 base=MBS.fmp12/tables/146-student_certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=student_certifications_certification to=1065137 base=MBS.fmp12/tables/136-certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=student_certifications id=13 name=certification_uuid
+      RightField
+        Field table=student_certifications_certification id=2 name=uuid

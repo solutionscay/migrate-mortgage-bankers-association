@@ -1,0 +1,32 @@
+# table occurrence 1065097: certification_requirements
+# file: MBS.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065097]
+# base table: MBS.fmp12/tables/137-certification_requirements.txt
+
+Table id=1065097 color=#787878 baseTableId=137 baseTable=certification_requirements name=certification_requirements
+
+relationships: 2
+
+Relationship id=7
+  LeftTable cascadeCreate=False cascadeDelete=False name=courses to=1065092 base=MBS.fmp12/tables/132-courses.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=certification_requirements to=1065097 base=MBS.fmp12/tables/137-certification_requirements.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=courses id=2 name=uuid
+      RightField
+        Field table=certification_requirements id=15 name=course_uuid
+
+Relationship id=9
+  LeftTable cascadeCreate=True cascadeDelete=True name=certification_requirements to=1065097 base=MBS.fmp12/tables/137-certification_requirements.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=certifications to=1065096 base=MBS.fmp12/tables/136-certifications.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=certification_requirements id=14 name=certification_uuid
+      RightField
+        Field table=certifications id=2 name=uuid
